@@ -14,8 +14,8 @@ import {
   volumeEye,
 } from "../../Data/imagesData";
 
-import servicesHeader from "../../assets/images/lashedBack.png";
-import headerIcon from "../../assets/images/servicesIcon.png";
+import servicesHeader from "../../assets/images/ServicesBack.jpg";
+import headerIcon from "../../assets/images/ServicesMenu.png";
 
 import browIcon from "../../assets/images/img11lashed.jpeg";
 import lashIcon from "../../assets/images/img9lashed.jpeg";
@@ -53,37 +53,38 @@ const Services = () => {
             backgroundPosition: "center",
           }}
         >
-          <div className="px-4 py-16 pb-16 md:pb-20 lg:pb-24 mx-auto md:max-w-full lg:max-w-screen-xl md:px-24 lg:px-8 lg:py-20">
-            <div className="max-w-screen-lg text-center sm:mx-auto">
-              <a href="/" aria-label="View" className="inline-block sm:mx-auto">
+          <div
+            className="mx-auto flex justify-center"
+            style={{ height: isMobile ? "32vh" : "42vh" }}
+          >
+            <div className="max-w-screen-lg text-center sm:mx-auto flex flex-row justify-center items-center">
+              {/* <a href="/" aria-label="View" className="inline-block sm:mx-auto"> */}
                 <div className="flex items-center justify-center rounded-full">
                   {!isMobile ? (
                     <img
                       src={headerIcon}
                       alt="headerIcon"
-                      className="rounded-full w-40 mb-6 mt-2"
+                      className="w-96 pr-4"
                       style={{
-                        mixBlendMode: "lighten",
+                        mixBlendMode: "screen",
                       }}
                     />
                   ) : (
                     <img
                       src={headerIcon}
                       alt="headerIcon"
-                      className="rounded-full w-24 mb-5 -mt-1"
+                      className="w-64 pr-4"
                       style={{
-                        mixBlendMode: "lighten",
+                        mixBlendMode: "screen",
                       }}
                     />
                   )}
                 </div>
-              </a>
-              <h2 className="mb-4 py-2 font-sans text-center tracking-tight text-white text-5xl md:text-6xl lg:text-7xl sm:leading-none">
-                SERVICE
-                <br />
-                MENU
-              </h2>
-              {!isMobile ? (
+              {/* </a>
+              <h2 className="font-sanslight text-center tracking-tight text-white pb-3 text-3xl md:text-4xl lg:text-5xl sm:leading-none">
+                SERVICES
+              </h2> */}
+              {/* {!isMobile ? (
                 <>
                   <p className="font-sans text-black mt-8 text-lg sm:text-lg md:text-xl xl:text-2xl text-center mx-10">
                     Experience a fusion of art and beauty, where skilled hands
@@ -103,12 +104,12 @@ const Services = () => {
                   </p>
                   <hr className="max-w-xs mx-auto border-zinc-200 pb-12" />
                 </>
-              )}
+              )} */}
             </div>
           </div>
         </div>
 
-        <div className="flex justify-center items-center mt-10 mb-2">
+        <div className="flex justify-center items-center mt-12 mb-6">
           {isMobile && <BookingModal />}
         </div>
 

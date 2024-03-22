@@ -43,26 +43,31 @@ const BookingModal = () => {
   return (
     <>
       <motion.button
-        className="mx-auto bg-white text-black ml-8 mr-6 px-6 pt-2 pb-1 font-cursive text-xl md:text-3xl rounded-lg shadow-lg"
+        className="bg-white text-black px-6 py-4 font-sanslight text-xl md:text-2xl rounded-lg border border-pink-200 hover:border-pink-400 hover:border"
         style={{
-          textShadow: "0.75px 0.75px 1.25px rgba(255, 20, 147, 0.5)",
+          backgroundColor: "hsla(0,0%,100%,1)",
+          backgroundImage: `radial-gradient(at 36% 91%, hsla(323,84%,91%,1) 0px, transparent 50%),
+                      radial-gradient(at 19% 20%, hsla(345,100%,96%,1) 0px, transparent 50%),
+                      radial-gradient(at 98% 82%, hsla(321,100%,95%,1) 0px, transparent 50%),
+                      radial-gradient(at 72% 21%, hsla(100,0%,100%,1) 0px, transparent 50%),
+                      radial-gradient(at 10% 63%, hsla(276,0%,100%,1) 0px, transparent 50%),
+                      radial-gradient(at 97% 34%, hsla(272,67%,80%,1) 0px, transparent 50%),
+                      radial-gradient(at 64% 75%, hsla(288,59%,89%,1) 0px, transparent 50%)`,
         }}
-        initial={{ backgroundColor: "white", color: "black" }}
+        // initial={{ borderColor: "black", border: '10px' }}
         whileHover={{
-          scale: 1.15,
+          scale: 1.05,
           transition: {
-            duration: 0.2,
+            duration: 0.1,
             ease: "easeInOut",
             delay: 0,
-            backgroundColor: "pink",
-            color: "white",
           },
         }}
         whileTap={{ scale: 0.95 }}
-        transition={{ duration: 0.2 }}
+        transition={{ duration: 0.1 }}
         onClick={openModal}
       >
-        Before You Book
+        BEFORE YOU BOOK
       </motion.button>
 
       <AnimatePresence>
@@ -78,11 +83,12 @@ const BookingModal = () => {
               right: 0,
               bottom: 0,
               display: "flex",
-              backgroundColor: "rgba(0, 0, 0, 0.7)",
+              // backgroundColor: "rgba(0, 0, 0, 0.7)",
               justifyContent: "center",
               alignItems: "center",
               zIndex: 9999,
             }}
+            className={"backdrop-blur-md bg-white/70"}
           >
             <motion.div
               initial={{ scale: 0 }}
@@ -93,40 +99,46 @@ const BookingModal = () => {
                 maxHeight: "90%",
                 overflow: "auto",
               }}
-              className="mx-6 my-2 md:mx-20 lg:mx-32 xl:mx-56 xl:my-32 rounded-xl bg-black shadow-xl shadow-black"
+              className="mx-6 my-2 md:mx-20 lg:mx-32 xl:mx-56 xl:my-32 rounded-xl bg-black border border-zinc-300 shadow-2xl"
             >
-              <div className="relative rounded-lg bg-black px-2">
-                <div className="flex items-center justify-between p-4 border-b rounded-t border-zinc-700">
+              <div className="relative rounded-lg bg-white">
+                <div
+                  className="flex items-center justify-between p-4 border-b rounded-t border-zinc-700"
+                  style={{
+                    backgroundColor: "hsla(0,0%,100%,1)",
+                    backgroundImage: `radial-gradient(at 36% 91%, hsla(323,84%,91%,1) 0px, transparent 50%),
+                      radial-gradient(at 19% 20%, hsla(345,100%,96%,1) 0px, transparent 50%),
+                      radial-gradient(at 98% 82%, hsla(321,100%,95%,1) 0px, transparent 50%),
+                      radial-gradient(at 72% 21%, hsla(100,0%,100%,1) 0px, transparent 50%),
+                      radial-gradient(at 10% 63%, hsla(276,0%,100%,1) 0px, transparent 50%),
+                      radial-gradient(at 97% 34%, hsla(272,67%,80%,1) 0px, transparent 50%),
+                      radial-gradient(at 64% 75%, hsla(288,59%,89%,1) 0px, transparent 50%)`,
+                  }}
+                >
                   <span></span>
                   {!isMobile ? (
-                    <h3
-                      className="text-5xl text-center font-bold font-london text-white"
-                      style={{
-                        textShadow: "2px 2px 3px rgba(0, 0, 0, 0.8)",
-                      }}
-                    >
-                      Before You Book
+                    <h3 className="text-3xl text-center font-sanslight tracking-tight text-black">
+                      BEFORE YOU BOOK
                     </h3>
                   ) : (
                     <h3
-                      className="text-center font-bold font-london text-white"
+                      className="text-center font-sanslight tracking-tighter text-black"
                       style={{
-                        textShadow: "2px 2px 3px rgba(0, 0, 0, 0.8)",
-                        fontSize: "2.3rem",
+                        fontSize: "1.8rem",
                         lineHeight: "2.95rem",
                       }}
                     >
-                      Before You Book
+                      BEFORE YOU BOOK
                     </h3>
                   )}
 
                   <button
                     type="button"
                     onClick={closeModal}
-                    className="text-zinc-400 bg-transparent hover:bg-zinc-200 hover:text-zinc-900 rounded-lg text-sm p-1.5 inline-flex items-center dark:hover:bg-zinc-600 dark:hover:text-white"
+                    className="text-zinc-400 bg-transparent hover:backdrop-blur-md hover:bg-white/70 hover:text-black rounded-lg text-sm p-1.5 inline-flex items-center"
                   >
                     <svg
-                      className="w-5 h-5"
+                      className="w-7 h-7"
                       fill="currentColor"
                       viewBox="0 0 20 20"
                       xmlns="http://www.w3.org/2000/svg"
@@ -140,14 +152,11 @@ const BookingModal = () => {
                   </button>
                 </div>
 
-                <div className="px-4 py-5 sm:px-6 text-white">
+                <div className="px-4 py-5 sm:px-6 text-black">
                   {!isMobile ? (
                     <div className="flex justify-between items-center mb-5">
                       <h2
-                        className="font-london text-4xl font-bold mb-1"
-                        style={{
-                          textShadow: "1px 1px 3px rgba(0, 0, 0, 0.8)",
-                        }}
+                        className="font-sanslight tracking-tight text-3xl font-bold mb-1"
                       >
                         Are You a Candidate?
                       </h2>
@@ -161,139 +170,137 @@ const BookingModal = () => {
                     </div>
                   ) : (
                     <>
-                      <p className="w-full text-zinc-500 italic text-sm lg:max-w-3xl text-center mb-3">
+                      <p className="w-full text-zinc-500 italic text-sm lg:max-w-3xl text-center mb-5 px-8">
                         Please be advised that we have a 24-hour cancellation
                         policy. If you need to cancel or reschedule your
                         appointment, please do so at least 24 hours in advance.
                         Failure to do so will result in a 50% charge of the
                         scheduled service.
                       </p>
-                      <h2 className="font-london text-3xl font-bold mb-4 text-center">
+                      <h2 className="font-sanslight tracking-tight text-3xl font-bold mb-4 text-center">
                         Are You a Candidate?
                       </h2>
                     </>
                   )}
                   <hr className="w-full mt-5 mb-5 border-zinc-700" />
-                  <p className="font-sans mb-4">
-                    Permanent makeup, also known as micro-pigmentation, is a
-                    cosmetic tattooing technique that involves the implantation
-                    of pigment into the skin to create long-lasting,
-                    semi-permanent makeup effects. The duration of permanent
-                    makeup can vary from several months to years, depending on
-                    the area of the body, the client's skin type, and aftercare.
-                  </p>
+                  <div className={'px-2'}>
+                    <p className="font-sans mb-4">
+                      Permanent makeup, also known as micro-pigmentation, is a
+                      cosmetic tattooing technique that involves the implantation
+                      of pigment into the skin to create long-lasting,
+                      semi-permanent makeup effects. The duration of permanent
+                      makeup can vary from several months to years, depending on
+                      the area of the body, the client's skin type, and aftercare.
+                    </p>
 
-                  <p className="font-sans mb-4">
-                    Unfortunately, not everyone is a candidate for permanent
-                    makeup. The following list contains contraindications that
-                    disqualify you from receiving permanent makeup:
-                  </p>
+                    <p className="font-sans mb-4">
+                      Unfortunately, not everyone is a candidate for permanent
+                      makeup. The following list contains contraindications that
+                      disqualify you from receiving permanent makeup:
+                    </p>
 
-                  <ul className="font-sans list-disc list-inside mb-8">
-                    <li>Under 18 years of age</li>
-                    <li>Currently pregnant or breastfeeding</li>
-                    <li>
-                      Health concerns: sickness (cold, virus, infection, etc.),
-                      cancer/chemotherapy, heart conditions, diabetes (consult
-                      for doctor's approval), skin disease, uncontrolled
-                      thyroid, healing disorders, hemophilia
-                    </li>
-                    <li>
-                      Use of Accutane in the last year or Retin-A in the last 6
-                      months
-                    </li>
-                    <li>
-                      Hypertrophic scarring, keloids, skin irritations (rash,
-                      sunburn, acne), psoriasis, or eczema near the treated area
-                    </li>
-                    <li>
-                      Have HIV, Hepatitis, or any other infectious or viral
-                      diseases
-                    </li>
-                  </ul>
+                    <ul className="font-sans list-disc list-inside mb-8">
+                      <li>Under 18 years of age</li>
+                      <li>Currently pregnant or breastfeeding</li>
+                      <li>
+                        Health concerns: sickness (cold, virus, infection, etc.),
+                        cancer/chemotherapy, heart conditions, diabetes (consult
+                        for doctor's approval), skin disease, uncontrolled
+                        thyroid, healing disorders, hemophilia
+                      </li>
+                      <li>
+                        Use of Accutane in the last year or Retin-A in the last 6
+                        months
+                      </li>
+                      <li>
+                        Hypertrophic scarring, keloids, skin irritations (rash,
+                        sunburn, acne), psoriasis, or eczema near the treated area
+                      </li>
+                      <li>
+                        Have HIV, Hepatitis, or any other infectious or viral
+                        diseases
+                      </li>
+                    </ul>
+                  </div>
 
                   <hr className="w-full mt-7 mb-4 border-zinc-700" />
                   {!isMobile ? (
                     <h2
-                      className="font-london text-4xl font-bold mb-2"
-                      style={{
-                        textShadow: "1px 1px 3px rgba(0, 0, 0, 0.8)",
-                      }}
+                      className="font-sanslight tracking-tight text-3xl font-bold mb-2"
                     >
                       Permanent Makeup Preparation
                     </h2>
                   ) : (
                     <h2
-                      className="text-center font-london text-3xl font-bold mb-4"
-                      style={{
-                        textShadow: "1px 1px 3px rgba(0, 0, 0, 0.8)",
-                      }}
+                      className="text-center font-sanslight tracking-tight text-3xl font-bold mb-4"
                     >
                       Permanent Makeup Preparation
                     </h2>
                   )}
                   <hr className="w-full mt-6 md:mt-5 mb-4 border-zinc-700" />
-                  <p className="font-sans mb-4">
-                    All permanent makeup appointments must be approved by the
-                    artist before scheduling to ensure you are a good candidate.
-                  </p>
+                  <div className="px-2">
+                    <p className="font-sans mb-4">
+                      All permanent makeup appointments must be approved by the
+                      artist before scheduling to ensure you are a good candidate.
+                    </p>
 
-                  <p className="font-sans mb-4">
-                    If you have previous permanent makeup, please schedule an
-                    in-person consultation to have your old work assessed and
-                    ensure it can be corrected. If you are unable to schedule an
-                    in-person consultation (preferred), please send in clear
-                    photos with no makeup or filters on of your previous
-                    permanent makeup.
-                  </p>
+                    <p className="font-sans mb-4">
+                      If you have previous permanent makeup, please schedule an
+                      in-person consultation to have your old work assessed and
+                      ensure it can be corrected. If you are unable to schedule an
+                      in-person consultation (preferred), please send in clear
+                      photos with no makeup or filters on of your previous
+                      permanent makeup.
+                    </p>
 
-                  <p className="font-sans mb-4">
-                    Follow these guidelines to prepare for your permanent makeup
-                    appointment:
-                  </p>
+                    <p className="font-sans mb-4">
+                      Follow these guidelines to prepare for your permanent makeup
+                      appointment:
+                    </p>
 
-                  <ul className="font-sans list-disc list-inside mb-8">
-                    <li>
-                      No botox or fillers 3 weeks prior to your appointment
-                    </li>
-                    <li>
-                      Discontinue all blood thinners (fish oil,
-                      anti-inflammatory medications, allergy medication,
-                      alcohol, etc.) 48 hours prior to your appointment
-                    </li>
-                    <li>No caffeine 24 hours prior to your appointment</li>
-                    <li>
-                      No chemical peels, laser skin resurfacing, retinols, or
-                      other intensive skincare treatments/ingredients for at
-                      least 4 weeks prior to your appointment
-                    </li>
-                  </ul>
+                    <ul className="font-sans list-disc list-inside mb-6">
+                      <li>
+                        No botox or fillers 3 weeks prior to your appointment
+                      </li>
+                      <li>
+                        Discontinue all blood thinners (fish oil,
+                        anti-inflammatory medications, allergy medication,
+                        alcohol, etc.) 48 hours prior to your appointment
+                      </li>
+                      <li>No caffeine 24 hours prior to your appointment</li>
+                      <li>
+                        No chemical peels, laser skin resurfacing, retinols, or
+                        other intensive skincare treatments/ingredients for at
+                        least 4 weeks prior to your appointment
+                      </li>
+                    </ul>
 
-                  <p className="font-sans mb-4 font-extrabold">
-                    For Lip Blush Only:
-                  </p>
+                    <p className="font-sans mb-4 font-extrabold">
+                      LIP BLUSH ONLY:
+                    </p>
 
-                  <p className="font-sans mb-4">
-                    If you have the simplex virus herpes, the lip blush
-                    procedure can awaken an outbreak following the treatment. It
-                    is highly recommended to take an antiviral medication for 5
-                    days leading up to the day of the treatment, and then 5 days
-                    after or as advised by your doctor.
-                  </p>
+                    <p className="font-sans mb-4">
+                      If you have the simplex virus herpes, the lip blush
+                      procedure can awaken an outbreak following the treatment. It
+                      is highly recommended to take an antiviral medication for 5
+                      days leading up to the day of the treatment, and then 5 days
+                      after or as advised by your doctor.
+                    </p>
 
-                  <p className="font-sans mb-0">
-                    Do not get lip injections for 4 weeks before and after this
-                    procedure.
-                  </p>
+                    <p className="font-sans mb-0">
+                      Do not get lip injections for 4 weeks before and after this
+                      procedure.
+                    </p>
+                  </div>
                 </div>
 
-                <div className="flex justify-center items-center py-6 space-x-2 rounded-b border-t border-zinc-700">
+                <div className="flex justify-center items-center pt-6 pb-7 space-x-2 rounded-b border-t border-zinc-700">
                   <button
                     onClick={closeModal}
-                    className="font-sans tracking-normal font-extrabold flex items-center justify-center bg-zinc-900 hover:bg-white hover:text-black focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-black focus:ring-white rounded-lg text-white text-xl px-5 py-2.5 dark:hover:bg-white dark:hover:text-black dark:focus:ring-2 dark:focus:ring-offset-2 dark:focus:ring-offset-black dark:focus:ring-white"
+                    className="font-sanslight tracking-tight font-extrabold flex items-center justify-center bg-white focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg text-black text-xl px-5 py-3 border-t border-b border-pink-300"
                     type="button"
                   >
-                    Service Menu
+                    I UNDERSTAND
                     <svg
                       className="w-4 h-4 ml-2"
                       fill="none"
