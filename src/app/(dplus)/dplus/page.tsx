@@ -87,8 +87,8 @@ export default async function DHomePage() {
               <img src="/assets/d/arch-brows-healed.jpg" alt="Healed powder brows" />
               <figcaption>Brows</figcaption>
             </figure>
-            <figure className="arch c" id="archC" style={{ "--op": "47% 40%" } as React.CSSProperties}>
-              <img src="/assets/d/band.jpg" alt="Tatiana Herran placing lash extensions" />
+            <figure className="arch c" id="archC" style={{ "--op": "53% 40%" } as React.CSSProperties}>
+              <img src="/assets/d/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
             </figure>
             <figure className="arch r" style={{ "--op": "50% 45%" } as React.CSSProperties}>
               <img src="/assets/d/hero-face.jpg" alt="Client with lash extensions" />
@@ -97,7 +97,7 @@ export default async function DHomePage() {
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
             <div className="hero-rise" id="heroRise">
-              <img src="/assets/d/band.jpg" alt="" />
+              <img src="/assets/d/band-mirror.jpg" alt="" />
             </div>
             <div className="hero-shade" id="heroShade"></div>
           </div>
@@ -117,7 +117,7 @@ export default async function DHomePage() {
           </div>
         </section>
         <section className="say-static" aria-label="About the studio">
-          <img src="/assets/d/band.jpg" alt="Tatiana Herran placing lash extensions in her studio" />
+          <img src="/assets/d/band-mirror.jpg" alt="Tatiana Herran placing lash extensions in her studio" />
           <div className="w">
             <div className="in">
               <h2>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>

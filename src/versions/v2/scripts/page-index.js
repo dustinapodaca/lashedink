@@ -94,9 +94,10 @@ if(!reduce&&window.gsap&&window.ScrollTrigger){
   const archC=document.getElementById('archC'),arches=document.getElementById('arches'),hero=document.getElementById('hero'),media=document.getElementById('heroMedia');
   const box=()=>{const t=arches.offsetTop+archC.offsetTop,l=arches.offsetLeft+archC.offsetLeft,w=archC.offsetWidth,h=archC.offsetHeight;return{t,l,w,h,r:hero.offsetWidth-(l+w),b:hero.offsetHeight-(t+h)}};
   /* where Tati's face sits in the full-screen photo, so the arch starts framed on her face at every width */
-  const IW=2000,IH=1018,PX=.42,PY=.40,FX=.47;
+  /* the photo is mirrored, so her face is at 53% across; its object-position is read from CSS (it changes by width) */
+  const IW=2000,IH=1018,FX=.53,OP=()=>getComputedStyle(media.querySelector('img')).objectPosition.split(' ').map(v=>parseFloat(v)/100);
   const S0=()=>{const sc=Math.max(hero.offsetWidth/IW,hero.offsetHeight/IH);return Math.min(1.3,Math.max(.7,.55*archC.offsetWidth/(250*sc)))},FY=()=>S0()<1.1?.47:.40;
-  const eye=()=>{const W=hero.offsetWidth,H=hero.offsetHeight,sc=Math.max(W/IW,H/IH),dw=IW*sc,dh=IH*sc,ex=FX*dw+(W-dw)*PX,ey=FY()*dh+(H-dh)*PY,a=box();return{o:ex+'px '+ey+'px',dx:(a.l+a.w/2)-ex,dy:(a.t+a.h*.45)-ey}};
+  const eye=()=>{const W=hero.offsetWidth,H=hero.offsetHeight,sc=Math.max(W/IW,H/IH),dw=IW*sc,dh=IH*sc,[PX,PY]=OP(),ex=FX*dw+(W-dw)*PX,ey=FY()*dh+(H-dh)*PY,a=box();return{o:ex+'px '+ey+'px',dx:(a.l+a.w/2)-ex,dy:(a.t+a.h*.45)-ey}};
   /* the photo's clip is drawn from two values: load (the arch rising on arrival) and open (scroll).
      One painter owns clip-path, so scrolling during the load-in can't knock it out of step. */
   const hs={load:0,open:0};

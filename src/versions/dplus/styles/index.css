@@ -155,3 +155,9 @@
   .q-ctl .stat{margin-left:0;flex-basis:100%}
 }
 @media (max-width:600px){.arches .arch{width:26vw;height:34vh}.arches .arch.c{width:36vw;height:44vh}.hero-say{bottom:6vh}}
+
+/* mirrored hero photo (owner, 2026-12-07): her face sits to the right of the words. Wide screens anchor the
+   photo's left edge; below 900px the words run the full width, so her face sits above them, toward the right */
+.hero-media img,.say-static>img{object-position:0% 40%}
+@media (max-width:900px){.hero-media img,.say-static>img{object-position:40% 40%}}
+@media (max-width:600px){.hero-media img,.say-static>img{object-position:50% 40%}}

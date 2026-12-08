@@ -83,7 +83,7 @@ export default async function V2HomePage() {
               <figcaption>Brows</figcaption>
             </figure>
             <figure className="arch c" id="archC" style={{ margin: "0" }}>
-              <img src="/assets/v2/band.jpg" alt="Tatiana Herran placing lash extensions" />
+              <img src="/assets/v2/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
             </figure>
             <figure className="arch r" style={{ margin: "0" }}>
               <img src="/assets/v2/hero-face.jpg" alt="Client with lash extensions" style={{ objectPosition: "50% 45%" }} />
@@ -91,7 +91,7 @@ export default async function V2HomePage() {
             </figure>
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
-            <img src="/assets/v2/band.jpg" alt="" />
+            <img src="/assets/v2/band-mirror.jpg" alt="" />
             <div className="hero-shade" id="heroShade"></div>
           </div>
           <div className="hero-say" id="heroSay">
@@ -108,7 +108,7 @@ export default async function V2HomePage() {
           </div>
         </section>
         <section className="say-static">
-          <img src="/assets/v2/band.jpg" alt="Tatiana Herran placing lash extensions" />
+          <img src="/assets/v2/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
           <div className="wrap">
             <h2 style={{ fontSize: "clamp(34px,4.6vw,66px)", maxWidth: "17ch" }}>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
             <p style={{ maxWidth: "46ch", marginTop: "22px" }}>
