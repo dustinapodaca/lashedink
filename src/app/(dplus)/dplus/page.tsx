@@ -83,8 +83,8 @@ export default async function DHomePage() {
             <p className="hero-sub">Lash extensions and permanent makeup in Englewood, Colorado</p>
           </div>
           <div className="arches" id="arches">
-            <figure className="arch l" style={{ "--op": "50% 30%" } as React.CSSProperties}>
-              <img src="/assets/d/arch-brows.jpg" alt="Brows after permanent makeup" />
+            <figure className="arch l" style={{ "--op": "50% 50%" } as React.CSSProperties}>
+              <img src="/assets/d/arch-brows-healed.jpg" alt="Healed powder brows" />
               <figcaption>Brows</figcaption>
             </figure>
             <figure className="arch c" id="archC" style={{ "--op": "47% 40%" } as React.CSSProperties}>
@@ -109,10 +109,9 @@ export default async function DHomePage() {
                   Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood.
                 </p>
                 <div className="acts say-l">
-                  <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
-                  <a className="tl" href="/contact">Free permanent makeup consultation</a>
+                  <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book an appointment</a>
+                  <a className="tl" href="#services">See services</a>
                 </div>
-                <p className="rating say-l">Rated 5.0 on Google from 12 reviews.</p>
               </div>
             </div>
           </div>
@@ -126,10 +125,9 @@ export default async function DHomePage() {
                 Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood.
               </p>
               <div className="acts">
-                <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
-                <a className="tl" href="/contact">Free permanent makeup consultation</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book an appointment</a>
+                <a className="tl" href="#services">See services</a>
               </div>
-              <p className="rating">Rated 5.0 on Google from 12 reviews.</p>
             </div>
           </div>
         </section>

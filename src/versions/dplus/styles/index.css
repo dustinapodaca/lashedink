@@ -1,8 +1,9 @@
-/* hero: three arches under the wordmark; the middle one is a window onto a full-screen photo that opens as you scroll */
+/* hero: three arches under the wordmark; the middle one is a window onto a full-screen photo that opens as you scroll.
+   The statement screen uses v2's layout (owner's pick, 2026-12-07): words on the left over the photo, a light shade from the left. */
 .hero{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:600px;overflow:hidden;background:var(--paper)}
 .hero-top{position:absolute;left:0;right:0;top:clamp(20px,4vh,48px);text-align:center;padding:0 16px;z-index:3}
-.hero-word{width:min(980px,84vw);height:auto;margin:0 auto}
-.hero-tag{font:440 clamp(22px,2.4vw,32px)/1.2 var(--display);margin-top:1.4vh}
+.hero-word{width:min(1040px,86vw);height:auto;margin:0 auto}
+.hero-tag{font:440 clamp(20px,2.2vw,30px)/1.2 var(--display);margin-top:1.4vh}
 .hero-sub{font-size:15px;color:var(--muted);margin-top:.6vh}
 .arches{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);z-index:2}
 .arches .arch{margin:0;width:clamp(96px,20vw,280px);height:min(34vh,340px)}
@@ -12,14 +13,13 @@
 .hero-media{position:absolute;inset:0;z-index:1;display:none;overflow:hidden}
 .hero-rise{position:absolute;inset:0;overflow:hidden;background:var(--photo-bg)}
 .hero-media img{position:absolute;left:0;bottom:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:42% 40%}
-.hero-shade{position:absolute;inset:0;background:linear-gradient(270deg,var(--scrim-85) 0%,var(--scrim-60) 45%,var(--scrim-0) 75%);opacity:0}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(28,20,16,.62) 0%,rgba(28,20,16,.28) 55%,rgba(28,20,16,.05) 100%),linear-gradient(180deg,rgba(28,20,16,0) 40%,rgba(28,20,16,.45) 100%);opacity:0}
 .hero-say{position:absolute;inset:auto 0 9vh 0;z-index:5;color:var(--cream);display:none}
-.hero-say .in{margin-left:auto;max-width:520px}
-.hero-say h2{font-size:clamp(32px,3.6vw,52px)}
-.hero-say p{margin-top:20px;color:var(--cream-85);max-width:44ch}
-.hero-say .acts{margin-top:28px}
-.hero-say .tl{color:var(--cream);text-decoration-color:var(--cream-60)}
-.hero-say .rating{margin-top:20px;font-size:15px;color:var(--cream-85)}
+.hero-say h2{font-size:clamp(34px,4.6vw,66px);max-width:17ch}
+.hero-say p{margin-top:24px;color:rgba(255,252,250,.88);max-width:46ch}
+.hero-say .acts{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:32px}
+.hero-say h2,.hero-say p,.say-static h2,.say-static p{text-shadow:0 1px 2px rgba(28,20,16,.6)}
+.hero-say .tl,.say-static .tl{color:var(--paper);text-decoration-color:rgba(255,252,250,.5)}
 .motion .hero-media,.motion .hero-say{display:block}
 .motion .arches .arch.c img{visibility:hidden}.motion .arches .arch.c{background:transparent}
 /* load-in start states, so the first paint never shows the finished hero (page-index.js animates from these) */
@@ -28,14 +28,13 @@
 .motion .arches .arch.l,.motion .arches .arch.r{clip-path:inset(100% 0% 0% 0% round 999px 999px 16px 16px)}
 .motion .arches figcaption{opacity:0;transform:translateY(8px)}
 .motion .hero-rise{clip-path:inset(100% 0px 0px 0px)}
-.motion .hero-say .say-l{opacity:0;transform:translateY(32px)}
+.motion .hero-say .say-l{opacity:0;transform:translateY(24px)}
 /* no-motion version of the statement: a plain photo block */
 .say-static{position:relative;color:var(--cream);min-height:76vh;display:flex;align-items:flex-end;padding:12vh 0 9vh;background:var(--photo-bg)}
 .say-static>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%}
-.say-static::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(270deg,var(--scrim-85) 0%,var(--scrim-60) 45%,var(--scrim-0) 75%)}
+.say-static::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(28,20,16,.1),rgba(28,20,16,.6) 45%,rgba(28,20,16,.8))}
 .say-static .w{position:relative;z-index:2;width:100%}
-.say-static .in{margin-left:auto;max-width:520px}
-.say-static h2{font-size:clamp(32px,3.6vw,52px)}.say-static p{margin-top:20px;color:var(--cream-85)}.say-static .acts{margin-top:28px}.say-static .tl{color:var(--cream)}
+.say-static h2{font-size:clamp(34px,4.6vw,66px);max-width:17ch}.say-static p{margin-top:22px;max-width:46ch;color:rgba(255,252,250,.88)}.say-static .acts{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:30px}
 .motion .say-static{display:none}
 
 .res{padding-top:clamp(120px,18vh,200px)}
@@ -132,11 +131,7 @@
 @media (max-width:860px){
   .hero{height:calc(100svh - 64px);min-height:560px}
   .arches .arch{width:26vw;height:38vh}.arches .arch.c{width:36vw;height:52vh}
-  .hero-say{bottom:6vh}.hero-say .in,.say-static .in{margin-left:0}
-  .hero-media img{top:-16%;bottom:auto;object-position:44% 50%;-webkit-mask-image:linear-gradient(180deg,#000 76%,transparent 98%);mask-image:linear-gradient(180deg,#000 76%,transparent 98%)}
-  .hero-shade{background:linear-gradient(180deg,var(--scrim-0) 0%,var(--scrim-0) 18%,var(--scrim-60) 40%,var(--scrim-85) 58%)}
-  .say-static::before{background:linear-gradient(180deg,var(--scrim-0) 0%,var(--scrim-60) 25%,var(--scrim-85) 50%)}
-  .hero-say .acts .btn,.say-static .acts .btn{flex:1 1 100%}
+  .hero-say{bottom:6vh}
   .res{padding-top:88px}
   .res-head,.svc-head,.grp{grid-template-columns:minmax(0,1fr)}
   .res-grid{grid-template-columns:minmax(0,1fr);gap:12px}
@@ -161,4 +156,4 @@
   .q-stage p{text-indent:0}
   .q-ctl .stat{margin-left:0;flex-basis:100%}
 }
-@media (max-width:560px){.hero-media img{top:-22%}}
+

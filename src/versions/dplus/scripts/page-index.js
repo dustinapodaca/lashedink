@@ -26,17 +26,19 @@ const S0=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH);return Math.min(1.3,Math
 const box=()=>{const t=arches.offsetTop+archC.offsetTop,l=arches.offsetLeft+archC.offsetLeft,w=archC.offsetWidth,h=archC.offsetHeight;return{t,l,w,h,r:hero.offsetWidth-(l+w),b:hero.offsetHeight-(t+h)}};
 const clip=()=>{const a=box(),rad=a.w/2;return `inset(${a.t}px ${a.r}px ${a.b}px ${a.l}px round ${rad}px ${rad}px 16px 16px)`};
 const focus=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH),dw=IW*sc,dh=IH*sc,ex=b.l+FX*dw+(b.w-dw)*b.px,ey=b.t+FY()*dh+(b.h-dh)*b.py,a=box();return{o:(ex-b.l)+'px '+(ey-b.t)+'px',dx:(a.l+a.w/2)-ex,dy:(a.t+a.h*.45)-ey}};
-gsap.set('.hero-say .say-l',{y:32,opacity:0});
-const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top+='+document.querySelector('.nav').offsetHeight,end:()=>innerWidth<=860?'+=100%':'+=150%',pin:true,scrub:.4,invalidateOnRefresh:true,onRefresh:s=>{window.__heroEnd=s.end}}});
+gsap.set('.hero-say .say-l',{y:24,opacity:0});
+const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top+='+document.querySelector('.nav').offsetHeight,end:'+=110%',pin:true,scrub:true,invalidateOnRefresh:true,onRefresh:s=>{window.__heroEnd=s.end}}});
 tl.fromTo(media,{clipPath:()=>clip()},{clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)',ease:'power2.inOut',duration:.55},0)
   .fromTo(img,{scale:()=>S0(),x:()=>focus().dx,y:()=>focus().dy,transformOrigin:()=>focus().o},{scale:1,x:0,y:0,ease:'power2.inOut',duration:.55},0)
-  .to(archL,{x:()=>-(arches.offsetLeft+archL.offsetLeft+archL.offsetWidth+8),ease:'power2.in',duration:.4},0)
-  .to(archR,{x:()=>hero.offsetWidth-(arches.offsetLeft+archR.offsetLeft)+8,ease:'power2.in',duration:.4},0)
-  .to('#heroTop',{yPercent:-50,opacity:0,ease:'power1.in',duration:.32},0)
+  /* timing from v2's hero (owner's pick, 2026-12-07): the words come in earlier, the wordmark lifts less */
+  .to(archL,{x:()=>-(arches.offsetLeft+archL.offsetLeft+archL.offsetWidth+40),ease:'power2.in',duration:.42},0)
+  .to(archR,{x:()=>hero.offsetWidth-(arches.offsetLeft+archR.offsetLeft)+40,ease:'power2.in',duration:.42},0)
+  .to('#heroTop',{yPercent:-25,ease:'power1.in',duration:.25},0)
+  .to('#heroTop',{opacity:0,ease:'power1.out',duration:.16},0)
   .to('.arches .arch.c figcaption',{opacity:0,duration:.08},0)
-  .to('#heroShade',{opacity:1,duration:.2},.38)
-  .to('.hero-say .say-l',{y:0,opacity:1,stagger:.05,duration:.2,ease:'power2.out'},.5)
-  .to({},{duration:.15});
+  .to('#heroShade',{opacity:1,duration:.2},.3)
+  .to('.hero-say .say-l',{y:0,opacity:1,stagger:.06,duration:.22,ease:'power2.out'},.38)
+  .to({},{duration:.18});
 const open=tl.getChildren()[0];
 /* load-in: the wordmark writes itself in, then the arches rise. The start states are set in CSS under .motion,
    so the first paint shows nothing that then vanishes. The photo rises inside #heroRise, never on #heroMedia's
