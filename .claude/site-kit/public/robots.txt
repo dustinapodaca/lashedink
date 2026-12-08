@@ -1,0 +1,10 @@
+# Production robots.txt. Ships as-is.
+#
+# Never "Disallow: /" to hide a staging or preview host: this file goes to production, and a
+# disallowed URL can't show crawlers its noindex tag. Keep preview hosts out of search with an
+# `X-Robots-Tag: noindex` header on those hosts instead.
+
+User-agent: *
+Allow: /
+
+Sitemap: https://REPLACE-WITH-PRODUCTION-DOMAIN/sitemap.xml

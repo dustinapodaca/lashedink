@@ -5,18 +5,18 @@ import SocialLinks from '../SocialLinks';
 
 export default function Footer () {
   return (
-    <footer className="bottom-0">
+    <footer className="bottom-0 select-none">
       <div
         className="relative mt-24 md:mt-16 border-t border-zinc-300"
         style={{
           backgroundColor: "hsla(0,0%,100%,1)",
-          backgroundImage: `radial-gradient(at 36% 91%, hsla(310,100%,88%,1) 0px, transparent 40%),
-            radial-gradient(at 19% 20%, hsla(289,85%,91%,1) 0px, transparent 50%),
-            radial-gradient(at 98% 82%, hsla(279,100%,91%,1) 0px, transparent 50%),
-            radial-gradient(at 72% 21%, hsla(100,0%,100%,1) 0px, transparent 80%),
-            radial-gradient(at 10% 63%, hsla(276,0%,100%,1) 0px, transparent 40%),
-            radial-gradient(at 97% 34%, hsla(224,67%,65%,1) 0px, transparent 90%),
-            radial-gradient(at 64% 75%, hsla(288,100%,93%,1) 0px, transparent 50%)`,
+          backgroundImage: `radial-gradient(at 50% 48%, hsla(0,0%,100%,1) 0px, transparent 50%),
+            radial-gradient(at 86% 3%, hsla(188,100%,97%,1) 0px, transparent 50%),
+            radial-gradient(at 0% 50%, hsla(185,100%,99%,1) 0px, transparent 50%),
+            radial-gradient(at 100% 45%, hsla(339,100%,96%,1) 0px, transparent 50%),
+            radial-gradient(at 0% 100%, hsla(333,100%,97%,1) 0px, transparent 50%),
+            radial-gradient(at 72% 98%, hsla(240,100%,97%,1) 0px, transparent 50%),
+            radial-gradient(at 0% 0%, hsla(340,100%,96%,1) 0px, transparent 50%)`,
         }}
       >
         {/* <svg
@@ -47,20 +47,7 @@ export default function Footer () {
             </Link>
           </div>
 
-          <ul className="mt-6 flex flex-wrap justify-center gap-6 md:gap-8 lg:gap-12">
-            <li>
-              <Link to="/about">
-                <motion.button
-                  className="text-zinc-700 text-sm md:text-md font-light tracking-tight"
-                  whileHover={{ scale: [null, 1.1, 1.1] }}
-                  transition={{ duration: 0.3 }}
-                  // style={{ backgroundColor: "rgba(0, 0, 0, 0.3)" }}
-                >
-                  ABOUT
-                </motion.button>
-              </Link>
-            </li>
-
+          <ul className="mt-6 flex flex-wrap justify-center gap-8 md:gap-8 lg:gap-14 font-sanslight">
             <li>
               <Link to="/services">
                 <motion.button
@@ -70,6 +57,19 @@ export default function Footer () {
                   // style={{ backgroundColor: "rgba(0, 0, 0, 0.3)" }}
                 >
                   SERVICES
+                </motion.button>
+              </Link>
+            </li>
+
+            <li>
+              <Link to="/about">
+                <motion.button
+                  className="text-zinc-700 text-sm md:text-md font-light tracking-tight"
+                  whileHover={{ scale: [null, 1.1, 1.1] }}
+                  transition={{ duration: 0.3 }}
+                  // style={{ backgroundColor: "rgba(0, 0, 0, 0.3)" }}
+                >
+                  ABOUT
                 </motion.button>
               </Link>
             </li>
@@ -101,9 +101,9 @@ export default function Footer () {
             </li>
           </ul>
 
-          <hr className="max-w-xs md:max-w-xl lg:max-w-3xl xl:max-w-6xl mx-auto mt-4 pb-1 border-gray-500" />
+          <hr className="max-w-xs md:max-w-xl lg:max-w-3xl xl:max-w-6xl mx-auto mt-4 pb-1 border-zinc-400" />
           <SocialLinks />
-          <div>
+          <div className='font-sanslight'>
             <p className="mx-auto mt-10 max-w-xl text-center leading-relaxed text-zinc-600 text-sm">
               © Copyright 2023 Lashed.Ink. <br /> All rights reserved.
             </p>
