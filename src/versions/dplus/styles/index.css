@@ -3,8 +3,8 @@
 .hero{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
 .hero-top{position:absolute;left:0;right:0;top:2.5vh;text-align:center;padding:0 16px;z-index:3}
 .hero-word{width:min(1040px,86vw);height:auto;margin:0 auto}
-.hero-tag{font:440 clamp(20px,2.2vw,30px)/1.2 var(--display);margin-top:1.4vh}
-.hero-sub{font-size:15px;line-height:1.65;color:var(--muted);margin-top:.6vh}
+.hero-tag{font:440 clamp(24px,2.8vw,40px)/1.2 var(--display);margin-top:1.4vh}
+.hero-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--muted);margin-top:.6vh}
 .arches{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);z-index:2}
 /* hero sizes are v2's (owner, 2026-12-07); the hero starts under the nav here, so the same vh values land in the same place */
 .arches .arch{margin:0;width:clamp(96px,21vw,290px);height:min(36vh,360px)}
