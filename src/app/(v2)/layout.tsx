@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import HeadScript from '@/components/HeadScript';
+import PageCover from '@/components/PageCover';
 import JsonLd from '@/components/JsonLd';
 import VersionSwitch from '@/components/VersionSwitch';
 import { SITE_URL } from '@/lib/site';
@@ -24,6 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Jost:wght@300..600&display=swap" rel="stylesheet" />
       </head>
       <body suppressHydrationWarning>
+        <PageCover wordmark="/assets/v2/wordmark-black.svg" />
         {children}
         <VersionSwitch current="v2" />
         <JsonLd />

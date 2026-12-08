@@ -6,8 +6,9 @@ export default function init() {
 // Page transition: a sand panel covers the page on leave and lifts away on arrival. Skipped for reduced motion.
 (function(){
   var R=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,K='lashedink-pt';
-  var p=document.createElement('div');p.className='pt';p.setAttribute('aria-hidden','true');
-  var w=document.createElement('img');w.src='/assets/d/wordmark-black.svg';w.alt='';p.appendChild(w);document.body.appendChild(p);
+  /* the cover is in the server HTML (PageCover) so it covers the first paint; made here only as a fallback */
+  var p=document.querySelector('.pt');
+  if(!p){p=document.createElement('div');p.className='pt';p.setAttribute('aria-hidden','true');var w=document.createElement('img');w.src='/assets/d/wordmark-black.svg';w.alt='';p.appendChild(w);document.body.appendChild(p)}
   function lift(){if(!root.classList.contains('pt-in'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('go');root.classList.remove('pt-in');p.addEventListener('transitionend',function(){p.classList.remove('go')},{once:true})})})}
   try{sessionStorage.removeItem(K)}catch(e){}
   lift();
