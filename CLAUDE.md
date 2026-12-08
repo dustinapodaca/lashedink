@@ -57,5 +57,5 @@ pick and every link).
 
 ## Skills here
 `impeccable` (with its detector hooks in `.claude/settings.local.json` and four agents),
-`design-taste-frontend`, `emil-design-eng`, `apple-design`, `find-animation-opportunities`,
-`review-animations`, `client-options`, `site-images`. A pre-ship check comes later.
+`emil-design-eng`, `find-animation-opportunities`, `review-animations`, `client-options`,
+`site-images`. A pre-ship check comes later.
