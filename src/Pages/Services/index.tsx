@@ -15,7 +15,7 @@ import {
 } from "../../Data/imagesData";
 
 import servicesHeader from "../../assets/images/ServicesBack.jpg";
-import headerIcon from "../../assets/images/ServicesMenu.png";
+import headerIcon from "../../assets/images/ServicesMenu2.png";
 
 import browIcon from "../../assets/images/img11lashed.jpeg";
 import lashIcon from "../../assets/images/img9lashed.jpeg";
@@ -54,7 +54,7 @@ const Services = () => {
           }}
         >
           <div
-            className="mx-auto flex justify-center"
+            className="mx-auto flex justify-center max-h-[460px]"
             style={{ height: isMobile ? "32vh" : "42vh" }}
           >
             <div className="max-w-screen-lg text-center sm:mx-auto flex flex-row justify-center items-center">
@@ -64,7 +64,7 @@ const Services = () => {
                     <img
                       src={headerIcon}
                       alt="headerIcon"
-                      className="w-96 pr-4"
+                      className="w-96 pl-24 pt-12"
                       style={{
                         mixBlendMode: "screen",
                       }}
@@ -73,7 +73,7 @@ const Services = () => {
                     <img
                       src={headerIcon}
                       alt="headerIcon"
-                      className="w-64 pr-4"
+                      className="w-56 pl-4 pt-6"
                       style={{
                         mixBlendMode: "screen",
                       }}

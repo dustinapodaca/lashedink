@@ -64,13 +64,13 @@ const FAQ = () => {
     <>
       <motion.section
         className="w-full max-w-[1200px] m-auto mb-10 md:mb-16 bg-white select-none"
-        style={{ marginTop: isMobile ? "108px" : "220px" }}
+        style={{ paddingTop: isMobile ? "108px" : "168px" }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
       >
         {!isMobile ? (
-          <div className="font-sanslight my-10 py-8 text-2xl text-center tracking-tight flex flex-row justify-center max-w-[460px] m-auto border-y border-pink-300 rounded-lg">
+          <div className="font-sanslight my-12 py-8 text-2xl text-center tracking-tight flex flex-row justify-center max-w-[460px] m-auto border-y border-pink-300 rounded-lg">
             <h2 className="w-full">FREQUENTLY ASKED QUESTIONS</h2>
           </div>
         ) : (

@@ -5,7 +5,7 @@ import SocialLinks from '../SocialLinks';
 
 export default function Footer () {
   return (
-    <footer className="bottom-0 select-none">
+    <footer className="relative bottom-0 select-none">
       <div
         className="relative mt-24 md:mt-16 border-t border-zinc-300"
         style={{

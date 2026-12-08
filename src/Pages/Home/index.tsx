@@ -23,11 +23,11 @@ const Home = () => {
               href="https://www.facebook.com/lashed.ink/"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white transition hover:text-pink-300"
+              className="text-zinc-700 transition hover:text-pink-300"
             >
               <span className="sr-only">Facebook</span>
               <svg
-                className="h-6 w-6"
+                className="h-8 w-8"
                 fill="currentColor"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
@@ -49,11 +49,11 @@ const Home = () => {
               href="https://www.instagram.com/lashed.ink/?hl=en"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-white transition hover:text-pink-300"
+              className="text-zinc-700 transition hover:text-pink-300"
             >
               <span className="sr-only">Instagram</span>
               <svg
-                className="h-6 w-6"
+                className="h-8 w-8"
                 fill="currentColor"
                 viewBox="0 0 24 24"
                 aria-hidden="true"
@@ -75,7 +75,7 @@ const Home = () => {
               href="https://www.tiktok.com/@lashed.ink"
               rel="noreferrer"
               target="_blank"
-              className="text-white transition hover:text-pink-300"
+              className="text-zinc-700 transition hover:text-pink-300"
             >
               <span className="sr-only">TikTok</span>
               <svg
@@ -83,7 +83,7 @@ const Home = () => {
                 width="800px"
                 height="800px"
                 viewBox="0 0 512 512"
-                className="w-6 h-6"
+                className="w-8 h-8"
                 id="icons"
                 xmlns="http://www.w3.org/2000/svg"
               >
@@ -100,7 +100,7 @@ const Home = () => {
               href="https://www.google.com/search?q=lashed+ink&hl=en"
               rel="noreferrer"
               target="_blank"
-              className="text-white transition hover:text-pink-300"
+              className="text-zinc-700 transition hover:text-pink-300"
             >
               <span className="sr-only">Google Business</span>
               <svg
@@ -111,7 +111,7 @@ const Home = () => {
                 id="Capa_1"
                 xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 210 210"
-                className="w-5 h-5"
+                className="w-7 h-7"
               >
                 <path d="M0,105C0,47.103,47.103,0,105,0c23.383,0,45.515,7.523,64.004,21.756l-24.4,31.696C133.172,44.652,119.477,40,105,40c-35.841,0-65,29.159-65,65s29.159,65,65,65c28.867,0,53.398-18.913,61.852-45H105V85h105v20c0,57.897-47.103,105-105,105S0,162.897,0,105z" />
               </svg>

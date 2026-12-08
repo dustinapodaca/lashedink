@@ -65,9 +65,9 @@ type ReviewProps = {
 
 const Review = ({ review, isActive }: ReviewProps) => (
   <div className={`min-w-full ${isActive ? "active" : ""}`}>
-    <div className="flex h-full flex-col justify-between bg-white border-2 border-pink-200 rounded-xl p-10 px-12 md:px-16 select-none">
+    <div className="flex h-full flex-col justify-between bg-white border border-black rounded-xl p-10 px-12 md:px-16 select-none">
       <div>
-        <div className="flex gap-0.5 text-pink-300 mb-6">
+        <div className="flex gap-0.5 text-black mb-6">
           <motion.span
             key={review.id}
             initial={{ scale: 0.1, opacity: 0, x: -50 }}
@@ -137,7 +137,7 @@ const Review = ({ review, isActive }: ReviewProps) => (
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.7, opacity: 0 }}
           transition={{ duration: 0.3, ease: [0.32, 0.72, 0, 1] }}
-          className="mt-8 font-sans text-lg md:text-lg text-zinc-700"
+          className="mt-8 font-sans text-lg md:text-lg text-pink-500"
         >
           &mdash; {review.author}
         </motion.footer>

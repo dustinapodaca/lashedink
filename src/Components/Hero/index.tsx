@@ -1,9 +1,14 @@
 import { motion, useTransform, useScroll } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
 
-import heroBannerMobile from "../../assets/images/LashedBack7.jpg";
-import heroBannerDesktop from "../../assets/images/LashedBack12.jpg";
+import heroBannerMobile from "../../assets/images/LashedHero.png";
+import heroBannerDesktop from "../../assets/images/LashedHero.png";
 import lashedInkHero from "../../assets/images/LashedInkHero.svg";
+import sectionBanner from "../../assets/images/NeonSign.jpg";
+import placeholder from "../../assets/images/placeholder.jpeg";
+import sectionImage1 from "../../assets/images/sectionImage1.jpg";
+import sectionImage2 from "../../assets/images/sectionImage2.jpg";
+import sectionImage3 from "../../assets/images/sectionImage3.jpg";
 
 import heroSquare from "../../assets/images/heroSquare.png";
 
@@ -38,12 +43,12 @@ const HeroBanner = () => {
     <>
       <header style={{ marginTop: isMobile ? "108px" : "164px" }} ref={ref}>
         <div
-          className="relative overflow-hidden bg-white w-screen mb-10 select-none min-h-[260px] max-h-[540px]"
-          style={{ height: isMobile ? "36vh" : "56vh" }}
+          className="relative overflow-hidden w-screen mb-10 select-none min-h-[260px] max-h-[740px]"
+          style={{ height: isMobile ? "64vh" : "68vh" }}
         >
           {!isMobile ? (
             <motion.div
-              className="absolute inset-0"
+              className="absolute max-w-[1920px] inset-0"
               style={{
                 backgroundImage: `url(${heroBannerDesktop})`,
                 backgroundPosition: "center",
@@ -58,7 +63,7 @@ const HeroBanner = () => {
               style={{
                 backgroundImage: `url(${heroBannerMobile})`,
                 backgroundPosition: "center",
-                backgroundSize: "110%",
+                backgroundSize: "cover",
                 backgroundRepeat: "no-repeat",
                 y: yPos,
               }}
@@ -70,13 +75,13 @@ const HeroBanner = () => {
       {/* <h2 className="pt-12 px-10 text-center mx-auto text-3xl font-sans tracking-widest leading-none md:text-4xl lg:text-5xl xl:text-5xl text-pink-400 select-none">
         R A D I A T E<br/>C O N F I D E N C E
       </h2> */}
-      {!isMobile ? (
-        <>
+      {/* {!isMobile ? (
+        <> */}
           {/* <h3 className="pt-1 px-10 text-center mx-auto mb-14 text-xl font-light tracking-tight leading-none md:text-2xl lg:text-3xl xl:text-4xl text-pink-400 italic">
             "Enhance Your Look with Expert Touches"
           </h3> */}
 
-          <div className="flex flex-row justify-center mb-10 mt-24 select-none">
+          {/* <div className="flex flex-row justify-center mb-10 mt-24 select-none">
             <p
               className="font-sanslight border-zinc-400 border-y py-10 px-12 font-normal text-zinc-700 text-lg sm:text-lg md:text-xl xl:text-2xl mb-20 text-center mx-20 max-w-md rounded-lg"
               style={{
@@ -115,26 +120,128 @@ const HeroBanner = () => {
               From voluminous lashes to meticulously crafted brows, I help give
               you the confidence you deserve.
             </p>
-          </div>
+          </div> */}
+          <section>
+            <div className="px-8 py-32 mx-auto md:px-12 lg:px-24 max-w-7xl">
+              <div>
+                <h1 className="text-4xl font-sans tracking-tighter text-center text-gray-900 lg:text-6xl text-balance pb-12">
+                  Reveal your most confident self with permanent makeup.
+                  <span className="text-gray-600">
+                    {" "}
+                    Ready to start your journey?
+                  </span>
+                </h1>
+                {/* <p className="mt-4 text-base font-sanslight text-gray-500 text-balance">
+                  More text can go here....
+                </p> */}
+              </div>
+              <div className="space-y-2">
+                <div className="grid gap-2 mt-12 lg:grid-flow-col-dense lg:max-w-7xl lg:mx-auto lg:grid lg:grid-cols-3">
+                  <div className="max-w-lg min-w-full mx-auto">
+                    <div className="flex h-full">
+                      <div className="flex flex-col justify-center p-8 border bg-gray-50 rounded-3xl max-w-none">
+                        <h2 className="font-sans text-2xl text-gray-900">
+                          Title Placeholder
+                        </h2>
+                        <p className="mt-4 text-xl font-sanslight text-gray-500 text-pretty">
+                          Text here... This is template text for now. A
+                          description of the service can go here or any other
+                          information or attention grabbing text. A description
+                          of the service can go here or any other information or
+                          attention grabbing text.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-2">
+                    <div>
+                      <div className="relative h-full p-2 overflow-hidden border rounded-3xl">
+                        <img
+                          src={sectionImage1}
+                          className="object-cover h-full border shadow-2xl rounded-2xl"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="grid gap-2 lg:grid-flow-col-dense lg:max-w-7xl lg:mx-auto lg:grid lg:grid-cols-3">
+                  <div className="max-w-lg min-w-full mx-auto lg:col-start-3">
+                    <div className="flex h-full">
+                      <div className="flex flex-col justify-center p-8 border bg-gray-50 rounded-3xl max-w-none">
+                        <h2 className="font-sans text-2xl text-gray-900">
+                          Title Placeholder
+                        </h2>
+                        <p className="mt-4 text-xl font-sanslight text-gray-500 text-pretty">
+                          Text here... This is template text for now. A
+                          description of the service can go here or any other
+                          information or attention grabbing text. A description
+                          of the service can go here or any other information or
+                          attention grabbing text.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="lg:col-start-1 lg:col-span-2">
+                    <div>
+                      <div className="relative p-2 overflow-hidden border rounded-3xl">
+                        <img
+                          src={sectionImage2}
+                          className="object-cover h-full border shadow-2xl rounded-2xl"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div className="grid gap-2 lg:grid-flow-col-dense lg:max-w-7xl lg:mx-auto lg:grid lg:grid-cols-3">
+                  <div className="max-w-lg min-w-full mx-auto">
+                    <div className="flex h-full">
+                      <div className="flex flex-col justify-center p-8 border bg-gray-50 rounded-3xl max-w-none">
+                        <h2 className="font-sans text-2xl text-gray-900">
+                          Title Placeholder
+                        </h2>
+                        <p className="mt-4 text-xl font-sanslight text-gray-500 text-pretty">
+                          Text here... This is template text for now. A
+                          description of the service can go here or any other
+                          information or attention grabbing text. A description
+                          of the service can go here or any other information or
+                          attention grabbing text.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div className="lg:col-span-2">
+                    <div>
+                      <div className="relative h-full p-2 overflow-hidden border rounded-3xl">
+                        <img
+                          src={sectionImage3}
+                          className="object-cover h-full border shadow-2xl rounded-2xl"
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
         </>
-      ) : (
-        <>
-          {/* <h3 className="pt-1 pb-12 px-10 text-center mx-auto text-xl font-light tracking-tight leading-none md:text-2xl lg:text-3xl xl:text-4xl text-pink-200 italic">
-            "Enhance Your Look with Expert Touches"
-          </h3> */}
-          <p className="max-w-5xl font-sanslight font-normal text-black text-lg sm:text-lg md:text-xl xl:text-2xl mb-16 text-center mx-10">
-            As a permanent makeup artist and eyelash specialist, I am passionate
-            about helping you look and feel your best.
-            <br />
-            <br />
-            <br />
-            From impeccably voluminous lashes to meticulously crafted brows, I
-            am here to enhance your natural beauty and give you the confidence
-            you deserve.
-          </p>
-        </>
-      )}
-    </>
+      // ) : (
+      //   <>
+      //     {/* <h3 className="pt-1 pb-12 px-10 text-center mx-auto text-xl font-light tracking-tight leading-none md:text-2xl lg:text-3xl xl:text-4xl text-pink-200 italic">
+      //       "Enhance Your Look with Expert Touches"
+      //     </h3> */}
+      //     <p className="max-w-5xl font-sanslight font-normal text-black text-lg sm:text-lg md:text-xl xl:text-2xl mb-16 text-center mx-10">
+      //       As a permanent makeup artist and eyelash specialist, I am passionate
+      //       about helping you look and feel your best.
+      //       <br />
+      //       <br />
+      //       <br />
+      //       From impeccably voluminous lashes to meticulously crafted brows, I
+      //       am here to enhance your natural beauty and give you the confidence
+      //       you deserve.
+      //     </p>
+      //   </>
+      // )}
+    // </>
   );
 };
 

@@ -23,7 +23,7 @@ const About = () => {
     <>
       <motion.section
         className="pt-2 overflow-hidden bg-white md:pt-10 sm:pt-16 2xl:pt-16"
-        style={{ marginTop: isMobile ? "108px" : "164px" }}
+        style={{ marginTop: isMobile ? "108px" : "168px" }}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
@@ -53,12 +53,12 @@ const About = () => {
                 <></>
               )}
               <img
-                className="relative px-6 md:px-0 w-full xl:max-w-md xl:mx-auto 2xl:origin-bottom 2xl:scale-100 rounded-lg"
+                className="relative pt-4 px-6 md:px-0 w-full xl:max-w-md xl:mx-auto 2xl:origin-bottom 2xl:scale-100 rounded-lg"
                 src={aboutText}
                 alt=""
               />
               <div className="w-full font-sans">
-                <p className="max-w-xl mt-6 px-6 md:px-0 text-lg leading-relaxed text-black md:mt-8">
+                <p className="max-w-xl mt-8 px-6 md:px-0 text-lg leading-relaxed text-black md:mt-8">
                   I am a licensed esthetician specializing in permanent makeup
                   and eyelash extensions in Denver, CO. My dedication to
                   flawless results and client satisfaction has earned me

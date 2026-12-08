@@ -43,28 +43,28 @@ const BookingModal = () => {
   return (
     <>
       <motion.button
-        className="bg-white text-black px-6 py-4 font-sanslight text-xl md:text-2xl rounded-lg border border-pink-200 hover:border-pink-400 hover:border"
+        className="bg-white text-black px-6 py-4 font-sanslight text-xl md:text-2xl rounded-lg border border-zinc-400 hover:border-pink-300 hover:border hover:text-pink-600 transition ease-in-out"
         style={{
           backgroundColor: "hsla(0,0%,100%,1)",
           backgroundImage: `radial-gradient(at 36% 91%, hsla(323,84%,91%,1) 0px, transparent 50%),
-                      radial-gradient(at 19% 20%, hsla(345,100%,96%,1) 0px, transparent 50%),
-                      radial-gradient(at 98% 82%, hsla(321,100%,95%,1) 0px, transparent 50%),
-                      radial-gradient(at 72% 21%, hsla(100,0%,100%,1) 0px, transparent 50%),
-                      radial-gradient(at 10% 63%, hsla(276,0%,100%,1) 0px, transparent 50%),
-                      radial-gradient(at 97% 34%, hsla(272,67%,80%,1) 0px, transparent 50%),
-                      radial-gradient(at 64% 75%, hsla(288,59%,89%,1) 0px, transparent 50%)`,
+            radial-gradient(at 19% 20%, hsla(345,100%,96%,1) 0px, transparent 50%),
+            radial-gradient(at 98% 82%, hsla(321,100%,95%,1) 0px, transparent 50%),
+            radial-gradient(at 72% 21%, hsla(100,0%,100%,1) 0px, transparent 50%),
+            radial-gradient(at 10% 63%, hsla(276,0%,100%,1) 0px, transparent 50%),
+            radial-gradient(at 97% 34%, hsla(272,67%,80%,1) 0px, transparent 50%),
+            radial-gradient(at 64% 75%, hsla(288,59%,89%,1) 0px, transparent 50%)`,
         }}
         // initial={{ borderColor: "black", border: '10px' }}
         whileHover={{
           scale: 1.05,
           transition: {
-            duration: 0.1,
+            duration: 0.07,
             ease: "easeInOut",
             delay: 0,
           },
         }}
         whileTap={{ scale: 0.95 }}
-        transition={{ duration: 0.1 }}
+        transition={{ duration: 0.07 }}
         onClick={openModal}
       >
         BEFORE YOU BOOK
@@ -95,7 +95,7 @@ const BookingModal = () => {
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
               style={{
-                maxWidth: "100%",
+                maxWidth: "50%",
                 maxHeight: "90%",
                 overflow: "auto",
               }}
@@ -294,10 +294,10 @@ const BookingModal = () => {
                   </div>
                 </div>
 
-                <div className="flex justify-center items-center pt-6 pb-7 space-x-2 rounded-b border-t border-zinc-700">
+                <div className="flex justify-center items-center pt-6 pb-7 space-x-2 rounded-b border-t shadow-in border-zinc-700">
                   <button
                     onClick={closeModal}
-                    className="font-sanslight tracking-tight font-extrabold flex items-center justify-center bg-white focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg text-black text-xl px-5 py-3 border-t border-b border-pink-300"
+                    className="font-sanslight tracking-tight font-extrabold flex items-center justify-center bg-white focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-lg text-black text-xl px-5 py-3 border-t border-b border-pink-300 hover:text-pink-600 transition ease-in-out hover:shadow-inner hover:shadow-pink-300"
                     type="button"
                   >
                     I UNDERSTAND
