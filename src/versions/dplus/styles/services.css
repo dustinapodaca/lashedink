@@ -1,11 +1,25 @@
 .jump{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:32px}
 .results{padding-top:8px}
-.results-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px 32px;margin-bottom:28px}
-.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.mos figure:first-child{grid-column:span 2;grid-row:span 2}
-.mos .ph{aspect-ratio:1}.mos img{width:100%;height:100%;object-fit:cover}
-.mos figcaption{margin-top:8px}
-.mos-more{grid-column:span 2;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:0 0 28px 0;border-bottom:1px solid var(--line-ink);color:var(--ink-2);font-size:15px}
+ /* recent before and afters: v2's row (owner, 2026-12-07). --ba-edge is the page's left text edge, set by
+   page-services.js, so the first photo starts in line with the heading */
+.results-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.results-head .h2{font-size:clamp(32px,3.6vw,52px)}
+.results-acts{display:flex;align-items:center;gap:16px}
+.ba-pause{width:48px;height:48px;border-color:var(--ink);color:var(--ink)}
+.ba-track{--ba-edge:var(--gut);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:var(--ba-edge)}
+.ba-track::-webkit-scrollbar{display:none}
+.ba-row{display:flex;gap:20px;width:max-content;padding:0 var(--gut) 8px var(--ba-edge)}
+.ba-row figure{margin:0;flex:0 0 clamp(280px,38vw,520px);scroll-snap-align:start}
+/* drifting (page-services.js adds .ba-on): the script moves the scroll position, so swiping, trackpads and
+   dragging still scroll it by hand; snapping is off so it doesn't fight the drift */
+.ba-on{scroll-snap-type:none;overscroll-behavior-x:contain;cursor:grab}
+.ba-on.dragging{cursor:grabbing}.ba-on.dragging .zoom{cursor:grabbing}
+.ba-on .ba-row{will-change:transform}
+.ba-row .zoom{background:var(--sand)}
+.ba-row img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;transition:transform .5s var(--ease)}
+.ba-row .zoom:hover img{transform:scale(1.03);opacity:1}
+.ba-row .zm{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(28,23,20,.1)}
+.ba-row figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .sgrp{padding-top:clamp(96px,14vh,152px)}
 .sgrp-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px var(--col);align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line-ink)}
 .sgrp-head p{color:var(--ink-2);max-width:52ch}
@@ -31,8 +45,6 @@
 .facts dt{font-size:14px;color:var(--muted)}
 .facts dd{margin:4px 0 0;font-size:16px;color:var(--ink)}
 @media (max-width:860px){
-  .mos{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .mos-more{grid-column:1/-1;padding-top:12px}
   .sgrp-head{grid-template-columns:minmax(0,1fr)}
   .item summary{grid-template-columns:minmax(0,1fr);gap:4px;padding-right:36px}
   .item .pm{top:30px;margin-top:0}
