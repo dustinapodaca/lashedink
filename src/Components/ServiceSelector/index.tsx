@@ -46,10 +46,10 @@ const ServiceSelector = ({images, text}: CarouselProps) => {
                   animate={{ opacity: 0.7 }}
                   exit={{ opacity: 0, pointerEvents: "none" }}
                   whileHover={{ opacity: 1 }}
-                  className="absolute left-2 top-1/2 -mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-white focus:outline-none"
+                  className="absolute left-2 top-1/2 -mt-4 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-xl bg-white/70 focus:outline-none"
                   onClick={() => setIndex(index - 1)}
                 >
-                  <ChevronLeftIcon className="h-6 w-6" />
+                  <ChevronLeftIcon className="pr-[2px] h-6 w-6" />
                 </motion.button>
               )}
             </AnimatePresence>
@@ -61,10 +61,10 @@ const ServiceSelector = ({images, text}: CarouselProps) => {
                   animate={{ opacity: 0.7 }}
                   exit={{ opacity: 0, pointerEvents: "none" }}
                   whileHover={{ opacity: 1 }}
-                  className="absolute right-2 top-1/2 -mt-4 flex h-8 w-8 items-center justify-center rounded-full bg-white focus:outline-none"
+                  className="absolute right-2 top-1/2 -mt-4 flex h-8 w-8 items-center justify-center rounded-full backdrop-blur-xl bg-white/70 focus:outline-none"
                   onClick={() => setIndex(index + 1)}
                 >
-                  <ChevronRightIcon className="h-6 w-6" />
+                  <ChevronRightIcon className="pl-[2px] h-6 w-6" />
                 </motion.button>
               )}
             </AnimatePresence>
