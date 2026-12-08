@@ -48,12 +48,8 @@ install them into the redesign with its README checklist.
 **Images**: see the `site-images` skill. Originals in `assets/images-src/`, responsive WebP through the
 pipeline, `responsive()` in components, a true alt on every image, the audit before and after.
 
-**Design taste**
-- Calm and modern (Apple, Flora, Framer): few type styles, generous spacing, nothing that reads as a
-  template. Avoid tiles/bento, tracked mono capitals and eyebrows, numbered columns, gimmicky menus,
-  auto-advancing tabs, keyword rows, pills.
-- Options: see the `client-options` skill (whole versions on one URL param, max four a round, give a
-  pick and every link).
+**Options**: see the `client-options` skill (whole versions on one URL param, max four a round, give a
+pick and every link).
 
 **Copy**
 - Plain, natural copy. No em-dashes, no slogans, no stacked adjectives. No invented stats, reviews,
