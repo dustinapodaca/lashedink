@@ -12,8 +12,11 @@ text graphics, and photos the prototypes already use (ba-lash1, ig10, ig12, s-da
 - **Services page photo strips** (both versions): lash photos in the Lashes strips, brow photos in
   the brow strips, lip photos in Lip blush and Lip neutralization. The posts don't say which brow
   technique (microblading, powder or combo) or which lash style each set is, so don't label them
-  by technique until Tati confirms. The one exception is `lash-14`, which shows classic, hybrid and
-  volume side by side with labels.
+  by brow technique until Tati confirms. For lashes, the "Looks like" column is Claude's read of
+  each set (2026-12-07), judged against Tati's own labeled comparison in `lash-14`: classic is one
+  extension per lash, so lashes look separate and mascara-like with gaps; hybrid mixes those with
+  fans, so it looks textured and spiky; volume is fans throughout, so it looks dense, dark at the
+  base and fluffy. Use the "sure" and "fairly sure" ones for each style; ask Tati about the guesses.
 - **Before and after rows and the lightbox**: the brow and lip before/afters.
 - **Info page, healing and aftercare**: `brow-19` and `brow-20` are labeled sequences from before
   to healed and touch-up. `brow-03` is a shorter one.
@@ -28,39 +31,39 @@ Follow the `site-images` skill when wiring them in (WebP through the pipeline on
 
 ## Lashes
 
-| File | What it shows | Post |
-| --- | --- | --- |
-| `public/assets/instagram/lashes/lash-01.jpg` | One eye, full wispy set, green eye (Lashed.Ink watermark) | [post](https://www.instagram.com/p/DGwMOsSyeL2/) |
-| `public/assets/instagram/lashes/lash-02.jpg` | One eye from the side, full set (watermark) | [post](https://www.instagram.com/p/DFygYf8SdkT/) |
-| `public/assets/instagram/lashes/lash-03.jpg` | One eye, soft full set, green eye | [post](https://www.instagram.com/p/DDhm5T8OZrI/) |
-| `public/assets/instagram/lashes/lash-04.jpg` | Side view of a set with the brow | [post](https://www.instagram.com/p/DBcDCbpyvqW/) |
-| `public/assets/instagram/lashes/lash-05.jpg` | In progress: lashes on under-eye pads with tweezers | [post](https://www.instagram.com/p/C_3a3nTvjK2/) |
-| `public/assets/instagram/lashes/lash-06.jpg` | Both eyes, three panels | [post](https://www.instagram.com/p/CtW0vaSg532/) |
-| `public/assets/instagram/lashes/lash-07.jpg` | One eye, full set, brown eye | [post](https://www.instagram.com/p/Cb-aJ9vAzXV/) |
-| `public/assets/instagram/lashes/lash-08.jpg` | In progress: brushing a fresh set with a spoolie | [post](https://www.instagram.com/p/CbQNy6blCJW/) |
-| `public/assets/instagram/lashes/lash-09.jpg` | Set with blue color accents, blue eye | [post](https://www.instagram.com/p/Casgm7zl9HP/) |
-| `public/assets/instagram/lashes/lash-10.jpg` | One eye, natural full set | [post](https://www.instagram.com/p/CWv678DF76F/) |
-| `public/assets/instagram/lashes/lash-11.jpg` | Before and after, both eyes | [post](https://www.instagram.com/p/CU73LX-Ft5Y/) |
-| `public/assets/instagram/lashes/lash-12.jpg` | Both eyes, full set with defined brows | [post](https://www.instagram.com/p/CULruZ6lUMK/) |
-| `public/assets/instagram/lashes/lash-13.jpg` | Two panels, dramatic dark set | [post](https://www.instagram.com/p/CPoMLp_BGCN/) |
-| `public/assets/instagram/lashes/lash-14.jpg` | Classic, hybrid and volume compared, labeled on the image | [post](https://www.instagram.com/p/COI0bF7gOp8/) |
-| `public/assets/instagram/lashes/lash-15.jpg` | Both eyes, three panels | [post](https://www.instagram.com/p/CNFtRnels-P/) |
-| `public/assets/instagram/lashes/lash-16.jpg` | One eye looking up, full set | [post](https://www.instagram.com/p/CMzsFSGlk1A/) |
-| `public/assets/instagram/lashes/lash-17.jpg` | Both eyes, three panels | [post](https://www.instagram.com/p/CMS0URaliax/) |
-| `public/assets/instagram/lashes/lash-18.jpg` | One eye, dramatic dark set | [post](https://www.instagram.com/p/CMC6a1Og_Jv/) |
-| `public/assets/instagram/lashes/lash-19.jpg` | Closed eye, close-up of the fans | [post](https://www.instagram.com/p/CLex6YWgtb8/) |
-| `public/assets/instagram/lashes/lash-20.jpg` | One eye, wispy set, brown eye | [post](https://www.instagram.com/p/CK-LqjbF1Rq/) |
-| `public/assets/instagram/lashes/lash-21.jpg` | One eye, full set | [post](https://www.instagram.com/p/CKhndPsA4X_/) |
-| `public/assets/instagram/lashes/lash-22.jpg` | In progress: closed eyes on under-eye pads | [post](https://www.instagram.com/p/CJEFvi2AMT6/) |
-| `public/assets/instagram/lashes/lash-23.jpg` | One eye, full set, green eye | [post](https://www.instagram.com/p/CEWp9iqA3Rd/) |
-| `public/assets/instagram/lashes/lash-24.jpg` | One eye, full set | [post](https://www.instagram.com/p/CDjodUaASo9/) |
-| `public/assets/instagram/lashes/lash-25.jpg` | Two panels, dramatic volume | [post](https://www.instagram.com/p/CDP4NcWAqrt/) |
-| `public/assets/instagram/lashes/lash-26.jpg` | Side view, set with color at the outer corner | [post](https://www.instagram.com/p/B89L0wLgOE3/) |
-| `public/assets/instagram/lashes/lash-27.jpg` | Side view, close-up of the lash line | [post](https://www.instagram.com/p/B8SX6-ZAVjM/) |
-| `public/assets/instagram/lashes/lash-28.jpg` | One eye from the side, full set | [post](https://www.instagram.com/p/B4gM8MDgzMD/) |
-| `public/assets/instagram/lashes/lash-29.jpg` | One eye, full set | [post](https://www.instagram.com/p/B4StKfygJ3G/) |
-| `public/assets/instagram/lashes/lash-30.jpg` | One eye, full set, blue eye | [post](https://www.instagram.com/p/B3Z-icHATut/) |
-| `public/assets/instagram/lashes/lash-31.jpg` | Side view of a soft set with the brow | [post](https://www.instagram.com/p/DZqE81rMLXt/) |
+| File | What it shows | Looks like | Post |
+| --- | --- | --- | --- |
+| `public/assets/instagram/lashes/lash-01.jpg` | One eye, full wispy set, green eye (Lashed.Ink watermark) | Volume (fairly sure) | [post](https://www.instagram.com/p/DGwMOsSyeL2/) |
+| `public/assets/instagram/lashes/lash-02.jpg` | One eye from the side, full set (watermark) | Hybrid (fairly sure) | [post](https://www.instagram.com/p/DFygYf8SdkT/) |
+| `public/assets/instagram/lashes/lash-03.jpg` | One eye, soft full set, green eye | Volume (fairly sure) | [post](https://www.instagram.com/p/DDhm5T8OZrI/) |
+| `public/assets/instagram/lashes/lash-04.jpg` | Side view of a set with the brow | Unsure (side angle, too little to judge) | [post](https://www.instagram.com/p/DBcDCbpyvqW/) |
+| `public/assets/instagram/lashes/lash-05.jpg` | In progress: lashes on under-eye pads with tweezers | Volume (guess, set is half done) | [post](https://www.instagram.com/p/C_3a3nTvjK2/) |
+| `public/assets/instagram/lashes/lash-06.jpg` | Both eyes, three panels | Hybrid (fairly sure) | [post](https://www.instagram.com/p/CtW0vaSg532/) |
+| `public/assets/instagram/lashes/lash-07.jpg` | One eye, full set, brown eye | Hybrid (fairly sure) | [post](https://www.instagram.com/p/Cb-aJ9vAzXV/) |
+| `public/assets/instagram/lashes/lash-08.jpg` | In progress: brushing a fresh set with a spoolie | Volume (guess) | [post](https://www.instagram.com/p/CbQNy6blCJW/) |
+| `public/assets/instagram/lashes/lash-09.jpg` | Set with blue color accents, blue eye | Volume (sure) | [post](https://www.instagram.com/p/Casgm7zl9HP/) |
+| `public/assets/instagram/lashes/lash-10.jpg` | One eye, natural full set | Hybrid (guess) | [post](https://www.instagram.com/p/CWv678DF76F/) |
+| `public/assets/instagram/lashes/lash-11.jpg` | Before and after, both eyes | Volume (fairly sure) | [post](https://www.instagram.com/p/CU73LX-Ft5Y/) |
+| `public/assets/instagram/lashes/lash-12.jpg` | Both eyes, full set with defined brows | Volume (fairly sure) | [post](https://www.instagram.com/p/CULruZ6lUMK/) |
+| `public/assets/instagram/lashes/lash-13.jpg` | Two panels, dramatic dark set | Volume (sure, very dense) | [post](https://www.instagram.com/p/CPoMLp_BGCN/) |
+| `public/assets/instagram/lashes/lash-14.jpg` | Classic, hybrid and volume compared, labeled on the image | All three (labeled by Tati) | [post](https://www.instagram.com/p/COI0bF7gOp8/) |
+| `public/assets/instagram/lashes/lash-15.jpg` | Both eyes, three panels | Volume (sure) | [post](https://www.instagram.com/p/CNFtRnels-P/) |
+| `public/assets/instagram/lashes/lash-16.jpg` | One eye looking up, full set | Classic (guess) | [post](https://www.instagram.com/p/CMzsFSGlk1A/) |
+| `public/assets/instagram/lashes/lash-17.jpg` | Both eyes, three panels | Hybrid (fairly sure) | [post](https://www.instagram.com/p/CMS0URaliax/) |
+| `public/assets/instagram/lashes/lash-18.jpg` | One eye, dramatic dark set | Volume (sure) | [post](https://www.instagram.com/p/CMC6a1Og_Jv/) |
+| `public/assets/instagram/lashes/lash-19.jpg` | Closed eye, close-up of the fans | Volume (sure) | [post](https://www.instagram.com/p/CLex6YWgtb8/) |
+| `public/assets/instagram/lashes/lash-20.jpg` | One eye, wispy set, brown eye | Hybrid (fairly sure) | [post](https://www.instagram.com/p/CK-LqjbF1Rq/) |
+| `public/assets/instagram/lashes/lash-21.jpg` | One eye, full set | Volume (sure) | [post](https://www.instagram.com/p/CKhndPsA4X_/) |
+| `public/assets/instagram/lashes/lash-22.jpg` | In progress: closed eyes on under-eye pads | Classic (fairly sure) | [post](https://www.instagram.com/p/CJEFvi2AMT6/) |
+| `public/assets/instagram/lashes/lash-23.jpg` | One eye, full set, green eye | Hybrid (fairly sure) | [post](https://www.instagram.com/p/CEWp9iqA3Rd/) |
+| `public/assets/instagram/lashes/lash-24.jpg` | One eye, full set | Volume (sure) | [post](https://www.instagram.com/p/CDjodUaASo9/) |
+| `public/assets/instagram/lashes/lash-25.jpg` | Two panels, dramatic volume | Volume (sure, very dense) | [post](https://www.instagram.com/p/CDP4NcWAqrt/) |
+| `public/assets/instagram/lashes/lash-26.jpg` | Side view, set with color at the outer corner | Classic (fairly sure) | [post](https://www.instagram.com/p/B89L0wLgOE3/) |
+| `public/assets/instagram/lashes/lash-27.jpg` | Side view, close-up of the lash line | Classic (sure) | [post](https://www.instagram.com/p/B8SX6-ZAVjM/) |
+| `public/assets/instagram/lashes/lash-28.jpg` | One eye from the side, full set | Volume (guess) | [post](https://www.instagram.com/p/B4gM8MDgzMD/) |
+| `public/assets/instagram/lashes/lash-29.jpg` | One eye, full set | Hybrid (fairly sure) | [post](https://www.instagram.com/p/B4StKfygJ3G/) |
+| `public/assets/instagram/lashes/lash-30.jpg` | One eye, full set, blue eye | Volume (sure) | [post](https://www.instagram.com/p/B3Z-icHATut/) |
+| `public/assets/instagram/lashes/lash-31.jpg` | Side view of a soft set with the brow | Unsure (small in frame) | [post](https://www.instagram.com/p/DZqE81rMLXt/) |
 
 ## Brows (permanent makeup)
 
