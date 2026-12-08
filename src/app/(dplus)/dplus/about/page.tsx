@@ -48,11 +48,11 @@ export default function DAboutPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
-          <img src="/assets/d/arch-brows.jpg" alt="" />
-          <img src="/assets/d/tati-smile.jpg" alt="" />
-          <img src="/assets/d/s-classic.jpg" alt="" />
-          <img src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
+          <img data-src="/assets/d/arch-brows.jpg" alt="" />
+          <img data-src="/assets/d/tati-smile.jpg" alt="" />
+          <img data-src="/assets/d/s-classic.jpg" alt="" />
+          <img data-src="/assets/d/tati-work.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -180,7 +180,6 @@ export default function DAboutPage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
-              <a href="#">Privacy</a>
             </nav>
           </div>
         </div>

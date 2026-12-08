@@ -48,11 +48,11 @@ export default function DServicesPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
-          <img src="/assets/d/arch-brows.jpg" alt="" />
-          <img src="/assets/d/tati-smile.jpg" alt="" />
-          <img src="/assets/d/s-classic.jpg" alt="" />
-          <img src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
+          <img data-src="/assets/d/arch-brows.jpg" alt="" />
+          <img data-src="/assets/d/tati-smile.jpg" alt="" />
+          <img data-src="/assets/d/s-classic.jpg" alt="" />
+          <img data-src="/assets/d/tati-work.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -145,7 +145,6 @@ export default function DServicesPage() {
           </div>
           <details className="item" id="classic" open>
             <summary>
-              <span className="num">01</span>
               <span className="n">Classic lashes</span>
               <span className="d">One extension on each natural lash. The most natural option, in place of mascara.</span>
               <span className="pm" aria-hidden="true"></span>
@@ -191,7 +190,6 @@ export default function DServicesPage() {
           </details>
           <details className="item" id="hybrid">
             <summary>
-              <span className="num">02</span>
               <span className="n">Hybrid lashes</span>
               <span className="d">Classic lashes mixed with light volume fans for texture and fullness without full drama.</span>
               <span className="pm" aria-hidden="true"></span>
@@ -237,7 +235,6 @@ export default function DServicesPage() {
           </details>
           <details className="item" id="volume">
             <summary>
-              <span className="num">03</span>
               <span className="n">Volume lashes</span>
               <span className="d">Several fine extensions fanned on each lash. The fullest, fluffiest set.</span>
               <span className="pm" aria-hidden="true"></span>
@@ -289,7 +286,6 @@ export default function DServicesPage() {
           </div>
           <details className="item" id="microblading">
             <summary>
-              <span className="num">04</span>
               <span className="n">Microblading</span>
               <span className="d">
                 Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.
@@ -339,14 +335,13 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book microblading</a>
-                <a className="tl" href="/contact">Ask about a free consultation</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
           </details>
           <details className="item" id="powder">
             <summary>
-              <span className="num">05</span>
               <span className="n">Powder brows</span>
               <span className="d">
                 Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.
@@ -396,14 +391,13 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book powder brows</a>
-                <a className="tl" href="/contact">Ask about a free consultation</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
           </details>
           <details className="item" id="combo">
             <summary>
-              <span className="num">06</span>
               <span className="n">Combo brows</span>
               <span className="d">
                 Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.
@@ -453,14 +447,13 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book combo brows</a>
-                <a className="tl" href="/contact">Ask about a free consultation</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
           </details>
           <details className="item" id="corrections">
             <summary>
-              <span className="num">07</span>
               <span className="n">Corrections</span>
               <span className="d">
                 Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.
@@ -490,8 +483,8 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book corrections</a>
-                <a className="tl" href="/contact">Ask about a free consultation</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
           </details>
@@ -508,7 +501,6 @@ export default function DServicesPage() {
           </div>
           <details className="item" id="lip-blush">
             <summary>
-              <span className="num">08</span>
               <span className="n">Lip blush</span>
               <span className="d">
                 Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.
@@ -543,14 +535,13 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip blush</a>
-                <a className="tl" href="/contact">Ask about a free consultation</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
           </details>
           <details className="item" id="lip-neutralization">
             <summary>
-              <span className="num">09</span>
               <span className="n">Lip neutralization</span>
               <span className="d">Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</span>
               <span className="pm" aria-hidden="true"></span>
@@ -578,8 +569,8 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip neutralization</a>
-                <a className="tl" href="/contact">Ask about a free consultation</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
           </details>
@@ -593,7 +584,6 @@ export default function DServicesPage() {
           </div>
           <details className="item" id="tint">
             <summary>
-              <span className="num">10</span>
               <span className="n">Brow tint and lamination</span>
               <span className="d">
                 Tint darkens and defines, lasting up to 2 weeks on skin and 4 on hair. Lamination relaxes brow hairs so they sit lifted, for fuller-looking brows.
@@ -601,7 +591,13 @@ export default function DServicesPage() {
               <span className="pm" aria-hidden="true"></span>
             </summary>
             <div className="item-b">
-              <p className="nophoto">Photos coming from Tati.</p>
+              <div className="strip" tabIndex={0} role="region" aria-label="Brow tint and lamination photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/tati-gloves.jpg" alt="Tatiana Herran putting on black gloves in her studio" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
               <div className="acts item-acts">
                 <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint and lamination</a>
                 <a className="tl" href="#before">Before you book</a>
@@ -646,9 +642,8 @@ export default function DServicesPage() {
                 <li>
                   Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
                 </li>
-                <li>
-                  No refunds, but Tati will always work with you to make sure you’re happy with your results.
-                </li>
+                <li>No refunds.</li>
+                <li>Tati will always work with you to make sure you’re happy with your results.</li>
               </ul>
             </div>
             <div className="acts byb-end">
@@ -703,7 +698,6 @@ export default function DServicesPage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
-              <a href="#">Privacy</a>
             </nav>
           </div>
         </div>

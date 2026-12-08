@@ -48,7 +48,7 @@ ul{margin:0;padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){.js .rule.draw{transform:none;transition:none}}
 
 /* nav (from v2): menu left, wordmark centred, booking right; the menu opens as a full-screen sheet */
-.nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(3vw,16px);background:var(--paper);border-bottom:1px solid var(--line);transition:transform .32s var(--ease)}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(3vw,16px);background:var(--paper);border-bottom:1px solid var(--line);transition:transform .32s var(--ease),background-color .04s linear .19s,border-bottom-color .04s linear .19s}
 .nav.hide{transform:translateY(-100%)}
 .menu-btn{justify-self:start;display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:500 15px var(--text);min-height:44px;padding:0;cursor:pointer}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
@@ -60,21 +60,26 @@ ul{margin:0;padding:0;list-style:none}
 .js .home .nav .nav-logo{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease)}
 .home .nav.logo-on .nav-logo,.menu-open .home .nav .nav-logo{opacity:1;transform:none}
 .progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;display:none}
-.menu{position:fixed;inset:0;z-index:49;background:var(--sand);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw;padding:calc(var(--nav) + 6vh) max(5vw,20px) 5vh;overflow:auto;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .5s cubic-bezier(.77,0,.175,1),visibility 0s .5s}
-.menu-open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .5s cubic-bezier(.77,0,.175,1)}
-.menu-open .nav{background:var(--sand);border-bottom-color:transparent}
+.menu{position:fixed;inset:0;z-index:49;background:var(--sand);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw;padding:calc(var(--nav) + 6vh) max(5vw,20px) 5vh;overflow:auto;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .26s ease-out,visibility 0s .26s}
+/* opens in 420ms, closes in 260ms; the nav's colour moves on the same curve as the sheet so no seam shows */
+.menu-open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .42s cubic-bezier(.77,0,.175,1)}
+.menu-open .nav{background:var(--sand);border-bottom-color:transparent;transition:transform .32s var(--ease),background-color .04s linear .1s,border-bottom-color .04s linear .1s}
 .menu-open body{overflow:hidden}
+/* the nav changes colour when the sheet's moving edge reaches it, so no seam shows (open: edge passes the nav ~100ms in; close: ~180ms in) */
 .menu ul{align-self:center}
 .menu li{overflow:hidden}
-.menu li a{display:block;font:440 clamp(40px,6.4vw,88px)/1.1 var(--display);letter-spacing:-.015em;text-decoration:none;transform:translateY(105%);transition:transform .6s var(--ease)}
+.menu li a{display:block;font:440 clamp(40px,6.4vw,88px)/1.1 var(--display);letter-spacing:-.015em;text-decoration:none;transform:translateY(105%);transition:none}
 .menu li a:hover,.menu li a[aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px;text-decoration-color:var(--rose)}
-.menu-open .menu li a{transform:none}
+.menu-open .menu li a{transform:none;transition:transform .45s var(--ease)}
 .menu-open .menu li:nth-child(2) a{transition-delay:.04s}.menu-open .menu li:nth-child(3) a{transition-delay:.08s}.menu-open .menu li:nth-child(4) a{transition-delay:.12s}.menu-open .menu li:nth-child(5) a{transition-delay:.16s}
 .menu-pic{align-self:center;justify-self:center;width:min(100%,380px);aspect-ratio:3/4}
-.menu-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s ease}.menu-pic img.on{opacity:1}
+.menu-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0s linear .2s}.menu-pic img.on{opacity:1;z-index:1;transition:opacity .2s ease}
 .menu-foot{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line-strong);padding-top:20px}
 .menu-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
-@media (prefers-reduced-motion:reduce){.menu,.menu-open .menu{transition:none}.menu li a{transform:none;transition:none}}
+@media (prefers-reduced-motion:reduce){.menu,.menu-open .menu{transition:none}.menu li a,.menu-open .menu li a{transform:none;transition:none}
+  .nav,.menu-open .nav{transition:opacity .2s ease,background-color .26s ease-out,border-bottom-color .26s ease-out}.nav.hide{transform:none;opacity:0;pointer-events:none}
+  .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
+}
 @media (max-width:860px){
   :root{--nav:64px}
   .nav-logo img{height:20px}
@@ -90,7 +95,7 @@ ul{margin:0;padding:0;list-style:none}
 .thread::before{content:"";position:absolute;inset:0;background:var(--line)}
 .thread .fill{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--ink);transform:scaleY(0);transform-origin:50% 0}
 .thread .dot{position:absolute;left:-4px;top:0;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px var(--paper)}
-.thread .lbl{position:absolute;left:12px;top:0;writing-mode:vertical-rl;font-size:14px;color:var(--muted);white-space:nowrap;transform:translateY(16px)}
+.thread .lbl{position:absolute;left:12px;top:0;writing-mode:vertical-rl;font-size:14px;color:var(--muted);white-space:nowrap;transform:translateY(16px);will-change:transform}
 @media (max-width:1100px){.thread{display:none}}
 @media (min-width:1101px){.w{padding-inline:max(var(--gut),88px)}}
 
@@ -125,10 +130,21 @@ ul{margin:0;padding:0;list-style:none}
 .lb{width:min(1040px,calc(100% - 24px));max-height:calc(100svh - 24px);padding:0;border:0;background:var(--cocoa);color:var(--cream);border-radius:var(--r-lg)}
 .lb-img img{border-radius:var(--r-sm)}
 .lb::backdrop{background:var(--scrim)}
+.lb[open]{animation:lb-in .22s cubic-bezier(.23,1,.32,1)}
+.lb[open]::backdrop{animation:lb-fade .2s ease}
+@keyframes lb-in{from{opacity:0;transform:scale(.97)}}
+@keyframes lb-fade{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){.lb[open]{animation-name:lb-fade}}
 .lb-in{display:grid;grid-template-rows:auto minmax(0,1fr) auto;max-height:calc(100svh - 24px)}
 .lb-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 12px 12px 24px;font-size:15px;color:var(--cream-2)}
 .lb-img{display:grid;place-items:center;min-height:0;padding:0 12px}
-.lb-img img{max-width:100%;max-height:calc(100svh - 170px);object-fit:contain}
+.lb-img img{max-width:100%;max-height:calc(100svh - 170px);object-fit:contain;transition:opacity .15s ease}
+@media (max-width:860px){
+  .lb{width:100%;max-width:none;height:100%;max-height:none;margin:0;border-radius:0}
+  .lb-in{height:100%;max-height:none}
+  .lb-img{padding:0}
+  .lb-img img{width:100vw;max-width:100vw;max-height:80svh;border-radius:0}
+}
 .lb-nav{display:flex;justify-content:center;gap:12px;padding:16px}
 .ib{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--cream-line);background:none;color:var(--cream);cursor:pointer}
 .ib:hover{background:var(--cream-08)}
@@ -157,9 +173,9 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 /* page transition (from the arch version): a sand panel with the wordmark */
 .pt{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:var(--sand);transform:translateY(100%);pointer-events:none}
 .pt img{width:min(260px,50vw)}
-.pt.cover{transition:transform .5s cubic-bezier(.7,0,.3,1);transform:none}
+.pt.cover{transition:transform .3s cubic-bezier(.77,0,.175,1);transform:none}
 .pt-in .pt{transform:none}
-.pt.go{transition:transform .6s cubic-bezier(.7,0,.3,1) .05s;transform:translateY(-100%)}
+.pt.go{transition:transform .4s cubic-bezier(.23,1,.32,1);transform:translateY(-100%)}
 .pt{visibility:hidden}.pt.cover,.pt-in .pt,.pt.go{visibility:visible}
 
 /* closing wordmark that rises out of the floor */
@@ -175,6 +191,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 
 .close :focus-visible,.side :focus-visible,.hero-say :focus-visible,.say-static :focus-visible,.on-cocoa :focus-visible,.lb :focus-visible{outline-color:var(--cream)}
 .legal a,.close-info a{display:inline-block;padding:12px 0;margin:-12px 0}
+.legal nav a{padding-inline:10px;margin-inline:-10px}
 .toc a{min-height:44px;display:flex;align-items:center}
 .hero-say h2,.hero-say p,.say-static h2,.say-static p{text-shadow:0 1px 2px var(--scrim-60)}
 @media (prefers-contrast:more){

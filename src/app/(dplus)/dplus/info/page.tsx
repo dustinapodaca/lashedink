@@ -48,11 +48,11 @@ export default function DInfoPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
-          <img src="/assets/d/arch-brows.jpg" alt="" />
-          <img src="/assets/d/tati-smile.jpg" alt="" />
-          <img src="/assets/d/s-classic.jpg" alt="" />
-          <img src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
+          <img data-src="/assets/d/arch-brows.jpg" alt="" />
+          <img data-src="/assets/d/tati-smile.jpg" alt="" />
+          <img data-src="/assets/d/s-classic.jpg" alt="" />
+          <img data-src="/assets/d/tati-work.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -85,8 +85,7 @@ export default function DInfoPage() {
               </div>
               <figcaption>
                 {"Something not covered here? "}
-                <a href="/contact">Send Tati a message</a>
-                .
+                <a href="/contact">Send Tati a message.</a>
               </figcaption>
             </figure>
           </nav>
@@ -115,7 +114,6 @@ export default function DInfoPage() {
                   </ul>
                 </div>
               </div>
-              <p className="note">Aftercare steps for each service go here once Tati sends them.</p>
             </section>
             <section className="block" id="faq" data-thread="Questions">
               <h2 className="h2">Questions</h2>
@@ -263,7 +261,6 @@ export default function DInfoPage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
-              <a href="#">Privacy</a>
             </nav>
           </div>
         </div>

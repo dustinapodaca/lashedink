@@ -56,11 +56,11 @@ export default async function DHomePage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
-          <img src="/assets/d/arch-brows.jpg" alt="" />
-          <img src="/assets/d/tati-smile.jpg" alt="" />
-          <img src="/assets/d/s-classic.jpg" alt="" />
-          <img src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
+          <img data-src="/assets/d/arch-brows.jpg" alt="" />
+          <img data-src="/assets/d/tati-smile.jpg" alt="" />
+          <img data-src="/assets/d/s-classic.jpg" alt="" />
+          <img data-src="/assets/d/tati-work.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -96,7 +96,9 @@ export default async function DHomePage() {
             </figure>
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
-            <img src="/assets/d/band.jpg" alt="" />
+            <div className="hero-rise" id="heroRise">
+              <img src="/assets/d/band.jpg" alt="" />
+            </div>
             <div className="hero-shade" id="heroShade"></div>
           </div>
           <div className="hero-say" id="heroSay">
@@ -338,7 +340,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Microblading</h3>
                 <p>Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book microblading</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -347,7 +349,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Powder brows</h3>
                 <p>Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book powder brows</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -356,7 +358,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Combo brows</h3>
                 <p>Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book combo brows</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -365,7 +367,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Corrections</h3>
                 <p>Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book corrections</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
@@ -374,7 +376,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Lip blush</h3>
                 <p>Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip blush</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
@@ -383,7 +385,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Lip neutralization</h3>
                 <p>Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip neutralization</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Also</p>
@@ -464,7 +466,7 @@ export default async function DHomePage() {
           <div className="w ig-head">
             <div>
               <h2 className="h3" id="ig-h">@lashed.ink</h2>
-              <p>Updates on its own whenever Tati posts on Instagram.</p>
+              <p>Tati&apos;s recent work, from Instagram.</p>
             </div>
             <div className="ig-acts">
               <button className="ib ig-pause" id="igPause" type="button" hidden>
@@ -527,9 +529,8 @@ export default async function DHomePage() {
                 <li>
                   Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
                 </li>
-                <li>
-                  No refunds, but Tati will always work with you to make sure you’re happy with your results.
-                </li>
+                <li>No refunds.</li>
+                <li>Tati will always work with you to make sure you’re happy with your results.</li>
               </ul>
             </div>
             <div className="acts byb-end">
@@ -584,7 +585,6 @@ export default async function DHomePage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
-              <a href="#">Privacy</a>
             </nav>
           </div>
         </div>

@@ -17,7 +17,7 @@ export default function init() {
     var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
     var h=a.getAttribute('href');if(!/^\/(services|about|info|contact)?(#.*)?$/.test(h))return;
     e.preventDefault();try{sessionStorage.setItem(K,'1')}catch(x){}
-    root.classList.remove('menu-open');p.classList.add('cover');setTimeout(function(){location.href=a.href},520);
+    root.classList.remove('menu-open');p.classList.add('cover');setTimeout(function(){location.href=a.href},300);
   });
 })();
 }

@@ -55,11 +55,11 @@ export default async function DHomePage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
-          <img src="/assets/d/arch-brows.jpg" alt="" />
-          <img src="/assets/d/tati-smile.jpg" alt="" />
-          <img src="/assets/d/s-classic.jpg" alt="" />
-          <img src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
+          <img data-src="/assets/d/arch-brows.jpg" alt="" />
+          <img data-src="/assets/d/tati-smile.jpg" alt="" />
+          <img data-src="/assets/d/s-classic.jpg" alt="" />
+          <img data-src="/assets/d/tati-work.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -95,7 +95,9 @@ export default async function DHomePage() {
             </figure>
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
-            <img src="/assets/d/band.jpg" alt="" />
+            <div className="hero-rise" id="heroRise">
+              <img src="/assets/d/band.jpg" alt="" />
+            </div>
             <div className="hero-shade" id="heroShade"></div>
           </div>
           <div className="hero-say" id="heroSay">
@@ -369,7 +371,7 @@ export default async function DHomePage() {
           <div className="w ig-head">
             <div>
               <h2 className="h3" id="ig-h">@lashed.ink</h2>
-              <p>Updates on its own whenever Tati posts on Instagram.</p>
+              <p>Tati&apos;s recent work, from Instagram.</p>
             </div>
             <div className="ig-acts">
               <button className="ib ig-pause" id="igPause" type="button" hidden>
@@ -432,9 +434,8 @@ export default async function DHomePage() {
                 <li>
                   Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
                 </li>
-                <li>
-                  No refunds, but Tati will always work with you to make sure you’re happy with your results.
-                </li>
+                <li>No refunds.</li>
+                <li>Tati will always work with you to make sure you’re happy with your results.</li>
               </ul>
             </div>
             <div className="acts byb-end">
@@ -489,7 +490,6 @@ export default async function DHomePage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
-              <a href="#">Privacy</a>
             </nav>
           </div>
         </div>
