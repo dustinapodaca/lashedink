@@ -47,11 +47,11 @@ export default function V2ContactPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/v2/arch-brows.jpg" alt="" />
-          <img src="/assets/v2/s-powder.jpg" alt="" />
-          <img src="/assets/v2/tati-smile.jpg" alt="" />
-          <img src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" data-src="/assets/v2/arch-brows.jpg" alt="" />
+          <img data-src="/assets/v2/s-powder.jpg" alt="" />
+          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -232,12 +232,15 @@ export default function V2ContactPage() {
                   <small>Tati replies by email or text.</small>
                   <button className="btn btn-ink" type="submit">Send message</button>
                 </div>
+                <p className="send-err" id="sendErr" role="alert" hidden>
+                  That didn&apos;t send. Please try again, or text Tati at (303) 210-7403.
+                </p>
               </div>
             </form>
             <div className="sent" id="sent" hidden tabIndex={-1}>
               <h2>Thank you, your message is on its way.</h2>
               <p>
-                {"Tati will reply by email. To book right away, use "}
+                {"Tati will reply by email or text. To book right away, use "}
                 <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">online booking</a>
                 .
               </p>
@@ -286,7 +289,6 @@ export default function V2ContactPage() {
           <nav aria-label="Legal" className="legal-l">
             <a href="/info#policies">Policies</a>
             <a href="/info#faq">FAQ</a>
-            <a href="#">Privacy</a>
           </nav>
         </div>
       </footer>

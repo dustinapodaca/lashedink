@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<!--
+  Netlify Forms definition for the contact form (2026-12-07). Never shown to visitors.
+  Netlify's build scans static HTML for forms; Next.js pages aren't scanned, so the form is declared
+  here and the contact pages post to /__forms.html (src/lib/contactSubmit.ts). The field names must
+  match what that helper sends. Netlify takes one file per field and 8 MB per submission, so photos
+  go up as photo1 to photo3, shrunk in the browser first.
+  Setup in the Netlify UI: Forms > Enable form detection, then Forms > Submission notifications >
+  Add notification > Email, to Tati's address.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Contact form definition</title>
+  </head>
+  <body>
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="version" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="phone" type="tel" />
+      <input name="service" />
+      <input name="skin" />
+      <textarea name="message"></textarea>
+      <input name="photo1" type="file" />
+      <input name="photo2" type="file" />
+      <input name="photo3" type="file" />
+    </form>
+  </body>
+</html>

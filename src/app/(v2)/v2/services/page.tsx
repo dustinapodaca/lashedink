@@ -47,11 +47,11 @@ export default function V2ServicesPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/v2/arch-brows.jpg" alt="" />
-          <img src="/assets/v2/s-powder.jpg" alt="" />
-          <img src="/assets/v2/tati-smile.jpg" alt="" />
-          <img src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" data-src="/assets/v2/arch-brows.jpg" alt="" />
+          <img data-src="/assets/v2/s-powder.jpg" alt="" />
+          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -340,7 +340,7 @@ export default function V2ServicesPage() {
                 </div>
               </dl>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book microblading</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
                 <button className="txt open-byb" type="button">Before you book</button>
               </div>
             </div>
@@ -388,7 +388,7 @@ export default function V2ServicesPage() {
                 </div>
               </dl>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book powder brows</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
                 <button className="txt open-byb" type="button">Before you book</button>
               </div>
             </div>
@@ -436,7 +436,7 @@ export default function V2ServicesPage() {
                 </div>
               </dl>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book combo brows</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
                 <button className="txt open-byb" type="button">Before you book</button>
               </div>
             </div>
@@ -484,7 +484,7 @@ export default function V2ServicesPage() {
                 </div>
               </dl>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip blush</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
                 <button className="txt open-byb" type="button">Before you book</button>
               </div>
             </div>
@@ -527,7 +527,7 @@ export default function V2ServicesPage() {
                 </div>
               </dl>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip neutralization</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
                 <button className="txt open-byb" type="button">Before you book</button>
               </div>
             </div>
@@ -558,7 +558,7 @@ export default function V2ServicesPage() {
                 </div>
               </dl>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book corrections</a>
+                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
                 <button className="txt open-byb" type="button">Before you book</button>
               </div>
             </div>
@@ -586,8 +586,8 @@ export default function V2ServicesPage() {
               </div>
             </div>
             <div className="car">
-              <div className="arch frame none">
-                <p>Photo coming from Tati</p>
+              <div className="arch frame">
+                <img src="/assets/v2/tati-gloves.jpg" alt="Tati putting on black gloves in her studio" className="on" loading="lazy" style={{ objectPosition: "58% 50%" }} />
               </div>
             </div>
           </article>
@@ -634,7 +634,6 @@ export default function V2ServicesPage() {
           <nav aria-label="Legal" className="legal-l">
             <a href="/info#policies">Policies</a>
             <a href="/info#faq">FAQ</a>
-            <a href="#">Privacy</a>
           </nav>
         </div>
       </footer>

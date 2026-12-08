@@ -9,13 +9,13 @@ const services=[
  {g:'Lashes',n:'Classic lashes',img:'s-classic.jpg',t:'One extension on each natural lash. The most natural option, in place of mascara.'},
  {g:'Lashes',n:'Hybrid lashes',img:'s-hybrid-arch.jpg',t:'Classic lashes mixed with light volume fans for texture and fullness without full drama.'},
  {g:'Lashes',n:'Volume lashes',img:'s-volume.jpg',t:'Several fine extensions fanned on each lash. The fullest, fluffiest set.'},
- {g:'Brows',n:'Microblading',img:'s-microblading.jpg',t:'Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.'},
- {g:'Brows',n:'Powder brows',img:'s-powder.jpg',t:'Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.'},
- {g:'Brows',n:'Combo brows',img:'s-combo.jpg',t:'Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.'},
- {g:'Brows',n:'Corrections',img:'s-corrections.jpg',t:'Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.'},
- {g:'Lips',n:'Lip blush',img:'s-lipblush.jpg',t:'Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.'},
- {g:'Lips',n:'Lip neutralization',img:'s-darklip.jpg',t:'Gradually neutralizes dark or uneven pigment on the lips over a few sessions.'},
- {g:'Also',n:'Brow tint & lamination',img:'',t:'Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.'}
+ {g:'Brows',n:'Microblading',pmu:1,img:'s-microblading.jpg',t:'Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.'},
+ {g:'Brows',n:'Powder brows',pmu:1,img:'s-powder.jpg',t:'Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.'},
+ {g:'Brows',n:'Combo brows',pmu:1,img:'s-combo.jpg',t:'Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.'},
+ {g:'Brows',n:'Corrections',pmu:1,img:'s-corrections.jpg',t:'Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.'},
+ {g:'Lips',n:'Lip blush',pmu:1,img:'s-lipblush.jpg',t:'Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.'},
+ {g:'Lips',n:'Lip neutralization',pmu:1,img:'s-darklip.jpg',t:'Gradually neutralizes dark or uneven pigment on the lips over a few sessions.'},
+ {g:'Also',n:'Brow tint & lamination',img:'tati-gloves.jpg',t:'Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.'}
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let lastG='';
@@ -25,13 +25,18 @@ function show(i){
   if(i===cur)return;cur=i;const s=services[i];
   btns.forEach(b=>b.setAttribute('aria-current',String(+b.dataset.i===i)));
   const prev=imgs.find(im=>im.classList.contains('on'));
-  imgs.forEach(im=>{im.classList.remove('was');const on=im.alt.startsWith(s.n+' ');if(!on)im.classList.remove('on')});
-  if(prev&&s.img)prev.classList.add('was');
-  const next=imgs.find(im=>im.alt.startsWith(s.n+' '));if(next){void next.offsetWidth;next.classList.add('on')}
-  const none=document.querySelector('#svcFrame .none');none.hidden=!!s.img;
-  info.innerHTML=`<h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="acts"><a class="btn btn-ink" href="${BOOK}">Book ${esc(s.n.toLowerCase())}</a><a href="#before">Before you book</a></div>`;
+  const next=imgs.find(im=>+im.dataset.i===i);
+  imgs.forEach(im=>{im.classList.remove('was');if(im!==next)im.classList.remove('on')});
+  if(prev&&prev!==next)prev.classList.add('was');
+  if(next){void next.offsetWidth;next.classList.add('on')}
+  const act=s.pmu?`<a class="btn btn-ink" href="/contact">Book a free consultation</a>`:`<a class="btn btn-ink" href="${BOOK}">Book ${esc(s.n.toLowerCase())}</a>`;
+  info.innerHTML=`<h3>${esc(s.n)}</h3><p>${esc(s.t)}</p><div class="acts">${act}<a href="#before">Before you book</a></div>`;
 }
 show(0);
+/* the pinned service photos only show at desktop widths, so phones never download them */
+const desk=matchMedia('(min-width: 901px)');
+const loadFrame=()=>{if(desk.matches)imgs.forEach(im=>{if(!im.getAttribute('src')&&im.dataset.src)im.src=im.dataset.src})};
+loadFrame();desk.addEventListener('change',loadFrame);
 
 const reviews=[
  {q:'Tatiana is by far the most talented, she’s like an artist.',w:'Heidi S., lash extensions'},
@@ -50,9 +55,15 @@ const igRow=document.getElementById('igRow');
 /* menu */
 const root=document.documentElement,menuBtn=document.getElementById('menuBtn'),menu=document.getElementById('menu'),pics=[...menu.querySelectorAll('.menu-pic img')];
 root.classList.add('js');
-function setMenu(open){root.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.querySelector('span').textContent=open?'Close':'Menu';if(open)menu.querySelector('a').focus({preventScroll:true})}
+/* menu photos load on first intent to open the menu, and only where they show */
+let picsReady=false;
+const loadPics=()=>{if(picsReady||!matchMedia('(min-width: 901px)').matches)return;picsReady=true;pics.forEach(p=>{if(p.dataset.src)p.src=p.dataset.src})};
+menuBtn.addEventListener('pointerenter',loadPics);menuBtn.addEventListener('focus',loadPics);
+function setMenu(open){if(open)loadPics();root.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.querySelector('span').textContent=open?'Close':'Menu';if(open)menu.querySelector('a').focus({preventScroll:true})}
 menuBtn.onclick=()=>setMenu(!root.classList.contains('menu-open'));
-menu.querySelectorAll('a[data-pic]').forEach(a=>{a.addEventListener('mouseenter',()=>pics.forEach((p,i)=>p.classList.toggle('on',i===+a.dataset.pic)));a.addEventListener('click',()=>setMenu(false))});
+/* crossfade: only the new photo fades in, over the one it replaces */
+const showPic=i=>{const next=pics[i];if(!next||next.classList.contains('on'))return;pics.forEach(p=>p.classList.remove('was'));const prev=pics.find(p=>p.classList.contains('on'));if(prev){prev.classList.remove('on');prev.classList.add('was')}void next.offsetWidth;next.classList.add('on')};
+menu.querySelectorAll('a[data-pic]').forEach(a=>a.addEventListener('mouseenter',()=>showPic(+a.dataset.pic)));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('menu-open'))setMenu(false)});
 
 /* dialog */
@@ -82,43 +93,48 @@ if(!reduce&&window.gsap&&window.ScrollTrigger){
   /* hero: the center arch is a window onto a full-screen photo; scrolling opens it */
   const archC=document.getElementById('archC'),arches=document.getElementById('arches'),hero=document.getElementById('hero'),media=document.getElementById('heroMedia');
   const box=()=>{const t=arches.offsetTop+archC.offsetTop,l=arches.offsetLeft+archC.offsetLeft,w=archC.offsetWidth,h=archC.offsetHeight;return{t,l,w,h,r:hero.offsetWidth-(l+w),b:hero.offsetHeight-(t+h)}};
-  const startClip=()=>{const a=box(),rad=a.w/2;return `inset(${a.t}px ${a.r}px ${a.b}px ${a.l}px round ${rad}px ${rad}px 16px 16px)`};
-  const hiddenClip=()=>{const a=box(),rad=a.w/2;return `inset(${a.t+a.h}px ${a.r}px ${a.b}px ${a.l}px round ${rad}px ${rad}px 16px 16px)`};
   /* where Tati's face sits in the full-screen photo, so the arch starts framed on her face at every width */
   const IW=2000,IH=1018,PX=.42,PY=.40,FX=.47;
   const S0=()=>{const sc=Math.max(hero.offsetWidth/IW,hero.offsetHeight/IH);return Math.min(1.3,Math.max(.7,.55*archC.offsetWidth/(250*sc)))},FY=()=>S0()<1.1?.47:.40;
   const eye=()=>{const W=hero.offsetWidth,H=hero.offsetHeight,sc=Math.max(W/IW,H/IH),dw=IW*sc,dh=IH*sc,ex=FX*dw+(W-dw)*PX,ey=FY()*dh+(H-dh)*PY,a=box();return{o:ex+'px '+ey+'px',dx:(a.l+a.w/2)-ex,dy:(a.t+a.h*.45)-ey}};
-  gsap.set('.say-l',{y:40,opacity:0});
-  const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=170%',pin:true,scrub:true,invalidateOnRefresh:true,onRefresh:s=>{window.__heroEnd=s.end}}});
-  tl.fromTo(media,{clipPath:startClip},{clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)',ease:'power2.inOut',duration:.55},0)
+  /* the photo's clip is drawn from two values: load (the arch rising on arrival) and open (scroll).
+     One painter owns clip-path, so scrolling during the load-in can't knock it out of step. */
+  const hs={load:0,open:0};
+  const paint=()=>{const a=box(),k=1-hs.open,rad=a.w/2*k,br=16*k,top=(a.t+a.h*(1-hs.load))*k;
+    media.style.clipPath=`inset(${top}px ${a.r*k}px ${a.b*k}px ${a.l*k}px round ${rad}px ${rad}px ${br}px ${br}px)`};
+  paint();
+  gsap.set('.say-l',{y:24,opacity:0});
+  const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top',end:'+=110%',pin:true,scrub:true,invalidateOnRefresh:true,onRefresh:s=>{window.__heroEnd=s.end;paint()}}});
+  tl.to(hs,{open:1,ease:'power2.inOut',duration:.55,onUpdate:paint},0)
     .fromTo(media.querySelector('img'),{scale:()=>S0(),x:()=>eye().dx,y:()=>eye().dy,transformOrigin:()=>eye().o},{scale:1,x:0,y:0,ease:'power2.inOut',duration:.55},0)
     .to('.arches .arch.l',{x:()=>-(arches.offsetLeft+document.querySelector('.arches .arch.l').offsetLeft+document.querySelector('.arches .arch.l').offsetWidth+40),ease:'power2.in',duration:.42},0)
     .to('.arches .arch.r',{x:()=>hero.offsetWidth-(arches.offsetLeft+document.querySelector('.arches .arch.r').offsetLeft)+40,ease:'power2.in',duration:.42},0)
-    .to('#heroTop',{yPercent:-60,opacity:0,ease:'power1.in',duration:.35},0)
-    .to('#heroShade',{opacity:1,duration:.2},.4)
-    .to('.say-l',{y:0,opacity:1,stagger:.06,duration:.22,ease:'power2.out'},.55)
+    .to('#heroTop',{yPercent:-25,ease:'power1.in',duration:.25},0)
+    .to('#heroTop',{opacity:0,ease:'power1.out',duration:.16},0)
+    .to('#heroShade',{opacity:1,duration:.2},.3)
+    .to('.say-l',{y:0,opacity:1,stagger:.06,duration:.22,ease:'power2.out'},.38)
     .to({},{duration:.18});
 
   /* load-in: the wordmark draws in like a pen stroke, then the arches open upward */
   const word=document.querySelector('.hero-word'),R='round 999px 999px 16px 16px';
   gsap.timeline({defaults:{ease:'expo.out'}})
     .fromTo(word,{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.5,ease:'power3.inOut'})
-    .from('.hero-tag,.hero-sub',{y:16,opacity:0,duration:.9,stagger:.08},'-=.6')
+    .fromTo('.hero-tag,.hero-sub',{y:16,opacity:0},{y:0,opacity:1,duration:.9,stagger:.08},'-=.6')
     .fromTo('.arches .arch.l,.arches .arch.r',{clipPath:'inset(100% 0% 0% 0% '+R+')'},{clipPath:'inset(0% 0% 0% 0% '+R+')',duration:1.4},'-=1.0')
-    .fromTo(media,{clipPath:hiddenClip()},{clipPath:startClip(),duration:1.4},'<+.06')
-    .from('.arches figcaption',{opacity:0,y:8,duration:.6},'-=.7');
+    .to(hs,{load:1,duration:1.4,onUpdate:paint},'<+.06')
+    .fromTo('.arches figcaption',{opacity:0,y:8},{opacity:1,y:0,duration:.6},'-=.7');
 
   /* services: pinned list drives the photo (desktop only) */
   ScrollTrigger.matchMedia({'(min-width: 901px)':()=>{
-    const st=ScrollTrigger.create({trigger:'#svcPin',start:'center center',end:'+='+(services.length*42)+'%',pin:true,onUpdate:s=>show(Math.min(services.length-1,Math.floor(s.progress*services.length)))});
+    const st=ScrollTrigger.create({trigger:'#svcPin',start:()=>'center '+Math.round((innerHeight+nav.offsetHeight)/2)+'px',end:'+='+(services.length*20)+'%',pin:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.min(services.length-1,Math.floor(s.progress*services.length)))});
     btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,y=st.start+(st.end-st.start)*(i+.5)/services.length;scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
   }});
 
-  /* page background flows from section to section */
+  /* each section paints its own background (CSS); the solid nav takes the colour of the section under it */
   const cols={paper:'#FDFDFC',sand:'#F1E8E0',cocoa:'#231B17'};
   document.querySelectorAll('[data-bg]').forEach(sec=>{
     const c=cols[sec.dataset.bg];
-    ScrollTrigger.create({trigger:sec,start:'top 55%',end:'bottom 55%',onToggle:self=>{if(self.isActive){gsap.to(document.body,{backgroundColor:c,duration:.7,ease:'power1.out',overwrite:true});nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
+    ScrollTrigger.create({trigger:sec,start:'top top+=34',end:'bottom top+=34',onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
   });
 
 

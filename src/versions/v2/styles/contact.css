@@ -59,3 +59,6 @@ fieldset.f legend{margin-bottom:12px;padding:0}
 .close{margin-top:clamp(96px,14vh,160px)}
 @media (max-width:900px){.panel{grid-template-columns:minmax(0,1fr);border-radius:var(--r-lg);margin-inline:max(3vw,12px)}.side .arch{width:160px}}
 @media (max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+
+/* send failure (2026-12-07): shown when Netlify Forms doesn't accept the message */
+.send-err{margin-top:16px;font-size:15px;color:var(--error)}

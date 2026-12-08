@@ -47,11 +47,11 @@ export default function V2InfoPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/v2/arch-brows.jpg" alt="" />
-          <img src="/assets/v2/s-powder.jpg" alt="" />
-          <img src="/assets/v2/tati-smile.jpg" alt="" />
-          <img src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" data-src="/assets/v2/arch-brows.jpg" alt="" />
+          <img data-src="/assets/v2/s-powder.jpg" alt="" />
+          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -110,7 +110,6 @@ export default function V2InfoPage() {
                   </ul>
                 </div>
               </div>
-              <p className="note">Aftercare steps for each service go here once Tati sends them.</p>
             </section>
             <section className="block" id="faq">
               <h2>Questions</h2>
@@ -261,7 +260,6 @@ export default function V2InfoPage() {
           <nav aria-label="Legal" className="legal-l">
             <a href="/info#policies">Policies</a>
             <a href="/info#faq">FAQ</a>
-            <a href="#">Privacy</a>
           </nav>
         </div>
       </footer>

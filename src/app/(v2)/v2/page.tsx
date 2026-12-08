@@ -56,11 +56,11 @@ export default async function V2HomePage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" src="/assets/v2/hero-face.jpg" alt="" />
-          <img src="/assets/v2/arch-brows.jpg" alt="" />
-          <img src="/assets/v2/tati-smile.jpg" alt="" />
-          <img src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" data-src="/assets/v2/hero-face.jpg" alt="" />
+          <img data-src="/assets/v2/arch-brows.jpg" alt="" />
+          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
+          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -129,7 +129,7 @@ export default async function V2HomePage() {
                   Every appointment starts with your features, your skin and the look you want. Permanent makeup begins with a free consultation.
                 </p>
                 <p style={{ marginTop: "20px" }}>
-                  <a href="/services">All services, with photos</a>
+                  <a className="hit" href="/services">All services, with photos</a>
                 </p>
               </div>
             </div>
@@ -172,16 +172,16 @@ export default async function V2HomePage() {
               </ul>
               <div className="svc-stage">
                 <div className="svc-frame arch" id="svcFrame">
-                  <img src="/assets/v2/s-classic.jpg" alt="Classic lashes result by Lashed.Ink" className="on" />
-                  <img src="/assets/v2/s-hybrid-arch.jpg" alt="Hybrid lashes result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-volume.jpg" alt="Volume lashes result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-microblading.jpg" alt="Microblading result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-powder.jpg" alt="Powder brows result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-combo.jpg" alt="Combo brows result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-corrections.jpg" alt="Corrections result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-lipblush.jpg" alt="Lip blush result by Lashed.Ink" className="" />
-                  <img src="/assets/v2/s-darklip.jpg" alt="Lip neutralization result by Lashed.Ink" className="" />
-                  <div className="none" data-none="9" hidden>Photo coming from Tati</div>
+                  <img data-i="0" data-src="/assets/v2/s-classic.jpg" alt="Classic lashes result by Lashed.Ink" className="on" />
+                  <img data-i="1" data-src="/assets/v2/s-hybrid-arch.jpg" alt="Hybrid lashes result by Lashed.Ink" />
+                  <img data-i="2" data-src="/assets/v2/s-volume.jpg" alt="Volume lashes result by Lashed.Ink" />
+                  <img data-i="3" data-src="/assets/v2/s-microblading.jpg" alt="Microblading result by Lashed.Ink" />
+                  <img data-i="4" data-src="/assets/v2/s-powder.jpg" alt="Powder brows result by Lashed.Ink" />
+                  <img data-i="5" data-src="/assets/v2/s-combo.jpg" alt="Combo brows result by Lashed.Ink" />
+                  <img data-i="6" data-src="/assets/v2/s-corrections.jpg" alt="Corrections result by Lashed.Ink" />
+                  <img data-i="7" data-src="/assets/v2/s-lipblush.jpg" alt="Lip blush result by Lashed.Ink" />
+                  <img data-i="8" data-src="/assets/v2/s-darklip.jpg" alt="Lip neutralization result by Lashed.Ink" />
+                  <img data-i="9" data-src="/assets/v2/tati-gloves.jpg" alt="Tati putting on black gloves in her studio" style={{ objectPosition: "58% 50%" }} />
                 </div>
                 <div className="svc-info" id="svcInfo" aria-live="polite">
                   <h3>Classic lashes</h3>
@@ -230,7 +230,7 @@ export default async function V2HomePage() {
                 <p>
                   Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.
                 </p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book microblading</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="grp">Brows</p>
@@ -241,7 +241,7 @@ export default async function V2HomePage() {
                 <p>
                   Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.
                 </p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book powder brows</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="grp">Brows</p>
@@ -252,7 +252,7 @@ export default async function V2HomePage() {
                 <p>
                   Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.
                 </p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book combo brows</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="grp">Brows</p>
@@ -263,7 +263,7 @@ export default async function V2HomePage() {
                 <p>
                   Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.
                 </p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book corrections</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="grp">Lips</p>
@@ -274,7 +274,7 @@ export default async function V2HomePage() {
                 <p>
                   Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.
                 </p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip blush</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="grp">Lips</p>
@@ -283,11 +283,13 @@ export default async function V2HomePage() {
                 </div>
                 <h3>Lip neutralization</h3>
                 <p>Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip neutralization</a>
+                <a href="/contact">Book a free consultation</a>
               </article>
               <article className="svc-card">
                 <p className="grp">Also</p>
-                <div className="arch"></div>
+                <div className="arch">
+                  <img src="/assets/v2/tati-gloves.jpg" alt="Tati putting on black gloves in her studio" loading="lazy" style={{ objectPosition: "58% 50%" }} />
+                </div>
                 <h3>Brow tint & lamination</h3>
                 <p>
                   Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.
@@ -295,37 +297,6 @@ export default async function V2HomePage() {
                 <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint & lamination</a>
               </article>
             </div>
-          </div>
-        </section>
-        <section className="blk static-bg-sand" id="before" data-bg="sand">
-          <div className="wrap byb">
-            <div>
-              <h2 className="h2">Before you book</h2>
-              <div className="more" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
-                <button className="btn btn-line" id="openByb">Read the full list</button>
-                <a href="/info">FAQ and policies</a>
-              </div>
-            </div>
-            <dl>
-              <div>
-                <dt>Lash extensions</dt>
-                <dd>
-                  Come with clean lashes and no waterproof makeup for 48 hours. Fills must be within 4 weeks; after that it’s booked as a full set.
-                </dd>
-              </div>
-              <div>
-                <dt>Permanent makeup</dt>
-                <dd>
-                  Every permanent makeup appointment is approved by Tati first, starting with a free consultation in person or by phone. Have older permanent makeup? Send clear photos with no makeup or filters before booking.
-                </dd>
-              </div>
-              <div>
-                <dt>Timing</dt>
-                <dd>
-                  There’s a 15-minute grace period. Cancel or reschedule at least 24 hours ahead to avoid a 50% charge; no-shows are charged in full.
-                </dd>
-              </div>
-            </dl>
           </div>
         </section>
         <section className="blk" id="about" data-bg="paper">
@@ -511,6 +482,37 @@ export default async function V2HomePage() {
             <a href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
           </div>
         </section>
+        <section className="blk static-bg-sand" id="before" data-bg="sand">
+          <div className="wrap byb">
+            <div>
+              <h2 className="h2">Before you book</h2>
+              <div className="more" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px 28px" }}>
+                <button className="btn btn-line" id="openByb">Read the full list</button>
+                <a href="/info">FAQ and policies</a>
+              </div>
+            </div>
+            <dl>
+              <div>
+                <dt>Lash extensions</dt>
+                <dd>
+                  Come with clean lashes and no waterproof makeup for 48 hours. Fills must be within 4 weeks; after that it’s booked as a full set.
+                </dd>
+              </div>
+              <div>
+                <dt>Permanent makeup</dt>
+                <dd>
+                  Every permanent makeup appointment is approved by Tati first, starting with a free consultation in person or by phone. Have older permanent makeup? Send clear photos with no makeup or filters before booking.
+                </dd>
+              </div>
+              <div>
+                <dt>Timing</dt>
+                <dd>
+                  There’s a 15-minute grace period. Cancel or reschedule at least 24 hours ahead to avoid a 50% charge; no-shows are charged in full.
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </section>
         <section className="blk" id="ig" data-bg="paper" style={{ paddingBottom: "clamp(40px,8vh,80px)" }}>
           <div className="wrap ig-head">
             <h2 className="h2">@lashed.ink</h2>
@@ -537,7 +539,6 @@ export default async function V2HomePage() {
               <InstagramItems posts={posts} version="v2" />
             </div>
           </div>
-          <p className="wrap ig-note">Updates on its own whenever Tati posts on Instagram.</p>
         </section>
         <section className="close" id="book" data-bg="cocoa">
           <div className="wrap">
@@ -580,7 +581,6 @@ export default async function V2HomePage() {
             <nav aria-label="Legal" className="legal-l">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
-              <a href="#">Privacy</a>
             </nav>
           </div>
         </section>
