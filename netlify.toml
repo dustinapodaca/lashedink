@@ -1,0 +1,14 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Match the Node version the site is built and tested with locally.
+  NODE_VERSION = "20"
+
+# Single-page app: send every path to index.html so React Router can handle it
+# (otherwise refreshing /services or /faq returns Netlify's 404).
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
