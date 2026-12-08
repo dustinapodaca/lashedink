@@ -17,7 +17,9 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
  mb.addEventListener('pointerenter',loadPics);mb.addEventListener('focus',loadPics);
  const set=o=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o){nav&&nav.classList.remove('hide');menu.querySelector('a').focus({preventScroll:true})}};
  mb.addEventListener('click',()=>set(!isOpen()));
- menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>set(false)));
+ /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover
+    slides up over the open menu, and closing it first showed the page behind for a moment (2026-12-07) */
+ menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>setTimeout(()=>{if(!e.defaultPrevented)set(false)})));
  menu.querySelectorAll('li a').forEach((a,i)=>a.addEventListener('mouseenter',()=>pics.forEach((p,k)=>p.classList.toggle('on',k===i))));
  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);mb.focus()}});}
 

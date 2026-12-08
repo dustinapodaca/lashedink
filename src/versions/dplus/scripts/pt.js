@@ -12,13 +12,14 @@ export default function init() {
   function lift(){if(!root.classList.contains('pt-in'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('go');root.classList.remove('pt-in');p.addEventListener('transitionend',function(){p.classList.remove('go')},{once:true})})})}
   try{sessionStorage.removeItem(K)}catch(e){}
   lift();
-  addEventListener('pageshow',function(e){if(e.persisted){p.classList.remove('cover');root.classList.remove('pt-in')}});
+  addEventListener('pageshow',function(e){if(e.persisted){p.classList.remove('cover');root.classList.remove('pt-in');if(root.classList.contains('menu-open')){var mb=document.getElementById('menuBtn');if(mb)mb.click()}}});
   if(R)return;
   document.addEventListener('click',function(e){
     var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
     var h=a.getAttribute('href');if(!/^\/(services|about|info|contact)?(#.*)?$/.test(h))return;
     e.preventDefault();try{sessionStorage.setItem(K,'1')}catch(x){}
-    root.classList.remove('menu-open');p.classList.add('cover');setTimeout(function(){location.href=a.href},300);
+    /* a link in the open menu leaves the menu up and the cover slides over it; closing it first showed the page behind (2026-12-07) */
+    if(!a.closest('#menu'))root.classList.remove('menu-open');p.classList.add('cover');setTimeout(function(){location.href=a.href},300);
   });
 })();
 }
