@@ -110,6 +110,42 @@ export default function DAboutPage() {
               <figcaption>A fresh set of lash extensions</figcaption>
             </figure>
           </section>
+          {/* process shots from Instagram (2026-12-07) */}
+          <section className="work" aria-labelledby="work-h">
+            <h2 className="h3" id="work-h">At work</h2>
+            <div className="work-row" tabIndex={0} role="region" aria-label="Photos of Tati at work">
+              <figure>
+                <div className="ph">
+                  <img src="/assets/instagram/lashes/lash-05.jpg" alt="Lashes being placed with tweezers over under-eye pads" width={656} height={656} loading="lazy" />
+                </div>
+                <figcaption>Lashes placed with tweezers</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img src="/assets/instagram/lashes/lash-22.jpg" alt="Client resting with eyes closed on under-eye pads during a lash set" width={656} height={656} loading="lazy" />
+                </div>
+                <figcaption>Eyes rest closed on pads</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img src="/assets/instagram/lashes/lash-08.jpg" alt="A fresh lash set brushed through with a spoolie" width={656} height={656} loading="lazy" />
+                </div>
+                <figcaption>Brushing through a fresh set</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img src="/assets/instagram/brows/brow-15.jpg" alt="Brow mapped with string, then the finished brow" width={656} height={656} loading="lazy" />
+                </div>
+                <figcaption>Brow mapping, then the finished brow</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img src="/assets/instagram/studio/studio-02.jpg" alt="A drawn brow beside a permanent makeup machine" width={656} height={656} loading="lazy" />
+                </div>
+                <figcaption>A brow sketch and the machine</figcaption>
+              </figure>
+            </div>
+          </section>
           <div className="facts">
             <div>
               <b>The studio</b>

@@ -71,6 +71,7 @@ export default function DInfoPage() {
         <div className="w info">
           <nav className="toc" aria-label="On this page">
             <a href="#prep">Before your appointment</a>
+            <a href="#after">After your appointment</a>
             <a href="#faq">Questions</a>
             <a href="#policies">Policies</a>
             <a href="/contact">Ask Tati</a>
@@ -108,6 +109,46 @@ export default function DInfoPage() {
                     <li>Avoid blood thinners for 48 hours and caffeine for 24 hours before.</li>
                   </ul>
                 </div>
+              </div>
+              {/* the studio entrance from Instagram (2026-12-07) */}
+              <div className="find">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/studio/studio-01.jpg" alt="The Lashed.Ink studio entrance with the name on the wall" width={652} height={655} loading="lazy" />
+                  </div>
+                </figure>
+                <div>
+                  <h3>Finding the studio</h3>
+                  <p>3333 S Bannock St, Suite 425, Englewood. Private and by appointment only.</p>
+                  <a className="tl" href="https://www.google.com/maps/dir/?api=1&destination=3333+S+Bannock+St+Suite+425+Englewood+CO">Get directions</a>
+                </div>
+              </div>
+            </section>
+            {/* healing, with Tati's labeled before-to-healed brow posts from Instagram (2026-12-07); the words are the FAQ's facts */}
+            <section className="block" id="after">
+              <h2 className="h2">After your appointment</h2>
+              <p className="after-lead">
+                Brows look darker and bolder at first, then soften as they heal. They’re fully healed in 4 to 6 weeks, and a touch-up 6 weeks after the first session perfects the color and density.
+              </p>
+              <div className="heal">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/brows/brow-19.jpg" alt="Brows before, after the first session, 6 weeks healed and after the touch-up" width={656} height={656} loading="lazy" />
+                  </div>
+                  <figcaption>Before, first session, 6 weeks healed, touch-up</figcaption>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/brows/brow-20.jpg" alt="Brows before, after the first session, 5 weeks healed and after a second session" width={656} height={656} loading="lazy" />
+                  </div>
+                  <figcaption>Before, first session, 5 weeks healed, second session</figcaption>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/brows/brow-03.jpg" alt="Brows from before to healed, in three steps" width={656} height={656} loading="lazy" />
+                  </div>
+                  <figcaption>From before to healed</figcaption>
+                </figure>
               </div>
             </section>
             <section className="block" id="faq">
