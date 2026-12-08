@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { DEFAULT_VERSION, VERSION_COOKIE, isVersion } from '@/lib/versions';
 
 // Serves each public page (/, /services, ...) from the chosen redesign version's routes
-// (/v2/..., /d/...). ?version= picks one and remembers it; otherwise the cookie, then the default.
+// (/v2/..., /dplus/...). ?version= picks one and remembers it; otherwise the cookie, then the default.
 export function proxy(req: NextRequest) {
   const url = req.nextUrl;
   const asked = url.searchParams.get('version');

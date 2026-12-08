@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import { VERSIONS, type Version } from '@/lib/versions';
 import s from './VersionSwitch.module.css';
 
-// The version control (v2 | D | D+), bottom right on every page. Opens the same page in another version.
+// The version control (v2 | D+), bottom right on every page. Opens the same page in another version.
 // ?switch=off hides it for the tab (to show Tati a clean page), ?switch=on brings it back.
 export default function VersionSwitch({ current }: { current: Version }) {
   const [path, setPath] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export default function VersionSwitch({ current }: { current: Version }) {
       if (q === 'on') sessionStorage.removeItem('versionSwitch');
       if (sessionStorage.getItem('versionSwitch') === 'off') return;
     } catch {}
-    // On /v2/about, /d/about and so on directly, link to the public path.
+    // On /v2/about, /dplus/about and so on directly, link to the public path.
     const keys = VERSIONS.map((v) => v.key).join('|');
     setPath(location.pathname.replace(new RegExp(`^/(${keys})(?=/|$)`), '') || '/');
   }, []);
