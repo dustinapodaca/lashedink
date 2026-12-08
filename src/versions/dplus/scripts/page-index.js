@@ -58,7 +58,7 @@ ScrollTrigger.create({trigger:'#ig',start:'top bottom',end:'bottom top',onUpdate
 igRow.addEventListener('mouseenter',()=>paused=true);igRow.addEventListener('mouseleave',()=>paused=false);igRow.addEventListener('focusin',()=>paused=true);igRow.addEventListener('focusout',()=>paused=false);
 const pb=document.getElementById('igPause'),pl=document.getElementById('igPauseL');let held=false;pb.hidden=false;
 pb.addEventListener('click',()=>{held=!held;pl.textContent=held?'Play the moving photos':'Pause the moving photos';pb.querySelector('.i-pause').hidden=held;pb.querySelector('.i-play').hidden=!held});
-gsap.ticker.add(()=>{if(paused||held)return;x-=(.4+boost);boost*=.92;if(-x>=half())x+=half();igRow.style.transform=`translate3d(${x}px,0,0)`});
+gsap.ticker.add(()=>{if(paused||held)return;x-=(.45+boost);boost*=.92;if(-x>=half())x+=half();igRow.style.transform=`translate3d(${x}px,0,0)`});
 if(document.readyState==='complete')ScrollTrigger.refresh();else addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 }

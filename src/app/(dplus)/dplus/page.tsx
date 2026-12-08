@@ -457,10 +457,7 @@ export default async function DHomePage() {
         </section>
         <section className="ig" id="ig" aria-labelledby="ig-h">
           <div className="w ig-head">
-            <div>
-              <h2 className="h3" id="ig-h">@lashed.ink</h2>
-              <p>Tati&apos;s recent work, from Instagram.</p>
-            </div>
+            <h2 className="h2 ig-h" id="ig-h">@lashed.ink</h2>
             <div className="ig-acts">
               <button className="ib ig-pause" id="igPause" type="button" hidden>
                 <span className="sr" id="igPauseL">Pause the moving photos</span>
@@ -476,7 +473,7 @@ export default async function DHomePage() {
                   </svg>
                 </span>
               </button>
-              <a className="tl" href="https://www.instagram.com/lashed.ink/">Follow @lashed.ink</a>
+              <a className="btn btn-line" href="https://www.instagram.com/lashed.ink/">Follow @lashed.ink</a>
             </div>
           </div>
           <div className="ig-track">

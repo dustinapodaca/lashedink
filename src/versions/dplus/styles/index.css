@@ -113,14 +113,16 @@
 
 /* instagram: drifts sideways, faster while you scroll */
 .ig{padding-top:clamp(112px,16vh,176px)}
-.ig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:28px}
-.ig-head .h3{margin-bottom:8px}
-.ig-head p{font-size:14px;color:var(--muted)}
-.ig-acts{display:flex;align-items:center;gap:20px}
-.ig-pause{border-color:var(--line-ink);color:var(--ink)}
+/* the Instagram banner is v2's (owner, 2026-12-07): big heading, outlined Follow button, 48px pause, larger tiles */
+.ig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
+.ig-h{font-size:clamp(42px,6vw,88px);line-height:1.02;letter-spacing:-.015em}
+.ig-acts{display:flex;align-items:center;gap:16px}
+.ig-pause{width:48px;height:48px;border-color:var(--ink);color:var(--ink)}
+.ig-acts .btn{min-height:48px;padding:0 20px;font-size:15px}
+.ig-acts .btn-line:hover{background:var(--ink);color:var(--paper)}
 .ig-track{overflow:hidden;position:relative;z-index:45}
-.ig-row{display:flex;gap:12px;width:max-content;will-change:transform}
-.ig-row a{flex:0 0 clamp(180px,18vw,260px);aspect-ratio:1;overflow:hidden;border-radius:var(--r-md);background:var(--sand)}
+.ig-row{display:flex;gap:16px;width:max-content;will-change:transform}
+.ig-row a{flex:0 0 clamp(180px,20vw,280px);aspect-ratio:1;overflow:hidden;border-radius:var(--r-md);background:var(--sand)}
 .ig-row img{width:100%;height:100%;object-fit:cover;transition:opacity .2s ease}
 .ig-row a:hover img{opacity:.9}
 @media (prefers-reduced-motion:reduce){.ig-track{overflow-x:auto}
