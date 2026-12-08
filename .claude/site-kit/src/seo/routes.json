@@ -1,0 +1,18 @@
+{
+  "host": "https://REPLACE-WITH-PRODUCTION-DOMAIN",
+  "siteName": "REPLACE-WITH-SITE-NAME",
+  "brand": "REPLACE-WITH-TITLE-SUFFIX",
+  "ogImage": "/images/og/site.jpg",
+  "ogImageAlt": "REPLACE: one short, true description of the share image",
+  "routes": {
+    "/": {
+      "title": "REPLACE: what the business is, where | Brand",
+      "description": "REPLACE: 110 to 155 characters that answer the search, in plain words, unique to this page and not ending like any other page's."
+    },
+    "/404": {
+      "title": "Page not found | Brand",
+      "description": "The page you were looking for isn't here.",
+      "noindex": true
+    }
+  }
+}
