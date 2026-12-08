@@ -417,8 +417,8 @@ export default async function DHomePage() {
           <h2 className="sr" id="words-h">What clients say</h2>
           <div className="q-stage" aria-live="polite">
             <blockquote id="q0">
-              <p>“Tatiana is by far the most talented, she’s like an artist.”</p>
-              <footer>Heidi S., lash extensions</footer>
+              <p>“I also gained so much knowledge about skin and permanent makeup from Tatiana.”</p>
+              <footer>Marissa P., correction</footer>
             </blockquote>
             <blockquote id="q1" aria-hidden="true">
               <p>“Hands down the best lash artist in Denver!”</p>
@@ -429,12 +429,12 @@ export default async function DHomePage() {
               <footer>Deidre H., microblading and lashes</footer>
             </blockquote>
             <blockquote id="q3" aria-hidden="true">
-              <p>“I also gained so much knowledge about skin and permanent makeup from Tatiana.”</p>
-              <footer>Marissa P., correction</footer>
-            </blockquote>
-            <blockquote id="q4" aria-hidden="true">
               <p>“Extremely detail oriented, responsive, professional & so sweet.”</p>
               <footer>Summer V.</footer>
+            </blockquote>
+            <blockquote id="q4" aria-hidden="true">
+              <p>“Tatiana is by far the most talented, she’s like an artist.”</p>
+              <footer>Heidi S., lash extensions</footer>
             </blockquote>
           </div>
           <div className="q-ctl">
