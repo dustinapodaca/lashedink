@@ -247,3 +247,6 @@ button:disabled,.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
  dialog[open]{animation:dlgfade .15s ease!important}
 }
 @keyframes dlgfade{from{opacity:0}}
+
+/* reviews and Before you book share one sand band (2026-12-07): halve the seam between them so it reads as one section */
+#reviews{padding-bottom:clamp(32px,6vh,64px)}#reviews+#before{padding-top:clamp(32px,6vh,64px)}
