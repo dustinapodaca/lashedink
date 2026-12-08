@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact Tati | Lashed.Ink, Englewood CO</title>
+<meta name="claude:search" content="A five-page website prototype for a lash extension and permanent makeup studio, hybrid design direction. Arch-shaped photo windows that open into a full-screen photo, a fine hairline that threads down the page, a typographic service menu with a swapping arch photo, before and after photos, a large client quote and a dark cocoa booking footer. Also called a salon website mock-up or beauty studio site.">
+<meta name="description" content="Questions or a free permanent makeup consultation: call, text, email or send Tati a message. Lashed.Ink, Englewood, Colorado, by appointment only.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<script>try{if(sessionStorage.getItem('lashedink-pt')&&!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('pt-in')}catch(e){}</script>
+<style>
+
+body{background:var(--sand)}
+.nav{background:var(--sand)}
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1180px;margin:0 auto clamp(96px,14vh,160px);border-radius:var(--r-lg);overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -48px var(--shadow)}
+.side{display:flex;flex-direction:column;gap:28px;padding:clamp(28px,4vw,56px);background:var(--cocoa);color:var(--cream)}
+.side .arch{width:min(100%,220px);aspect-ratio:4/5;background:var(--photo-bg)}
+.side .arch img{object-position:50% 15%}
+.side h2{font-size:clamp(28px,2.6vw,38px)}
+.side h2+p{margin-top:12px;color:var(--cream-2);font-size:16px}
+.ways{border-top:1px solid var(--cream-line)}
+.ways li{border-bottom:1px solid var(--cream-line)}
+.ways a,.ways span.row{display:block;padding:16px 0;text-decoration:none}
+.ways small{display:block;font-size:14px;color:var(--cream-60);margin-bottom:4px}
+.ways .v{font:400 18px/1.35 var(--text);color:var(--cream)}
+.ways a:hover .v{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--rose)}
+.side .note{margin-top:auto;font-size:14px;color:var(--cream-2)}
+.main{padding:clamp(28px,4vw,56px)}
+.form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 28px}
+.form h2{grid-column:1/-1}
+.f{display:grid;gap:8px;min-width:0}.full{grid-column:1/-1}
+.f label,.f legend{font-size:14px;font-weight:500}
+.f input:not([type=radio]):not([type=file]),.f textarea{width:100%;font:400 17px/1.4 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-ink);border-radius:0;padding:12px 0;transition:border-color .2s ease}
+.f textarea{min-height:140px;resize:vertical}
+.f input:focus,.f textarea:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
+.f [aria-invalid=true]{border-bottom-color:var(--error)}
+.err{font-size:14px;color:var(--error)}.hint{font-size:14px;color:var(--muted)}
+fieldset.f{border:0;margin:0;padding:0}
+fieldset.f legend{margin-bottom:12px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border:1px solid var(--line-strong);border-radius:var(--r-pill);font-size:15px;background:var(--paper);transition:background-color .15s ease,border-color .15s ease,color .15s ease}
+.chips label:hover span{border-color:var(--ink)}
+.chips input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.chips input:focus-visible+span{outline:2px solid var(--ink);outline-offset:2px}
+.pmu{grid-column:1/-1;display:grid;gap:24px;padding:24px;border-radius:var(--r-md);background:var(--sand);border-left:2px solid var(--rose)}
+.pmu[hidden]{display:none}
+.pmu-note{color:var(--ink-2);font-size:15px}
+.drop{display:grid;gap:4px;padding:20px;border:1px dashed var(--line-ink);border-radius:var(--r-md);background:var(--paper);cursor:pointer;position:relative}
+.drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.drop .t{font-weight:500}.drop .h{font-size:14px;color:var(--muted)}
+.drop:focus-within{outline:2px solid var(--ink);outline-offset:4px}
+.send{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:8px}
+.send small{font-size:14px;color:var(--muted)}
+.sent{padding:24px 0}.sent h2{margin-bottom:16px}
+.ph-center{text-align:center}.ph-center .lead{margin-inline:auto}.ph-center .rule{margin-inline:auto;max-width:520px}
+.js.motion .panel{animation:panelin .9s var(--ease) .2s both}
+@keyframes panelin{from{transform:translateY(32px)}to{transform:none}}
+@media (max-width:860px){.panel{grid-template-columns:minmax(0,1fr);margin-inline:12px}.main{order:-1}.form{grid-template-columns:minmax(0,1fr)}.side .arch{width:140px}.send .btn{width:100%}}
+
+</style>
+<meta name="robots" content="noindex">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu"><i></i><span>Menu</span></button>
+  <a class="nav-logo" href="index.html" aria-label="Lashed.Ink home"><img src="img/wordmark-black.svg" alt="" width="492" height="114"></a>
+  <a class="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+  <span class="progress" aria-hidden="true"></span>
+</header>
+<nav class="menu" id="menu" aria-label="Site">
+  <ul><li><a href="index.html">Home</a></li><li><a href="services.html">Services</a></li><li><a href="about.html">About</a></li><li><a href="info.html">Info</a></li><li><a href="contact.html" aria-current="page">Contact</a></li></ul>
+  <div class="menu-pic arch" aria-hidden="true"><img class="on" src="img/hero-face.jpg" alt=""><img src="img/arch-brows.jpg" alt=""><img src="img/tati-smile.jpg" alt=""><img src="img/s-classic.jpg" alt=""><img src="img/tati-work.jpg" alt=""></div>
+  <div class="menu-foot"><span>3333 S Bannock St, Suite 425, Englewood, CO</span><a href="tel:+13032107403">(303) 210-7403</a><a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a></div>
+</nav>
+<div class="thread" aria-hidden="true"><span class="fill"></span><span class="dot"></span><span class="lbl"></span></div>
+<main id="main">
+<div class="w ph-head ph-center" data-thread="Contact">
+  <h1 class="h1">Contact me</h1>
+  <p class="lead">Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.</p>
+  <div class="rule draw" aria-hidden="true"></div>
+</div>
+<div class="panel">
+  <aside class="side" aria-label="Other ways to reach Tati">
+    <div class="arch"><img src="img/tati-smile.jpg" alt="Tatiana Herran" width="1200" height="1500"></div>
+    <div><h2>Tatiana Herran</h2><p>Licensed esthetician. Private studio, by appointment only.</p></div>
+    <ul class="ways">
+      <li><a href="tel:+13032107403"><small>Call or text</small><span class="v">(303) 210-7403</span></a></li>
+      <li><a href="mailto:tatiana_herran@live.com"><small>Email</small><span class="v">tatiana_herran@live.com</span></a></li>
+      <li><span class="row"><small>Studio</small><span class="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span></span></li>
+      <li><a href="https://www.instagram.com/lashed.ink/"><small>Instagram</small><span class="v">@lashed.ink</span></a></li>
+    </ul>
+    <p class="note">Permanent makeup always starts with a free consultation.</p>
+  </aside>
+  <div class="main" data-thread="Message">
+    <form id="form" novalidate>
+      <div class="form">
+      <div class="full"><h2 class="h3">Send a message</h2><p class="muted" style="margin-top:8px;font-size:16px">It goes straight to Tati’s inbox.</p></div>
+      <div class="f"><label for="n">Name</label><input id="n" name="name" autocomplete="name" required aria-describedby="n-e"><span class="err" id="n-e" hidden>Please add your name.</span></div>
+      <div class="f"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required aria-describedby="e-e"><span class="err" id="e-e" hidden>Please add an email Tati can reply to.</span></div>
+      <div class="f full"><label for="p">Phone (optional)</label><input id="p" name="phone" type="tel" autocomplete="tel"></div>
+      <fieldset class="f full"><legend>What’s it about?</legend><div class="chips"><label><input type="radio" name="service" value="Not sure yet" checked><span>Not sure yet</span></label><label><input type="radio" name="service" value="Lash extensions"><span>Lash extensions</span></label><label><input type="radio" name="service" value="Microblading"><span>Microblading</span></label><label><input type="radio" name="service" value="Powder brows"><span>Powder brows</span></label><label><input type="radio" name="service" value="Combo brows"><span>Combo brows</span></label><label><input type="radio" name="service" value="Lip blush"><span>Lip blush</span></label><label><input type="radio" name="service" value="Lip neutralization"><span>Lip neutralization</span></label><label><input type="radio" name="service" value="Correction consultation"><span>Correction consultation</span></label><label><input type="radio" name="service" value="Brow tint and lamination"><span>Brow tint and lamination</span></label></div></fieldset>
+      <div class="pmu" id="pmuMore" hidden>
+        <p class="pmu-note">For permanent makeup, Tati looks at your skin and any previous work first.</p>
+        <fieldset class="f"><legend>Skin type</legend><div class="chips"><label><input type="radio" name="skin" value="Normal or dry"><span>Normal or dry</span></label><label><input type="radio" name="skin" value="Combination or oily"><span>Combination or oily</span></label><label><input type="radio" name="skin" value="Not sure" checked><span>Not sure</span></label></div></fieldset>
+        <div class="f"><span class="sr" id="ph-l">Photos (optional)</span><label class="drop" for="ph"><input id="ph" name="photos" type="file" accept="image/*" multiple aria-labelledby="ph-l ph-t"><span class="t" id="ph-t">Add makeup-free photos (optional)</span><span class="h" id="phList">Daylight, facing a window: one straight on, one of each side.</span></label></div>
+      </div>
+      <div class="f full"><label for="m">Message</label><textarea id="m" name="message" required aria-describedby="m-h m-e"></textarea><span class="hint" id="m-h">Have previous permanent makeup? Mention it, and Tati will ask for photos.</span><span class="err" id="m-e" hidden>Please write a short message.</span></div>
+      <div class="send"><small>Tati replies by email or text.</small><button class="btn btn-ink" type="submit">Send message</button></div>
+      </div>
+    </form>
+    <div class="sent" id="sent" hidden tabindex="-1"><h2 class="h3">Thank you, your message is on its way.</h2><p>Tati will reply by email. To book right away, use <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">online booking</a>.</p></div>
+  </div>
+</div>
+</main>
+<footer class="close on-cocoa" data-thread="Book">
+  <div class="w">
+    <div class="close-grid">
+      <div><h2 class="h2">Ready to book?</h2><p class="lead">Lash appointments book directly on Square. Permanent makeup starts with a free consultation.</p>
+        <div class="acts"><a class="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a><a class="btn btn-line" href="services.html">See services</a></div></div>
+    </div>
+    <div class="close-info">
+      <div><b>Studio</b>3333 S Bannock St, Suite 425<br>Englewood, CO 80110</div>
+      <div><b>Hours</b>By appointment only</div>
+      <div><b>Contact</b><a href="tel:+13032107403">(303) 210-7403</a><br><a href="mailto:tatiana_herran@live.com">tatiana_herran@live.com</a></div>
+      <div><b>Follow</b><a href="https://www.instagram.com/lashed.ink/">Instagram, @lashed.ink</a></div>
+    </div>
+  </div>
+  <div class="bigword"><img src="img/wordmark-cream.svg" alt="Lashed.Ink" width="492" height="114" loading="lazy"></div>
+  <div class="w">
+    <div class="legal"><span>© 2026 Lashed.Ink</span><nav aria-label="Legal"><a href="info.html#policies">Policies</a><a href="info.html#faq">FAQ</a><a href="#">Privacy</a></nav></div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+<script src="js/pt.js"></script>
+<script>
+(function(){const PMU=['Microblading','Powder brows','Combo brows','Lip blush','Lip neutralization','Correction consultation'];const more=document.getElementById('pmuMore');
+function sync(){const v=(document.querySelector('input[name=service]:checked')||{}).value;more.hidden=!PMU.includes(v)}
+document.querySelectorAll('input[name=service]').forEach(r=>r.addEventListener('change',sync));sync();
+const ph=document.getElementById('ph'),pl=document.getElementById('phList');ph.addEventListener('change',()=>{const n=ph.files.length;pl.textContent=n?n+(n===1?' photo added':' photos added'):'Daylight, facing a window: one straight on, one of each side.'});
+const f=document.getElementById('form'),ok=document.getElementById('sent');
+f.addEventListener('submit',e=>{e.preventDefault();let bad=null;
+ [['n','n-e'],['e','e-e'],['m','m-e']].forEach(([id,er])=>{const el=document.getElementById(id);const v=id==='e'?/\S+@\S+\.\S+/.test(el.value):el.value.trim().length>0;el.setAttribute('aria-invalid',!v);document.getElementById(er).hidden=v;if(!v&&!bad)bad=el});
+ if(bad){bad.focus();return}
+ const b=f.querySelector('button[type=submit]');b.disabled=true;b.textContent='Sending';
+ setTimeout(()=>{f.hidden=true;ok.hidden=false;ok.focus()},700);// prototype only: the real site posts to a server action that emails Tati via Resend
+});})();
+</script>
+<script src="../version-switch.js" defer></script>
+</body>
+</html>

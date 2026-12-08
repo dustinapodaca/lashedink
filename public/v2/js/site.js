@@ -1,0 +1,21 @@
+// Shared behaviour for inner pages: menu, nav hide on scroll, footer wordmark rise.
+(function(){
+const root=document.documentElement;root.classList.add('js');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!reduce)root.classList.add('motion');
+const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn'),menu=document.getElementById('menu');
+const pics=[...menu.querySelectorAll('.menu-pic img')];
+function setMenu(open){root.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open);btn.querySelector('span').textContent=open?'Close':'Menu';if(open)menu.querySelector('a').focus({preventScroll:true})}
+btn.addEventListener('click',()=>setMenu(!root.classList.contains('menu-open')));
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('menu-open')){setMenu(false);btn.focus()}});
+menu.querySelectorAll('li a').forEach((a,i)=>a.addEventListener('mouseenter',()=>pics.forEach((p,j)=>p.classList.toggle('on',j===i))));
+let lastY=0;
+function onScroll(y){if(!root.classList.contains('menu-open'))nav.classList.toggle('hide',y>240&&y>lastY+2);if(y<lastY-2)nav.classList.remove('hide');lastY=y}
+addEventListener('scroll',()=>onScroll(scrollY),{passive:true});
+if(!reduce&&window.gsap&&window.ScrollTrigger){
+  gsap.registerPlugin(ScrollTrigger);
+  const bw=document.querySelector('#bigword img');
+  if(bw)gsap.from(bw,{yPercent:60,ease:'none',scrollTrigger:{trigger:'#bigword',start:'top bottom',end:'bottom bottom',scrub:true}});
+}
+window.site={reduce};
+})();
