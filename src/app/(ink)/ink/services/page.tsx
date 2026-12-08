@@ -1,0 +1,741 @@
+import '@/versions/ink/site.css';
+import '@/versions/ink/styles/services.css';
+import type { Metadata } from 'next';
+import BodyClass from '@/components/BodyClass';
+import Runtime from '@/versions/ink/Runtime';
+
+// d Services: ported from the static prototype (public/d/services.html in the first patch).
+export const metadata: Metadata = {
+  title: "Services | Lashed.Ink, Englewood CO",
+  description: "Classic, hybrid and volume lash extensions, microblading, powder and combo brows, lip blush, lip neutralization and corrections in Englewood, Colorado.",
+  alternates: { canonical: '/services' },
+};
+
+export default function DServicesPage() {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="nav" id="nav">
+        <button className="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+          <i></i>
+          <span>Menu</span>
+        </button>
+        {" "}
+        <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
+          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+        </a>
+        {" "}
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        {" "}
+        <span className="progress" aria-hidden="true"></span>
+      </header>
+      <nav className="menu" id="menu" aria-label="Site">
+        <ul>
+          <li>
+            <a href="/">Home</a>
+          </li>
+          <li>
+            <a href="/services" aria-current="page">Services</a>
+          </li>
+          <li>
+            <a href="/about">About</a>
+          </li>
+          <li>
+            <a href="/info">Info</a>
+          </li>
+          <li>
+            <a href="/contact">Contact</a>
+          </li>
+        </ul>
+        <div className="menu-pic arch" aria-hidden="true">
+          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
+          <img src="/assets/d/arch-brows.jpg" alt="" />
+          <img src="/assets/d/tati-smile.jpg" alt="" />
+          <img src="/assets/d/s-classic.jpg" alt="" />
+          <img src="/assets/d/tati-work.jpg" alt="" />
+        </div>
+        <div className="menu-foot">
+          <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
+          <a href="tel:+13032107403">(303) 210-7403</a>
+          <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
+        </div>
+      </nav>
+      <div className="thread" aria-hidden="true">
+        <span className="fill"></span>
+        <span className="dot"></span>
+        <span className="lbl"></span>
+      </div>
+      <main id="main">
+        <div className="w ph-head" data-thread="Services">
+          <h1 className="h1">Services</h1>
+          <p className="lead">
+            Where skilled hands and an eye for detail combine to create beauty that enhances your individuality and elevates your confidence.
+          </p>
+          <nav className="jump" aria-label="Service groups">
+            <a className="tl" href="#lashes">Lash extensions</a>
+            <a className="tl" href="#brows">Brows</a>
+            <a className="tl" href="#lips">Lips</a>
+            <a className="tl" href="#also">Brow tint and lamination</a>
+            <a className="tl" href="#before">Before you book</a>
+          </nav>
+        </div>
+        <section className="w results" id="results" data-thread="Results" data-lb-set aria-labelledby="r-h">
+          <div className="results-head">
+            <h2 className="h3" id="r-h">Recent before and afters</h2>
+            <p className="small muted">Tap a photo to see it larger.</p>
+          </div>
+          <div className="mos">
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
+                <img src="/assets/d/ba-lash1.jpg" alt="Before and after: Lash extensions" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Lash extensions</figcaption>
+            </figure>
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Brows and lashes" aria-label="Enlarge: Before and after: Brows and lashes">
+                <img src="/assets/d/ba4.jpg" alt="Before and after: Brows and lashes" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Brows and lashes</figcaption>
+            </figure>
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                <img src="/assets/d/ba1.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Brows</figcaption>
+            </figure>
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                <img src="/assets/d/ba2.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Brows</figcaption>
+            </figure>
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                <img src="/assets/d/ba5.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Brows</figcaption>
+            </figure>
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                <img src="/assets/d/ba3.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Brows</figcaption>
+            </figure>
+            <figure>
+              <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                <img src="/assets/d/ba6.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+              </button>
+              <figcaption>Brows</figcaption>
+            </figure>
+            <div className="mos-more">
+              <p>New work goes up on Instagram first.</p>
+              <a className="tl" href="https://www.instagram.com/lashed.ink/">More on Instagram</a>
+            </div>
+          </div>
+        </section>
+        <section className="w sgrp" id="lashes" data-thread="Lash extensions" aria-labelledby="lashes-h">
+          <div className="sgrp-head">
+            <h2 className="h2" id="lashes-h">Lash extensions</h2>
+            <div>
+              <p>
+                Synthetic lashes attached to your natural lashes so they look longer and fuller, shaped to your eyes and the health of your natural lashes.
+              </p>
+              <span className="fact">Fills within 4 weeks. Before: clean lashes, no waterproof makeup.</span>
+            </div>
+          </div>
+          <details className="item" id="classic" open>
+            <summary>
+              <span className="num">01</span>
+              <span className="n">Classic lashes</span>
+              <span className="d">One extension on each natural lash. The most natural option, in place of mascara.</span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Classic lashes photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-classic.jpg" alt="Classic lashes, example 1 of 4" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba-lash2.jpg" alt="Classic lashes, example 2 of 4" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/l1.jpg" alt="Classic lashes, example 3 of 4" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/l2.jpg" alt="Classic lashes, example 4 of 4" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>Fills</dt>
+                  <dd>Within 4 weeks</dd>
+                </div>
+                <div>
+                  <dt>Before</dt>
+                  <dd>Clean lashes, no waterproof makeup</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book classic lashes</a>
+                <a className="tl" href="#before">Before you book</a>
+              </div>
+            </div>
+          </details>
+          <details className="item" id="hybrid">
+            <summary>
+              <span className="num">02</span>
+              <span className="n">Hybrid lashes</span>
+              <span className="d">Classic lashes mixed with light volume fans for texture and fullness without full drama.</span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Hybrid lashes photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-hybrid.jpg" alt="Hybrid lashes, example 1 of 4" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba-lash1.jpg" alt="Hybrid lashes, example 2 of 4" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/l3.jpg" alt="Hybrid lashes, example 3 of 4" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/l4.jpg" alt="Hybrid lashes, example 4 of 4" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>Fills</dt>
+                  <dd>Within 4 weeks</dd>
+                </div>
+                <div>
+                  <dt>Before</dt>
+                  <dd>Clean lashes, no waterproof makeup</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book hybrid lashes</a>
+                <a className="tl" href="#before">Before you book</a>
+              </div>
+            </div>
+          </details>
+          <details className="item" id="volume">
+            <summary>
+              <span className="num">03</span>
+              <span className="n">Volume lashes</span>
+              <span className="d">Several fine extensions fanned on each lash. The fullest, fluffiest set.</span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Volume lashes photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-volume.jpg" alt="Volume lashes, example 1 of 3" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/l5.jpg" alt="Volume lashes, example 2 of 3" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/g1.jpg" alt="Volume lashes, example 3 of 3" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>Fills</dt>
+                  <dd>Within 4 weeks</dd>
+                </div>
+                <div>
+                  <dt>Before</dt>
+                  <dd>Clean lashes, no waterproof makeup</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book volume lashes</a>
+                <a className="tl" href="#before">Before you book</a>
+              </div>
+            </div>
+          </details>
+        </section>
+        <section className="w sgrp" id="brows" data-thread="Brows" aria-labelledby="brows-h">
+          <div className="sgrp-head">
+            <h2 className="h2" id="brows-h">Brows</h2>
+            <div>
+              <p>
+                Pigment placed in the skin for soft, long-lasting results. It lasts from several months to years, depending on the area, your skin and aftercare. Every permanent makeup service starts with a free consultation.
+              </p>
+              <span className="fact">First session 2 to 3 hours. Touch-up 6 weeks later.</span>
+            </div>
+          </div>
+          <details className="item" id="microblading">
+            <summary>
+              <span className="num">04</span>
+              <span className="n">Microblading</span>
+              <span className="d">
+                Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Microblading photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-microblading.jpg" alt="Microblading, example 1 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba1.jpg" alt="Microblading, example 2 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba5.jpg" alt="Microblading, example 3 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/b1.jpg" alt="Microblading, example 4 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/b2.jpg" alt="Microblading, example 5 of 5" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>First session</dt>
+                  <dd>2 to 3 hours</dd>
+                </div>
+                <div>
+                  <dt>Touch-up</dt>
+                  <dd>6 weeks later</dd>
+                </div>
+                <div>
+                  <dt>Starts with</dt>
+                  <dd>A free consultation</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book microblading</a>
+                <a className="tl" href="/contact">Ask about a free consultation</a>
+              </div>
+            </div>
+          </details>
+          <details className="item" id="powder">
+            <summary>
+              <span className="num">05</span>
+              <span className="n">Powder brows</span>
+              <span className="d">
+                Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Powder brows photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-powder.jpg" alt="Powder brows, example 1 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba2.jpg" alt="Powder brows, example 2 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba6.jpg" alt="Powder brows, example 3 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/b4.jpg" alt="Powder brows, example 4 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/b6.jpg" alt="Powder brows, example 5 of 5" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>First session</dt>
+                  <dd>2 to 3 hours</dd>
+                </div>
+                <div>
+                  <dt>Touch-up</dt>
+                  <dd>6 weeks later</dd>
+                </div>
+                <div>
+                  <dt>Starts with</dt>
+                  <dd>A free consultation</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book powder brows</a>
+                <a className="tl" href="/contact">Ask about a free consultation</a>
+              </div>
+            </div>
+          </details>
+          <details className="item" id="combo">
+            <summary>
+              <span className="num">06</span>
+              <span className="n">Combo brows</span>
+              <span className="d">
+                Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Combo brows photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-combo.jpg" alt="Combo brows, example 1 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba3.jpg" alt="Combo brows, example 2 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/ba4.jpg" alt="Combo brows, example 3 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/b3.jpg" alt="Combo brows, example 4 of 5" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/b5.jpg" alt="Combo brows, example 5 of 5" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>First session</dt>
+                  <dd>2 to 3 hours</dd>
+                </div>
+                <div>
+                  <dt>Touch-up</dt>
+                  <dd>6 weeks later</dd>
+                </div>
+                <div>
+                  <dt>Starts with</dt>
+                  <dd>A free consultation</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book combo brows</a>
+                <a className="tl" href="/contact">Ask about a free consultation</a>
+              </div>
+            </div>
+          </details>
+          <details className="item" id="corrections">
+            <summary>
+              <span className="num">07</span>
+              <span className="n">Corrections</span>
+              <span className="d">
+                Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Corrections photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-corrections.jpg" alt="Corrections, example 1 of 1" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>First session</dt>
+                  <dd>2 to 3 hours</dd>
+                </div>
+                <div>
+                  <dt>Touch-up</dt>
+                  <dd>6 weeks later</dd>
+                </div>
+                <div>
+                  <dt>Starts with</dt>
+                  <dd>A free consultation</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book corrections</a>
+                <a className="tl" href="/contact">Ask about a free consultation</a>
+              </div>
+            </div>
+          </details>
+        </section>
+        <section className="w sgrp" id="lips" data-thread="Lips" aria-labelledby="lips-h">
+          <div className="sgrp-head">
+            <h2 className="h2" id="lips-h">Lips</h2>
+            <div>
+              <p>
+                Permanent makeup for the lips, from a soft tint to correcting uneven tone. Starts with a free consultation.
+              </p>
+              <span className="fact">First session 2 to 3 hours. Touch-up 6 weeks later.</span>
+            </div>
+          </div>
+          <details className="item" id="lip-blush">
+            <summary>
+              <span className="num">08</span>
+              <span className="n">Lip blush</span>
+              <span className="d">
+                Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Lip blush photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-lipblush.jpg" alt="Lip blush, example 1 of 2" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/g2.jpg" alt="Lip blush, example 2 of 2" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>First session</dt>
+                  <dd>2 to 3 hours</dd>
+                </div>
+                <div>
+                  <dt>Touch-up</dt>
+                  <dd>6 weeks later</dd>
+                </div>
+                <div>
+                  <dt>Starts with</dt>
+                  <dd>A free consultation</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip blush</a>
+                <a className="tl" href="/contact">Ask about a free consultation</a>
+              </div>
+            </div>
+          </details>
+          <details className="item" id="lip-neutralization">
+            <summary>
+              <span className="num">09</span>
+              <span className="n">Lip neutralization</span>
+              <span className="d">Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Lip neutralization photos">
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/d/s-darklip.jpg" alt="Lip neutralization, example 1 of 1" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <dl className="facts">
+                <div>
+                  <dt>First session</dt>
+                  <dd>2 to 3 hours</dd>
+                </div>
+                <div>
+                  <dt>Touch-up</dt>
+                  <dd>6 weeks later</dd>
+                </div>
+                <div>
+                  <dt>Starts with</dt>
+                  <dd>A free consultation</dd>
+                </div>
+              </dl>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book lip neutralization</a>
+                <a className="tl" href="/contact">Ask about a free consultation</a>
+              </div>
+            </div>
+          </details>
+        </section>
+        <section className="w sgrp" id="also" data-thread="Also" aria-labelledby="also-h">
+          <div className="sgrp-head">
+            <h2 className="h2" id="also-h">Also</h2>
+            <div>
+              <p>Not permanent makeup. A quick way to define, darken and shape your natural brows.</p>
+            </div>
+          </div>
+          <details className="item" id="tint">
+            <summary>
+              <span className="num">10</span>
+              <span className="n">Brow tint and lamination</span>
+              <span className="d">
+                Tint darkens and defines, lasting up to 2 weeks on skin and 4 on hair. Lamination relaxes brow hairs so they sit lifted, for fuller-looking brows.
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <p className="nophoto">Photos coming from Tati.</p>
+              <div className="acts item-acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint and lamination</a>
+                <a className="tl" href="#before">Before you book</a>
+              </div>
+            </div>
+          </details>
+        </section>
+        <section className="w byb" id="before" data-thread="Before you book" aria-labelledby="byb-h">
+          <div className="byb-h">
+            <h2 className="h2" id="byb-h">Before you book</h2>
+            <p className="lead">A few things to know first. Then booking is one tap.</p>
+            <div className="acts">
+              <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+              <a className="tl" href="/info">Full FAQ and policies</a>
+            </div>
+          </div>
+          <div className="byb-list">
+            <div>
+              <h3>Lash extensions</h3>
+              <ul className="check">
+                <li>No waterproof eye makeup for 48 hours and no caffeine for 3 hours before.</li>
+                <li>Come with clean lashes.</li>
+                <li>Fills must be within 4 weeks. After that, even by a day, it’s booked as a full set.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Permanent makeup</h3>
+              <ul className="check">
+                <li>
+                  Every permanent makeup appointment is approved by Tati first. Reach out for a free consultation in person or by phone.
+                </li>
+                <li>
+                  Have previous permanent makeup? Send clear photos with no makeup or filters before booking.
+                </li>
+                <li>Avoid blood thinners for 48 hours and caffeine for 24 hours before.</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Policies</h3>
+              <ul className="check">
+                <li>15-minute grace period, then the appointment is cancelled and 50% is charged.</li>
+                <li>
+                  Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
+                </li>
+                <li>
+                  No refunds, but Tati will always work with you to make sure you’re happy with your results.
+                </li>
+              </ul>
+            </div>
+            <div className="acts byb-end">
+              <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+            </div>
+          </div>
+        </section>
+      </main>
+      <footer className="close on-cocoa" data-thread="Book">
+        <div className="w">
+          <div className="close-grid">
+            <div>
+              <h2 className="h2">Book an appointment</h2>
+              <p className="lead">
+                Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
+              </p>
+              <div className="acts">
+                <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-line" href="/contact">Send a message</a>
+              </div>
+            </div>
+          </div>
+          <div className="close-info">
+            <div>
+              <b>Studio</b>
+              3333 S Bannock St, Suite 425
+              <br />
+              Englewood, CO 80110
+            </div>
+            <div>
+              <b>Hours</b>
+              By appointment only
+            </div>
+            <div>
+              <b>Contact</b>
+              <a href="tel:+13032107403">(303) 210-7403</a>
+              <br />
+              <a href="mailto:tatiana_herran@live.com">tatiana_herran@live.com</a>
+            </div>
+            <div>
+              <b>Follow</b>
+              <a href="https://www.instagram.com/lashed.ink/">Instagram, @lashed.ink</a>
+            </div>
+          </div>
+        </div>
+        <div className="bigword">
+          <img src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} loading="lazy" />
+        </div>
+        <div className="w">
+          <div className="legal">
+            <span>© 2026 Lashed.Ink</span>
+            <nav aria-label="Legal">
+              <a href="/info#policies">Policies</a>
+              <a href="/info#faq">FAQ</a>
+              <a href="#">Privacy</a>
+            </nav>
+          </div>
+        </div>
+      </footer>
+      <dialog className="lb" id="lb" aria-label="Photo">
+        <div className="lb-in">
+          <div className="lb-top">
+            <span id="lbCap"></span>
+            <button className="ib" id="lbX" aria-label="Close">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div className="lb-img">
+            <img id="lbImg" src="/assets/d/ba-lash1.jpg" alt="" />
+          </div>
+          <div className="lb-nav">
+            <button className="ib" id="lbP" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button className="ib" id="lbN" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </dialog>
+      <Runtime page="services" gsap={false} site={true} />
+    </>
+  );
+}

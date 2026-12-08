@@ -1,0 +1,23 @@
+// ink (D+ with the Ink edge): page transition.
+// Ported as-is from the static prototype; runs once per page load from Runtime.tsx.
+/* eslint-disable */
+// @ts-nocheck
+export default function init() {
+// Page transition: a sand panel covers the page on leave and lifts away on arrival. Skipped for reduced motion.
+(function(){
+  var R=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,K='lashedink-pt';
+  var p=document.createElement('div');p.className='pt';p.setAttribute('aria-hidden','true');
+  var w=document.createElement('img');w.src='/assets/d/wordmark-black.svg';w.alt='';p.appendChild(w);document.body.appendChild(p);
+  function lift(){if(!root.classList.contains('pt-in'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('go');root.classList.remove('pt-in');p.addEventListener('transitionend',function(){p.classList.remove('go')},{once:true})})})}
+  try{sessionStorage.removeItem(K)}catch(e){}
+  lift();
+  addEventListener('pageshow',function(e){if(e.persisted){p.classList.remove('cover');root.classList.remove('pt-in')}});
+  if(R)return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest('a[href]');if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||a.target)return;
+    var h=a.getAttribute('href');if(!/^\/(services|about|info|contact)?(#.*)?$/.test(h))return;
+    e.preventDefault();try{sessionStorage.setItem(K,'1')}catch(x){}
+    root.classList.remove('menu-open');p.classList.add('cover');setTimeout(function(){location.href=a.href},520);
+  });
+})();
+}
