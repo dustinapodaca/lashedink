@@ -65,6 +65,10 @@ ul{margin:0;padding:0;list-style:none}
 .menu-open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .42s cubic-bezier(.77,0,.175,1)}
 .menu-open .nav{background:var(--sand);transition:transform .32s var(--ease),background-color .04s linear .1s}
 .menu-open body{overflow:hidden}
+/* v2's faint line under the nav (2026-12-07): always on inner pages; on the home page only once you've scrolled half a screen; never with the menu open */
+.nav{box-shadow:0 1px 0 rgba(28,23,20,.14)}.home .nav{box-shadow:none}.home .nav.solid{box-shadow:0 1px 0 rgba(28,23,20,.14)}
+.menu-open .nav,.menu-open .home .nav.solid{box-shadow:none}
+@media (prefers-contrast:more){.nav,.home .nav.solid{box-shadow:0 1px 0 rgba(28,23,20,.5)}}
 /* the nav changes colour when the sheet's moving edge reaches it, so no seam shows (open: edge passes the nav ~100ms in; close: ~180ms in) */
 .menu ul{align-self:center}
 .menu li{overflow:hidden}

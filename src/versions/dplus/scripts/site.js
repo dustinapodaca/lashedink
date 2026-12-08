@@ -42,7 +42,7 @@ function frame(){ticking=false;
   if(cur&&lbl.textContent!==cur.dataset.thread)lbl.textContent=cur.dataset.thread;}
  if(bar)bar.style.transform='scaleX('+p+')';
  const heroEnd=window.__heroEnd||vh*.6;
- if(nav){nav.classList.toggle('logo-on',y>heroEnd*.35);
+ if(nav){nav.classList.toggle('logo-on',y>heroEnd*.35);nav.classList.toggle('solid',y>vh*.5);// v2's line under the nav, from half a screen down
   const open=isOpen();
   if(!open&&y>heroEnd&&y>lastY+4)nav.classList.add('hide');
   if(y<lastY-4||y<120)nav.classList.remove('hide');}
