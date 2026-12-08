@@ -110,6 +110,8 @@ ul{margin:0;padding:0;list-style:none}
 @media (max-width:420px){.close-info{grid-template-columns:minmax(0,1fr)}}
 
 /* before you book checklist (shared) */
+/* Before you book sits on a full-width sand band, the same as the home services section (owner, 2026-12-07; home and Services) */
+.byb-band{background:var(--sand)}
 .byb{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px var(--col);padding-block:clamp(88px,12vh,136px)}
 .byb-h{position:sticky;top:112px;align-self:start}
 .byb-h .lead{margin-top:16px}

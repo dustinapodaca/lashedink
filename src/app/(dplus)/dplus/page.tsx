@@ -482,49 +482,51 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
-        <section className="w byb" id="before" aria-labelledby="byb-h">
-          <div className="byb-h">
-            <h2 className="h2" id="byb-h">Before you book</h2>
-            <p className="lead">A few things to know first. Then booking is one tap.</p>
-            <div className="acts">
-              <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
-              <a className="tl" href="/info">Full FAQ and policies</a>
+        <section className="byb-band" id="before" aria-labelledby="byb-h">
+          <div className="w byb">
+            <div className="byb-h">
+              <h2 className="h2" id="byb-h">Before you book</h2>
+              <p className="lead">A few things to know first. Then booking is one tap.</p>
+              <div className="acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="tl" href="/info">Full FAQ and policies</a>
+              </div>
             </div>
-          </div>
-          <div className="byb-list">
-            <div>
-              <h3>Lash extensions</h3>
-              <ul className="check">
-                <li>No waterproof eye makeup for 48 hours and no caffeine for 3 hours before.</li>
-                <li>Come with clean lashes.</li>
-                <li>Fills must be within 4 weeks. After that, even by a day, it’s booked as a full set.</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Permanent makeup</h3>
-              <ul className="check">
-                <li>
-                  Every permanent makeup appointment is approved by Tati first. Reach out for a free consultation in person or by phone.
-                </li>
-                <li>
-                  Have previous permanent makeup? Send clear photos with no makeup or filters before booking.
-                </li>
-                <li>Avoid blood thinners for 48 hours and caffeine for 24 hours before.</li>
-              </ul>
-            </div>
-            <div>
-              <h3>Policies</h3>
-              <ul className="check">
-                <li>15-minute grace period, then the appointment is cancelled and 50% is charged.</li>
-                <li>
-                  Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
-                </li>
-                <li>No refunds.</li>
-                <li>Tati will always work with you to make sure you’re happy with your results.</li>
-              </ul>
-            </div>
-            <div className="acts byb-end">
-              <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+            <div className="byb-list">
+              <div>
+                <h3>Lash extensions</h3>
+                <ul className="check">
+                  <li>No waterproof eye makeup for 48 hours and no caffeine for 3 hours before.</li>
+                  <li>Come with clean lashes.</li>
+                  <li>Fills must be within 4 weeks. After that, even by a day, it’s booked as a full set.</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Permanent makeup</h3>
+                <ul className="check">
+                  <li>
+                    Every permanent makeup appointment is approved by Tati first. Reach out for a free consultation in person or by phone.
+                  </li>
+                  <li>
+                    Have previous permanent makeup? Send clear photos with no makeup or filters before booking.
+                  </li>
+                  <li>Avoid blood thinners for 48 hours and caffeine for 24 hours before.</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Policies</h3>
+                <ul className="check">
+                  <li>15-minute grace period, then the appointment is cancelled and 50% is charged.</li>
+                  <li>
+                    Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
+                  </li>
+                  <li>No refunds.</li>
+                  <li>Tati will always work with you to make sure you’re happy with your results.</li>
+                </ul>
+              </div>
+              <div className="acts byb-end">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+              </div>
             </div>
           </div>
         </section>

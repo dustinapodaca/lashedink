@@ -40,3 +40,6 @@
   .strip{margin-right:calc(-1*var(--gut))}
   .strip figure{flex-basis:62vw}
 }
+
+/* room between the last service and the sand Before you book band, the same as on home */
+.byb-band{margin-top:clamp(88px,12vh,136px)}
