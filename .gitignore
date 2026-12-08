@@ -150,3 +150,7 @@ $RECYCLE.BIN/
 next-env.d.ts
 *.tsbuildinfo
 .env*.local
+
+# impeccable: keep critique snapshots, ignore its live-server and scratch files
+.impeccable/*
+!.impeccable/critique/
