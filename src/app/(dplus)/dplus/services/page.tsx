@@ -220,22 +220,37 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Classic lashes photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-classic.jpg" alt="Classic lashes, example 1 of 4" loading="lazy" />
+                    <img src="/assets/d/s-classic.jpg" alt="Classic lashes, example 1 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba-lash2.jpg" alt="Classic lashes, example 2 of 4" loading="lazy" />
+                    <img src="/assets/d/ba-lash2.jpg" alt="Classic lashes, example 2 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l1.jpg" alt="Classic lashes, example 3 of 4" loading="lazy" />
+                    <img src="/assets/d/l1.jpg" alt="Classic lashes, example 3 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l2.jpg" alt="Classic lashes, example 4 of 4" loading="lazy" />
+                    <img src="/assets/d/l2.jpg" alt="Classic lashes, example 4 of 7" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-14.jpg" alt="Classic, hybrid and volume lashes compared, labeled" width={656} height={656} loading="lazy" style={{ objectPosition: "0% 50%" }} />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-27.jpg" alt="Classic lashes, side view of the lash line" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-26.jpg" alt="Classic lashes with color at the outer corner" width={656} height={656} loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -265,22 +280,57 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Hybrid lashes photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-hybrid.jpg" alt="Hybrid lashes, example 1 of 4" loading="lazy" />
+                    <img src="/assets/d/s-hybrid.jpg" alt="Hybrid lashes, example 1 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba-lash1.jpg" alt="Hybrid lashes, example 2 of 4" loading="lazy" />
+                    <img src="/assets/d/ba-lash1.jpg" alt="Hybrid lashes, example 2 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l3.jpg" alt="Hybrid lashes, example 3 of 4" loading="lazy" />
+                    <img src="/assets/d/l3.jpg" alt="Hybrid lashes, example 3 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l4.jpg" alt="Hybrid lashes, example 4 of 4" loading="lazy" />
+                    <img src="/assets/d/l4.jpg" alt="Hybrid lashes, example 4 of 11" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-02.jpg" alt="Hybrid lashes, one eye from the side" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-07.jpg" alt="Hybrid lashes on a brown eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-20.jpg" alt="Wispy hybrid lashes on a brown eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-23.jpg" alt="Hybrid lashes on a green eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-29.jpg" alt="Hybrid lashes, one eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-06.jpg" alt="Hybrid lashes, three views of both eyes" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-17.jpg" alt="Hybrid lashes, three views of both eyes" width={656} height={656} loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -310,17 +360,82 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Volume lashes photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-volume.jpg" alt="Volume lashes, example 1 of 3" loading="lazy" />
+                    <img src="/assets/d/s-volume.jpg" alt="Volume lashes, example 1 of 16" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l5.jpg" alt="Volume lashes, example 2 of 3" loading="lazy" />
+                    <img src="/assets/d/l5.jpg" alt="Volume lashes, example 2 of 16" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/g1.jpg" alt="Volume lashes, example 3 of 3" loading="lazy" />
+                    <img src="/assets/d/g1.jpg" alt="Volume lashes, example 3 of 16" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-01.jpg" alt="Wispy volume lashes on a green eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-03.jpg" alt="Soft volume lashes on a green eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-21.jpg" alt="Volume lashes, one eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-24.jpg" alt="Volume lashes, one eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-30.jpg" alt="Volume lashes on a blue eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-18.jpg" alt="Dramatic dark volume lashes" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-13.jpg" alt="Dramatic dark volume lashes, two views" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-25.jpg" alt="Dense volume lashes, two views" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-19.jpg" alt="Close-up of volume fans on a closed eye" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-09.jpg" alt="Volume lashes with blue color accents" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-12.jpg" alt="Volume lashes on both eyes" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-11.jpg" alt="Volume lashes before and after, both eyes" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lashes/lash-15.jpg" alt="Volume lashes, three views of both eyes" width={656} height={656} loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -350,6 +465,85 @@ export default function DServicesPage() {
               </p>
               <span className="fact">First session 2 to 3 hours. Touch-up 6 weeks later.</span>
             </div>
+          </div>
+          {/* brow before and afters from Instagram (2026-12-07). The posts don't say which technique each one is, so they sit
+              under the Brows heading rather than in Microblading, Powder or Combo until Tati confirms */}
+          <div className="strip grp-strip" tabIndex={0} role="region" aria-label="Brow before and after photos">
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-02.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-04.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-05.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-06.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-07.jpg" alt="Brows before and after, three stages" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-08.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-01.jpg" alt="Brows before and after, eyes closed" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-10.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-11.jpg" alt="Brows before and after on mature skin" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-17.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-18.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-16.jpg" alt="One brow before and after" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-12.jpg" alt="One brow in three stages" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-13.jpg" alt="One brow in three stages" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
+            <figure>
+              <div className="ph">
+                <img src="/assets/instagram/brows/brow-14.jpg" alt="One brow in three stages" width={656} height={656} loading="lazy" />
+              </div>
+            </figure>
           </div>
           <details className="item" id="microblading">
             <summary>
@@ -578,12 +772,42 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Lip blush photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-lipblush.jpg" alt="Lip blush, example 1 of 2" loading="lazy" />
+                    <img src="/assets/d/s-lipblush.jpg" alt="Lip blush, example 1 of 8" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/g2.jpg" alt="Lip blush, example 2 of 2" loading="lazy" />
+                    <img src="/assets/d/g2.jpg" alt="Lip blush, example 2 of 8" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lips/lip-06.jpg" alt="Lip blush before and after, soft rose" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lips/lip-03.jpg" alt="Lip blush before and after, coral" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lips/lip-04.jpg" alt="Lip blush before and after, warm red" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lips/lip-01.jpg" alt="Lip blush before and after, red" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lips/lip-05.jpg" alt="Lip blush before and after, deep red" width={656} height={656} loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img src="/assets/instagram/lips/lip-02.jpg" alt="Lip blush before and after, from the side" width={656} height={656} loading="lazy" />
                   </div>
                 </figure>
               </div>

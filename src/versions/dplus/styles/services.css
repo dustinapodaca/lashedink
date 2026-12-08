@@ -39,6 +39,9 @@
 .strip{grid-column:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .strip figure{flex:0 0 clamp(200px,22vw,300px);scroll-snap-align:start}
 .strip .ph{aspect-ratio:4/5}.strip img{width:100%;height:100%;object-fit:cover}
+/* brow photos under the Brows heading, before the technique rows */
+.grp-strip{margin:28px 0 0;padding-bottom:28px}
+.grp-strip+.item{border-top:1px solid var(--line)}
 .item-acts{grid-column:1;margin-top:24px}
 /* v2 part: each service's facts (fills, prep, session length, touch-up, consultation) */
 .facts{grid-column:1;display:flex;flex-wrap:wrap;gap:16px 40px;margin:24px 0 0;padding:16px 0 0;border-top:1px solid var(--line)}
