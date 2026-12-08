@@ -3,7 +3,7 @@
   --paper:#FDFCFA;--sand:#F0E7DE;--sand-deep:#E4D6C9;--ink:#241B17;--ink-2:#4A3F39;--muted:#5C514A;--line-strong:#8C7E75;
   --line:#E3D9D0;--line-ink:#241B17;--rose:#CF95A2;--cocoa:#2A201B;--cream:#F3EBE4;--cream-2:#CDBFB4;--cream-line:#4A3D36;
   --error:#9E2B32;--ink-hover:#3A2E28;--cream-hover:#FBF7F3;--ink-05:rgba(36,27,23,.05);--cream-08:rgba(243,235,228,.08);--scrim:rgba(20,14,11,.72);
-  --display:Newsreader,'Iowan Old Style',Georgia,serif;--text:'Hanken Grotesk',system-ui,sans-serif;--r-sm:8px;--r-md:16px;--r-lg:24px;--r-pill:999px;--photo-bg:#140F0C;--scrim-0:rgba(20,14,11,0);--scrim-30:rgba(20,14,11,.3);--scrim-60:rgba(20,14,11,.6);--scrim-85:rgba(20,14,11,.85);--cream-60:rgba(243,235,228,.6);--cream-85:rgba(243,235,228,.85);--shadow:rgba(36,27,23,.35);--nav:72px;
+  --display:Newsreader,'Iowan Old Style',Georgia,serif;--text:'Hanken Grotesk',system-ui,sans-serif;--r-sm:8px;--r-md:16px;--r-lg:24px;--r-pill:999px;--photo-bg:#140F0C;--scrim-0:rgba(20,14,11,0);--scrim-30:rgba(20,14,11,.3);--scrim-60:rgba(20,14,11,.6);--scrim-85:rgba(20,14,11,.85);--cream-60:rgba(243,235,228,.6);--cream-85:rgba(243,235,228,.85);--shadow:rgba(36,27,23,.35);--nav:68px;
   --max:1320px;--col:clamp(32px,5vw,80px);--gut:clamp(20px,5vw,72px);
   --ease:cubic-bezier(.2,.7,.2,1);
 }
@@ -54,7 +54,7 @@ ul{margin:0;padding:0;list-style:none}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
 .menu-open .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-open .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
 .nav-logo{display:flex;align-items:center;min-height:44px}
-.nav-logo img{height:24px;width:auto}
+.nav-logo img{height:22px;width:auto}
 .nav-book{justify-self:end}
 .nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 .js .home .nav .nav-logo{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease)}
@@ -85,9 +85,6 @@ ul{margin:0;padding:0;list-style:none}
   .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
 }
 @media (max-width:860px){
-  :root{--nav:64px}
-  .nav-logo img{height:20px}
-  .nav .btn{padding:0 16px}
   .progress{display:block}
   .menu{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--nav) + 4vh)}.menu-pic{display:none}
   .menu li a{font-size:clamp(40px,11vw,56px);padding:4px 0}
@@ -207,3 +204,5 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
   .thread,.pt,.hero-shade{display:none}
   .arches figcaption{border:1px solid CanvasText}
 }
+/* nav sizes are v2's (owner, 2026-12-07): 22px logo, and the Book button narrows only on phones */
+@media (max-width:600px){.nav .btn{padding:0 16px}}
