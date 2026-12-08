@@ -8,3 +8,7 @@
 
 # Netlify detects Next.js and runs it with its Next.js runtime (OpenNext), which handles
 # routing, proxy.ts, revalidation and images. No SPA redirect is needed any more.
+
+# Declared here so the Next.js runtime is always used, even if the dashboard setting is lost.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
