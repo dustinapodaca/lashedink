@@ -26,20 +26,15 @@ const els=[...d.querySelectorAll('.rule.draw,.rise,.bigword')];
 if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
 
-/* the thread, the nav and the pull-back all read the same scroll frame */
-const th=d.querySelector('.thread'),fill=th&&th.querySelector('.fill'),dot=th&&th.querySelector('.dot'),lbl=th&&th.querySelector('.lbl'),bar=d.querySelector('.progress');
-const marks=[...d.querySelectorAll('[data-thread]')],pulls=[...d.querySelectorAll('[data-pull]')];
+/* the progress bar, the nav and the pull-back all read the same scroll frame (the side thread was removed 2026-12-07) */
+const bar=d.querySelector('.progress'),pulls=[...d.querySelectorAll('[data-pull]')];
 let ticking=false,lastY=scrollY;
 function frame(){ticking=false;
  /* read every position first, then write, so a scroll frame costs one layout */
  const y=scrollY,vh=innerHeight,max=root.scrollHeight-vh,p=max>0?Math.min(1,Math.max(0,y/max)):0;
- let h=0,cur=null;
- if(th){h=th.clientHeight;cur=marks[0];for(const m of marks){if(m.getBoundingClientRect().top<vh*.45)cur=m}}
  const pullTo=[];
  if(!reduce)for(const el of pulls){const r=el.getBoundingClientRect();if(r.bottom<0||r.top>vh)continue;
   const t=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.35)));pullTo.push([el,(1+(+el.dataset.pull)*(1-t)).toFixed(4)]);}
- if(th){fill.style.transform='scaleY('+p+')';dot.style.transform='translateY('+(p*h)+'px)';lbl.style.transform='translateY('+(p*h+16)+'px)';
-  if(cur&&lbl.textContent!==cur.dataset.thread)lbl.textContent=cur.dataset.thread;}
  if(bar)bar.style.transform='scaleX('+p+')';
  const heroEnd=window.__heroEnd||vh*.6;
  if(nav){nav.classList.toggle('logo-on',y>heroEnd*.35);nav.classList.toggle('solid',y>vh*.5);// v2's line under the nav, from half a screen down

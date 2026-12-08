@@ -91,13 +91,7 @@ ul{margin:0;padding:0;list-style:none}
   .menu-foot{flex-direction:column;gap:4px}
 }
 
-/* the thread: fixed hairline in the left margin with a dot that tracks the page */
-.thread{position:fixed;left:clamp(18px,2.2vw,34px);top:96px;bottom:32px;width:1px;z-index:40;pointer-events:none}
-.thread::before{content:"";position:absolute;inset:0;background:var(--line)}
-.thread .fill{position:absolute;left:0;top:0;width:1px;height:100%;background:var(--ink);transform:scaleY(0);transform-origin:50% 0}
-.thread .dot{position:absolute;left:-4px;top:0;width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 3px var(--paper)}
-.thread .lbl{position:absolute;left:12px;top:0;writing-mode:vertical-rl;font-size:14px;color:var(--muted);white-space:nowrap;transform:translateY(16px);will-change:transform}
-@media (max-width:1100px){.thread{display:none}}
+/* wider page margin above 1100px (it once made room for the side thread, removed 2026-12-07; kept so the layout doesn't move) */
 @media (min-width:1101px){.w{padding-inline:max(var(--gut),88px)}}
 
 /* footer / close */
@@ -201,7 +195,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 }
 @media (forced-colors:active){
   .btn,.ib,.chips span{border:1px solid ButtonText}
-  .thread,.pt,.hero-shade{display:none}
+  .pt,.hero-shade{display:none}
   .arches figcaption{border:1px solid CanvasText}
 }
 /* nav sizes are v2's (owner, 2026-12-07): 22px logo, and the Book button narrows only on phones */

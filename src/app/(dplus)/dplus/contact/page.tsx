@@ -60,13 +60,8 @@ export default function DContactPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <div className="thread" aria-hidden="true">
-        <span className="fill"></span>
-        <span className="dot"></span>
-        <span className="lbl"></span>
-      </div>
       <main id="main">
-        <div className="w ph-head ph-center" data-thread="Contact">
+        <div className="w ph-head ph-center">
           <h1 className="h1">Contact me</h1>
           <p className="lead">
             Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.
@@ -113,7 +108,7 @@ export default function DContactPage() {
             </ul>
             <p className="note">Permanent makeup always starts with a free consultation.</p>
           </aside>
-          <div className="main" data-thread="Message">
+          <div className="main">
             <form id="form" noValidate>
               <div className="form">
                 <div className="full">
@@ -229,7 +224,7 @@ export default function DContactPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa" data-thread="Book">
+      <footer className="close on-cocoa">
         <div className="w">
           <div className="close-grid">
             <div>

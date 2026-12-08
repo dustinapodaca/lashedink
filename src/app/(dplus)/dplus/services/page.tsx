@@ -60,13 +60,8 @@ export default function DServicesPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <div className="thread" aria-hidden="true">
-        <span className="fill"></span>
-        <span className="dot"></span>
-        <span className="lbl"></span>
-      </div>
       <main id="main">
-        <div className="w ph-head" data-thread="Services">
+        <div className="w ph-head">
           <h1 className="h1">Services</h1>
           <p className="lead">
             Where skilled hands and an eye for detail combine to create beauty that enhances your individuality and elevates your confidence.
@@ -79,7 +74,7 @@ export default function DServicesPage() {
             <a className="tl" href="#before">Before you book</a>
           </nav>
         </div>
-        <section className="w results" id="results" data-thread="Results" data-lb-set aria-labelledby="r-h">
+        <section className="w results" id="results" data-lb-set aria-labelledby="r-h">
           <div className="results-head">
             <h2 className="h3" id="r-h">Recent before and afters</h2>
             <p className="small muted">Tap a photo to see it larger.</p>
@@ -133,7 +128,7 @@ export default function DServicesPage() {
             </div>
           </div>
         </section>
-        <section className="w sgrp" id="lashes" data-thread="Lash extensions" aria-labelledby="lashes-h">
+        <section className="w sgrp" id="lashes" aria-labelledby="lashes-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lashes-h">Lash extensions</h2>
             <div>
@@ -274,7 +269,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="brows" data-thread="Brows" aria-labelledby="brows-h">
+        <section className="w sgrp" id="brows" aria-labelledby="brows-h">
           <div className="sgrp-head">
             <h2 className="h2" id="brows-h">Brows</h2>
             <div>
@@ -489,7 +484,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="lips" data-thread="Lips" aria-labelledby="lips-h">
+        <section className="w sgrp" id="lips" aria-labelledby="lips-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lips-h">Lips</h2>
             <div>
@@ -575,7 +570,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="also" data-thread="Also" aria-labelledby="also-h">
+        <section className="w sgrp" id="also" aria-labelledby="also-h">
           <div className="sgrp-head">
             <h2 className="h2" id="also-h">Also</h2>
             <div>
@@ -605,7 +600,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w byb" id="before" data-thread="Before you book" aria-labelledby="byb-h">
+        <section className="w byb" id="before" aria-labelledby="byb-h">
           <div className="byb-h">
             <h2 className="h2" id="byb-h">Before you book</h2>
             <p className="lead">A few things to know first. Then booking is one tap.</p>
@@ -652,7 +647,7 @@ export default function DServicesPage() {
           </div>
         </section>
       </main>
-      <footer className="close on-cocoa" data-thread="Book">
+      <footer className="close on-cocoa">
         <div className="w">
           <div className="close-grid">
             <div>

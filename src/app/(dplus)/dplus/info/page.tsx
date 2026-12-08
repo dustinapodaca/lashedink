@@ -60,13 +60,8 @@ export default function DInfoPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <div className="thread" aria-hidden="true">
-        <span className="fill"></span>
-        <span className="dot"></span>
-        <span className="lbl"></span>
-      </div>
       <main id="main">
-        <div className="w ph-head" data-thread="Info">
+        <div className="w ph-head">
           <h1 className="h1">Info</h1>
           <p className="lead">
             How to get ready, what to expect after, and the studio policies. Anything not here, just ask.
@@ -90,7 +85,7 @@ export default function DInfoPage() {
             </figure>
           </nav>
           <div>
-            <section className="block" id="prep" data-thread="Before">
+            <section className="block" id="prep">
               <h2 className="h2">Before your appointment</h2>
               <div className="prep">
                 <div>
@@ -115,7 +110,7 @@ export default function DInfoPage() {
                 </div>
               </div>
             </section>
-            <section className="block" id="faq" data-thread="Questions">
+            <section className="block" id="faq">
               <h2 className="h2">Questions</h2>
               <details className="qa">
                 <summary>
@@ -179,7 +174,7 @@ export default function DInfoPage() {
                 </p>
               </details>
             </section>
-            <section className="block" id="policies" data-thread="Policies">
+            <section className="block" id="policies">
               <h2 className="h2">Policies</h2>
               <ul className="pol">
                 <li>
@@ -217,7 +212,7 @@ export default function DInfoPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa" data-thread="Book">
+      <footer className="close on-cocoa">
         <div className="w">
           <div className="close-grid">
             <div>

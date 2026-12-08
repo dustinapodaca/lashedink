@@ -60,14 +60,9 @@ export default function DAboutPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <div className="thread" aria-hidden="true">
-        <span className="fill"></span>
-        <span className="dot"></span>
-        <span className="lbl"></span>
-      </div>
       <main id="main" style={{ paddingBottom: "clamp(96px,14vh,160px)" }}>
         <div className="w">
-          <section className="ab" data-thread="Tati" aria-labelledby="h1">
+          <section className="ab" aria-labelledby="h1">
             <div>
               <h1 className="h1" id="h1">
                 Tatiana
@@ -83,7 +78,7 @@ export default function DAboutPage() {
               </div>
             </figure>
           </section>
-          <section className="story" data-thread="Story" aria-label="Tati\u2019s story">
+          <section className="story" aria-label="Tati\u2019s story">
             <p className="say">Results from natural and subtle to bold and dramatic.</p>
             <div className="txt">
               <p>
@@ -101,7 +96,7 @@ export default function DAboutPage() {
               </div>
             </div>
           </section>
-          <section className="studio" data-thread="Studio" aria-label="The studio">
+          <section className="studio" aria-label="The studio">
             <figure className="a rise">
               <div className="ph">
                 <img src="/assets/d/tati-gloves.jpg" alt="Tati getting ready for a lash appointment in the studio" loading="lazy" width={1200} height={960} />
@@ -134,7 +129,7 @@ export default function DAboutPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa" data-thread="Book">
+      <footer className="close on-cocoa">
         <div className="w">
           <div className="close-grid">
             <div>
