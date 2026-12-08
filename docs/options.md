@@ -1,25 +1,32 @@
 # Options that are live
 
-## Redesign prototypes: v2 and D (2026-12-07)
+## Redesign version: v2 or D (2026-12-07)
 
-Two whole-site prototypes sit side by side as static pages while the owner decides between them.
-Neither is the default yet; the React app at `/` is unchanged.
+The whole site comes in two versions while the owner decides. Every page has both, on one URL
+param: `?version=v2` or `?version=d`. The pick is remembered in a cookie (90 days), so links inside
+the site stay on that version. **D is the default** (Claude's call on 2026-12-07 because it's the
+newest; Dustin hasn't picked).
 
-| Key | Prototype | Open it |
+| Key | Version | Links (dev) |
 | --- | --- | --- |
-| `v2` | Lashed.Ink v2 ("The Arch"): Newsreader + Jost, GSAP scroll scenes | `/v2/index.html` |
-| `d` | Direction D ("Hybrid" of v2 and C): Newsreader + Hanken Grotesk, thread line, v2 nav | `/d/index.html` |
+| `v2` | Lashed.Ink v2 ("The Arch"): Newsreader + Jost, pinned arch hero, service list that drives the photo, reviews carousel, "Before you book" dialog on Services | `http://localhost:3000/?version=v2` |
+| `d` | D ("Hybrid" of v2 and C): Newsreader + Hanken Grotesk, the thread line and progress bar, v2's nav, typographic service rows, inline "Before you book" | `http://localhost:3000/?version=d` |
 
-- Files: `public/v2/` and `public/d/`, each a complete static site (five pages: index, services,
-  about, info, contact) with its own css, js, img and lib (GSAP 3 + ScrollTrigger, native scroll, no
-  Lenis). Edit these files directly; they are the source now.
-- The switch: `public/version-switch.js`, loaded by every prototype page. A small v2 | D control
-  sits bottom right and opens the same page in the other version. `?switch=off` hides it for the tab
-  (for showing Tati a clean page), `?switch=on` brings it back.
-- In `npm run dev`, use the full file path (`/v2/index.html`); Vite's SPA fallback answers `/v2/`
-  with the React app. On Netlify, `/v2/` and `/d/` work as is.
-- Every prototype page is `noindex`.
+Same for `/services`, `/about`, `/info` and `/contact`.
 
-When a version is picked: tag the commit (`redesign-v2-option` / `redesign-d-option`), build the
-pick into the real site, then remove `public/v2/`, `public/d/` and `public/version-switch.js` and
-update this list.
+- **The switch**: a small v2 | D control bottom right on every page (`src/components/VersionSwitch.tsx`)
+  opens the same page in the other version. `?switch=off` hides it for the tab (to show Tati a clean
+  page), `?switch=on` brings it back.
+- **How it's wired**: `src/proxy.ts` rewrites the public URLs to `/v2/...` or `/d/...`. Each version
+  has its own root layout (`src/app/(v2)/layout.tsx`, `src/app/(d)/layout.tsx`) so the two sets of CSS
+  never mix. The `/v2` and `/d` paths still open directly but are kept out of search (robots, canonical).
+- **Default**: `DEFAULT_VERSION` in `src/lib/versions.ts`. Update the comment there (who, when) if it changes.
+
+### When a version is picked
+
+1. Make it the default in `src/lib/versions.ts` and tag the commit (`redesign-v2-option` or
+   `redesign-d-option`) so the other can come back.
+2. Move the winner's routes from `src/app/(<v>)/<v>/` to the app root, delete the other version's
+   routes, `src/versions/<other>/`, its images in `public/assets/<other>/`, `src/proxy.ts`, the switch
+   and `src/lib/versions.ts`.
+3. Update this list.

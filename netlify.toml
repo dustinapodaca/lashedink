@@ -1,14 +1,10 @@
 [build]
   command = "npm run build"
-  publish = "dist"
+  publish = ".next"
 
 [build.environment]
   # Match the Node version the site is built and tested with locally.
-  NODE_VERSION = "20"
+  NODE_VERSION = "22"
 
-# Single-page app: send every path to index.html so React Router can handle it
-# (otherwise refreshing /services or /faq returns Netlify's 404).
-[[redirects]]
-  from = "/*"
-  to = "/index.html"
-  status = 200
+# Netlify detects Next.js and runs it with its Next.js runtime (OpenNext), which handles
+# routing, proxy.ts, revalidation and images. No SPA redirect is needed any more.

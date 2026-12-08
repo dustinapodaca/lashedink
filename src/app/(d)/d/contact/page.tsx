@@ -1,0 +1,283 @@
+import '@/versions/d/site.css';
+import '@/versions/d/styles/contact.css';
+import type { Metadata } from 'next';
+import BodyClass from '@/components/BodyClass';
+import Runtime from '@/versions/d/Runtime';
+
+// d Contact: ported from the static prototype (public/d/contact.html in the first patch).
+export const metadata: Metadata = {
+  title: "Contact Tati | Lashed.Ink, Englewood CO",
+  description: "Questions or a free permanent makeup consultation: call, text, email or send Tati a message. Lashed.Ink, Englewood, Colorado, by appointment only.",
+  alternates: { canonical: '/contact' },
+};
+
+export default function DContactPage() {
+  return (
+    <>
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="nav" id="nav">
+        <button className="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
+          <i></i>
+          <span>Menu</span>
+        </button>
+        {" "}
+        <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
+          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+        </a>
+        {" "}
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        {" "}
+        <span className="progress" aria-hidden="true"></span>
+      </header>
+      <nav className="menu" id="menu" aria-label="Site">
+        <ul>
+          <li>
+            <a href="/">Home</a>
+          </li>
+          <li>
+            <a href="/services">Services</a>
+          </li>
+          <li>
+            <a href="/about">About</a>
+          </li>
+          <li>
+            <a href="/info">Info</a>
+          </li>
+          <li>
+            <a href="/contact" aria-current="page">Contact</a>
+          </li>
+        </ul>
+        <div className="menu-pic arch" aria-hidden="true">
+          <img className="on" src="/assets/d/hero-face.jpg" alt="" />
+          <img src="/assets/d/arch-brows.jpg" alt="" />
+          <img src="/assets/d/tati-smile.jpg" alt="" />
+          <img src="/assets/d/s-classic.jpg" alt="" />
+          <img src="/assets/d/tati-work.jpg" alt="" />
+        </div>
+        <div className="menu-foot">
+          <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
+          <a href="tel:+13032107403">(303) 210-7403</a>
+          <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
+        </div>
+      </nav>
+      <div className="thread" aria-hidden="true">
+        <span className="fill"></span>
+        <span className="dot"></span>
+        <span className="lbl"></span>
+      </div>
+      <main id="main">
+        <div className="w ph-head ph-center" data-thread="Contact">
+          <h1 className="h1">Contact me</h1>
+          <p className="lead">
+            Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.
+          </p>
+          <div className="rule draw" aria-hidden="true"></div>
+        </div>
+        <div className="panel">
+          <aside className="side" aria-label="Other ways to reach Tati">
+            <div className="arch">
+              <img src="/assets/d/tati-smile.jpg" alt="Tatiana Herran" width={1200} height={1500} />
+            </div>
+            <div>
+              <h2>Tatiana Herran</h2>
+              <p>Licensed esthetician. Private studio, by appointment only.</p>
+            </div>
+            <ul className="ways">
+              <li>
+                <a href="tel:+13032107403">
+                  <small>Call or text</small>
+                  <span className="v">(303) 210-7403</span>
+                </a>
+              </li>
+              {" "}
+              <li>
+                <a href="mailto:tatiana_herran@live.com">
+                  <small>Email</small>
+                  <span className="v">tatiana_herran@live.com</span>
+                </a>
+              </li>
+              {" "}
+              <li>
+                <span className="row">
+                  <small>Studio</small>
+                  <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
+                </span>
+              </li>
+              {" "}
+              <li>
+                <a href="https://www.instagram.com/lashed.ink/">
+                  <small>Instagram</small>
+                  <span className="v">@lashed.ink</span>
+                </a>
+              </li>
+            </ul>
+            <p className="note">Permanent makeup always starts with a free consultation.</p>
+          </aside>
+          <div className="main" data-thread="Message">
+            <form id="form" noValidate>
+              <div className="form">
+                <div className="full">
+                  <h2 className="h3">Send a message</h2>
+                  <p className="muted" style={{ marginTop: "8px", fontSize: "16px" }}>It goes straight to Tati’s inbox.</p>
+                </div>
+                <div className="f">
+                  <label htmlFor="n">Name</label>
+                  <input id="n" name="name" autoComplete="name" required aria-describedby="n-e" />
+                  <span className="err" id="n-e" hidden>Please add your name.</span>
+                </div>
+                <div className="f">
+                  <label htmlFor="e">Email</label>
+                  <input id="e" name="email" type="email" autoComplete="email" required aria-describedby="e-e" />
+                  <span className="err" id="e-e" hidden>Please add an email Tati can reply to.</span>
+                </div>
+                <div className="f full">
+                  <label htmlFor="p">Phone (optional)</label>
+                  <input id="p" name="phone" type="tel" autoComplete="tel" />
+                </div>
+                <fieldset className="f full">
+                  <legend>What’s it about?</legend>
+                  <div className="chips">
+                    <label>
+                      <input type="radio" name="service" value="Not sure yet" defaultChecked />
+                      <span>Not sure yet</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Lash extensions" />
+                      <span>Lash extensions</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Microblading" />
+                      <span>Microblading</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Powder brows" />
+                      <span>Powder brows</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Combo brows" />
+                      <span>Combo brows</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Lip blush" />
+                      <span>Lip blush</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Lip neutralization" />
+                      <span>Lip neutralization</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Correction consultation" />
+                      <span>Correction consultation</span>
+                    </label>
+                    <label>
+                      <input type="radio" name="service" value="Brow tint and lamination" />
+                      <span>Brow tint and lamination</span>
+                    </label>
+                  </div>
+                </fieldset>
+                <div className="pmu" id="pmuMore" hidden>
+                  <p className="pmu-note">For permanent makeup, Tati looks at your skin and any previous work first.</p>
+                  <fieldset className="f">
+                    <legend>Skin type</legend>
+                    <div className="chips">
+                      <label>
+                        <input type="radio" name="skin" value="Normal or dry" />
+                        <span>Normal or dry</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="skin" value="Combination or oily" />
+                        <span>Combination or oily</span>
+                      </label>
+                      <label>
+                        <input type="radio" name="skin" value="Not sure" defaultChecked />
+                        <span>Not sure</span>
+                      </label>
+                    </div>
+                  </fieldset>
+                  <div className="f">
+                    <span className="sr" id="ph-l">Photos (optional)</span>
+                    <label className="drop" htmlFor="ph">
+                      <input id="ph" name="photos" type="file" accept="image/*" multiple aria-labelledby="ph-l ph-t" />
+                      <span className="t" id="ph-t">Add makeup-free photos (optional)</span>
+                      <span className="h" id="phList">Daylight, facing a window: one straight on, one of each side.</span>
+                    </label>
+                  </div>
+                </div>
+                <div className="f full">
+                  <label htmlFor="m">Message</label>
+                  <textarea id="m" name="message" required aria-describedby="m-h m-e" />
+                  <span className="hint" id="m-h">Have previous permanent makeup? Mention it, and Tati will ask for photos.</span>
+                  <span className="err" id="m-e" hidden>Please write a short message.</span>
+                </div>
+                <div className="send">
+                  <small>Tati replies by email or text.</small>
+                  <button className="btn btn-ink" type="submit">Send message</button>
+                </div>
+              </div>
+            </form>
+            <div className="sent" id="sent" hidden tabIndex={-1}>
+              <h2 className="h3">Thank you, your message is on its way.</h2>
+              <p>
+                {"Tati will reply by email. To book right away, use "}
+                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">online booking</a>
+                .
+              </p>
+            </div>
+          </div>
+        </div>
+      </main>
+      <footer className="close on-cocoa" data-thread="Book">
+        <div className="w">
+          <div className="close-grid">
+            <div>
+              <h2 className="h2">Ready to book?</h2>
+              <p className="lead">
+                Lash appointments book directly on Square. Permanent makeup starts with a free consultation.
+              </p>
+              <div className="acts">
+                <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-line" href="/services">See services</a>
+              </div>
+            </div>
+          </div>
+          <div className="close-info">
+            <div>
+              <b>Studio</b>
+              3333 S Bannock St, Suite 425
+              <br />
+              Englewood, CO 80110
+            </div>
+            <div>
+              <b>Hours</b>
+              By appointment only
+            </div>
+            <div>
+              <b>Contact</b>
+              <a href="tel:+13032107403">(303) 210-7403</a>
+              <br />
+              <a href="mailto:tatiana_herran@live.com">tatiana_herran@live.com</a>
+            </div>
+            <div>
+              <b>Follow</b>
+              <a href="https://www.instagram.com/lashed.ink/">Instagram, @lashed.ink</a>
+            </div>
+          </div>
+        </div>
+        <div className="bigword">
+          <img src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} loading="lazy" />
+        </div>
+        <div className="w">
+          <div className="legal">
+            <span>© 2026 Lashed.Ink</span>
+            <nav aria-label="Legal">
+              <a href="/info#policies">Policies</a>
+              <a href="/info#faq">FAQ</a>
+              <a href="#">Privacy</a>
+            </nav>
+          </div>
+        </div>
+      </footer>
+      <Runtime page="contact" gsap={false} site={true} />
+    </>
+  );
+}
