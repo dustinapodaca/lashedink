@@ -57,7 +57,7 @@ export default async function DHomePage() {
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
           <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
-          <img data-src="/assets/d/arch-brows.jpg" alt="" />
+          <img data-src="/assets/d/s-volume.jpg" alt="" />
           <img data-src="/assets/d/tati-smile.jpg" alt="" />
           <img data-src="/assets/d/s-classic.jpg" alt="" />
           <img data-src="/assets/d/tati-work.jpg" alt="" />
