@@ -85,8 +85,8 @@ export default async function DHomePage() {
             <figure className="arch c" id="archC" style={{ "--op": "53% 40%" } as React.CSSProperties}>
               <img src="/assets/d/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
             </figure>
-            <figure className="arch r" style={{ "--op": "50% 45%" } as React.CSSProperties}>
-              <img src="/assets/d/hero-face.jpg" alt="Client with lash extensions" />
+            <figure className="arch r" style={{ "--op": "20% 50%" } as React.CSSProperties}>
+              <img src="/assets/d/s-classic.jpg" alt="Classic lash extensions" />
               <figcaption>Lashes</figcaption>
             </figure>
           </div>
