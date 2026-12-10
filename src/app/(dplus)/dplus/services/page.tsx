@@ -115,8 +115,8 @@ export default function DServicesPage() {
                 <figcaption>Lash extensions</figcaption>
               </figure>
               <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows and lashes" aria-label="Enlarge: Before and after: Brows and lashes">
-                  <img {...responsive('/images/d/ba4.jpg', SLOT.beforeAfter)} alt="Before and after: Brows and lashes" loading="eager" />
+                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                  <img {...responsive('/images/d/b4.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="eager" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -126,7 +126,7 @@ export default function DServicesPage() {
                     </svg>
                   </span>
                 </button>
-                <figcaption>Brows and lashes</figcaption>
+                <figcaption>Brows</figcaption>
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
@@ -144,7 +144,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba2.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
+                  <img {...responsive('/images/d/b3.jpg', SLOT.beforeAfter)} alt="Before and after: Brows, eyes closed" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -158,7 +158,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba5.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
+                  <img {...responsive('/images/d/b5.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -171,8 +171,8 @@ export default function DServicesPage() {
                 <figcaption>Brows</figcaption>
               </figure>
               <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba3.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
+                <button type="button" className="zoom" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
+                  <img {...responsive('/images/instagram/lashes/lash-11.jpg', SLOT.beforeAfter)} alt="Before and after: Lash extensions" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -182,7 +182,7 @@ export default function DServicesPage() {
                     </svg>
                   </span>
                 </button>
-                <figcaption>Brows</figcaption>
+                <figcaption>Lash extensions</figcaption>
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">

@@ -49,3 +49,7 @@ fieldset.f legend{margin-bottom:12px;padding:0}
 
 /* send failure (2026-12-07): shown when Netlify Forms doesn't accept the message */
 .send-err{margin-top:16px;font-size:15px;color:var(--error)}
+
+/* the studio door under the address, so it's easy to find on arrival */
+.ways .studio-pic{width:min(100%,280px);aspect-ratio:1;margin:0 0 20px}
+.ways .studio-pic img{display:block;width:100%;height:100%;object-fit:cover}

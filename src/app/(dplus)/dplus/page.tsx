@@ -145,15 +145,15 @@ export default async function DHomePage() {
             <div>
               <figure className="b rise">
                 <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba5.jpg', SLOT.half)} alt="Before and after: Brows" loading="lazy" />
+                  <img {...responsive('/images/d/b4.jpg', SLOT.half)} alt="Before and after: Brows" loading="lazy" />
                 </button>
                 <figcaption>Brows</figcaption>
               </figure>
               <figure className="c rise">
-                <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba3.jpg', SLOT.third)} alt="Before and after: Brows" loading="lazy" />
+                <button type="button" className="zoom ph" data-lb data-cap="Lip blush" aria-label="Enlarge: Before and after: Lip blush">
+                  <img {...responsive('/images/instagram/lips/lip-01.jpg', SLOT.third)} alt="Before and after: Lip blush in red" loading="lazy" />
                 </button>
-                <figcaption>Brows</figcaption>
+                <figcaption>Lip blush</figcaption>
               </figure>
             </div>
           </div>
@@ -287,10 +287,10 @@ export default async function DHomePage() {
                   <img {...responsive('/images/d/s-hybrid-arch.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-volume.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-microblading.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/d/s-powder.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/d/s-combo.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/picks/home-cover-powder.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/picks/home-cover-combo.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-corrections.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/d/s-lipblush.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                 </div>
@@ -339,7 +339,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-powder.jpg', SLOT.svcCard)} alt="Powder brows result" loading="lazy" />
+                  <img {...responsive('/images/picks/home-cover-powder.jpg', SLOT.svcCard)} alt="Powder brows, close-up with eyes closed" loading="lazy" />
                 </div>
                 <h3>Powder brows</h3>
                 <p>Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.</p>
@@ -348,7 +348,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-combo.jpg', SLOT.svcCard)} alt="Combo brows result" loading="lazy" />
+                  <img {...responsive('/images/picks/home-cover-combo.jpg', SLOT.svcCard)} alt="Combo brows, close-up" loading="lazy" />
                 </div>
                 <h3>Combo brows</h3>
                 <p>Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.</p>
@@ -366,7 +366,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-lipblush.jpg', SLOT.svcCard)} alt="Lip blush result" loading="lazy" />
+                  <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.svcCard)} alt="Lip blush before and after" loading="lazy" />
                 </div>
                 <h3>Lip blush</h3>
                 <p>Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.</p>
@@ -410,7 +410,7 @@ export default async function DHomePage() {
           </div>
           <figure className="tati-p rise">
             <div className="arch">
-              <img {...responsive('/images/d/tati-work.jpg', SLOT.portrait)} alt="Tatiana Herran at work in her studio" loading="lazy" />
+              <img {...responsive('/images/v2/tati.jpg', SLOT.portrait)} alt="Tatiana Herran, portrait on a black background" loading="lazy" />
             </div>
           </figure>
         </section>

@@ -596,6 +596,24 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 900,
     "height": 1125
   },
+  "/images/picks/home-cover-combo.jpg": {
+    "src": "/images/opt/picks-home-cover-combo-1200.0713b220.webp",
+    "srcSet": "/images/opt/picks-home-cover-combo-480.676bfc6e.webp 480w, /images/opt/picks-home-cover-combo-800.9659efe9.webp 800w, /images/opt/picks-home-cover-combo-1200.0713b220.webp 1200w",
+    "width": 1200,
+    "height": 1200
+  },
+  "/images/picks/home-cover-powder.jpg": {
+    "src": "/images/opt/picks-home-cover-powder-950.4f5163c7.webp",
+    "srcSet": "/images/opt/picks-home-cover-powder-480.8b07c3f9.webp 480w, /images/opt/picks-home-cover-powder-800.99718363.webp 800w, /images/opt/picks-home-cover-powder-950.4f5163c7.webp 950w",
+    "width": 950,
+    "height": 950
+  },
+  "/images/picks/statement-band-tati.jpg": {
+    "src": "/images/opt/picks-statement-band-tati-1200.f4a8e2d5.webp",
+    "srcSet": "/images/opt/picks-statement-band-tati-480.14c81954.webp 480w, /images/opt/picks-statement-band-tati-800.f0c836ab.webp 800w, /images/opt/picks-statement-band-tati-1200.f4a8e2d5.webp 1200w, /images/opt/picks-statement-band-tati-1600.a8ae4650.webp 1600w, /images/opt/picks-statement-band-tati-2000.3067cd0f.webp 2000w",
+    "width": 2000,
+    "height": 1018
+  },
   "/images/instagram/brows/brow-01.jpg": {
     "src": "/images/opt/instagram-brows-brow-01-656.c77e0245.webp",
     "srcSet": "/images/opt/instagram-brows-brow-01-480.14a5f15b.webp 480w, /images/opt/instagram-brows-brow-01-656.c77e0245.webp 656w",

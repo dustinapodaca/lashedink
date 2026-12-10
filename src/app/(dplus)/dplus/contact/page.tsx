@@ -98,6 +98,9 @@ export default function DContactPage() {
                   <small>Studio</small>
                   <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
                 </span>
+                <div className="studio-pic ph">
+                  <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.studioDoor)} alt="The Lashed.Ink studio entrance" loading="lazy" />
+                </div>
               </li>
               {" "}
               <li>
