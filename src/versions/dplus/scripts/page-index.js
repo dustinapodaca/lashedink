@@ -10,7 +10,9 @@ const rows=[...document.querySelectorAll('.svc .rows a')],pics=[...document.quer
 let cur=0;function show(i){if(i===cur)return;cur=i;pics.forEach((p,k)=>p.classList.toggle('on',k===i));rows.forEach((r,k)=>r.classList.toggle('on',k===i));cap.textContent=rows[i].querySelector('.n').textContent;if(desc)desc.textContent=descs[i]}
 rows[0].classList.add('on');
 rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>show(i));r.addEventListener('focus',()=>show(i))});
-if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -50% 0px'});rows.forEach(r=>io.observe(r))}
+/* without the desktop scroll steps (phones hide this list; reduced motion), the row crossing the middle picks the photo */
+let stepped=false;
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!stepped)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -50% 0px'});rows.forEach(r=>io.observe(r))}
 /* reviews: one quote at a time */
 const qs=[...document.querySelectorAll('.q-stage blockquote')],cnt=document.getElementById('qCount');let qi=0;
 function q(n){qi=(n+qs.length)%qs.length;qs.forEach((b,k)=>b.setAttribute('aria-hidden',k!==qi));cnt.textContent=(qi+1)+' of '+qs.length}
@@ -51,6 +53,21 @@ gsap.timeline({defaults:{ease:'expo.out'}})
   .fromTo('.arches .arch.l,.arches .arch.r',{clipPath:'inset(100% 0% 0% 0% '+R+')'},{clipPath:'inset(0% 0% 0% 0% '+R+')',duration:1.2},'-=.9')
   .fromTo(up,{p:0},{p:1,duration:1.2,onStart:riseTo,onUpdate:riseTo,onComplete:()=>{rise.style.clipPath='none'}},'<+.06')
   .fromTo('.arches figcaption',{opacity:0,y:8},{opacity:1,y:0,duration:.5},'-=.6');
+/* services (desktop): the list holds still and scroll moves one service at a time. Each service gets STEP of a
+   screen height of scroll, and when scrolling stops the page settles on the next service in the direction you
+   were going, so a short scroll is enough to move on (like a swipe). Starts where the sticky photo already sits
+   (nav + 6vh), so nothing jumps when the hold begins. If the list is taller than the room under the nav, it
+   slides up by the difference over the hold, so the last row ends on screen. */
+const svcBody=document.querySelector('.svc-body'),svcList=svcBody&&svcBody.firstElementChild,STEP=.5,N=rows.length;
+if(svcBody&&svcList)ScrollTrigger.matchMedia({'(min-width: 861px)':()=>{
+  stepped=true;show(0);svcBody.classList.add('stepped');
+  const top=()=>document.querySelector('.nav').offsetHeight+Math.round(innerHeight*.06);
+  const over=()=>Math.max(0,svcList.offsetHeight-(innerHeight-top()-24));
+  const st=ScrollTrigger.create({trigger:svcBody,start:()=>'top top+='+top(),end:()=>'+='+Math.round((N-1)*innerHeight*STEP),pin:true,invalidateOnRefresh:true,
+    snap:{snapTo:1/(N-1),directional:true,inertia:false,delay:.06,duration:{min:.25,max:.5},ease:'power2.inOut'},
+    onUpdate:s=>{show(Math.round(s.progress*(N-1)));const o=over();svcList.style.transform=o?`translate3d(0,${(-o*s.progress).toFixed(1)}px,0)`:''}});
+  return()=>{stepped=false;svcBody.classList.remove('stepped');svcList.style.transform='';st.kill()};
+}});
 /* instagram drifts, and speeds up with scroll velocity */
 const igRow=document.getElementById('igRow');igRow.innerHTML+=igRow.innerHTML;igRow.querySelectorAll('a').forEach((a,i)=>{if(i>=igRow.children.length/2){a.setAttribute('aria-hidden','true');a.tabIndex=-1}});
 let x=0,boost=0,paused=false;const half=()=>igRow.scrollWidth/2;

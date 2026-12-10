@@ -68,6 +68,8 @@
 .rows a.on .n{transform:translateX(6px)}.rows a.on::before{opacity:1}
 @media (hover:hover) and (pointer:fine){.rows a:hover .n{transform:translateX(6px)}.rows a:hover::before{opacity:1}}
 .svc-pic{position:sticky;top:calc(var(--nav) + 6vh)}
+/* while the scroll steps hold the whole list (page-index.js), the photo rides with it, not sticky inside it */
+.svc-body.stepped .svc-pic{position:relative;top:auto}
 .svc-pic .arch{aspect-ratio:4/5;background:var(--sand-deep)}
 .svc-pic img{position:absolute;inset:0;opacity:0;transition:opacity .25s ease}
 .svc-pic img.on{opacity:1}

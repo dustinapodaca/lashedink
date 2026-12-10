@@ -125,10 +125,15 @@ if(!reduce&&window.gsap&&window.ScrollTrigger){
     .to(hs,{load:1,duration:1.4,onUpdate:paint},'<+.06')
     .fromTo('.arches figcaption',{opacity:0,y:8},{opacity:1,y:0,duration:.6},'-=.7');
 
-  /* services: pinned list drives the photo (desktop only) */
+  /* services: pinned list drives the photo (desktop only), one service at a time. Each service gets STEP of a
+     screen height of scroll, and when scrolling stops the page settles on the next service in the direction you
+     were going, so a short scroll is enough to move on (like a swipe). */
   ScrollTrigger.matchMedia({'(min-width: 901px)':()=>{
-    const st=ScrollTrigger.create({trigger:'#svcPin',start:()=>'center '+Math.round((innerHeight+nav.offsetHeight)/2)+'px',end:'+='+(services.length*20)+'%',pin:true,invalidateOnRefresh:true,onUpdate:s=>show(Math.min(services.length-1,Math.floor(s.progress*services.length)))});
-    btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,y=st.start+(st.end-st.start)*(i+.5)/services.length;scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
+    const STEP=.5,N=services.length;
+    const st=ScrollTrigger.create({trigger:'#svcPin',start:()=>'center '+Math.round((innerHeight+nav.offsetHeight)/2)+'px',end:()=>'+='+Math.round((N-1)*innerHeight*STEP),pin:true,invalidateOnRefresh:true,
+      snap:{snapTo:1/(N-1),directional:true,inertia:false,delay:.06,duration:{min:.25,max:.5},ease:'power2.inOut'},
+      onUpdate:s=>show(Math.round(s.progress*(N-1)))});
+    btns.forEach(b=>b.onclick=()=>{const i=+b.dataset.i,y=st.start+(st.end-st.start)*i/(N-1);scrollTo({top:y,behavior:reduce?'auto':'smooth'})});
   }});
 
   /* each section paints its own background (CSS); the solid nav takes the colour of the section under it */
