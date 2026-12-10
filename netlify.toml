@@ -12,3 +12,10 @@
 # Declared here so the Next.js runtime is always used, even if the dashboard setting is lost.
 [[plugins]]
   package = "@netlify/plugin-nextjs"
+
+# WebP files from assets/tools/optimize-images.py are named by content hash, so they never change
+# under the same name: cache them for a year.
+[[headers]]
+  for = "/images/opt/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

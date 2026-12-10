@@ -154,3 +154,6 @@ next-env.d.ts
 # impeccable: keep critique snapshots, ignore its live-server and scratch files
 .impeccable/*
 !.impeccable/critique/
+
+# Full-size image masters too big for git (see the site-images skill)
+assets/masters/

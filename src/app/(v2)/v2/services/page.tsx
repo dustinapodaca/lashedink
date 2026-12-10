@@ -3,6 +3,7 @@ import '@/versions/v2/styles/services.css';
 import type { Metadata } from 'next';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/v2/Runtime';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // v2 Services: ported from the static prototype (public/v2/services.html in the first patch).
 export const metadata: Metadata = {
@@ -47,11 +48,11 @@ export default function V2ServicesPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/v2/arch-brows.jpg" alt="" />
-          <img data-src="/assets/v2/s-powder.jpg" alt="" />
-          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
-          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" {...deferred('/images/v2/arch-brows.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/s-powder.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-lashes.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-lips.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -84,7 +85,7 @@ export default function V2ServicesPage() {
           <div className="recent-row">
             <figure>
               <button type="button" data-lb="0" aria-label="Enlarge before and after 1: Lash extensions">
-                <img src="/assets/v2/ba-lash1.jpg" alt="Before and after: Lash extensions" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba-lash1.jpg', SLOT.beforeAfter)} alt="Before and after: Lash extensions" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -98,7 +99,7 @@ export default function V2ServicesPage() {
             </figure>
             <figure>
               <button type="button" data-lb="1" aria-label="Enlarge before and after 2: Brows and lashes">
-                <img src="/assets/v2/ba4.jpg" alt="Before and after: Brows and lashes" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba4.jpg', SLOT.beforeAfter)} alt="Before and after: Brows and lashes" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -112,7 +113,7 @@ export default function V2ServicesPage() {
             </figure>
             <figure>
               <button type="button" data-lb="2" aria-label="Enlarge before and after 3: Brows">
-                <img src="/assets/v2/ba1.jpg" alt="Before and after: Brows" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba1.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -126,7 +127,7 @@ export default function V2ServicesPage() {
             </figure>
             <figure>
               <button type="button" data-lb="3" aria-label="Enlarge before and after 4: Brows">
-                <img src="/assets/v2/ba2.jpg" alt="Before and after: Brows" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba2.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -140,7 +141,7 @@ export default function V2ServicesPage() {
             </figure>
             <figure>
               <button type="button" data-lb="4" aria-label="Enlarge before and after 5: Brows">
-                <img src="/assets/v2/ba5.jpg" alt="Before and after: Brows" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba5.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -154,7 +155,7 @@ export default function V2ServicesPage() {
             </figure>
             <figure>
               <button type="button" data-lb="5" aria-label="Enlarge before and after 6: Brows">
-                <img src="/assets/v2/ba3.jpg" alt="Before and after: Brows" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba3.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -168,7 +169,7 @@ export default function V2ServicesPage() {
             </figure>
             <figure>
               <button type="button" data-lb="6" aria-label="Enlarge before and after 7: Brows">
-                <img src="/assets/v2/ba6.jpg" alt="Before and after: Brows" loading="lazy" width={1092} height={1092} />
+                <img {...responsive('/images/v2/ba6.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                 <span className="zm" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                     <path d="M15 3h6v6" />
@@ -210,10 +211,10 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-classic.jpg" alt="Classic lashes, example 1 of 4" className="on" loading="lazy" />
-                <img src="/assets/v2/ba-lash2.jpg" alt="Classic lashes, example 2 of 4" loading="lazy" />
-                <img src="/assets/v2/l1.jpg" alt="Classic lashes, example 3 of 4" loading="lazy" />
-                <img src="/assets/v2/l2.jpg" alt="Classic lashes, example 4 of 4" loading="lazy" />
+                <img {...responsive('/images/v2/s-classic.jpg', SLOT.carousel)} alt="Classic lashes, example 1 of 4" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/ba-lash2.jpg', SLOT.carousel)} alt="Classic lashes, example 2 of 4" loading="lazy" />
+                <img {...responsive('/images/v2/l1.jpg', SLOT.carousel)} alt="Classic lashes, example 3 of 4" loading="lazy" />
+                <img {...responsive('/images/v2/l2.jpg', SLOT.carousel)} alt="Classic lashes, example 4 of 4" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -251,10 +252,10 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-hybrid.jpg" alt="Hybrid lashes, example 1 of 4" className="on" loading="lazy" />
-                <img src="/assets/v2/ba-lash1.jpg" alt="Hybrid lashes, example 2 of 4" loading="lazy" />
-                <img src="/assets/v2/l3.jpg" alt="Hybrid lashes, example 3 of 4" loading="lazy" />
-                <img src="/assets/v2/l4.jpg" alt="Hybrid lashes, example 4 of 4" loading="lazy" />
+                <img {...responsive('/images/v2/s-hybrid.jpg', SLOT.carousel)} alt="Hybrid lashes, example 1 of 4" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/ba-lash1.jpg', SLOT.carousel)} alt="Hybrid lashes, example 2 of 4" loading="lazy" />
+                <img {...responsive('/images/v2/l3.jpg', SLOT.carousel)} alt="Hybrid lashes, example 3 of 4" loading="lazy" />
+                <img {...responsive('/images/v2/l4.jpg', SLOT.carousel)} alt="Hybrid lashes, example 4 of 4" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -292,9 +293,9 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-volume.jpg" alt="Volume lashes, example 1 of 3" className="on" loading="lazy" />
-                <img src="/assets/v2/l5.jpg" alt="Volume lashes, example 2 of 3" loading="lazy" />
-                <img src="/assets/v2/g1.jpg" alt="Volume lashes, example 3 of 3" loading="lazy" />
+                <img {...responsive('/images/v2/s-volume.jpg', SLOT.carousel)} alt="Volume lashes, example 1 of 3" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/l5.jpg', SLOT.carousel)} alt="Volume lashes, example 2 of 3" loading="lazy" />
+                <img {...responsive('/images/v2/g1.jpg', SLOT.carousel)} alt="Volume lashes, example 3 of 3" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -346,11 +347,11 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-microblading.jpg" alt="Microblading, example 1 of 5" className="on" loading="lazy" />
-                <img src="/assets/v2/ba1.jpg" alt="Microblading, example 2 of 5" loading="lazy" />
-                <img src="/assets/v2/ba5.jpg" alt="Microblading, example 3 of 5" loading="lazy" />
-                <img src="/assets/v2/b1.jpg" alt="Microblading, example 4 of 5" loading="lazy" />
-                <img src="/assets/v2/b2.jpg" alt="Microblading, example 5 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/s-microblading.jpg', SLOT.carousel)} alt="Microblading, example 1 of 5" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/ba1.jpg', SLOT.carousel)} alt="Microblading, example 2 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/ba5.jpg', SLOT.carousel)} alt="Microblading, example 3 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/b1.jpg', SLOT.carousel)} alt="Microblading, example 4 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/b2.jpg', SLOT.carousel)} alt="Microblading, example 5 of 5" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -394,11 +395,11 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-powder.jpg" alt="Powder brows, example 1 of 5" className="on" loading="lazy" />
-                <img src="/assets/v2/ba2.jpg" alt="Powder brows, example 2 of 5" loading="lazy" />
-                <img src="/assets/v2/ba6.jpg" alt="Powder brows, example 3 of 5" loading="lazy" />
-                <img src="/assets/v2/b4.jpg" alt="Powder brows, example 4 of 5" loading="lazy" />
-                <img src="/assets/v2/b6.jpg" alt="Powder brows, example 5 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/s-powder.jpg', SLOT.carousel)} alt="Powder brows, example 1 of 5" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/ba2.jpg', SLOT.carousel)} alt="Powder brows, example 2 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/ba6.jpg', SLOT.carousel)} alt="Powder brows, example 3 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/b4.jpg', SLOT.carousel)} alt="Powder brows, example 4 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/b6.jpg', SLOT.carousel)} alt="Powder brows, example 5 of 5" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -442,11 +443,11 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-combo.jpg" alt="Combo brows, example 1 of 5" className="on" loading="lazy" />
-                <img src="/assets/v2/ba3.jpg" alt="Combo brows, example 2 of 5" loading="lazy" />
-                <img src="/assets/v2/ba4.jpg" alt="Combo brows, example 3 of 5" loading="lazy" />
-                <img src="/assets/v2/b3.jpg" alt="Combo brows, example 4 of 5" loading="lazy" />
-                <img src="/assets/v2/b5.jpg" alt="Combo brows, example 5 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/s-combo.jpg', SLOT.carousel)} alt="Combo brows, example 1 of 5" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/ba3.jpg', SLOT.carousel)} alt="Combo brows, example 2 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/ba4.jpg', SLOT.carousel)} alt="Combo brows, example 3 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/b3.jpg', SLOT.carousel)} alt="Combo brows, example 4 of 5" loading="lazy" />
+                <img {...responsive('/images/v2/b5.jpg', SLOT.carousel)} alt="Combo brows, example 5 of 5" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -490,8 +491,8 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-lipblush.jpg" alt="Lip blush, example 1 of 2" className="on" loading="lazy" />
-                <img src="/assets/v2/g2.jpg" alt="Lip blush, example 2 of 2" loading="lazy" />
+                <img {...responsive('/images/v2/s-lipblush.jpg', SLOT.carousel)} alt="Lip blush, example 1 of 2" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/g2.jpg', SLOT.carousel)} alt="Lip blush, example 2 of 2" loading="lazy" />
               </div>
               <div className="car-ctl">
                 <button className="prev" aria-label="Previous photo">
@@ -533,7 +534,7 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-darklip.jpg" alt="Lip neutralization, example 1 of 1" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/s-darklip.jpg', SLOT.carousel)} alt="Lip neutralization, example 1 of 1" className="on" loading="lazy" />
               </div>
             </div>
           </article>
@@ -564,7 +565,7 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/s-corrections.jpg" alt="Corrections, example 1 of 1" className="on" loading="lazy" />
+                <img {...responsive('/images/v2/s-corrections.jpg', SLOT.carousel)} alt="Corrections, example 1 of 1" className="on" loading="lazy" />
               </div>
             </div>
           </article>
@@ -587,7 +588,7 @@ export default function V2ServicesPage() {
             </div>
             <div className="car">
               <div className="arch frame">
-                <img src="/assets/v2/tati-gloves.jpg" alt="Tati putting on black gloves in her studio" className="on" loading="lazy" style={{ objectPosition: "58% 50%" }} />
+                <img {...responsive('/images/v2/tati-gloves.jpg', SLOT.carousel)} alt="Tati putting on black gloves in her studio" className="on" loading="lazy" style={{ objectPosition: "58% 50%" }} />
               </div>
             </div>
           </article>
@@ -648,7 +649,7 @@ export default function V2ServicesPage() {
             </button>
           </div>
           <div className="lb-img">
-            <img id="lbImg" src="/assets/v2/ba-lash1.jpg" alt="" />
+            <img id="lbImg" alt="" />
           </div>
           <div className="lb-nav">
             <button id="lbP" aria-label="Previous photo">

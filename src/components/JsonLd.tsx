@@ -8,7 +8,7 @@ export default function JsonLd() {
     '@id': `${SITE_URL}/#studio`,
     name: SITE.name,
     url: SITE_URL,
-    image: `${SITE_URL}/assets/d/band.jpg`,
+    image: `${SITE_URL}/images/og/studio.jpg`,
     telephone: SITE.phoneE164,
     email: SITE.email,
     address: {

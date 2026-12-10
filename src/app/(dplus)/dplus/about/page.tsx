@@ -3,6 +3,7 @@ import '@/versions/dplus/styles/about.css';
 import type { Metadata } from 'next';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d About: ported from the static prototype (public/d/about.html in the first patch).
 export const metadata: Metadata = {
@@ -48,11 +49,11 @@ export default function DAboutPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
-          <img data-src="/assets/d/s-volume.jpg" alt="" />
-          <img data-src="/assets/d/tati-smile.jpg" alt="" />
-          <img data-src="/assets/d/s-classic.jpg" alt="" />
-          <img data-src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" {...deferred('/images/d/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -74,7 +75,7 @@ export default function DAboutPage() {
             </div>
             <figure className="portrait">
               <div className="arch">
-                <img src="/assets/d/tati-smile.jpg" alt="Tatiana Herran in her studio" width={1200} height={1500} />
+                <img {...responsive('/images/d/tati-smile.jpg', SLOT.portrait)} alt="Tatiana Herran in her studio" />
               </div>
             </figure>
           </section>
@@ -99,13 +100,13 @@ export default function DAboutPage() {
           <section className="studio" aria-label="The studio">
             <figure className="a rise">
               <div className="ph">
-                <img src="/assets/d/tati-gloves.jpg" alt="Tati getting ready for a lash appointment in the studio" loading="lazy" width={1200} height={960} />
+                <img {...responsive('/images/d/tati-gloves.jpg', SLOT.wide)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
               </div>
               <figcaption>The studio in Englewood</figcaption>
             </figure>
             <figure className="b rise">
               <div className="ph">
-                <img src="/assets/d/studio-lash.jpg" alt="Close-up of a lash extension set being brushed through" loading="lazy" width={1260} height={1008} />
+                <img {...responsive('/images/d/studio-lash.jpg', SLOT.half)} alt="Close-up of a lash extension set being brushed through" loading="lazy" />
               </div>
               <figcaption>A fresh set of lash extensions</figcaption>
             </figure>
@@ -116,31 +117,31 @@ export default function DAboutPage() {
             <div className="work-row" tabIndex={0} role="region" aria-label="Photos of Tati at work">
               <figure>
                 <div className="ph">
-                  <img src="/assets/instagram/lashes/lash-05.jpg" alt="Lashes being placed with tweezers over under-eye pads" width={656} height={656} loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-05.jpg', SLOT.work)} alt="Lashes being placed with tweezers over under-eye pads" loading="lazy" />
                 </div>
                 <figcaption>Lashes placed with tweezers</figcaption>
               </figure>
               <figure>
                 <div className="ph">
-                  <img src="/assets/instagram/lashes/lash-22.jpg" alt="Client resting with eyes closed on under-eye pads during a lash set" width={656} height={656} loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-22.jpg', SLOT.work)} alt="Client resting with eyes closed on under-eye pads during a lash set" loading="lazy" />
                 </div>
                 <figcaption>Eyes rest closed on pads</figcaption>
               </figure>
               <figure>
                 <div className="ph">
-                  <img src="/assets/instagram/lashes/lash-08.jpg" alt="A fresh lash set brushed through with a spoolie" width={656} height={656} loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.work)} alt="A fresh lash set brushed through with a spoolie" loading="lazy" />
                 </div>
                 <figcaption>Brushing through a fresh set</figcaption>
               </figure>
               <figure>
                 <div className="ph">
-                  <img src="/assets/instagram/brows/brow-15.jpg" alt="Brow mapped with string, then the finished brow" width={656} height={656} loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-15.jpg', SLOT.work)} alt="Brow mapped with string, then the finished brow" loading="lazy" />
                 </div>
                 <figcaption>Brow mapping, then the finished brow</figcaption>
               </figure>
               <figure>
                 <div className="ph">
-                  <img src="/assets/instagram/studio/studio-02.jpg" alt="A drawn brow beside a permanent makeup machine" width={656} height={656} loading="lazy" />
+                  <img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.work)} alt="A drawn brow beside a permanent makeup machine" loading="lazy" />
                 </div>
                 <figcaption>A brow sketch and the machine</figcaption>
               </figure>

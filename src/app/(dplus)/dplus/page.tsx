@@ -5,6 +5,7 @@ import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import InstagramItems from '@/components/InstagramItems';
 import { getInstagramPosts } from '@/lib/instagram';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // dplus Home (2026-12-07): D's home with v2's parts. Desktop service names at v2's size with the
 // active description under the sticky photo; on phones, v2's swipeable service cards with photos.
@@ -56,11 +57,11 @@ export default async function DHomePage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
-          <img data-src="/assets/d/s-volume.jpg" alt="" />
-          <img data-src="/assets/d/tati-smile.jpg" alt="" />
-          <img data-src="/assets/d/s-classic.jpg" alt="" />
-          <img data-src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" {...deferred('/images/d/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -79,20 +80,20 @@ export default async function DHomePage() {
           </div>
           <div className="arches" id="arches">
             <figure className="arch l" style={{ "--op": "50% 50%" } as React.CSSProperties}>
-              <img src="/assets/d/arch-brows-healed.jpg" alt="Healed powder brows" />
+              <img {...responsive('/images/d/arch-brows-healed.jpg', SLOT.arch)} alt="Healed powder brows" />
               <figcaption>Brows</figcaption>
             </figure>
             <figure className="arch c" id="archC" style={{ "--op": "53% 40%" } as React.CSSProperties}>
-              <img src="/assets/d/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
+              <img {...responsive('/images/d/band-mirror.jpg', SLOT.archC)} alt="Tatiana Herran placing lash extensions" />
             </figure>
             <figure className="arch r" style={{ "--op": "20% 50%" } as React.CSSProperties}>
-              <img src="/assets/d/s-classic.jpg" alt="Classic lash extensions" />
+              <img {...responsive('/images/d/s-classic.jpg', SLOT.arch)} alt="Classic lash extensions" />
               <figcaption>Lashes</figcaption>
             </figure>
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
             <div className="hero-rise" id="heroRise">
-              <img src="/assets/d/band-mirror.jpg" alt="" />
+              <img {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)} alt="" />
             </div>
             <div className="hero-shade" id="heroShade"></div>
           </div>
@@ -112,7 +113,7 @@ export default async function DHomePage() {
           </div>
         </section>
         <section className="say-static" aria-label="About the studio">
-          <img src="/assets/d/band-mirror.jpg" alt="Tatiana Herran placing lash extensions in her studio" />
+          <img {...responsive('/images/d/band-mirror.jpg', SLOT.band)} alt="Tatiana Herran placing lash extensions in her studio" />
           <div className="w">
             <div className="in">
               <h2>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
@@ -137,20 +138,20 @@ export default async function DHomePage() {
           <div className="res-grid">
             <figure className="a rise">
               <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
-                <img src="/assets/d/ba-lash1.jpg" alt="Before and after: Lash extensions" width={1092} height={1092} loading="lazy" />
+                <img {...responsive('/images/d/ba-lash1.jpg', SLOT.wide)} alt="Before and after: Lash extensions" loading="lazy" />
               </button>
               <figcaption>Lash extensions</figcaption>
             </figure>
             <div>
               <figure className="b rise">
                 <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba5.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+                  <img {...responsive('/images/d/ba5.jpg', SLOT.half)} alt="Before and after: Brows" loading="lazy" />
                 </button>
                 <figcaption>Brows</figcaption>
               </figure>
               <figure className="c rise">
                 <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba3.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+                  <img {...responsive('/images/d/ba3.jpg', SLOT.third)} alt="Before and after: Brows" loading="lazy" />
                 </button>
                 <figcaption>Brows</figcaption>
               </figure>
@@ -158,7 +159,7 @@ export default async function DHomePage() {
           </div>
         </section>
         <div className="band" data-pull=".3" aria-hidden="true">
-          <img src="/assets/d/hero-lash.jpg" alt="" width={1260} height={1575} loading="lazy" />
+          <img {...responsive('/images/d/hero-lash.jpg', SLOT.band)} alt="" loading="lazy" />
         </div>
         <section className="svc" id="services" aria-labelledby="menu-h">
           <div className="w">
@@ -282,16 +283,16 @@ export default async function DHomePage() {
               </div>
               <figure className="svc-pic" aria-hidden="true">
                 <div className="arch">
-                  <img src="/assets/d/s-classic.jpg" alt="" className="on" loading="lazy" />
-                  <img src="/assets/d/s-hybrid-arch.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-volume.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-microblading.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-powder.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-combo.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-corrections.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-lipblush.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/s-darklip.jpg" alt="" loading="lazy" />
-                  <img src="/assets/d/tati-gloves.jpg" alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-classic.jpg', SLOT.svcPic)} alt="" className="on" loading="lazy" />
+                  <img {...responsive('/images/d/s-hybrid-arch.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-volume.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-microblading.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-powder.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-combo.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-corrections.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-lipblush.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                 </div>
                 <figcaption id="svcCap">Classic lashes</figcaption>
                 <p className="svc-desc" id="svcDesc">One extension on each natural lash. The most natural option, in place of mascara.</p>
@@ -302,7 +303,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
                 <div className="arch">
-                  <img src="/assets/d/s-classic.jpg" alt="Classic lashes result" loading="lazy" />
+                  <img {...responsive('/images/d/s-classic.jpg', SLOT.svcCard)} alt="Classic lashes result" loading="lazy" />
                 </div>
                 <h3>Classic lashes</h3>
                 <p>One extension on each natural lash. The most natural option, in place of mascara.</p>
@@ -311,7 +312,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
                 <div className="arch">
-                  <img src="/assets/d/s-hybrid-arch.jpg" alt="Hybrid lashes result" loading="lazy" />
+                  <img {...responsive('/images/d/s-hybrid-arch.jpg', SLOT.svcCard)} alt="Hybrid lashes result" loading="lazy" />
                 </div>
                 <h3>Hybrid lashes</h3>
                 <p>Classic lashes mixed with light volume fans for texture and fullness without full drama.</p>
@@ -320,7 +321,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
                 <div className="arch">
-                  <img src="/assets/d/s-volume.jpg" alt="Volume lashes result" loading="lazy" />
+                  <img {...responsive('/images/d/s-volume.jpg', SLOT.svcCard)} alt="Volume lashes result" loading="lazy" />
                 </div>
                 <h3>Volume lashes</h3>
                 <p>Several fine extensions fanned on each lash. The fullest, fluffiest set.</p>
@@ -329,7 +330,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/d/s-microblading.jpg" alt="Microblading result" loading="lazy" />
+                  <img {...responsive('/images/d/s-microblading.jpg', SLOT.svcCard)} alt="Microblading result" loading="lazy" />
                 </div>
                 <h3>Microblading</h3>
                 <p>Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.</p>
@@ -338,7 +339,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/d/s-powder.jpg" alt="Powder brows result" loading="lazy" />
+                  <img {...responsive('/images/d/s-powder.jpg', SLOT.svcCard)} alt="Powder brows result" loading="lazy" />
                 </div>
                 <h3>Powder brows</h3>
                 <p>Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.</p>
@@ -347,7 +348,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/d/s-combo.jpg" alt="Combo brows result" loading="lazy" />
+                  <img {...responsive('/images/d/s-combo.jpg', SLOT.svcCard)} alt="Combo brows result" loading="lazy" />
                 </div>
                 <h3>Combo brows</h3>
                 <p>Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.</p>
@@ -356,7 +357,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/d/s-corrections.jpg" alt="Corrections result" loading="lazy" />
+                  <img {...responsive('/images/d/s-corrections.jpg', SLOT.svcCard)} alt="Corrections result" loading="lazy" />
                 </div>
                 <h3>Corrections</h3>
                 <p>Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.</p>
@@ -365,7 +366,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
                 <div className="arch">
-                  <img src="/assets/d/s-lipblush.jpg" alt="Lip blush result" loading="lazy" />
+                  <img {...responsive('/images/d/s-lipblush.jpg', SLOT.svcCard)} alt="Lip blush result" loading="lazy" />
                 </div>
                 <h3>Lip blush</h3>
                 <p>Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.</p>
@@ -374,7 +375,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
                 <div className="arch">
-                  <img src="/assets/d/s-darklip.jpg" alt="Lip neutralization result" loading="lazy" />
+                  <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcCard)} alt="Lip neutralization result" loading="lazy" />
                 </div>
                 <h3>Lip neutralization</h3>
                 <p>Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</p>
@@ -383,7 +384,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Also</p>
                 <div className="arch">
-                  <img src="/assets/d/tati-gloves.jpg" alt="Tatiana Herran putting on gloves in her studio" loading="lazy" />
+                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcCard)} alt="Tatiana Herran putting on gloves in her studio" loading="lazy" />
                 </div>
                 <h3>Brow tint and lamination</h3>
                 <p>Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.</p>
@@ -409,7 +410,7 @@ export default async function DHomePage() {
           </div>
           <figure className="tati-p rise">
             <div className="arch">
-              <img src="/assets/d/tati-work.jpg" alt="Tatiana Herran at work in her studio" width={1200} height={1500} loading="lazy" />
+              <img {...responsive('/images/d/tati-work.jpg', SLOT.portrait)} alt="Tatiana Herran at work in her studio" loading="lazy" />
             </div>
           </figure>
         </section>
@@ -592,7 +593,7 @@ export default async function DHomePage() {
             </button>
           </div>
           <div className="lb-img">
-            <img id="lbImg" src="/assets/d/ba-lash1.jpg" alt="" />
+            <img id="lbImg" alt="" />
           </div>
           <div className="lb-nav">
             <button className="ib" id="lbP" aria-label="Previous photo">

@@ -3,6 +3,7 @@ import '@/versions/v2/styles/contact.css';
 import type { Metadata } from 'next';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/v2/Runtime';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // v2 Contact: ported from the static prototype (public/v2/contact.html in the first patch).
 export const metadata: Metadata = {
@@ -47,11 +48,11 @@ export default function V2ContactPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/v2/arch-brows.jpg" alt="" />
-          <img data-src="/assets/v2/s-powder.jpg" alt="" />
-          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
-          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" {...deferred('/images/v2/arch-brows.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/s-powder.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-lashes.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-lips.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -73,7 +74,7 @@ export default function V2ContactPage() {
         <div className="panel">
           <aside className="side" aria-label="Other ways to reach Tati">
             <div className="arch">
-              <img src="/assets/v2/tati-smile.jpg" alt="Tatiana Herran" width={1200} height={1500} />
+              <img {...responsive('/images/v2/tati-smile.jpg', SLOT.side)} alt="Tatiana Herran" />
             </div>
             <div>
               <h2>Tatiana Herran</h2>

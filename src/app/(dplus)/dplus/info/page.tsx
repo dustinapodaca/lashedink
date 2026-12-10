@@ -3,6 +3,7 @@ import '@/versions/dplus/styles/info.css';
 import type { Metadata } from 'next';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Info: ported from the static prototype (public/d/info.html in the first patch).
 export const metadata: Metadata = {
@@ -48,11 +49,11 @@ export default function DInfoPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
-          <img data-src="/assets/d/s-volume.jpg" alt="" />
-          <img data-src="/assets/d/tati-smile.jpg" alt="" />
-          <img data-src="/assets/d/s-classic.jpg" alt="" />
-          <img data-src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" {...deferred('/images/d/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -77,7 +78,7 @@ export default function DInfoPage() {
             <a href="/contact">Ask Tati</a>
             <figure className="ask">
               <div className="arch">
-                <img src="/assets/d/tati-smile.jpg" alt="Tatiana Herran" loading="lazy" width={1200} height={1500} />
+                <img {...responsive('/images/d/tati-smile.jpg', SLOT.ask)} alt="Tatiana Herran" loading="lazy" />
               </div>
               <figcaption>
                 {"Something not covered here? "}
@@ -114,7 +115,7 @@ export default function DInfoPage() {
               <div className="find">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/studio/studio-01.jpg" alt="The Lashed.Ink studio entrance with the name on the wall" width={652} height={655} loading="lazy" />
+                    <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.small)} alt="The Lashed.Ink studio entrance with the name on the wall" loading="lazy" />
                   </div>
                 </figure>
                 <div>
@@ -133,19 +134,19 @@ export default function DInfoPage() {
               <div className="heal">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/brows/brow-19.jpg" alt="Brows before, after the first session, 6 weeks healed and after the touch-up" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/brows/brow-19.jpg', SLOT.small)} alt="Brows before, after the first session, 6 weeks healed and after the touch-up" loading="lazy" />
                   </div>
                   <figcaption>Before, first session, 6 weeks healed, touch-up</figcaption>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/brows/brow-20.jpg" alt="Brows before, after the first session, 5 weeks healed and after a second session" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/brows/brow-20.jpg', SLOT.small)} alt="Brows before, after the first session, 5 weeks healed and after a second session" loading="lazy" />
                   </div>
                   <figcaption>Before, first session, 5 weeks healed, second session</figcaption>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/brows/brow-03.jpg" alt="Brows from before to healed, in three steps" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/brows/brow-03.jpg', SLOT.small)} alt="Brows from before to healed, in three steps" loading="lazy" />
                   </div>
                   <figcaption>From before to healed</figcaption>
                 </figure>

@@ -3,6 +3,7 @@ import '@/versions/dplus/styles/contact.css';
 import type { Metadata } from 'next';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Contact: ported from the static prototype (public/d/contact.html in the first patch).
 export const metadata: Metadata = {
@@ -48,11 +49,11 @@ export default function DContactPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
-          <img data-src="/assets/d/s-volume.jpg" alt="" />
-          <img data-src="/assets/d/tati-smile.jpg" alt="" />
-          <img data-src="/assets/d/s-classic.jpg" alt="" />
-          <img data-src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" {...deferred('/images/d/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -71,7 +72,7 @@ export default function DContactPage() {
         <div className="panel">
           <aside className="side" aria-label="Other ways to reach Tati">
             <div className="arch">
-              <img src="/assets/d/tati-smile.jpg" alt="Tatiana Herran" width={1200} height={1500} />
+              <img {...responsive('/images/d/tati-smile.jpg', SLOT.side)} alt="Tatiana Herran" />
             </div>
             <div>
               <h2>Tatiana Herran</h2>

@@ -3,6 +3,7 @@ import '@/versions/dplus/styles/services.css';
 import type { Metadata } from 'next';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Services: ported from the static prototype (public/d/services.html in the first patch).
 export const metadata: Metadata = {
@@ -48,11 +49,11 @@ export default function DServicesPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/d/hero-face.jpg" alt="" />
-          <img data-src="/assets/d/s-volume.jpg" alt="" />
-          <img data-src="/assets/d/tati-smile.jpg" alt="" />
-          <img data-src="/assets/d/s-classic.jpg" alt="" />
-          <img data-src="/assets/d/tati-work.jpg" alt="" />
+          <img className="on" {...deferred('/images/d/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -101,7 +102,7 @@ export default function DServicesPage() {
             <div className="ba-row" id="baRow">
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
-                  <img src="/assets/d/ba-lash1.jpg" alt="Before and after: Lash extensions" width={1092} height={1092} loading="eager" />
+                  <img {...responsive('/images/d/ba-lash1.jpg', SLOT.beforeAfter)} alt="Before and after: Lash extensions" loading="eager" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -115,7 +116,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows and lashes" aria-label="Enlarge: Before and after: Brows and lashes">
-                  <img src="/assets/d/ba4.jpg" alt="Before and after: Brows and lashes" width={1092} height={1092} loading="eager" />
+                  <img {...responsive('/images/d/ba4.jpg', SLOT.beforeAfter)} alt="Before and after: Brows and lashes" loading="eager" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -129,7 +130,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba1.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="eager" />
+                  <img {...responsive('/images/d/ba1.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="eager" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -143,7 +144,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba2.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+                  <img {...responsive('/images/d/ba2.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -157,7 +158,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba5.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+                  <img {...responsive('/images/d/ba5.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -171,7 +172,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba3.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+                  <img {...responsive('/images/d/ba3.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -185,7 +186,7 @@ export default function DServicesPage() {
               </figure>
               <figure>
                 <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img src="/assets/d/ba6.jpg" alt="Before and after: Brows" width={1092} height={1092} loading="lazy" />
+                  <img {...responsive('/images/d/ba6.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
                   <span className="zm" aria-hidden="true">
                     <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M15 3h6v6" />
@@ -220,37 +221,37 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Classic lashes photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-classic.jpg" alt="Classic lashes, example 1 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/s-classic.jpg', SLOT.strip)} alt="Classic lashes, example 1 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba-lash2.jpg" alt="Classic lashes, example 2 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/ba-lash2.jpg', SLOT.strip)} alt="Classic lashes, example 2 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l1.jpg" alt="Classic lashes, example 3 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/l1.jpg', SLOT.strip)} alt="Classic lashes, example 3 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l2.jpg" alt="Classic lashes, example 4 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/l2.jpg', SLOT.strip)} alt="Classic lashes, example 4 of 7" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-14.jpg" alt="Classic, hybrid and volume lashes compared, labeled" width={656} height={656} loading="lazy" style={{ objectPosition: "0% 50%" }} />
+                    <img {...responsive('/images/instagram/lashes/lash-14.jpg', SLOT.strip)} alt="Classic, hybrid and volume lashes compared, labeled" loading="lazy" style={{ objectPosition: "0% 50%" }} />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-27.jpg" alt="Classic lashes, side view of the lash line" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-27.jpg', SLOT.strip)} alt="Classic lashes, side view of the lash line" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-26.jpg" alt="Classic lashes with color at the outer corner" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-26.jpg', SLOT.strip)} alt="Classic lashes with color at the outer corner" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -280,57 +281,57 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Hybrid lashes photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-hybrid.jpg" alt="Hybrid lashes, example 1 of 11" loading="lazy" />
+                    <img {...responsive('/images/d/s-hybrid.jpg', SLOT.strip)} alt="Hybrid lashes, example 1 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba-lash1.jpg" alt="Hybrid lashes, example 2 of 11" loading="lazy" />
+                    <img {...responsive('/images/d/ba-lash1.jpg', SLOT.strip)} alt="Hybrid lashes, example 2 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l3.jpg" alt="Hybrid lashes, example 3 of 11" loading="lazy" />
+                    <img {...responsive('/images/d/l3.jpg', SLOT.strip)} alt="Hybrid lashes, example 3 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l4.jpg" alt="Hybrid lashes, example 4 of 11" loading="lazy" />
+                    <img {...responsive('/images/d/l4.jpg', SLOT.strip)} alt="Hybrid lashes, example 4 of 11" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-02.jpg" alt="Hybrid lashes, one eye from the side" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-02.jpg', SLOT.strip)} alt="Hybrid lashes, one eye from the side" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-07.jpg" alt="Hybrid lashes on a brown eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-07.jpg', SLOT.strip)} alt="Hybrid lashes on a brown eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-20.jpg" alt="Wispy hybrid lashes on a brown eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-20.jpg', SLOT.strip)} alt="Wispy hybrid lashes on a brown eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-23.jpg" alt="Hybrid lashes on a green eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-23.jpg', SLOT.strip)} alt="Hybrid lashes on a green eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-29.jpg" alt="Hybrid lashes, one eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-29.jpg', SLOT.strip)} alt="Hybrid lashes, one eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-06.jpg" alt="Hybrid lashes, three views of both eyes" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-06.jpg', SLOT.strip)} alt="Hybrid lashes, three views of both eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-17.jpg" alt="Hybrid lashes, three views of both eyes" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-17.jpg', SLOT.strip)} alt="Hybrid lashes, three views of both eyes" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -360,82 +361,82 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Volume lashes photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-volume.jpg" alt="Volume lashes, example 1 of 16" loading="lazy" />
+                    <img {...responsive('/images/d/s-volume.jpg', SLOT.strip)} alt="Volume lashes, example 1 of 16" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/l5.jpg" alt="Volume lashes, example 2 of 16" loading="lazy" />
+                    <img {...responsive('/images/d/l5.jpg', SLOT.strip)} alt="Volume lashes, example 2 of 16" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/g1.jpg" alt="Volume lashes, example 3 of 16" loading="lazy" />
+                    <img {...responsive('/images/d/g1.jpg', SLOT.strip)} alt="Volume lashes, example 3 of 16" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-01.jpg" alt="Wispy volume lashes on a green eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-01.jpg', SLOT.strip)} alt="Wispy volume lashes on a green eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-03.jpg" alt="Soft volume lashes on a green eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-03.jpg', SLOT.strip)} alt="Soft volume lashes on a green eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-21.jpg" alt="Volume lashes, one eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-21.jpg', SLOT.strip)} alt="Volume lashes, one eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-24.jpg" alt="Volume lashes, one eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-24.jpg', SLOT.strip)} alt="Volume lashes, one eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-30.jpg" alt="Volume lashes on a blue eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-30.jpg', SLOT.strip)} alt="Volume lashes on a blue eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-18.jpg" alt="Dramatic dark volume lashes" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-18.jpg', SLOT.strip)} alt="Dramatic dark volume lashes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-13.jpg" alt="Dramatic dark volume lashes, two views" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-13.jpg', SLOT.strip)} alt="Dramatic dark volume lashes, two views" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-25.jpg" alt="Dense volume lashes, two views" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-25.jpg', SLOT.strip)} alt="Dense volume lashes, two views" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-19.jpg" alt="Close-up of volume fans on a closed eye" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-19.jpg', SLOT.strip)} alt="Close-up of volume fans on a closed eye" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-09.jpg" alt="Volume lashes with blue color accents" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-09.jpg', SLOT.strip)} alt="Volume lashes with blue color accents" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-12.jpg" alt="Volume lashes on both eyes" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-12.jpg', SLOT.strip)} alt="Volume lashes on both eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-11.jpg" alt="Volume lashes before and after, both eyes" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-11.jpg', SLOT.strip)} alt="Volume lashes before and after, both eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lashes/lash-15.jpg" alt="Volume lashes, three views of both eyes" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lashes/lash-15.jpg', SLOT.strip)} alt="Volume lashes, three views of both eyes" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -471,77 +472,77 @@ export default function DServicesPage() {
           <div className="strip grp-strip" tabIndex={0} role="region" aria-label="Brow before and after photos">
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-02.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-02.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-04.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-04.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-05.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-05.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-06.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-06.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-07.jpg" alt="Brows before and after, three stages" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-07.jpg', SLOT.strip)} alt="Brows before and after, three stages" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-08.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-08.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-01.jpg" alt="Brows before and after, eyes closed" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-01.jpg', SLOT.strip)} alt="Brows before and after, eyes closed" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-10.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-10.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-11.jpg" alt="Brows before and after on mature skin" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-11.jpg', SLOT.strip)} alt="Brows before and after on mature skin" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-17.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-17.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-18.jpg" alt="Brows before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-18.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-16.jpg" alt="One brow before and after" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-16.jpg', SLOT.strip)} alt="One brow before and after" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-12.jpg" alt="One brow in three stages" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-12.jpg', SLOT.strip)} alt="One brow in three stages" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-13.jpg" alt="One brow in three stages" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-13.jpg', SLOT.strip)} alt="One brow in three stages" loading="lazy" />
               </div>
             </figure>
             <figure>
               <div className="ph">
-                <img src="/assets/instagram/brows/brow-14.jpg" alt="One brow in three stages" width={656} height={656} loading="lazy" />
+                <img {...responsive('/images/instagram/brows/brow-14.jpg', SLOT.strip)} alt="One brow in three stages" loading="lazy" />
               </div>
             </figure>
           </div>
@@ -557,27 +558,27 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Microblading photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-microblading.jpg" alt="Microblading, example 1 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/s-microblading.jpg', SLOT.strip)} alt="Microblading, example 1 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba1.jpg" alt="Microblading, example 2 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/ba1.jpg', SLOT.strip)} alt="Microblading, example 2 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba5.jpg" alt="Microblading, example 3 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/ba5.jpg', SLOT.strip)} alt="Microblading, example 3 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/b1.jpg" alt="Microblading, example 4 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/b1.jpg', SLOT.strip)} alt="Microblading, example 4 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/b2.jpg" alt="Microblading, example 5 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/b2.jpg', SLOT.strip)} alt="Microblading, example 5 of 5" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -613,27 +614,27 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Powder brows photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-powder.jpg" alt="Powder brows, example 1 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/s-powder.jpg', SLOT.strip)} alt="Powder brows, example 1 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba2.jpg" alt="Powder brows, example 2 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/ba2.jpg', SLOT.strip)} alt="Powder brows, example 2 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba6.jpg" alt="Powder brows, example 3 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/ba6.jpg', SLOT.strip)} alt="Powder brows, example 3 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/b4.jpg" alt="Powder brows, example 4 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/b4.jpg', SLOT.strip)} alt="Powder brows, example 4 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/b6.jpg" alt="Powder brows, example 5 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/b6.jpg', SLOT.strip)} alt="Powder brows, example 5 of 5" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -669,27 +670,27 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Combo brows photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-combo.jpg" alt="Combo brows, example 1 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/s-combo.jpg', SLOT.strip)} alt="Combo brows, example 1 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba3.jpg" alt="Combo brows, example 2 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/ba3.jpg', SLOT.strip)} alt="Combo brows, example 2 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/ba4.jpg" alt="Combo brows, example 3 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/ba4.jpg', SLOT.strip)} alt="Combo brows, example 3 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/b3.jpg" alt="Combo brows, example 4 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/b3.jpg', SLOT.strip)} alt="Combo brows, example 4 of 5" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/b5.jpg" alt="Combo brows, example 5 of 5" loading="lazy" />
+                    <img {...responsive('/images/d/b5.jpg', SLOT.strip)} alt="Combo brows, example 5 of 5" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -725,7 +726,7 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Corrections photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-corrections.jpg" alt="Corrections, example 1 of 1" loading="lazy" />
+                    <img {...responsive('/images/d/s-corrections.jpg', SLOT.strip)} alt="Corrections, example 1 of 1" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -772,42 +773,42 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Lip blush photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-lipblush.jpg" alt="Lip blush, example 1 of 8" loading="lazy" />
+                    <img {...responsive('/images/d/s-lipblush.jpg', SLOT.strip)} alt="Lip blush, example 1 of 8" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/g2.jpg" alt="Lip blush, example 2 of 8" loading="lazy" />
+                    <img {...responsive('/images/d/g2.jpg', SLOT.strip)} alt="Lip blush, example 2 of 8" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lips/lip-06.jpg" alt="Lip blush before and after, soft rose" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lips/lip-06.jpg', SLOT.strip)} alt="Lip blush before and after, soft rose" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lips/lip-03.jpg" alt="Lip blush before and after, coral" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.strip)} alt="Lip blush before and after, coral" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lips/lip-04.jpg" alt="Lip blush before and after, warm red" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lips/lip-04.jpg', SLOT.strip)} alt="Lip blush before and after, warm red" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lips/lip-01.jpg" alt="Lip blush before and after, red" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lips/lip-01.jpg', SLOT.strip)} alt="Lip blush before and after, red" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lips/lip-05.jpg" alt="Lip blush before and after, deep red" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lips/lip-05.jpg', SLOT.strip)} alt="Lip blush before and after, deep red" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img src="/assets/instagram/lips/lip-02.jpg" alt="Lip blush before and after, from the side" width={656} height={656} loading="lazy" />
+                    <img {...responsive('/images/instagram/lips/lip-02.jpg', SLOT.strip)} alt="Lip blush before and after, from the side" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -841,7 +842,7 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Lip neutralization photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/s-darklip.jpg" alt="Lip neutralization, example 1 of 1" loading="lazy" />
+                    <img {...responsive('/images/d/s-darklip.jpg', SLOT.strip)} alt="Lip neutralization, example 1 of 1" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -885,7 +886,7 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Brow tint and lamination photos">
                 <figure>
                   <div className="ph">
-                    <img src="/assets/d/tati-gloves.jpg" alt="Tatiana Herran putting on black gloves in her studio" loading="lazy" />
+                    <img {...responsive('/images/d/tati-gloves.jpg', SLOT.strip)} alt="Tatiana Herran putting on black gloves in her studio" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -1006,7 +1007,7 @@ export default function DServicesPage() {
             </button>
           </div>
           <div className="lb-img">
-            <img id="lbImg" src="/assets/d/ba-lash1.jpg" alt="" />
+            <img id="lbImg" alt="" />
           </div>
           <div className="lb-nav">
             <button className="ib" id="lbP" aria-label="Previous photo">

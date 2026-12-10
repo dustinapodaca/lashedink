@@ -4,6 +4,7 @@ import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/v2/Runtime';
 import InstagramItems from '@/components/InstagramItems';
 import { getInstagramPosts } from '@/lib/instagram';
+import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // v2 Home: ported from the static prototype (public/v2/index.html in the first patch).
 export const metadata: Metadata = {
@@ -56,11 +57,11 @@ export default async function V2HomePage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" data-src="/assets/v2/hero-face.jpg" alt="" />
-          <img data-src="/assets/v2/arch-brows.jpg" alt="" />
-          <img data-src="/assets/v2/tati-smile.jpg" alt="" />
-          <img data-src="/assets/v2/arch-lashes.jpg" alt="" />
-          <img data-src="/assets/v2/arch-lips.jpg" alt="" />
+          <img className="on" {...deferred('/images/v2/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-brows.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/tati-smile.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-lashes.jpg', SLOT.menuPic)} alt="" />
+          <img {...deferred('/images/v2/arch-lips.jpg', SLOT.menuPic)} alt="" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -79,19 +80,19 @@ export default async function V2HomePage() {
           </div>
           <div className="arches" id="arches">
             <figure className="arch l" style={{ margin: "0" }}>
-              <img src="/assets/v2/arch-brows.jpg" alt="Healed powder brows" />
+              <img {...responsive('/images/v2/arch-brows.jpg', SLOT.arch)} alt="Healed powder brows" />
               <figcaption>Brows</figcaption>
             </figure>
             <figure className="arch c" id="archC" style={{ margin: "0" }}>
-              <img src="/assets/v2/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
+              <img {...responsive('/images/v2/band-mirror.jpg', SLOT.archC)} alt="Tatiana Herran placing lash extensions" />
             </figure>
             <figure className="arch r" style={{ margin: "0" }}>
-              <img src="/assets/v2/hero-face.jpg" alt="Client with lash extensions" style={{ objectPosition: "50% 45%" }} />
+              <img {...responsive('/images/v2/hero-face.jpg', SLOT.arch)} alt="Client with lash extensions" style={{ objectPosition: "50% 45%" }} />
               <figcaption>Lashes</figcaption>
             </figure>
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
-            <img src="/assets/v2/band-mirror.jpg" alt="" />
+            <img {...responsive('/images/v2/band-mirror.jpg', SLOT.heroV2)} alt="" />
             <div className="hero-shade" id="heroShade"></div>
           </div>
           <div className="hero-say" id="heroSay">
@@ -108,7 +109,7 @@ export default async function V2HomePage() {
           </div>
         </section>
         <section className="say-static">
-          <img src="/assets/v2/band-mirror.jpg" alt="Tatiana Herran placing lash extensions" />
+          <img {...responsive('/images/v2/band-mirror.jpg', SLOT.band)} alt="Tatiana Herran placing lash extensions" />
           <div className="wrap">
             <h2 style={{ fontSize: "clamp(34px,4.6vw,66px)", maxWidth: "17ch" }}>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
             <p style={{ maxWidth: "46ch", marginTop: "22px" }}>
@@ -172,16 +173,16 @@ export default async function V2HomePage() {
               </ul>
               <div className="svc-stage">
                 <div className="svc-frame arch" id="svcFrame">
-                  <img data-i="0" data-src="/assets/v2/s-classic.jpg" alt="Classic lashes result by Lashed.Ink" className="on" />
-                  <img data-i="1" data-src="/assets/v2/s-hybrid-arch.jpg" alt="Hybrid lashes result by Lashed.Ink" />
-                  <img data-i="2" data-src="/assets/v2/s-volume.jpg" alt="Volume lashes result by Lashed.Ink" />
-                  <img data-i="3" data-src="/assets/v2/s-microblading.jpg" alt="Microblading result by Lashed.Ink" />
-                  <img data-i="4" data-src="/assets/v2/s-powder.jpg" alt="Powder brows result by Lashed.Ink" />
-                  <img data-i="5" data-src="/assets/v2/s-combo.jpg" alt="Combo brows result by Lashed.Ink" />
-                  <img data-i="6" data-src="/assets/v2/s-corrections.jpg" alt="Corrections result by Lashed.Ink" />
-                  <img data-i="7" data-src="/assets/v2/s-lipblush.jpg" alt="Lip blush result by Lashed.Ink" />
-                  <img data-i="8" data-src="/assets/v2/s-darklip.jpg" alt="Lip neutralization result by Lashed.Ink" />
-                  <img data-i="9" data-src="/assets/v2/tati-gloves.jpg" alt="Tati putting on black gloves in her studio" style={{ objectPosition: "58% 50%" }} />
+                  <img data-i="0" {...deferred('/images/v2/s-classic.jpg', SLOT.svcFrame)} alt="Classic lashes result by Lashed.Ink" className="on" />
+                  <img data-i="1" {...deferred('/images/v2/s-hybrid-arch.jpg', SLOT.svcFrame)} alt="Hybrid lashes result by Lashed.Ink" />
+                  <img data-i="2" {...deferred('/images/v2/s-volume.jpg', SLOT.svcFrame)} alt="Volume lashes result by Lashed.Ink" />
+                  <img data-i="3" {...deferred('/images/v2/s-microblading.jpg', SLOT.svcFrame)} alt="Microblading result by Lashed.Ink" />
+                  <img data-i="4" {...deferred('/images/v2/s-powder.jpg', SLOT.svcFrame)} alt="Powder brows result by Lashed.Ink" />
+                  <img data-i="5" {...deferred('/images/v2/s-combo.jpg', SLOT.svcFrame)} alt="Combo brows result by Lashed.Ink" />
+                  <img data-i="6" {...deferred('/images/v2/s-corrections.jpg', SLOT.svcFrame)} alt="Corrections result by Lashed.Ink" />
+                  <img data-i="7" {...deferred('/images/v2/s-lipblush.jpg', SLOT.svcFrame)} alt="Lip blush result by Lashed.Ink" />
+                  <img data-i="8" {...deferred('/images/v2/s-darklip.jpg', SLOT.svcFrame)} alt="Lip neutralization result by Lashed.Ink" />
+                  <img data-i="9" {...deferred('/images/v2/tati-gloves.jpg', SLOT.svcFrame)} alt="Tati putting on black gloves in her studio" style={{ objectPosition: "58% 50%" }} />
                 </div>
                 <div className="svc-info" id="svcInfo" aria-live="polite">
                   <h3>Classic lashes</h3>
@@ -197,7 +198,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Lashes</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-classic.jpg" alt="Classic lashes result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-classic.jpg', SLOT.svcCard)} alt="Classic lashes result" loading="lazy" />
                 </div>
                 <h3>Classic lashes</h3>
                 <p>One extension on each natural lash. The most natural option, in place of mascara.</p>
@@ -206,7 +207,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Lashes</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-hybrid-arch.jpg" alt="Hybrid lashes result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-hybrid-arch.jpg', SLOT.svcCard)} alt="Hybrid lashes result" loading="lazy" />
                 </div>
                 <h3>Hybrid lashes</h3>
                 <p>Classic lashes mixed with light volume fans for texture and fullness without full drama.</p>
@@ -215,7 +216,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Lashes</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-volume.jpg" alt="Volume lashes result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-volume.jpg', SLOT.svcCard)} alt="Volume lashes result" loading="lazy" />
                 </div>
                 <h3>Volume lashes</h3>
                 <p>Several fine extensions fanned on each lash. The fullest, fluffiest set.</p>
@@ -224,7 +225,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-microblading.jpg" alt="Microblading result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-microblading.jpg', SLOT.svcCard)} alt="Microblading result" loading="lazy" />
                 </div>
                 <h3>Microblading</h3>
                 <p>
@@ -235,7 +236,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-powder.jpg" alt="Powder brows result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-powder.jpg', SLOT.svcCard)} alt="Powder brows result" loading="lazy" />
                 </div>
                 <h3>Powder brows</h3>
                 <p>
@@ -246,7 +247,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-combo.jpg" alt="Combo brows result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-combo.jpg', SLOT.svcCard)} alt="Combo brows result" loading="lazy" />
                 </div>
                 <h3>Combo brows</h3>
                 <p>
@@ -257,7 +258,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Brows</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-corrections.jpg" alt="Corrections result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-corrections.jpg', SLOT.svcCard)} alt="Corrections result" loading="lazy" />
                 </div>
                 <h3>Corrections</h3>
                 <p>
@@ -268,7 +269,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Lips</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-lipblush.jpg" alt="Lip blush result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-lipblush.jpg', SLOT.svcCard)} alt="Lip blush result" loading="lazy" />
                 </div>
                 <h3>Lip blush</h3>
                 <p>
@@ -279,7 +280,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Lips</p>
                 <div className="arch">
-                  <img src="/assets/v2/s-darklip.jpg" alt="Lip neutralization result" loading="lazy" />
+                  <img {...responsive('/images/v2/s-darklip.jpg', SLOT.svcCard)} alt="Lip neutralization result" loading="lazy" />
                 </div>
                 <h3>Lip neutralization</h3>
                 <p>Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</p>
@@ -288,7 +289,7 @@ export default async function V2HomePage() {
               <article className="svc-card">
                 <p className="grp">Also</p>
                 <div className="arch">
-                  <img src="/assets/v2/tati-gloves.jpg" alt="Tati putting on black gloves in her studio" loading="lazy" style={{ objectPosition: "58% 50%" }} />
+                  <img {...responsive('/images/v2/tati-gloves.jpg', SLOT.svcCard)} alt="Tati putting on black gloves in her studio" loading="lazy" style={{ objectPosition: "58% 50%" }} />
                 </div>
                 <h3>Brow tint & lamination</h3>
                 <p>
@@ -318,7 +319,7 @@ export default async function V2HomePage() {
               </div>
             </div>
             <div className="arch" id="tatiFrame">
-              <img id="tatiImg" src="/assets/v2/tati-work.jpg" alt="Tati applying lash extensions in her studio" loading="lazy" />
+              <img id="tatiImg" {...responsive('/images/v2/tati-work.jpg', SLOT.portraitV2)} alt="Tati applying lash extensions in her studio" loading="lazy" />
             </div>
           </div>
         </section>

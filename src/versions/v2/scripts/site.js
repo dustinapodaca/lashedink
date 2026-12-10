@@ -12,7 +12,7 @@ const nav=document.getElementById('nav'),btn=document.getElementById('menuBtn'),
 const pics=[...menu.querySelectorAll('.menu-pic img')];
 /* menu photos load on first intent to open the menu, and only where they show */
 let picsReady=false;
-const loadPics=()=>{if(picsReady||!matchMedia('(min-width: 901px)').matches)return;picsReady=true;pics.forEach(p=>{if(p.dataset.src)p.src=p.dataset.src})};
+const loadPics=()=>{if(picsReady||!matchMedia('(min-width: 901px)').matches)return;picsReady=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src}})};
 btn.addEventListener('pointerenter',loadPics);btn.addEventListener('focus',loadPics);
 function setMenu(open){if(open)loadPics();root.classList.toggle('menu-open',open);btn.setAttribute('aria-expanded',open);btn.querySelector('span').textContent=open?'Close':'Menu';if(open)menu.querySelector('a').focus({preventScroll:true})}
 btn.addEventListener('click',()=>setMenu(!root.classList.contains('menu-open')));

@@ -35,7 +35,7 @@ function show(i){
 show(0);
 /* the pinned service photos only show at desktop widths, so phones never download them */
 const desk=matchMedia('(min-width: 901px)');
-const loadFrame=()=>{if(desk.matches)imgs.forEach(im=>{if(!im.getAttribute('src')&&im.dataset.src)im.src=im.dataset.src})};
+const loadFrame=()=>{if(desk.matches)imgs.forEach(im=>{if(!im.getAttribute('src')&&im.dataset.src){if(im.dataset.sizes)im.sizes=im.dataset.sizes;if(im.dataset.srcset)im.srcset=im.dataset.srcset;im.src=im.dataset.src}})};
 loadFrame();desk.addEventListener('change',loadFrame);
 
 const reviews=[
@@ -57,7 +57,7 @@ const root=document.documentElement,menuBtn=document.getElementById('menuBtn'),m
 root.classList.add('js');
 /* menu photos load on first intent to open the menu, and only where they show */
 let picsReady=false;
-const loadPics=()=>{if(picsReady||!matchMedia('(min-width: 901px)').matches)return;picsReady=true;pics.forEach(p=>{if(p.dataset.src)p.src=p.dataset.src})};
+const loadPics=()=>{if(picsReady||!matchMedia('(min-width: 901px)').matches)return;picsReady=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src}})};
 menuBtn.addEventListener('pointerenter',loadPics);menuBtn.addEventListener('focus',loadPics);
 function setMenu(open){if(open)loadPics();root.classList.toggle('menu-open',open);menuBtn.setAttribute('aria-expanded',String(open));menuBtn.querySelector('span').textContent=open?'Close':'Menu';if(open)menu.querySelector('a').focus({preventScroll:true})}
 menuBtn.onclick=()=>setMenu(!root.classList.contains('menu-open'));
