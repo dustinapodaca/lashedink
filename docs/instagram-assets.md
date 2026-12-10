@@ -275,3 +275,12 @@ before they were saved.
 | `assets/images-src/instagram/review/review-14.jpg` | Full face after lashes | [post](https://www.instagram.com/p/CWD8nOhvtEZ/) |
 | `assets/images-src/instagram/review/review-15.jpg` | Full face before and after lips, eyes closed | [post](https://www.instagram.com/p/CLz0VF1gzRo/) |
 | `assets/images-src/instagram/review/review-16.jpg` | Face from above, lashes | [post](https://www.instagram.com/p/B4qZ9uhg0Rf/) |
+
+### Wired in on 2026-12-10 (D+ only)
+
+- Services, lash strips by style: Classic lash-40, 42, 44, 47; Hybrid lash-34, 39, 41, 48, 58, 59, 67; Volume
+  lash-32, 33, 35, 36, 38, 43, 45, 49, 50, 53, 55, 56, 57, 60, 62, 63, 64, 65, 66 (only "sure" or "fairly sure").
+- Services, the Brows strip under the heading: brow-21 to 65 and brow-67 to 71.
+- Services, Lip blush strip: lip-07, 08, 09.
+- About, "At work": lash-68 to 78 and brow-72 to 75.
+- Left out: lash-37, 46, 51, 52, 54, 61 (style is a guess, ask Tati) and brow-66 (a client's full face).
