@@ -9,7 +9,9 @@ const reduce=window.site.reduce,root=document.documentElement;
 const rows=[...document.querySelectorAll('.svc .rows a')],pics=[...document.querySelectorAll('.svc-pic img')],cap=document.getElementById('svcCap'),desc=document.getElementById('svcDesc'),descs=rows.map(r=>r.querySelector('.d').textContent.trim());
 let cur=0;function show(i){if(i===cur)return;cur=i;pics.forEach((p,k)=>p.classList.toggle('on',k===i));rows.forEach((r,k)=>r.classList.toggle('on',k===i));cap.textContent=rows[i].querySelector('.n').textContent;if(desc)desc.textContent=descs[i]}
 rows[0].classList.add('on');
-rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>show(i));r.addEventListener('focus',()=>show(i))});
+/* hover picks the photo only where scroll doesn't: while the desktop scroll steps hold the list, the scroll decides,
+   so rows passing under a resting mouse don't flip the photo and then snap back */
+rows.forEach((r,i)=>{r.addEventListener('mouseenter',()=>{if(!stepped)show(i)});r.addEventListener('focus',()=>show(i))});
 /* without the desktop scroll steps (phones hide this list; reduced motion), the row crossing the middle picks the photo */
 let stepped=false;
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!stepped)show(+e.target.dataset.i)}),{rootMargin:'-45% 0px -50% 0px'});rows.forEach(r=>io.observe(r))}
