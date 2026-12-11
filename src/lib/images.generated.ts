@@ -99,10 +99,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 546
   },
   "/images/d/band-mirror.jpg": {
-    "src": "/images/opt/d-band-mirror-1200.5e7b517e.webp",
-    "srcSet": "/images/opt/d-band-mirror-480.ff189e74.webp 480w, /images/opt/d-band-mirror-800.a6786124.webp 800w, /images/opt/d-band-mirror-1200.5e7b517e.webp 1200w, /images/opt/d-band-mirror-1600.7fafe4cd.webp 1600w, /images/opt/d-band-mirror-2000.86fc6487.webp 2000w",
-    "width": 2000,
-    "height": 1018
+    "src": "/images/opt/d-band-mirror-1200.aea7b8e3.webp",
+    "srcSet": "/images/opt/d-band-mirror-480.0cc55d6d.webp 480w, /images/opt/d-band-mirror-800.d700d7d3.webp 800w, /images/opt/d-band-mirror-1200.aea7b8e3.webp 1200w, /images/opt/d-band-mirror-1600.1ec0a32f.webp 1600w, /images/opt/d-band-mirror-2000.9fcce8c0.webp 2000w, /images/opt/d-band-mirror-2400.3dace014.webp 2400w, /images/opt/d-band-mirror-2880.2d7e27c3.webp 2880w, /images/opt/d-band-mirror-3360.fecca6df.webp 3360w, /images/opt/d-band-mirror-3840.44d3a00c.webp 3840w",
+    "width": 3840,
+    "height": 1955
   },
   "/images/d/band.jpg": {
     "src": "/images/opt/d-band-1200.1ab8ded6.webp",

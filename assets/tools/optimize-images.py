@@ -43,6 +43,18 @@ for folder in PHOTO_FOLDERS:
         if name.lower().endswith('.jpg'):
             PHOTOS.append({'key': f'/images/{folder}/{name}', 'source': f'assets/images-src/{folder}/{name}', 'q': 80})
 
+# Per-photo settings over the defaults above: 'widths' replaces PHOTO_WIDTHS (still never above the
+# source) and 'flat_q' keeps q at every width instead of dropping 6 points from 2000px. The D+ home hero
+# fills the screen on desktop (drawn up to 115% of the window, so about 3300px on a 1440 retina laptop):
+# widths to 3840 at q 82 (owner, 2026-12-10). Its source is the full-resolution IMG_22212, flipped and
+# cut to the same frame as before.
+OVERRIDES = {
+    '/images/d/band-mirror.jpg': {'q': 82, 'flat_q': True,
+                                  'widths': [480, 800, 1200, 1600, 2000, 2400, 2880, 3360, 3840]},
+}
+for e in PHOTOS:
+    e.update(OVERRIDES.get(e['key'], {}))
+
 # Logos and marks: one WebP at LOGO_HEIGHT tall (covers 2.5x screens for marks shown 30 to 48px
 # tall), lossless or q90, whichever is smaller. Filenames in assets/images-src/.
 LOGO_HEIGHT = 128
@@ -100,7 +112,10 @@ def main():
             sys.exit(f'missing source for {e["key"]}')
         sw, sh = size_of(src)
         # Never upscale: every width below the source, plus the source width (capped at the largest).
-        widths = [w for w in PHOTO_WIDTHS if w < sw] + [min(sw, PHOTO_WIDTHS[-1] if sw <= PHOTO_WIDTHS[-1] else sw)]
+        if e.get('widths'):
+            widths = [w for w in e['widths'] if w < sw] + ([sw] if sw <= e['widths'][-1] else [])
+        else:
+            widths = [w for w in PHOTO_WIDTHS if w < sw] + [min(sw, PHOTO_WIDTHS[-1] if sw <= PHOTO_WIDTHS[-1] else sw)]
         widths = sorted(set(widths))
         variants = []
         for w in widths:
@@ -108,7 +123,7 @@ def main():
             out = os.path.join(OUT_DIR, name)
             # 2000px and up only reach high-density screens, which hide compression; 6 points lower
             # there is indistinguishable and about 20% smaller.
-            encode(src, out, width=w, q=e['q'] - 6 if w >= 2000 else e['q'])
+            encode(src, out, width=w, q=e['q'] - 6 if w >= 2000 and not e.get('flat_q') else e['q'])
             kb = round(os.path.getsize(out) / 1024)
             variants.append({'w': w, 'src': f'/images/opt/{hashed(out)}', 'kb': kb})
         h = round(sh * widths[-1] / sw)

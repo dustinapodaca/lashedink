@@ -62,3 +62,15 @@ export function deferred(path: string, sizes?: string) {
     height: 'height' in r ? r.height : undefined,
   };
 }
+
+// The srcSet with only the files up to `max` pixels wide, for a <picture> <source> that must not reach
+// the largest files. The D+ home hero is drawn at nearly 3x the screen width on phones, so a 3x phone
+// would otherwise take the 3840w desktop file; its phone source stops at 2400w.
+export function srcSetUpTo(path: string, max: number) {
+  const e = IMAGES[path];
+  if (!e?.srcSet) return undefined;
+  return e.srcSet
+    .split(', ')
+    .filter((c) => parseInt(c.slice(c.lastIndexOf(' ') + 1), 10) <= max)
+    .join(', ');
+}

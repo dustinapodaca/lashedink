@@ -5,7 +5,7 @@ import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import InstagramItems from '@/components/InstagramItems';
 import { getInstagramPosts } from '@/lib/instagram';
-import { deferred, responsive, SLOT } from '@/lib/responsive';
+import { deferred, responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 
 // dplus Home (2026-12-07): D's home with v2's parts. Desktop service names at v2's size with the
 // active description under the sticky photo; on phones, v2's swipeable service cards with photos.
@@ -91,7 +91,11 @@ export default async function DHomePage() {
           </div>
           <div className="hero-media" id="heroMedia" aria-hidden="true">
             <div className="hero-rise" id="heroRise">
-              <img {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)} alt="" />
+              {/* full-resolution photo (2026-12-10): files to 3840w for full-screen desktops; phones stop at 2400w */}
+              <picture>
+                <source media="(max-width: 860px)" sizes={SLOT.heroDplus} srcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} />
+                <img {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)} alt="" />
+              </picture>
             </div>
             <div className="hero-shade" id="heroShade"></div>
           </div>
