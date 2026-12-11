@@ -22,6 +22,8 @@ document.getElementById('qPrev').onclick=()=>q(qi-1);document.getElementById('qN
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
+/* Tati's photo drifts inside its arch, as on v2 (2026-12-10) */
+gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#tatiFrame',start:'top bottom',end:'bottom top',scrub:true}});
 /* hero: the middle arch opens into the full-screen photo */
 const archC=document.getElementById('archC'),arches=document.getElementById('arches'),hero=document.getElementById('hero'),media=document.getElementById('heroMedia'),rise=document.getElementById('heroRise'),img=media.querySelector('img'),archL=arches.querySelector('.arch.l'),archR=arches.querySelector('.arch.r');
 /* the photo's own box (taller than the hero on phones, so her face sits above the text) and its object-position */

@@ -397,24 +397,27 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
+        {/* v2's Tatiana section (owner, 2026-12-10): same photo, copy, buttons and layout on desktop and phones */}
         <section className="w tati" id="tati" aria-labelledby="tati-h">
           <div className="tati-t">
             <h2 className="h2" id="tati-h">Tatiana Herran</h2>
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
-            <p className="say">
-              I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver, and I take pride in striving for perfection and making sure every client leaves happy.
-            </p>
-            <p className="more">
-              My passion for the beauty community, and for helping people feel better about themselves through cosmetic enhancements, drives me to be a better artist every day.
-            </p>
+            <div className="txt">
+              <p>
+                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver, and I take pride in striving for perfection and making sure every client leaves happy.
+              </p>
+              <p>
+                My passion for the beauty community, and for helping people feel better about themselves through cosmetic enhancements, drives me to be a better artist every day. I can deliver results from natural and subtle to bold and dramatic.
+              </p>
+            </div>
             <div className="acts">
               <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book with Tati</a>
-              <a className="tl" href="/about">More about Tati</a>
+              <a className="btn btn-line" href="/about">More about Tati</a>
             </div>
           </div>
           <figure className="tati-p rise">
-            <div className="arch">
-              <img {...responsive('/images/v2/tati.jpg', SLOT.portrait)} alt="Tatiana Herran, portrait on a black background" loading="lazy" />
+            <div className="arch" id="tatiFrame">
+              <img id="tatiImg" {...responsive('/images/v2/tati-work.jpg', SLOT.portraitV2)} alt="Tati applying lash extensions in her studio" loading="lazy" />
             </div>
           </figure>
         </section>
