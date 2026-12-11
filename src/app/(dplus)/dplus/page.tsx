@@ -534,10 +534,22 @@ export default async function DHomePage() {
                 Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
               </p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light btn-go" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">
+                  Book on Square
+                  <span className="go" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+                  </span>
+                </a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>
+            <nav className="foot-nav" aria-label="Pages">
+              <a href="/">Home</a>
+              <a href="/services">Services</a>
+              <a href="/about">About</a>
+              <a href="/info">Info</a>
+              <a href="/contact">Contact</a>
+            </nav>
           </div>
           <div className="close-info">
             <div>
@@ -562,8 +574,26 @@ export default async function DHomePage() {
             </div>
           </div>
         </div>
-        <div className="bigword">
-          <img src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} loading="lazy" />
+        {/* the wordmark and three work photos drift past, after details.so's Footer 1 (owner, 2026-12-11) */}
+        <div className="foot-mq" aria-hidden="true">
+          <div className="mq-row">
+            <div className="mq-set">
+              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
+              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
+              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
+              <span className="mq-pic arch"><img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
+              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
+              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
+            </div>
+            <div className="mq-set" aria-hidden="true">
+              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
+              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
+              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
+              <span className="mq-pic arch"><img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
+              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
+              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
+            </div>
+          </div>
         </div>
         <div className="w">
           <div className="legal">

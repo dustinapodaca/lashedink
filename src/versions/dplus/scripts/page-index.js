@@ -25,8 +25,15 @@ document.getElementById('openByb').onclick=e=>{e.preventDefault();dlg.showModal(
 ['closeByb','okByb'].forEach(id=>document.getElementById(id).onclick=()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
+/* the footer marquee only runs while it's on screen */
+{const mq=document.querySelector('.foot-mq');if(mq&&'IntersectionObserver' in window)new IntersectionObserver(es=>mq.classList.toggle('paused',!es[0].isIntersecting)).observe(mq)}
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
+/* footer reveal (owner, 2026-12-11, after details.so's Footer 1): the footer's content comes up from under the
+   rounded end of Before you book at about 70% of the scroll speed, settling at the foot of the page */
+{const foot=document.querySelector('footer.close');
+  if(foot)gsap.fromTo([...foot.children],{y:()=>-Math.round(foot.offsetHeight*.3)},{y:0,ease:'none',immediateRender:false,
+    scrollTrigger:{trigger:foot,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})}
 /* Tati's photo drifts inside its arch, as on v2 (2026-12-10) */
 gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#tatiFrame',start:'top bottom',end:'bottom top',scrub:true}});
 /* hero: the middle arch opens into the full-screen photo */
