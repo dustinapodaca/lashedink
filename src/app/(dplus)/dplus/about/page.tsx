@@ -125,45 +125,15 @@ export default function DAboutPage() {
               </figure>
               <figure>
                 <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-22.jpg', SLOT.work)} alt="Client resting with eyes closed on under-eye pads during a lash set" loading="lazy" />
-                </div>
-                <figcaption>Eyes rest closed on pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.work)} alt="A fresh lash set brushed through with a spoolie" loading="lazy" />
-                </div>
-                <figcaption>Brushing through a fresh set</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
                   <img {...responsive('/images/instagram/brows/brow-15.jpg', SLOT.work)} alt="Brow mapped with string, then the finished brow" loading="lazy" />
                 </div>
                 <figcaption>Brow mapping, then the finished brow</figcaption>
               </figure>
               <figure>
                 <div className="ph">
-                  <img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.work)} alt="A drawn brow beside a permanent makeup machine" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-22.jpg', SLOT.work)} alt="Client resting with eyes closed on under-eye pads during a lash set" loading="lazy" />
                 </div>
-                <figcaption>A brow sketch and the machine</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.work)} alt="Lid lifted to show volume fans, on an under-eye pad" loading="lazy" />
-                </div>
-                <figcaption>Checking the fans</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-69.jpg', SLOT.work)} alt="A lash set from above on under-eye pads" loading="lazy" />
-                </div>
-                <figcaption>On under-eye pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-70.jpg', SLOT.work)} alt="A lash set on pads, then finished" loading="lazy" />
-                </div>
-                <figcaption>On pads, then finished</figcaption>
+                <figcaption>Eyes rest closed on pads</figcaption>
               </figure>
               <figure>
                 <div className="ph">
@@ -174,9 +144,39 @@ export default function DAboutPage() {
               </figure>
               <figure>
                 <div className="ph">
+                  <img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.work)} alt="A fresh lash set brushed through with a spoolie" loading="lazy" />
+                </div>
+                <figcaption>Brushing through a fresh set</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.work)} alt="A drawn brow beside a permanent makeup machine" loading="lazy" />
+                </div>
+                <figcaption>A brow sketch and the machine</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img {...responsive('/images/instagram/lashes/lash-69.jpg', SLOT.work)} alt="A lash set from above on under-eye pads" loading="lazy" />
+                </div>
+                <figcaption>On under-eye pads</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
                   <img {...responsive('/images/instagram/lashes/lash-77.jpg', SLOT.work)} alt="Brushing the brow with a spoolie after a lash set" loading="lazy" />
                 </div>
                 <figcaption>Brushing through</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.work)} alt="Lid lifted to show volume fans, on an under-eye pad" loading="lazy" />
+                </div>
+                <figcaption>Checking the fans</figcaption>
+              </figure>
+              <figure>
+                <div className="ph">
+                  <img {...responsive('/images/instagram/lashes/lash-70.jpg', SLOT.work)} alt="A lash set on pads, then finished" loading="lazy" />
+                </div>
+                <figcaption>On pads, then finished</figcaption>
               </figure>
             </div>
           </section>
