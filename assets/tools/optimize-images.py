@@ -51,6 +51,10 @@ for folder in PHOTO_FOLDERS:
 OVERRIDES = {
     '/images/d/band-mirror.jpg': {'q': 82, 'flat_q': True,
                                   'widths': [480, 800, 1200, 1600, 2000, 2400, 2880, 3360, 3840]},
+    # the full-width lash band above the home services list (IMG_23252, same frame as before)
+    # q drops to 74 from 2000w up (the full-size sensor grain is heavy at q80); 3360w covers a 1680px screen at 2x
+    '/images/d/hero-lash.jpg': {'q': 80,
+                                'widths': [480, 800, 1200, 1600, 2000, 2400, 2880, 3360]},
 }
 for e in PHOTOS:
     e.update(OVERRIDES.get(e['key'], {}))

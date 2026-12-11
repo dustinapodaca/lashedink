@@ -110,6 +110,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2000,
     "height": 1018
   },
+  "/images/d/brows-arch.jpg": {
+    "src": "/images/opt/d-brows-arch-1200.afe5b4e9.webp",
+    "srcSet": "/images/opt/d-brows-arch-480.05ffb316.webp 480w, /images/opt/d-brows-arch-800.bd9dd5b9.webp 800w, /images/opt/d-brows-arch-1200.afe5b4e9.webp 1200w, /images/opt/d-brows-arch-1440.0b700ff5.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
   "/images/d/g1.jpg": {
     "src": "/images/opt/d-g1-610.8258e21f.webp",
     "srcSet": "/images/opt/d-g1-480.4bd3f875.webp 480w, /images/opt/d-g1-610.8258e21f.webp 610w",
@@ -129,10 +135,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 1440
   },
   "/images/d/hero-lash.jpg": {
-    "src": "/images/opt/d-hero-lash-1200.f3273455.webp",
-    "srcSet": "/images/opt/d-hero-lash-480.84a35acf.webp 480w, /images/opt/d-hero-lash-800.a0bfab42.webp 800w, /images/opt/d-hero-lash-1200.f3273455.webp 1200w, /images/opt/d-hero-lash-1260.1374c46b.webp 1260w",
-    "width": 1260,
-    "height": 1575
+    "src": "/images/opt/d-hero-lash-1200.1d140d58.webp",
+    "srcSet": "/images/opt/d-hero-lash-480.d0b687cc.webp 480w, /images/opt/d-hero-lash-800.8fe74017.webp 800w, /images/opt/d-hero-lash-1200.1d140d58.webp 1200w, /images/opt/d-hero-lash-1600.53899586.webp 1600w, /images/opt/d-hero-lash-2000.8b96a1e1.webp 2000w, /images/opt/d-hero-lash-2400.d0fea4fa.webp 2400w, /images/opt/d-hero-lash-2880.c76d27e6.webp 2880w, /images/opt/d-hero-lash-3360.314b2abf.webp 3360w",
+    "width": 3360,
+    "height": 4197
   },
   "/images/d/ig1.jpg": {
     "src": "/images/opt/d-ig1-640.a94df042.webp",
@@ -291,16 +297,16 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 1008
   },
   "/images/d/tati-gloves.jpg": {
-    "src": "/images/opt/d-tati-gloves-1200.eaa80b37.webp",
-    "srcSet": "/images/opt/d-tati-gloves-480.e34e0c50.webp 480w, /images/opt/d-tati-gloves-800.2573d276.webp 800w, /images/opt/d-tati-gloves-1200.eaa80b37.webp 1200w",
-    "width": 1200,
-    "height": 960
+    "src": "/images/opt/d-tati-gloves-1200.badafd92.webp",
+    "srcSet": "/images/opt/d-tati-gloves-480.5b5bf719.webp 480w, /images/opt/d-tati-gloves-800.069dcf5f.webp 800w, /images/opt/d-tati-gloves-1200.badafd92.webp 1200w, /images/opt/d-tati-gloves-1600.644f991d.webp 1600w, /images/opt/d-tati-gloves-2000.5513f3a4.webp 2000w, /images/opt/d-tati-gloves-2400.8b27a4eb.webp 2400w",
+    "width": 2400,
+    "height": 1920
   },
   "/images/d/tati-smile.jpg": {
-    "src": "/images/opt/d-tati-smile-1200.ff3b197e.webp",
-    "srcSet": "/images/opt/d-tati-smile-480.46baa536.webp 480w, /images/opt/d-tati-smile-800.14305efb.webp 800w, /images/opt/d-tati-smile-1200.ff3b197e.webp 1200w",
-    "width": 1200,
-    "height": 1500
+    "src": "/images/opt/d-tati-smile-1200.2951f95c.webp",
+    "srcSet": "/images/opt/d-tati-smile-480.dd056b3f.webp 480w, /images/opt/d-tati-smile-800.be4b1543.webp 800w, /images/opt/d-tati-smile-1200.2951f95c.webp 1200w, /images/opt/d-tati-smile-1600.0bfbe9c1.webp 1600w, /images/opt/d-tati-smile-2000.25f4d03f.webp 2000w, /images/opt/d-tati-smile-2400.dcb6ec35.webp 2400w",
+    "width": 2400,
+    "height": 3000
   },
   "/images/d/tati-work.jpg": {
     "src": "/images/opt/d-tati-work-1200.1a2d3bcf.webp",
