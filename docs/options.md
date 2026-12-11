@@ -27,6 +27,11 @@ Same for `/services`, `/about`, `/info` and `/contact`.
   removed on 2026-12-07 because the owner didn't like it; tag `redesign-ink-option`. D itself was
   removed the same day because D+ is the better of the two; tag `redesign-d-option`. An old
   `?version=d` link or cookie now opens D+.
+- **Side by side on a phone** (2026-12-10): `http://localhost:3000/compare.html` shows v2 and D+ in two
+  phone frames that scroll together (same point in the page, or same distance), with page buttons, phone
+  sizes (375, 390, 430, iPad 768), and links that open the page in both. It loads `/v2/...` and `/dplus/...`
+  directly, so the cookie never mixes them. `public/compare.html`, kept out of search; delete it (and its
+  line in `src/app/robots.ts`) once one version is picked.
 - **Default**: `DEFAULT_VERSION` in `src/lib/versions.ts`. Update the comment there (who, when) if it changes.
 
 ### When a version is picked
