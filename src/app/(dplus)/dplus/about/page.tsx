@@ -50,7 +50,7 @@ export default function DAboutPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/hero-face.jpg', SLOT.menuPic)} alt="" />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" />
           <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
           <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
           <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
