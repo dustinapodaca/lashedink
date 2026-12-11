@@ -614,6 +614,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 900,
     "height": 1125
   },
+  "/images/picks/ba-brow4.jpg": {
+    "src": "/images/opt/picks-ba-brow4-1200.6c56f9cd.webp",
+    "srcSet": "/images/opt/picks-ba-brow4-480.9f9b8040.webp 480w, /images/opt/picks-ba-brow4-800.ba3de58e.webp 800w, /images/opt/picks-ba-brow4-1200.6c56f9cd.webp 1200w, /images/opt/picks-ba-brow4-1440.418e0c6f.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
   "/images/picks/home-cover-combo.jpg": {
     "src": "/images/opt/picks-home-cover-combo-1200.0713b220.webp",
     "srcSet": "/images/opt/picks-home-cover-combo-480.676bfc6e.webp 480w, /images/opt/picks-home-cover-combo-800.9659efe9.webp 800w, /images/opt/picks-home-cover-combo-1200.0713b220.webp 1200w",

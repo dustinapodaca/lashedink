@@ -23,14 +23,20 @@ write a true alt for each, and run the image audit before and after. The origina
 
 ## Services page
 
-| Spot | Now | Use |
-|---|---|---|
-| "Recent before and afters" | ba-lash1, ba4, ba1, ba2, ba5, ba3, ba6 | ba-lash1, brow4, ba1, brow3, brow5, lash-11, ba6 |
+Replaced on Dec 11, 2026 by the owner's `services-before-afters.md`: the "Recent before and afters" strip
+shows these 24, in this order. The first 8 are the strongest (open eyes, clean skin, good color, a clear
+difference). None shows a full face. Tiles stay at strip size (`SLOT.baDplus`); pause button and lightbox
+kept.
 
-ba2, ba3, ba4 and ba5 show whole faces. Replace them, keeping the order, with
-`assets/images-src/old-site/brows/brow4.jpg`, `brows/brow3.jpg`, `brows/brow5.jpg` (old-site
-originals, 1440) and `public/assets/instagram/lashes/lash-11.jpg`. Keep the service groups as they
-are.
+1. lashes/lash-33, 2. brows/brow-04, 3. lips/lip-01, 4. lashes/lash-43, 5. brows/brow-47,
+6. lashes/lash-48, 7. brows/brow-28, 8. lashes/lash-41, then 9. brows/brow-02, 10. lashes/lash-39,
+11. brows/brow-18, 12. lips/lip-04, 13. brows/brow-10, 14. lashes/lash-49, 15. brows/brow-17,
+16. brows/brow-56, 17. d/ba-lash1, 18. brows/brow-51, 19. old-site brow4, 20. lips/lip-03,
+21. lashes/lash-32, 22. brows/brow-60, 23. lashes/lash-36, 24. brows/brow-06.
+
+Instagram ones are `/images/instagram/<folder>/<name>.jpg`. The old-site `brow4.jpg` (1440 px) was
+copied into the pipeline as `assets/images-src/picks/ba-brow4.jpg` (key `/images/picks/ba-brow4.jpg`),
+since `old-site` isn't deployed. Alt text for each is in `src/app/(dplus)/dplus/services/page.tsx`.
 
 ## About page
 
