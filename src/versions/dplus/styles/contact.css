@@ -53,3 +53,5 @@ fieldset.f legend{margin-bottom:12px;padding:0}
 /* the studio door under the address, so it's easy to find on arrival */
 .ways .studio-pic{width:min(100%,280px);aspect-ratio:1;margin:0 0 20px}
 .ways .studio-pic img{display:block;width:100%;height:100%;object-fit:cover}
+/* the page is tan, so the card that draws in for the footer is too (site.css) */
+main[data-foot-card]{background:var(--sand)}

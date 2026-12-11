@@ -110,7 +110,7 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
 
 /* footer / close: v2's footer (owner, 2026-12-10), on D+'s cocoa */
 /* footers are v2's darker brown, #231B17 (owner, 2026-12-11); About keeps its own (.dark .close in about.css) */
-.close{position:relative;z-index:45;background:#231B17;color:var(--cream);padding:clamp(96px,14vh,160px) 0 0;--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78)}
+.close{position:relative;z-index:45;background:#231B17;color:var(--cream);padding:clamp(160px,15vw,240px) 0 0;--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78)}
 .close>.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .close .h2{font-size:clamp(40px,5.4vw,80px);max-width:12ch;line-height:1.02}
 .close .lead{color:var(--cream-75);margin-top:24px;max-width:52ch;font-size:clamp(18px,1.5vw,20px);line-height:1.65}
@@ -225,3 +225,22 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 @media (max-width:600px){.nav .btn{padding:0 16px}}
 /* hover colours only where there is a mouse, so a tapped button on a phone does not stay in its hover colour (Emil, 2026-12-11) */
 @media (hover:hover) and (pointer:fine){.btn-ink:hover{background:var(--ink-hover)}.btn-cream:hover{background:var(--cream-hover)}.btn-line:hover{background:var(--ink-05)}.on-cocoa .btn-line:hover{background:var(--cream-08)}.tl:hover{text-decoration-color:var(--rose)}.close .btn-light:hover{background:var(--cream)}.close .btn-line:hover{background:var(--cream);color:var(--cocoa)}.ib:hover{background:var(--cream-08)}}
+
+/* footer layout (owner picked "centred" of four, 2026-12-11): everything on one centre line, the pages in a row under
+   the buttons, the current page in full cream. Same on every page, each with its own heading, note and buttons. */
+.close>.w:first-child{text-align:center}
+.close-grid{display:block}
+.close .h2{max-width:none}
+.close .lead{margin-inline:auto}
+.close .acts{justify-content:center}
+.foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(20px,3vw,44px);margin-top:clamp(56px,8vh,88px)}
+.close .foot-nav a{display:inline-block;padding:6px 0;font:440 clamp(20px,1.8vw,24px)/1.2 var(--display);color:var(--cream-78);text-decoration:none;transition:color .2s ease}
+.close .foot-nav a[aria-current=page]{color:var(--cream)}
+@media (hover:hover) and (pointer:fine){.close .foot-nav a:hover{color:var(--cream)}}
+.close-info{text-align:center;margin-top:clamp(40px,6vh,64px)}
+/* footer reveal (site.js): the card above the footer sits over it; the brown round its sides is this ::before, as tall
+   as the card, overlapping the footer by 1px so their fractional-pixel seam doesn't show */
+[data-foot-card]{position:relative;z-index:46;transform-origin:50% 0}
+main[data-foot-card]{background:var(--paper)}
+.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) + 1px);background:#231B17}
+

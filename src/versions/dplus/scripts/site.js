@@ -6,7 +6,7 @@ export default function init() {
 (function(){
 const d=document,root=d.documentElement,nav=d.querySelector('.nav');root.classList.add('js');
 /* home colour options to compare (owner, 2026-12-11): ?flow=photos (default) or ?flow=panels; see docs/options.md */
-{const q=new URLSearchParams(location.search),f=q.get('flow'),ft=q.get('footer');if(f==='panels'||f==='photos')root.dataset.flow=f;if(['split','columns','centred','index'].includes(ft))root.dataset.footer=ft}
+{const f=new URLSearchParams(location.search).get('flow');if(f==='panels'||f==='photos')root.dataset.flow=f}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce)root.classList.add('motion');
 
@@ -139,6 +139,22 @@ dds.forEach(det=>{
   /* the browser opens a closed one itself for find-in-page and links to text inside it */
   det.addEventListener('toggle',()=>{if(busy.has(det))return;det.classList.toggle('is-open',det.open);if(det.open){const grp=det.parentElement.closest('[data-one]');grp&&grp.querySelectorAll('details[open]').forEach(o=>{if(o!==det)setDD(o,false)})}});
 });
+/* footer reveal (owner, 2026-12-11; measured from details.so's Footer 1), on every page but About: while the footer
+   comes up, the page above it ([data-foot-card]) draws in from both sides (scale, to an inset of about 3.3% of the
+   width a side) and rounds its bottom corners, in step with the scroll until the footer's top is a third of the way
+   down the screen; the footer's content rises from under it. The brown round the card's sides is the footer's
+   ::before, kept as tall as the card. Transform and clip are cleared above the reveal, so nothing changes elsewhere. */
+{const card=d.querySelector('[data-foot-card]'),foot=d.querySelector('footer.close'),gsap=window.gsap;
+  if(card&&foot&&!reduce&&gsap&&window.ScrollTrigger){
+    const setH=()=>foot.style.setProperty('--card-h',card.offsetHeight+'px');setH();
+    if('ResizeObserver' in window)new ResizeObserver(setH).observe(card,{box:'border-box'});
+    const inset=()=>Math.min(48,Math.max(12,innerWidth*.033)),rad=()=>Math.min(32,Math.max(18,innerWidth*.022));
+    gsap.fromTo(card,{scale:1,clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'},
+      {scale:()=>1-2*inset()/card.offsetWidth,clipPath:()=>'inset(0px 0px 0px 0px round 0px 0px '+rad()+'px '+rad()+'px)',ease:'none',immediateRender:false,
+       scrollTrigger:{trigger:foot,start:'top bottom',end:()=>'top '+Math.round(Math.max(innerHeight*.32,innerHeight-foot.offsetHeight))+'px',
+         scrub:true,invalidateOnRefresh:true,onRefresh:setH,onLeaveBack:()=>gsap.set(card,{clearProps:'transform,clipPath'})}});
+    gsap.fromTo([...foot.children],{y:()=>-Math.round(Math.min(foot.offsetHeight,innerHeight)*.3)},{y:0,ease:'none',immediateRender:false,
+      scrollTrigger:{trigger:foot,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})}}
 window.site={reduce,frame,openDD};
 })();
 }

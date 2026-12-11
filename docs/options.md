@@ -75,24 +75,14 @@ URL param `?flow=`, read in `src/versions/dplus/scripts/site.js`; CSS at the end
 The param isn't remembered between pages (only the home page uses it). When one is picked: make it the only
 version, remove the other's CSS and the `?flow` lines in site.js.
 
-## D+ home footer: four layouts (2026-12-11)
+## D+ footer: decided, `centred` (owner, 2026-12-11)
 
-The owner asked for the footer to appear as on details.so's Footer 1, but more minimal: no marquee, the Lashed.Ink
-wordmark as before, the page links kept. **The reveal is the same on every layout**: as the footer comes up, Before you
-book draws in from both sides and rounds its bottom corners (measured from the reference video: about 3.3% of the width
-a side, done when the footer's top is a third of the way down the screen), and the footer's content rises from under
-it, starting 30% of the screen tucked under, with clamp(160px,15vw,240px) of room above it (2026-12-11) (`src/versions/dplus/scripts/page-index.js`). URL param `?footer=`, read in
-`src/versions/dplus/scripts/site.js`; CSS at the end of `src/versions/dplus/styles/index.css`. Can be combined with
-`?flow=`. **`split` is the default** (my pick, 2026-12-11), and what shows without JavaScript.
+The owner picked `centred` of four footer layouts (`split`, `columns`, `centred`, `index`, after details.so's Footer 1
+but quieter: no marquee, the Lashed.Ink wordmark kept, the page links added). It is now the one footer on every D+
+page, each keeping its own heading, note and buttons, with the current page's link in full cream. The `?footer`
+switch is gone. The other three are kept at the tag `dplus-footer-four-options`.
 
-| Key | Layout | Links (dev) |
-| --- | --- | --- |
-| `split` | Booking on the left; the five pages in large serif on the right (pointing at one dims the others and draws a short dash); Studio, Hours, Contact and Follow in a row below; Book on Square with a rose arrow | `http://localhost:3000/dplus?footer=split` |
-| `columns` | The heading beside its note and buttons, then one row of five columns under hairlines with the pages first (Zaro, Face Formula and Feather on Mobbin) | `http://localhost:3000/dplus?footer=columns` |
-| `centred` | Everything on one centre line, the pages in a single row (folk and Shupatto on Mobbin) | `http://localhost:3000/dplus?footer=centred` |
-| `index` | The pages lead in very large serif on the left, booking smaller on the right (Structured on Mobbin) | `http://localhost:3000/dplus?footer=index` |
-
-Only the home page has the new footer; the other D+ pages keep the old one until a layout is picked. When one is
-picked: make it the base CSS, remove the others and the `?footer` line in site.js, the `foot-nav-h` label if
-`columns` lost, and copy the footer and reveal to the other pages.
+**The reveal** (site.js) runs on every page but About: as the footer comes up, the page above it (`[data-foot-card]`:
+Before you book on Home and Services, the main content on Info and Contact) draws in from both sides and rounds its
+bottom corners, and the footer's content rises from under it. About keeps its own darker footer with no reveal.
 

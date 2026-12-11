@@ -261,16 +261,21 @@ export default function DAboutPage() {
       <footer className="close on-cocoa" data-bg="dark">
         <div className="w">
           <div className="close-grid">
-            <div>
+            <div className="foot-book">
               <h2 className="h2">Book an appointment</h2>
-              <p className="lead">
-                Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
-              </p>
+              <p className="lead">Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.</p>
               <div className="acts">
                 <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>
+            <nav className="foot-nav" aria-label="Pages">
+              <a href="/">Home</a>
+              <a href="/services">Services</a>
+              <a href="/about" aria-current="page">About</a>
+              <a href="/info">Info</a>
+              <a href="/contact">Contact</a>
+            </nav>
           </div>
           <div className="close-info">
             <div>

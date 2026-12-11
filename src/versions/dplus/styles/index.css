@@ -228,7 +228,6 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 .ig-head{align-items:center}
 .ig-h,.bybs .h2{font-size:clamp(32px,3.4vw,52px);line-height:1.05}
 .bybs{padding-top:var(--gap);padding-bottom:calc(var(--gap)*.75)}
-.close{padding-top:calc(var(--gap)*.75)}
 /* phones: Before you book reads heading, the three summaries, then its two links */
 @media (max-width:900px){.bybs>div:first-child{display:contents}.bybs .h2{order:0}.bybs dl{order:1}.bybs .more{order:2;margin-top:0}}
 
@@ -244,89 +243,3 @@ html:not([data-flow=panels]) .bybs{padding-top:calc(var(--gap) + var(--tile))}
 /* panels (?flow=panels): the photos stay on paper (its rounded Before you book and footer panels gave way to the footer reveal
    below, 2026-12-11) */
 html[data-flow=panels]{--inset:clamp(12px,2vw,32px);--panel-r:clamp(20px,2.4vw,32px)}
-
-/* footer (owner, 2026-12-11), after details.so's Footer 1 but quieter: no marquee, the wordmark as before.
-   The reveal is the same on every option: Before you book draws in and rounds as the footer comes up from under it
-   (page-index.js); the cocoa round its sides is the footer's ::before, as tall as the card. */
-#before{position:relative;z-index:46;transform-origin:50% 0;will-change:transform}
-/* more room above the footer's content, so the card's rounded end has distance from it (owner, 2026-12-11) */
-.close{padding-top:clamp(160px,15vw,240px)}
-/* overlaps the footer by 1px: they meet on a fractional pixel, which otherwise shows a light seam */
-.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) + 1px);background:#231B17}
-.foot-nav-h{display:none}
-.close .foot-nav a{text-decoration:none}
-
-/* four layouts, ?footer=split (default) | columns | centred | index (docs/options.md) */
-/* split: booking on the left, the pages in large serif on the right, details in a row below */
-@media (min-width:861px){.close-grid{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px var(--col);align-items:start}}
-.foot-nav{display:grid;justify-items:start;gap:2px;margin-top:40px}
-@media (min-width:861px){.foot-nav{margin-top:0;padding-right:clamp(0px,6vw,120px)}}
-.foot-nav a{position:relative;display:inline-block;padding:6px 0;font:440 clamp(24px,2.2vw,32px)/1.2 var(--display);color:var(--cream);transition:opacity .2s ease,transform .3s var(--ease)}
-.foot-nav a::before{content:"";position:absolute;left:-22px;top:52%;width:14px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
-.foot-nav a:focus-visible{transform:translateX(22px)}.foot-nav a:focus-visible::before{transform:scaleX(1)}
-@media (hover:hover) and (pointer:fine){
-  .foot-nav:has(a:hover) a:not(:hover){opacity:.45}
-  .foot-nav a:hover{transform:translateX(22px)}.foot-nav a:hover::before{transform:scaleX(1)}
-  .btn-go:hover .go svg{transform:translateX(3px)}
-}
-.btn-go{gap:14px;padding:0 5px 0 24px}
-.btn-go .go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--rose);color:var(--cocoa)}
-.btn-go .go svg{transition:transform .2s var(--ease)}
-
-/* columns: the heading beside its note, then one row of five columns under hairlines, pages first */
-html[data-footer=columns] .btn-go,html[data-footer=centred] .btn-go{padding:0 24px}
-html[data-footer=columns] .btn-go .go,html[data-footer=centred] .btn-go .go{display:none}
-html[data-footer=columns] .close>.w:first-child{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 28px}
-html[data-footer=columns] .close-grid,html[data-footer=columns] .close-info{display:contents}
-html[data-footer=columns] .foot-book{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--col);align-items:end;margin-bottom:clamp(64px,10vh,112px)}
-html[data-footer=columns] .foot-book .h2{grid-row:1/3}
-html[data-footer=columns] .foot-book .lead{margin-top:0}
-html[data-footer=columns] .foot-nav,html[data-footer=columns] .close-info>div{margin:0;padding:28px 0 0;border-top:1px solid var(--cream-16);font-size:15px;line-height:1.65;color:var(--cream-78)}
-html[data-footer=columns] .foot-nav{display:block}
-html[data-footer=columns] .foot-nav-h{display:block;font-weight:500;color:var(--cream);margin-bottom:8px}
-html[data-footer=columns] .foot-nav a{display:table;padding:2px 0;font:inherit;color:var(--cream-78);transition:color .2s ease}
-html[data-footer=columns] .foot-nav a::before,html[data-footer=centred] .foot-nav a::before{content:none}
-html[data-footer=columns] .foot-nav a:focus-visible,html[data-footer=centred] .foot-nav a:focus-visible{transform:none}
-@media (hover:hover) and (pointer:fine){
-  html[data-footer=columns] .foot-nav a:hover,html[data-footer=centred] .foot-nav a:hover{transform:none;color:var(--cream)}
-  html[data-footer=columns] .foot-nav:has(a:hover) a:not(:hover),html[data-footer=centred] .foot-nav:has(a:hover) a:not(:hover){opacity:1}
-}
-@media (max-width:900px){
-  html[data-footer=columns] .close>.w:first-child{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:32px}
-  html[data-footer=columns] .foot-book{grid-template-columns:minmax(0,1fr);margin-bottom:32px}
-  html[data-footer=columns] .foot-book .h2{grid-row:auto}
-  html[data-footer=columns] .foot-book .lead{margin-top:24px}
-}
-
-@media (max-width:600px){
-  html[data-footer=columns] .close-info>div:first-child{grid-column:1/-1;order:1}
-  html[data-footer=columns] .foot-nav{order:2}html[data-footer=columns] .close-info>div:nth-child(3){order:3}
-  html[data-footer=columns] .close-info>div:nth-child(2){order:4}html[data-footer=columns] .close-info>div:nth-child(4){order:5}
-  html[data-footer=columns] .foot-book{order:0}
-}
-
-/* centred: everything on one centre line, the pages in a row */
-html[data-footer=centred] .close>.w:first-child{text-align:center}
-html[data-footer=centred] .close-grid{display:block}
-html[data-footer=centred] .close .h2{max-width:none}
-html[data-footer=centred] .close .lead{margin-inline:auto}
-html[data-footer=centred] .close .acts{justify-content:center}
-html[data-footer=centred] .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(20px,3vw,44px);margin:clamp(56px,8vh,88px) 0 0;padding:0}
-html[data-footer=centred] .foot-nav a{font-size:clamp(20px,1.8vw,24px);color:var(--cream-78);transition:color .2s ease}
-html[data-footer=centred] .close-info{text-align:center;margin-top:clamp(40px,6vh,64px)}
-
-/* index: the pages lead in large serif on the left; booking sits to the right */
-@media (min-width:861px){
-  html[data-footer=index] .close-grid{grid-template-columns:minmax(0,1fr) minmax(0,26rem);column-gap:var(--col)}
-  html[data-footer=index] .foot-nav{grid-column:1;grid-row:1;padding:0}
-  html[data-footer=index] .foot-book{grid-column:2;grid-row:1;padding-top:12px}
-}
-html[data-footer=index] .foot-nav a{font-size:clamp(36px,5vw,72px);line-height:1.08;padding:2px 0}
-html[data-footer=index] .foot-nav a::before{left:-30px;width:20px}
-html[data-footer=index] .foot-nav a:focus-visible{transform:translateX(30px)}
-@media (hover:hover) and (pointer:fine){html[data-footer=index] .foot-nav a:hover{transform:translateX(30px)}}
-html[data-footer=index] .close .h2{font-size:clamp(32px,3.2vw,48px)}
-html[data-footer=index] .close .lead{font-size:clamp(16px,1.3vw,18px)}
-@media (max-width:860px){html[data-footer=index] .close-grid{display:flex;flex-direction:column}html[data-footer=index] .foot-nav{order:-1;margin:0 0 48px}}
-
-@media (prefers-reduced-motion:reduce){.foot-nav a,.foot-nav a::before{transition:opacity .2s ease,color .2s ease}.foot-nav a:hover,.foot-nav a:focus-visible{transform:none!important}}

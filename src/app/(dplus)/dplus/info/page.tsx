@@ -60,7 +60,7 @@ export default function DInfoPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <main id="main" data-bg="paper">
+      <main id="main" data-foot-card data-bg="paper">
         <div className="w ph-head">
           <h1 className="h1">Info</h1>
           <p className="lead">
@@ -256,7 +256,7 @@ export default function DInfoPage() {
       <footer className="close on-cocoa" data-bg="foot">
         <div className="w">
           <div className="close-grid">
-            <div>
+            <div className="foot-book">
               <h2 className="h2">Still have a question?</h2>
               <p className="lead">Send a message and Tati will get back to you, or book when you’re ready.</p>
               <div className="acts">
@@ -264,6 +264,13 @@ export default function DInfoPage() {
                 <a className="btn btn-line" href="/contact">Ask Tati</a>
               </div>
             </div>
+            <nav className="foot-nav" aria-label="Pages">
+              <a href="/">Home</a>
+              <a href="/services">Services</a>
+              <a href="/about">About</a>
+              <a href="/info" aria-current="page">Info</a>
+              <a href="/contact">Contact</a>
+            </nav>
           </div>
           <div className="close-info">
             <div>

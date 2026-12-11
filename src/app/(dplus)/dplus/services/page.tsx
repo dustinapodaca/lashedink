@@ -60,7 +60,7 @@ export default function DServicesPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <main id="main">
+      <main id="main" data-foot-card>
         <div className="w ph-head" data-bg="paper">
           <h1 className="h1">Services</h1>
           <p className="lead">
@@ -1363,16 +1363,21 @@ export default function DServicesPage() {
       <footer className="close on-cocoa" data-bg="foot">
         <div className="w">
           <div className="close-grid">
-            <div>
+            <div className="foot-book">
               <h2 className="h2">Book an appointment</h2>
-              <p className="lead">
-                Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
-              </p>
+              <p className="lead">Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.</p>
               <div className="acts">
                 <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>
+            <nav className="foot-nav" aria-label="Pages">
+              <a href="/">Home</a>
+              <a href="/services" aria-current="page">Services</a>
+              <a href="/about">About</a>
+              <a href="/info">Info</a>
+              <a href="/contact">Contact</a>
+            </nav>
           </div>
           <div className="close-info">
             <div>

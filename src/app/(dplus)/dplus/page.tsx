@@ -493,7 +493,7 @@ export default async function DHomePage() {
           </div>
         </section>
         {/* v2's short version (owner, 2026-12-10); Read the full list opens v2's dialog (below), and is a link to the list on Services without the script */}
-        <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
+        <section className="byb-band" id="before" data-foot-card data-bg="sand" aria-labelledby="byb-h">
           <div className="w bybs">
             <div>
               <h2 className="h2" id="byb-h">Before you book</h2>
@@ -530,22 +530,14 @@ export default async function DHomePage() {
           <div className="close-grid">
             <div className="foot-book">
               <h2 className="h2">Book an appointment</h2>
-              <p className="lead">
-                Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
-              </p>
+              <p className="lead">Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.</p>
               <div className="acts">
-                <a className="btn btn-light btn-go" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">
-                  Book on Square
-                  <span className="go" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-                  </span>
-                </a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>
             <nav className="foot-nav" aria-label="Pages">
-              <b className="foot-nav-h">Pages</b>
-              <a href="/">Home</a>
+              <a href="/" aria-current="page">Home</a>
               <a href="/services">Services</a>
               <a href="/about">About</a>
               <a href="/info">Info</a>
