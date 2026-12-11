@@ -35,9 +35,11 @@
 .item .n{font:400 clamp(26px,2.6vw,38px)/1.1 var(--display)}
 .item .d{color:var(--muted);padding-right:48px}
 .item .pm{position:absolute;right:0;top:50%;width:16px;height:16px;margin-top:-8px}
-.item .pm::before,.item .pm::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:var(--ink);transition:transform .25s var(--ease)}
+.item .pm{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.item .pm::before,.item .pm::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:var(--ink);transition:transform .6s cubic-bezier(.22,1,.36,1)}
 .item .pm::after{transform:rotate(90deg)}
-.item[open] .pm::after{transform:rotate(0)}
+/* open: the plus twirls half a turn and settles as a minus */
+.item.is-open .pm{transform:rotate(180deg)}.item.is-open .pm::after{transform:rotate(0)}
 .item summary:hover .n{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px;text-decoration-color:var(--rose)}
 .item-b{display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 36px}
 .strip{grid-column:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
@@ -60,5 +62,16 @@
   .strip figure{flex-basis:62vw}
 }
 
+/* desktop (owner, 2026-12-10): a service's facts on the left and its buttons on the right, on one line under the photos */
+@media (min-width:861px){
+  .item-b{grid-template-columns:minmax(0,1fr) auto}
+  .item-b>.strip{grid-column:1/-1}
+  .item-b>.facts{grid-column:1;align-content:center}
+  .item-b>.item-acts{grid-column:2;flex-wrap:nowrap;margin-top:24px;padding:16px 0 0 32px;border-top:1px solid var(--line)}
+  .item-b>.strip+.item-acts{grid-column:1/-1;justify-content:flex-end}
+}
 /* room between the last service and the sand Before you book band, the same as on home */
 .byb-band{margin-top:clamp(88px,12vh,136px)}
+/* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */
+html:not(.js) .item[open] .pm::after{transform:rotate(0)}
+@media (prefers-reduced-motion:reduce){.item .pm,.item .pm::before,.item .pm::after{transition:none}}

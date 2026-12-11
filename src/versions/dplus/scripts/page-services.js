@@ -3,8 +3,9 @@
 /* eslint-disable */
 // @ts-nocheck
 export default function init() {
-(function(){const h=location.hash.slice(1);const el=h&&document.getElementById(h);if(el&&el.tagName==='DETAILS')el.open=true;
-document.querySelectorAll('a[href^="/services#"],a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const t=document.getElementById(a.hash.slice(1));if(t&&t.tagName==='DETAILS')t.open=true}));})();
+(function(){const open=t=>{if(!t||t.tagName!=='DETAILS')return;if(window.site&&window.site.openDD)window.site.openDD(t,true);else t.open=true};
+const h=location.hash.slice(1);open(h&&document.getElementById(h));
+document.querySelectorAll('a[href^="/services#"],a[href^="#"]').forEach(a=>a.addEventListener('click',()=>open(document.getElementById(a.hash.slice(1)))));})();
 
 /* recent before and afters: the row drifts left from page load, slower than the Instagram strip and a little
    faster while the page scrolls. It is a real scroll box, so it can also be swiped, scrolled with a trackpad or

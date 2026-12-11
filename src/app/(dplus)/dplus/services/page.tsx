@@ -74,7 +74,7 @@ export default function DServicesPage() {
             <a className="tl" href="#before">Before you book</a>
           </nav>
         </div>
-        <section className="w sgrp" id="lashes" data-bg="paper" aria-labelledby="lashes-h">
+        <section className="w sgrp" id="lashes" data-bg="paper" data-one aria-labelledby="lashes-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lashes-h">Lash extensions</h2>
             <div>
@@ -480,7 +480,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="brows" data-bg="paper" aria-labelledby="brows-h">
+        <section className="w sgrp" id="brows" data-bg="paper" data-one aria-labelledby="brows-h">
           <div className="sgrp-head">
             <h2 className="h2" id="brows-h">Brows</h2>
             <div>
@@ -1024,7 +1024,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="lips" data-bg="paper" aria-labelledby="lips-h">
+        <section className="w sgrp" id="lips" data-bg="paper" data-one aria-labelledby="lips-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lips-h">Lips</h2>
             <div>
@@ -1155,7 +1155,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="also" data-bg="paper" aria-labelledby="also-h">
+        <section className="w sgrp" id="also" data-bg="paper" data-one aria-labelledby="also-h">
           <div className="sgrp-head">
             <h2 className="h2" id="also-h">Also</h2>
             <div>

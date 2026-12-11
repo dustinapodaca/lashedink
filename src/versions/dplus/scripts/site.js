@@ -76,6 +76,48 @@ if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gs
   let rt=0,lastH=d.body.scrollHeight;
   new ResizeObserver(()=>{const h=d.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),150)}).observe(d.body);
 }
-window.site={reduce,frame};
+/* dropdowns (services, FAQ), owner 2026-12-10: the panel grows open on a long soft ease and settles; the content
+   rises out of a light blur, and photos follow one after another; the plus twirls into a minus. Closing folds it
+   away a little quicker. Where a section is marked data-one, opening one closes the other, and the row you
+   clicked holds still on screen while the other folds above it. Reduced motion: open and close at once. */
+const dds=[...d.querySelectorAll('main details')].filter(x=>x.querySelector(':scope>summary'));
+const EASE_OPEN='cubic-bezier(.22,1,.36,1)',EASE_CLOSE='cubic-bezier(.45,0,.2,1)';
+const busy=new Map();
+const body=det=>[...det.children].filter(c=>c.tagName!=='SUMMARY');
+function setDD(det,want,{hold=null}={}){
+  const sum=det.querySelector(':scope>summary');
+  const cur=busy.get(det);if(cur&&cur.want===want)return;if(!cur&&det.open===want)return;
+  const from=det.offsetHeight;/* read before stopping a running animation, so a reversal starts where it is */
+  if(cur)cur.stop();
+  det.classList.toggle('is-open',want);
+  if(reduce){det.open=want;return}
+  if(want)det.open=true;
+  const to=want?(det.style.height='auto',det.offsetHeight):sum.offsetHeight+(det.offsetHeight-det.clientHeight);
+  const dist=Math.abs(to-from),dur=want?Math.min(760,420+dist*.35):Math.min(520,300+dist*.22);
+  det.style.overflow='hidden';
+  const a=det.animate({height:[from+'px',to+'px']},{duration:dur,easing:want?EASE_OPEN:EASE_CLOSE});
+  const kids=[];
+  if(want){
+    body(det).forEach(c=>kids.push(c.animate({opacity:[0,1],transform:['translateY(10px)','none'],filter:['blur(3px)','blur(0)']},{duration:dur*.9,delay:70,easing:EASE_OPEN,fill:'backwards'})));
+    det.querySelectorAll('.strip figure').forEach((f,i)=>{if(i<8)kids.push(f.animate({opacity:[0,1],transform:['translateY(14px) scale(.97)','none']},{duration:620,delay:110+i*55,easing:EASE_OPEN,fill:'backwards'}))});
+  }else body(det).forEach(c=>kids.push(c.animate({opacity:[1,0],transform:['none','translateY(-4px)']},{duration:Math.min(220,dur*.5),easing:'ease-out',fill:'forwards'})));
+  /* keep the clicked row where it is while something above it changes height */
+  let raf=0;if(hold){const y0=hold.getBoundingClientRect().top;const keep=()=>{const dy=hold.getBoundingClientRect().top-y0;if(Math.abs(dy)>.5)scrollBy({top:dy,behavior:'instant'});raf=requestAnimationFrame(keep)};raf=requestAnimationFrame(keep)}
+  const done=()=>{cancelAnimationFrame(raf);busy.delete(det);det.style.overflow='';det.style.height='';kids.forEach(k=>k.cancel());if(!want)det.open=false};
+  busy.set(det,{want,stop:()=>{a.cancel();cancelAnimationFrame(raf);kids.forEach(k=>k.cancel());busy.delete(det);det.style.overflow='';det.style.height=''}});
+  a.onfinish=done;
+}
+function openDD(det,open){
+  const grp=det.parentElement&&det.parentElement.closest('[data-one]');
+  if(open&&grp)grp.querySelectorAll('details').forEach(o=>{if(o!==det&&(o.open||busy.has(o)))setDD(o,false,{hold:det})});
+  setDD(det,open);
+}
+dds.forEach(det=>{
+  det.classList.toggle('is-open',det.open);
+  det.querySelector(':scope>summary').addEventListener('click',e=>{e.preventDefault();const b=busy.get(det);openDD(det,b?!b.want:!det.open)});
+  /* the browser opens a closed one itself for find-in-page and links to text inside it */
+  det.addEventListener('toggle',()=>{if(busy.has(det))return;det.classList.toggle('is-open',det.open);if(det.open){const grp=det.parentElement.closest('[data-one]');grp&&grp.querySelectorAll('details[open]').forEach(o=>{if(o!==det)setDD(o,false,{hold:det})})}});
+});
+window.site={reduce,frame,openDD};
 })();
 }

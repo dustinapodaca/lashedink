@@ -14,8 +14,9 @@
 .qa summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) 16px;gap:24px;align-items:center;padding:24px 0;cursor:pointer;font:400 clamp(20px,1.8vw,25px)/1.3 var(--display)}
 .qa summary::-webkit-details-marker{display:none}
 .qa .pm{position:relative;width:16px;height:16px}
-.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:var(--ink);transition:transform .25s var(--ease)}
-.qa .pm::after{transform:rotate(90deg)}.qa[open] .pm::after{transform:rotate(0)}
+.qa .pm{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.qa .pm::before,.qa .pm::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:var(--ink);transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.qa .pm::after{transform:rotate(90deg)}.qa.is-open .pm{transform:rotate(180deg)}.qa.is-open .pm::after{transform:rotate(0)}
 .qa p{padding:0 40px 24px 0;color:var(--ink-2);max-width:62ch}
 .pol li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line);color:var(--ink-2)}
 .pol li:last-child{border-bottom:1px solid var(--line)}
@@ -34,3 +35,6 @@
   .heal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--gut));padding-right:var(--gut);padding-bottom:8px}
   .heal figure{flex:0 0 78vw;scroll-snap-align:start}}
 @media (max-width:860px){.info{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 20px}.toc .ask{display:none}.prep,.pol li{grid-template-columns:minmax(0,1fr)}.qa p{padding-right:0}}
+/* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */
+html:not(.js) .qa[open] .pm::after{transform:rotate(0)}
+@media (prefers-reduced-motion:reduce){.qa .pm,.qa .pm::before,.qa .pm::after{transition:none}}
