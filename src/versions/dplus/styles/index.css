@@ -251,7 +251,8 @@ html[data-flow=panels]{--inset:clamp(12px,2vw,32px);--panel-r:clamp(20px,2.4vw,3
 #before{position:relative;z-index:46;transform-origin:50% 0;will-change:transform}
 /* more room above the footer's content, so the card's rounded end has distance from it (owner, 2026-12-11) */
 .close{padding-top:clamp(160px,15vw,240px)}
-.close::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--card-h,0);background:#231B17}
+/* overlaps the footer by 1px: they meet on a fractional pixel, which otherwise shows a light seam */
+.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) + 1px);background:#231B17}
 .foot-nav-h{display:none}
 .close .foot-nav a{text-decoration:none}
 
