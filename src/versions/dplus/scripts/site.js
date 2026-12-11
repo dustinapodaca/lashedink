@@ -8,19 +8,30 @@ const d=document,root=d.documentElement,nav=d.querySelector('.nav');root.classLi
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce)root.classList.add('motion');
 
+/* menu layout options (2026-12-10), for the owner to compare: ?menu=current|close|split|rows|cover.
+   current (the sheet as it was) is the default. The pick is kept in localStorage so links inside the site keep it;
+   ?menu=current goes back. The layouts themselves are CSS keyed on html[data-menu] in site.css. */
+const MENU_OPTS=['current','close','split','rows','cover'];
+(()=>{let m=new URLSearchParams(location.search).get('menu');
+ try{if(m&&MENU_OPTS.includes(m))localStorage.setItem('lashedink-menu',m);else m=localStorage.getItem('lashedink-menu')}catch(e){}
+ if(m&&MENU_OPTS.includes(m)&&m!=='current')root.dataset.menu=m})();
 /* menu: full-screen sheet with big links; the photo follows the link you point at */
 const mb=d.getElementById('menuBtn'),menu=d.getElementById('menu');
 const isOpen=()=>root.classList.contains('menu-open');
 if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.querySelector('.menu-pic');
  /* the menu photos load only when the menu is about to open, and only where they show (not on phones) */
- let picsLoaded=false;const loadPics=()=>{if(picsLoaded||!picBox||getComputedStyle(picBox).display==='none')return;picsLoaded=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src;p.removeAttribute('data-src')}})};
+ let picsLoaded=false;const bigSizes={split:'(max-width: 860px) 100vw, 50vw',cover:'100vw'}[root.dataset.menu];const loadPics=()=>{if(picsLoaded||!picBox||getComputedStyle(picBox).display==='none')return;picsLoaded=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=bigSizes||p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src;p.removeAttribute('data-src')}})};
  mb.addEventListener('pointerenter',loadPics);mb.addEventListener('focus',loadPics);
  const set=o=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o){nav&&nav.classList.remove('hide');menu.querySelector('a').focus({preventScroll:true})}};
  mb.addEventListener('click',()=>set(!isOpen()));
  /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover
     slides up over the open menu, and closing it first showed the page behind for a moment (2026-12-07) */
  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',e=>setTimeout(()=>{if(!e.defaultPrevented)set(false)})));
- menu.querySelectorAll('li a').forEach((a,i)=>a.addEventListener('mouseenter',()=>pics.forEach((p,k)=>p.classList.toggle('on',k===i))));
+ /* the rows option moves the photo level with the row you point at (--y); the other layouts ignore it */
+ const placePic=li=>{if(!picBox||!li)return;const ul=li.parentElement,h=picBox.offsetHeight/2;
+  picBox.style.setProperty('--y',Math.max(ul.offsetTop+h,Math.min(ul.offsetTop+ul.offsetHeight-h,li.offsetTop+li.offsetHeight/2))+'px')};
+ menu.querySelectorAll('li a').forEach((a,i)=>a.addEventListener('mouseenter',()=>{pics.forEach((p,k)=>p.classList.toggle('on',k===i));placePic(a.parentElement)}));
+ mb.addEventListener('click',()=>{if(isOpen()){const on=pics.findIndex(p=>p.classList.contains('on'));placePic(menu.querySelectorAll('li')[Math.max(0,on)])}});
  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);mb.focus()}});}
 
 /* reveal: hairlines draw, images rise a little, the footer wordmark rises. Text is never hidden. */
