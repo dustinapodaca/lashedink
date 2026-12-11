@@ -1,6 +1,6 @@
 /* Lashed.Ink v4 hybrid: the arch and the fine line */
 :root{
-  --paper:#FDFCFA;--sand:#F0E7DE;--sand-deep:#E4D6C9;--ink:#241B17;--ink-2:#4A3F39;--muted:#5C514A;--line-strong:#8C7E75;
+  --paper:#FDFCFA;--sand:#F1E8E0;/* v2's tan (owner, 2026-12-10): more nude, lighter */--sand-deep:#E4D6C9;--ink:#241B17;--ink-2:#4A3F39;--muted:#5C514A;--line-strong:#8C7E75;
   --line:#E3D9D0;--line-ink:#241B17;--rose:#CF95A2;--cocoa:#2A201B;--cream:#F3EBE4;--cream-2:#CDBFB4;--cream-line:#4A3D36;
   --error:#9E2B32;--ink-hover:#3A2E28;--cream-hover:#FBF7F3;--ink-05:rgba(36,27,23,.05);--cream-08:rgba(243,235,228,.08);--scrim:rgba(20,14,11,.72);
   --display:Newsreader,'Iowan Old Style',Georgia,serif;--text:Jost,'Avenir Next',system-ui,sans-serif;--r-sm:8px;--r-md:16px;--r-lg:24px;--r-pill:999px;--photo-bg:#140F0C;--scrim-0:rgba(20,14,11,0);--scrim-30:rgba(20,14,11,.3);--scrim-60:rgba(20,14,11,.6);--scrim-85:rgba(20,14,11,.85);--cream-60:rgba(243,235,228,.6);--cream-85:rgba(243,235,228,.85);--shadow:rgba(36,27,23,.35);--nav:68px;
