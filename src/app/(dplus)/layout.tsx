@@ -4,11 +4,13 @@ import PageCover from '@/components/PageCover';
 import JsonLd from '@/components/JsonLd';
 import VersionSwitch from '@/components/VersionSwitch';
 import { SITE_URL } from '@/lib/site';
+import { ICONS } from '@/lib/icons';
 
 // Root layout for version dplus (D with v2 parts, 2026-12-07). Each version has its own root layout so its CSS never mixes with
 // the other's; moving between versions is a full page load.
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  ...ICONS,
   openGraph: { siteName: 'Lashed.Ink', type: 'website', locale: 'en_US' },
 };
 
