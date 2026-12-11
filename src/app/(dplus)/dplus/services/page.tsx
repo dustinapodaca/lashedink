@@ -1360,7 +1360,7 @@ export default function DServicesPage() {
           </div>
         </section>
       </main>
-      <footer className="close on-cocoa" data-bg="cocoa">
+      <footer className="close on-cocoa" data-bg="foot">
         <div className="w">
           <div className="close-grid">
             <div>

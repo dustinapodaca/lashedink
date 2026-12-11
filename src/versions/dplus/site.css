@@ -109,7 +109,8 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
 @media (min-width:1101px){.w{padding-inline:max(var(--gut),88px)}}
 
 /* footer / close: v2's footer (owner, 2026-12-10), on D+'s cocoa */
-.close{position:relative;z-index:45;background:var(--cocoa);color:var(--cream);padding:clamp(96px,14vh,160px) 0 0;--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78)}
+/* footers are v2's darker brown, #231B17 (owner, 2026-12-11); About keeps its own (.dark .close in about.css) */
+.close{position:relative;z-index:45;background:#231B17;color:var(--cream);padding:clamp(96px,14vh,160px) 0 0;--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78)}
 .close>.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .close .h2{font-size:clamp(40px,5.4vw,80px);max-width:12ch;line-height:1.02}
 .close .lead{color:var(--cream-75);margin-top:24px;max-width:52ch;font-size:clamp(18px,1.5vw,20px);line-height:1.65}
