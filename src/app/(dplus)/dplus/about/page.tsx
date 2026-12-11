@@ -167,15 +167,16 @@ export default function DAboutPage() {
               </figure>
               <figure>
                 <div className="ph">
-                  <img {...responsive('/images/instagram/brows/brow-72.jpg', SLOT.work)} alt="Brushing finished brows with a spoolie" loading="lazy" />
+                  {/* wide photo: frame the brow being brushed and the spoolie, not the gap between the brows (owner, 2026-12-11) */}
+                  <img {...responsive('/images/instagram/brows/brow-72.jpg', SLOT.work)} alt="Brushing finished brows with a spoolie" loading="lazy" style={{ objectPosition: "80% 50%" }} />
                 </div>
                 <figcaption>Brushing the brows</figcaption>
               </figure>
               <figure>
                 <div className="ph">
-                  <img {...responsive('/images/instagram/brows/brow-75.jpg', SLOT.work)} alt="Brushing a brow with a pink spoolie" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-77.jpg', SLOT.work)} alt="Brushing the brow with a spoolie after a lash set" loading="lazy" />
                 </div>
-                <figcaption>A last brush through</figcaption>
+                <figcaption>Brushing through</figcaption>
               </figure>
             </div>
           </section>
