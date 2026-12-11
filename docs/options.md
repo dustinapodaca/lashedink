@@ -81,7 +81,7 @@ The owner asked for the footer to appear as on details.so's Footer 1, but more m
 wordmark as before, the page links kept. **The reveal is the same on every layout**: as the footer comes up, Before you
 book draws in from both sides and rounds its bottom corners (measured from the reference video: about 3.3% of the width
 a side, done when the footer's top is a third of the way down the screen), and the footer's content rises from under
-it at 70% of the scroll speed (`src/versions/dplus/scripts/page-index.js`). URL param `?footer=`, read in
+it, starting 30% of the screen tucked under, with clamp(160px,15vw,240px) of room above it (2026-12-11) (`src/versions/dplus/scripts/page-index.js`). URL param `?footer=`, read in
 `src/versions/dplus/scripts/site.js`; CSS at the end of `src/versions/dplus/styles/index.css`. Can be combined with
 `?flow=`. **`split` is the default** (my pick, 2026-12-11), and what shows without JavaScript.
 
