@@ -48,17 +48,9 @@ ul{margin:0;padding:0;list-style:none}
 @media (prefers-reduced-motion:reduce){.js .rule.draw{transform:none;transition:none}}
 
 /* nav (from v2): menu left, wordmark centred, booking right; the menu opens as a full-screen sheet */
-.nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(3vw,16px);background:var(--navbg,var(--paper));transition:transform .32s var(--ease),background-color .04s linear .19s}
+.nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(3vw,16px);background:var(--paper);transition:transform .32s var(--ease),background-color .04s linear .19s}
 .nav.hide{transform:translateY(-100%)}
-/* the nav over dark sections (home footer, as on v2; 2026-12-10). Light again while the menu (a light sheet) is open. */
-.nav.tint{transition:transform .32s var(--ease),background-color .3s ease,color .3s ease,box-shadow .3s ease}
 .nav-logo .c{display:none}
-html.on-dark:not(.menu-open) .nav{color:var(--cream);box-shadow:0 1px 0 rgba(243,235,228,.16)}
-html.on-dark:not(.menu-open) .nav-logo .b{display:none}
-html.on-dark:not(.menu-open) .nav-logo .c{display:block}
-html.on-dark:not(.menu-open) .nav-book{background:var(--cream);color:var(--cocoa)}
-html.on-dark:not(.menu-open) .nav-book:hover{background:var(--cream-hover)}
-html.on-dark:not(.menu-open) .nav :focus-visible{outline-color:var(--cream)}
 .menu-btn{justify-self:start;display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:500 15px var(--text);min-height:44px;padding:0;cursor:pointer}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
 .menu-open .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-open .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
@@ -73,7 +65,7 @@ html.on-dark:not(.menu-open) .nav :focus-visible{outline-color:var(--cream)}
 /* opens in 420ms, closes in 260ms; the nav's colour moves on the same curve as the sheet so no seam shows */
 .menu-open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .42s cubic-bezier(.77,0,.175,1)}
 .menu-open .nav{background:var(--sand);transition:transform .32s var(--ease),background-color .04s linear .1s}
-.menu-open body{overflow:hidden}
+/* no scroll lock while the menu is open, as on v2 (2026-12-10): locking the body broke the sticky nav and sent the page back to the top on close */
 /* v2's faint line under the nav (2026-12-07): always on inner pages; on the home page only once you've scrolled half a screen; never with the menu open */
 .nav{box-shadow:0 1px 0 rgba(28,23,20,.14)}.home .nav{box-shadow:none}.home .nav.solid{box-shadow:0 1px 0 rgba(28,23,20,.14)}
 .menu-open .nav,.menu-open .home .nav.solid{box-shadow:none}

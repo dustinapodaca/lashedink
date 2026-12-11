@@ -40,8 +40,8 @@ function frame(){ticking=false;
  const heroEnd=window.__heroEnd||vh*.6;
  if(nav){nav.classList.toggle('logo-on',y>heroEnd*.35);nav.classList.toggle('solid',y>vh*.5);// v2's line under the nav, from half a screen down
   const open=isOpen();
-  if(!open&&y>heroEnd&&y>lastY+4)nav.classList.add('hide');
-  if(y<lastY-4||y<120)nav.classList.remove('hide');}
+  if(!open&&y>heroEnd&&y>lastY+2)nav.classList.add('hide');// v2's 2px thresholds
+  if(y<lastY-2||y<120)nav.classList.remove('hide');}
  lastY=y;
  for(const [el,s] of pullTo)el.querySelector('img').style.transform='scale('+s+')';
 }
