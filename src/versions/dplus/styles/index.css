@@ -180,15 +180,8 @@
 .close .lead{margin-top:22px}
 .close .btn{padding:0 24px}
 .legal{padding-bottom:32px}
-/* nav on the home page: v2's rules, copied (2026-12-10), with D+'s colours. Transparent until half a screen down,
-   then the colour of the section under it, fading .3s. While the menu is open it's transparent over the sand sheet. */
-.home .nav{background:transparent;box-shadow:none;transition:transform .32s cubic-bezier(.23,1,.32,1),background-color .3s ease,color .3s ease}
+/* nav on the home page (v2's rules, 2026-12-10): see-through over the hero, then from half a screen down the colour of the section under it */
+.home .nav{background:transparent;box-shadow:none}
 .home .nav.solid{background:var(--navbg,var(--paper));box-shadow:0 1px 0 var(--line)}
-.on-dark .home .nav{color:var(--cream)}.on-dark .home .nav.solid{box-shadow:0 1px 0 rgba(243,235,228,.16)}
-.on-dark .home .nav-logo .b{display:none}.on-dark .home .nav-logo .c{display:block}
-.on-dark .home .nav-book{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
-.on-dark .home .nav :focus-visible{outline-color:var(--cream)}
-.menu-open .home .nav{color:var(--ink)}.menu-open .home .nav.solid{background:transparent;box-shadow:none}
-/* from v2's inner pages: the dark logo and button come back on the sand sheet */
-.menu-open .home .nav-logo .b{display:block}.menu-open .home .nav-logo .c{display:none}
-.menu-open .home .nav-book{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+html.on-dark:not(.menu-open) .home .nav.solid{box-shadow:0 1px 0 rgba(243,235,228,.16)}
+html.menu-open .home .nav.solid{background:transparent;box-shadow:none}

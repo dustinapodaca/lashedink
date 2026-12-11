@@ -23,7 +23,8 @@ export default function DContactPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
@@ -59,7 +60,7 @@ export default function DContactPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <main id="main">
+      <main id="main" data-bg="sand">
         <div className="w ph-head ph-center">
           <h1 className="h1">Contact me</h1>
           <p className="lead">
@@ -226,7 +227,7 @@ export default function DContactPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa">
+      <footer className="close on-cocoa" data-bg="cocoa">
         <div className="w">
           <div className="close-grid">
             <div>
@@ -276,7 +277,7 @@ export default function DContactPage() {
           </div>
         </div>
       </footer>
-      <Runtime page="contact" gsap={false} site={true} />
+      <Runtime page="contact" gsap={true} site={true} />
     </>
   );
 }

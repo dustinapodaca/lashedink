@@ -1,5 +1,5 @@
 body{background:var(--sand)}
-.nav{background:var(--sand)}
+.nav{background:var(--navbg,var(--sand))}
 .panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1180px;margin:0 auto clamp(96px,14vh,160px);border-radius:var(--r-lg);overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -48px var(--shadow)}
 .side{display:flex;flex-direction:column;gap:28px;padding:clamp(28px,4vw,56px);background:var(--cocoa);color:var(--cream)}
 .side .arch{width:min(100%,220px);aspect-ratio:4/5;background:var(--photo-bg)}

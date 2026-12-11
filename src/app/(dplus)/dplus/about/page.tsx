@@ -62,7 +62,7 @@ export default function DAboutPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <main id="main" style={{ paddingBottom: "clamp(96px,14vh,160px)" }}>
+      <main id="main" data-bg="dark" style={{ paddingBottom: "clamp(96px,14vh,160px)" }}>
         <div className="w">
           <section className="ab" aria-labelledby="h1">
             <div>
@@ -258,7 +258,7 @@ export default function DAboutPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa">
+      <footer className="close on-cocoa" data-bg="cocoa">
         <div className="w">
           <div className="close-grid">
             <div>

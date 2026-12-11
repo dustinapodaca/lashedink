@@ -63,6 +63,23 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
  lb.addEventListener('close',()=>last&&last.focus());}
+/* each section paints its own background (CSS); the nav takes the colour of the section under it.
+   v2's home-page code, copied (2026-12-10), on every page, with D+'s colours (and dark for About);
+   refreshPriority so it's measured after the home page's pinned sections */
+if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gsap.registerPlugin(ScrollTrigger);
+  const cols={paper:'#FDFCFA',sand:'#F0E7DE',cocoa:'#2A201B',dark:'#140F0C'};
+  /* two changes from v2, both for D+'s layout: each section runs until the next one starts (D+ has margins between
+     sections, and v2's version kept the old colour across them), and the first starts at the top of the page (the home
+     hero is pinned, so its own start is measured after the pin) */
+  const secs=[...d.querySelectorAll('[data-bg]')];
+  secs.forEach((sec,i)=>{
+    const c=cols[sec.dataset.bg],next=secs[i+1];
+    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':0,endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
+  });
+  /* not in v2: D+'s FAQ and service panels open and close, so re-measure when the page's height changes */
+  let rt=0,lastH=d.body.scrollHeight;
+  new ResizeObserver(()=>{const h=d.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),150)}).observe(d.body);
+}
 window.site={reduce,frame};
 })();
 }

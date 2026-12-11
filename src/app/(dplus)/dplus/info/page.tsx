@@ -23,7 +23,8 @@ export default function DInfoPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
@@ -59,7 +60,7 @@ export default function DInfoPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <main id="main">
+      <main id="main" data-bg="paper">
         <div className="w ph-head">
           <h1 className="h1">Info</h1>
           <p className="lead">
@@ -252,7 +253,7 @@ export default function DInfoPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa">
+      <footer className="close on-cocoa" data-bg="cocoa">
         <div className="w">
           <div className="close-grid">
             <div>
@@ -300,7 +301,7 @@ export default function DInfoPage() {
           </div>
         </div>
       </footer>
-      <Runtime page="info" gsap={false} site={true} />
+      <Runtime page="info" gsap={true} site={true} />
     </>
   );
 }

@@ -22,14 +22,6 @@ document.getElementById('qPrev').onclick=()=>q(qi-1);document.getElementById('qN
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
-/* each section paints its own background (CSS); the solid nav takes the colour of the section under it.
-   v2's code, copied (2026-12-10), with D+'s colours; refreshPriority so it's measured after the pinned services list */
-(function(){const nav=document.getElementById('nav');if(!nav)return;
-  const cols={paper:'#FDFCFA',sand:'#F0E7DE',cocoa:'#2A201B'};
-  document.querySelectorAll('[data-bg]').forEach(sec=>{
-    const c=cols[sec.dataset.bg];
-    ScrollTrigger.create({trigger:sec,start:'top top+=34',end:'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
-  });})();
 /* Tati's photo drifts inside its arch, as on v2 (2026-12-10) */
 gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#tatiFrame',start:'top bottom',end:'bottom top',scrub:true}});
 /* hero: the middle arch opens into the full-screen photo */

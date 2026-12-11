@@ -23,7 +23,8 @@ export default function DServicesPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
@@ -60,7 +61,7 @@ export default function DServicesPage() {
         </div>
       </nav>
       <main id="main">
-        <div className="w ph-head">
+        <div className="w ph-head" data-bg="paper">
           <h1 className="h1">Services</h1>
           <p className="lead">
             Where skilled hands and an eye for detail combine to create beauty that enhances your individuality and elevates your confidence.
@@ -75,7 +76,7 @@ export default function DServicesPage() {
         </div>
         {/* v2's "Recent before and afters" row (owner, 2026-12-07), drifting sideways from page load like the
             Instagram strip but slower; page-services.js runs it, with a pause button and hover/focus pause */}
-        <section className="results" id="results" data-lb-set aria-labelledby="r-h">
+        <section className="results" id="results" data-bg="paper" data-lb-set aria-labelledby="r-h">
           <div className="w results-head">
             <h2 className="h2" id="r-h">Recent before and afters</h2>
             <div className="results-acts">
@@ -199,7 +200,7 @@ export default function DServicesPage() {
             </div>
           </div>
         </section>
-        <section className="w sgrp" id="lashes" aria-labelledby="lashes-h">
+        <section className="w sgrp" id="lashes" data-bg="paper" aria-labelledby="lashes-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lashes-h">Lash extensions</h2>
             <div>
@@ -605,7 +606,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="brows" aria-labelledby="brows-h">
+        <section className="w sgrp" id="brows" data-bg="paper" aria-labelledby="brows-h">
           <div className="sgrp-head">
             <h2 className="h2" id="brows-h">Brows</h2>
             <div>
@@ -1149,7 +1150,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="lips" aria-labelledby="lips-h">
+        <section className="w sgrp" id="lips" data-bg="paper" aria-labelledby="lips-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lips-h">Lips</h2>
             <div>
@@ -1280,7 +1281,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="w sgrp" id="also" aria-labelledby="also-h">
+        <section className="w sgrp" id="also" data-bg="paper" aria-labelledby="also-h">
           <div className="sgrp-head">
             <h2 className="h2" id="also-h">Also</h2>
             <div>
@@ -1310,7 +1311,7 @@ export default function DServicesPage() {
             </div>
           </details>
         </section>
-        <section className="byb-band" id="before" aria-labelledby="byb-h">
+        <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
           <div className="w byb">
             <div className="byb-h">
               <h2 className="h2" id="byb-h">Before you book</h2>
@@ -1359,7 +1360,7 @@ export default function DServicesPage() {
           </div>
         </section>
       </main>
-      <footer className="close on-cocoa">
+      <footer className="close on-cocoa" data-bg="cocoa">
         <div className="w">
           <div className="close-grid">
             <div>
@@ -1436,7 +1437,7 @@ export default function DServicesPage() {
           </div>
         </div>
       </dialog>
-      <Runtime page="services" gsap={false} site={true} />
+      <Runtime page="services" gsap={true} site={true} />
     </>
   );
 }

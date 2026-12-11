@@ -2,7 +2,7 @@
 .dark{--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78);background:var(--photo-bg);color:var(--cream)}
 .dark :focus-visible{outline-color:var(--cream)}
 /* the nav goes dark with the page, and light again while the menu (a light panel) is open */
-html:not(.menu-open) .dark .nav{background:var(--photo-bg);color:var(--cream);box-shadow:0 1px 0 var(--cream-16)}
+html:not(.menu-open) .dark .nav{background:var(--navbg,var(--photo-bg));color:var(--cream);box-shadow:0 1px 0 var(--cream-16)}
 html:not(.menu-open) .dark .nav-logo .b{display:none}
 html:not(.menu-open) .dark .nav-logo .c{display:block}
 html:not(.menu-open) .dark .nav-book{background:var(--cream);color:var(--cocoa)}
