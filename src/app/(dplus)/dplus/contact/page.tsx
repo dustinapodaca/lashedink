@@ -80,22 +80,39 @@ export default function DContactPage() {
             <ul className="ways">
               <li>
                 <a href="tel:+13032107403">
-                  <small>Call or text</small>
-                  <span className="v">(303) 210-7403</span>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  <span className="t">
+                    <small>Call or text</small>
+                    <span className="v">(303) 210-7403</span>
+                  </span>
                 </a>
               </li>
               {" "}
               <li>
                 <a href="mailto:tatiana_herran@live.com">
-                  <small>Email</small>
-                  <span className="v">tatiana_herran@live.com</span>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect width="20" height="16" x="2" y="4" rx="2" />
+                    <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                  </svg>
+                  <span className="t">
+                    <small>Email</small>
+                    <span className="v">tatiana_herran@live.com</span>
+                  </span>
                 </a>
               </li>
               {" "}
               <li>
                 <span className="row">
-                  <small>Studio</small>
-                  <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <span className="t">
+                    <small>Studio</small>
+                    <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
+                  </span>
                 </span>
                 <div className="studio-pic ph">
                   <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.studioDoor)} alt="The Lashed.Ink studio entrance" loading="lazy" />
@@ -104,8 +121,15 @@ export default function DContactPage() {
               {" "}
               <li>
                 <a href="https://www.instagram.com/lashed.ink/">
-                  <small>Instagram</small>
-                  <span className="v">@lashed.ink</span>
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <rect width="20" height="20" x="2" y="2" rx="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <path d="M17.5 6.5h.01" />
+                  </svg>
+                  <span className="t">
+                    <small>Instagram</small>
+                    <span className="v">@lashed.ink</span>
+                  </span>
                 </a>
               </li>
             </ul>

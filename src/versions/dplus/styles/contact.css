@@ -8,7 +8,10 @@ body{background:var(--sand)}
 .side h2+p{margin-top:12px;color:var(--cream-2);font-size:16px}
 .ways{border-top:1px solid var(--cream-line)}
 .ways li{border-bottom:1px solid var(--cream-line)}
-.ways a,.ways span.row{display:block;padding:16px 0;text-decoration:none}
+/* icons copied from v2 (owner, 2026-12-11): rose line icon left of each way to reach Tati */
+.ways a,.ways span.row{display:flex;align-items:center;gap:16px;padding:16px 0;text-decoration:none}
+.ways svg{flex:none;color:var(--rose)}
+.ways .t{display:block;min-width:0;overflow-wrap:anywhere}
 .ways small{display:block;font-size:14px;color:var(--cream-60);margin-bottom:4px}
 .ways .v{font:400 18px/1.35 var(--text);color:var(--cream)}
 .ways a:hover .v{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--rose)}
