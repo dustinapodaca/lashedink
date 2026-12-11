@@ -1,0 +1,26 @@
+:root{--bg:#ECE6E0;--panel:#FDFCFA;--ink:#1C1714;--muted:#6B5F57;--line:#D9CFC6;--on:#1C1714;--on-ink:#FDFCFA}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:14px/1.4 system-ui,-apple-system,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:#fff}
+.seg button{border:0;background:none;font:inherit;padding:5px 12px;border-radius:999px;cursor:pointer;color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--on);color:var(--on-ink)}
+label{display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.btn{font:inherit;padding:5px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;cursor:pointer;color:var(--ink)}
+.btn:hover,.seg button:hover:not([aria-pressed="true"]){background:#F3EEE9}
+.stage{flex:1;display:flex;justify-content:center;align-items:flex-start;gap:40px;padding:14px 16px 0;min-height:0}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px}
+.head{display:flex;align-items:baseline;gap:10px;width:100%;justify-content:space-between}
+.head b{font-size:15px}
+.head .path{color:var(--muted);font-variant-numeric:tabular-nums}
+.head a{color:var(--muted);font-size:13px}
+.phone{position:relative;overflow:hidden;border-radius:28px;background:#fff;box-shadow:0 0 0 8px #1C1714,0 18px 40px rgba(28,23,20,.25)}
+.desktop .phone{border-radius:8px;box-shadow:0 0 0 1px #1C1714,0 14px 34px rgba(28,23,20,.22)}
+.phone iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#fff}
+.lead .phone{box-shadow:0 0 0 8px #1C1714,0 0 0 11px #CF95A2,0 18px 40px rgba(28,23,20,.25)}
+.desktop .lead .phone{box-shadow:0 0 0 1px #1C1714,0 0 0 4px #CF95A2,0 14px 34px rgba(28,23,20,.22)}
+.desktop .stage{gap:28px;padding-left:20px;padding-right:20px}
+.scale{color:var(--muted);font-variant-numeric:tabular-nums}
+.other{margin-left:auto;color:var(--ink)}

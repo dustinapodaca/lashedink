@@ -30,8 +30,13 @@ Same for `/services`, `/about`, `/info` and `/contact`.
 - **Side by side on a phone** (2026-12-10): `http://localhost:3000/compare.html` shows v2 and D+ in two
   phone frames that scroll together (same point in the page, or same distance), with page buttons, phone
   sizes (375, 390, 430, iPad 768), and links that open the page in both. It loads `/v2/...` and `/dplus/...`
-  directly, so the cookie never mixes them. `public/compare.html`, kept out of search; delete it (and its
-  line in `src/app/robots.ts`) once one version is picked.
+  directly, so the cookie never mixes them.
+- **Side by side on desktop** (2026-12-10): `http://localhost:3000/compare-desktop.html`, the same viewer
+  with desktop screens (1024, 1280, 1440 and 1920 wide), each laid out at full size and scaled down to fit
+  both on one screen. "Taller window" keeps the width and fills the height (screen-height sections grow
+  with it). Each viewer links to the other.
+- Files: `public/compare.html`, `public/compare-desktop.html`, `public/compare.js`, `public/compare.css`,
+  kept out of search. Delete all four (and their line in `src/app/robots.ts`) once one version is picked.
 - **Default**: `DEFAULT_VERSION` in `src/lib/versions.ts`. Update the comment there (who, when) if it changes.
 
 ### When a version is picked
