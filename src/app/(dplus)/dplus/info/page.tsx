@@ -23,7 +23,7 @@ export default function DInfoPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img src="/assets/d/logo-horizontal-black.svg" alt="" width={465} height={91} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>

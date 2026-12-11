@@ -54,8 +54,9 @@ ul{margin:0;padding:0;list-style:none}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
 .menu-open .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-open .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
 .nav-logo{display:flex;align-items:center;min-height:44px}
-.nav-logo img{height:22px;width:auto}
-@media (min-width:861px){.nav-logo img{height:30px}}
+/* the horizontal logo (wordmark and eye, like the old site's): 26px tall on phones and tablets, 38px on desktop (the wordmark part is about 20px and 30px) */
+.nav-logo img{height:26px;width:auto}
+@media (min-width:861px){.nav-logo img{height:38px}}
 .nav-book{justify-self:end}
 .nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 .js .home .nav .nav-logo{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease)}

@@ -25,7 +25,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
         <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet" />
       </head>
       <body suppressHydrationWarning>
-        <PageCover wordmark="/assets/d/wordmark-black.svg" />
+        <PageCover wordmark="/assets/d/logo-stacked-black.svg" />
         {children}
         <VersionSwitch current="dplus" />
         <JsonLd />
