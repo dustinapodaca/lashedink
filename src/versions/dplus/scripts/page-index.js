@@ -28,7 +28,9 @@ gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{tri
 const archC=document.getElementById('archC'),arches=document.getElementById('arches'),hero=document.getElementById('hero'),media=document.getElementById('heroMedia'),rise=document.getElementById('heroRise'),img=media.querySelector('img'),archL=arches.querySelector('.arch.l'),archR=arches.querySelector('.arch.r');
 /* the photo's own box (taller than the hero on phones, so her face sits above the text) and its object-position */
 const IW=2000,IH=1018,FX=.53,/* mirrored photo: her face is at 53% across */ibox=()=>{const op=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);return{l:img.offsetLeft,t:img.offsetTop,w:img.offsetWidth,h:img.offsetHeight,px:op[0],py:op[1]}};
-const S0=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH);return Math.min(1.3,Math.max(.7,.55*archC.offsetWidth/(250*sc)))},FY=()=>S0()<1.1?.47:.40;
+/* the closed arch's framing is worked out on the hero's box, as before the photo grew to v2's open size, then converted to the photo's scale: closed looks the same */
+const s0h=()=>{const sh=Math.max(hero.offsetWidth/IW,hero.offsetHeight/IH);return Math.min(1.3,Math.max(.7,.55*archC.offsetWidth/(250*sh)))};
+const S0=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH),sh=Math.max(hero.offsetWidth/IW,hero.offsetHeight/IH);return s0h()*sh/sc},FY=()=>s0h()<1.1?.47:.40;
 const box=()=>{const t=arches.offsetTop+archC.offsetTop,l=arches.offsetLeft+archC.offsetLeft,w=archC.offsetWidth,h=archC.offsetHeight;return{t,l,w,h,r:hero.offsetWidth-(l+w),b:hero.offsetHeight-(t+h)}};
 const clip=()=>{const a=box(),rad=a.w/2;return `inset(${a.t}px ${a.r}px ${a.b}px ${a.l}px round ${rad}px ${rad}px 0px 0px)`};
 const focus=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH),dw=IW*sc,dh=IH*sc,ex=b.l+FX*dw+(b.w-dw)*b.px,ey=b.t+FY()*dh+(b.h-dh)*b.py,a=box();return{o:(ex-b.l)+'px '+(ey-b.t)+'px',dx:(a.l+a.w/2)-ex,dy:(a.t+a.h*.45)-ey}};

@@ -7,7 +7,7 @@ import { IMAGES } from './images.generated';
 // 600 / 860 / 1100, v2 at 600 / 900. Re-measure when a layout changes.
 export const SLOT = {
   // Full-bleed hero photo: drawn about 3x the screen width on phones (tall box, wide photo).
-  heroDplus: '(max-width: 600px) 295vw, (max-width: 860px) 150vw, (max-width: 1440px) 115vw, 85vw',
+  heroDplus: '(max-width: 600px) 320vw, (max-width: 860px) 162vw, (max-width: 1440px) 121vw, 85vw', // v2's: the open photo is drawn at v2's size
   heroV2: '(max-width: 600px) 320vw, (max-width: 900px) 162vw, (max-width: 1440px) 121vw, 85vw',
   band: '100vw',
   // Hero arches: the two side arches, and the larger middle one.
