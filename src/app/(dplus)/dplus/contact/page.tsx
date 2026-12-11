@@ -235,7 +235,7 @@ export default function DContactPage() {
                 Lash appointments book directly on Square. Permanent makeup starts with a free consultation.
               </p>
               <div className="acts">
-                <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
                 <a className="btn btn-line" href="/services">See services</a>
               </div>
             </div>

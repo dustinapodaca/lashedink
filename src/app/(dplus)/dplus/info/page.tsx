@@ -259,7 +259,7 @@ export default function DInfoPage() {
               <h2 className="h2">Still have a question?</h2>
               <p className="lead">Send a message and Tati will get back to you, or book when you’re ready.</p>
               <div className="acts">
-                <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Ask Tati</a>
               </div>
             </div>

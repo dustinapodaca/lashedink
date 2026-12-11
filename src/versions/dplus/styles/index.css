@@ -174,3 +174,9 @@
 @media (max-width:600px){.hero-media img,.say-static>img{object-position:50% 40%}}
 /* the Instagram strip gets room above the sand Before you book band */
 .ig{padding-bottom:clamp(88px,12vh,136px)}
+/* the footer at v2's home sizes */
+.close{padding-top:clamp(112px,16vh,180px)}
+.close .h2{font-size:clamp(42px,6vw,88px)}
+.close .lead{margin-top:22px}
+.close .btn{padding:0 24px}
+.legal{padding-bottom:32px}

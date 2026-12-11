@@ -101,20 +101,25 @@ ul{margin:0;padding:0;list-style:none}
 /* wider page margin above 1100px (it once made room for the side thread, removed 2026-12-07; kept so the layout doesn't move) */
 @media (min-width:1101px){.w{padding-inline:max(var(--gut),88px)}}
 
-/* footer / close */
-.close{position:relative;z-index:45;background:var(--cocoa);color:var(--cream);padding:clamp(72px,11vh,128px) 0 32px}
-.close .h2{max-width:14ch}
-.close .lead{color:var(--cream-2);margin-top:20px}
-.close .acts{margin-top:36px}
-.close-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px var(--col);align-items:end}
-.close-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 32px;margin-top:clamp(64px,9vh,104px);padding-top:28px;border-top:1px solid var(--cream-line);font-size:15px;color:var(--cream-2)}
+/* footer / close: v2's footer (owner, 2026-12-10), on D+'s cocoa */
+.close{position:relative;z-index:45;background:var(--cocoa);color:var(--cream);padding:clamp(96px,14vh,160px) 0 0;--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78)}
+.close>.w{max-width:1240px;padding-inline:max(5vw,20px)}
+.close .h2{font-size:clamp(40px,5.4vw,80px);max-width:12ch;line-height:1.02}
+.close .lead{color:var(--cream-75);margin-top:24px;max-width:52ch;font-size:clamp(18px,1.5vw,20px);line-height:1.65}
+.close .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+.close .btn{letter-spacing:0}
+.close .btn-light{background:#FFFCFA;color:var(--cocoa);border-color:#FFFCFA}.close .btn-light:hover{background:var(--cream)}
+.close .btn-line{color:var(--cream);border-color:var(--cream-55)}.close .btn-line:hover{background:var(--cream);color:var(--cocoa)}
+.close-grid{display:block}
+.close-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;line-height:1.65;margin-top:clamp(64px,10vh,112px);padding-top:28px;border-top:1px solid var(--cream-16);font-size:15px;color:var(--cream-78)}
 .close-info b{display:block;font-weight:500;color:var(--cream);margin-bottom:8px}
-.close-info a{text-decoration:none}.close-info a:hover{text-decoration:underline}
 .close-mark{width:min(220px,50vw);opacity:.95}
-.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:56px;font-size:14px;color:var(--cream-2)}
-.legal nav{display:flex;gap:20px}.legal a{text-decoration:none}.legal a:hover{text-decoration:underline}
-@media (max-width:860px){.close-grid{grid-template-columns:minmax(0,1fr)}.close-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:420px){.close-info{grid-template-columns:minmax(0,1fr)}}
+/* the © row runs the full width under the wordmark, as on v2 */
+.close>.w:last-child{max-width:none;padding-inline:max(3vw,16px)}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;padding:24px 0 28px;font-size:14px;line-height:1.65;color:var(--cream-75)}
+.legal nav{display:flex;gap:24px}.legal a{text-decoration:none}.legal a:hover{text-decoration:underline}
+@media (max-width:900px){.close-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.close-info{grid-template-columns:minmax(0,1fr)}}
 
 /* before you book checklist (shared) */
 /* Before you book sits on a full-width sand band, the same as the home services section (owner, 2026-12-07; home and Services) */
@@ -183,8 +188,8 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .pt{visibility:hidden}.pt.cover,.pt-in .pt,.pt.go{visibility:visible}
 
 /* closing wordmark that rises out of the floor */
-.bigword{overflow:hidden;margin-top:clamp(56px,8vh,96px);padding-inline:var(--gut)}
-.bigword img{width:100%;max-width:1320px;margin-inline:auto;height:auto;opacity:.95}
+.bigword{overflow:hidden;margin:clamp(60px,10vh,120px) auto 0;width:calc(100% - 2*max(3vw,16px))}
+.bigword img{width:100%;height:auto}
 .js.motion .bigword img{transform:translateY(100%);transition:transform 1.4s var(--ease)}
 .js.motion .bigword.in img{transform:none}
 

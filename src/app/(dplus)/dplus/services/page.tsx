@@ -1368,7 +1368,7 @@ export default function DServicesPage() {
                 Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
               </p>
               <div className="acts">
-                <a className="btn btn-cream" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>
