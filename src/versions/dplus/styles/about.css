@@ -1,25 +1,47 @@
-.ab{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:40px var(--col);align-items:end;padding-top:clamp(48px,8vh,96px)}
-.ab .role{margin-top:20px;color:var(--muted)}
-.ab .arch{aspect-ratio:4/5}.ab .arch img{object-position:50% 20%}
+/* About is a dark page, with v2's colours and image sizes (owner, 2026-12-10). D+'s layout otherwise. */
+.dark{--cream-16:rgba(243,235,228,.16);--cream-55:rgba(243,235,228,.55);--cream-75:rgba(243,235,228,.75);--cream-78:rgba(243,235,228,.78);background:var(--photo-bg);color:var(--cream)}
+.dark :focus-visible{outline-color:var(--cream)}
+/* the nav goes dark with the page, and light again while the menu (a light panel) is open */
+.nav-logo .c{display:none}
+html:not(.menu-open) .dark .nav{background:var(--photo-bg);color:var(--cream);box-shadow:0 1px 0 var(--cream-16)}
+html:not(.menu-open) .dark .nav-logo .b{display:none}
+html:not(.menu-open) .dark .nav-logo .c{display:block}
+html:not(.menu-open) .dark .nav-book{background:var(--cream);color:var(--cocoa)}
+html:not(.menu-open) .dark .nav-book:hover{background:var(--cream-hover)}
+.menu-open .dark .nav,.dark .menu{color:var(--ink)}
+.dark .btn-line{color:var(--cream);border-color:var(--cream-55)}.dark .btn-line:hover{background:var(--cream);color:var(--cocoa)}
+.dark .rule{background:var(--cream-16)}
+/* v2's content width, so the photos come out at v2's sizes on wide screens */
+.dark main>.w{max-width:1240px;padding-inline:max(5vw,20px)}
+
+.ab{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:48px 6vw;align-items:end;padding-top:clamp(48px,8vh,96px)}
+.ab .role{margin-top:20px;color:var(--cream-75)}
+.ab .portrait{margin:0;width:min(100%,520px);justify-self:end}
+.ab .arch{aspect-ratio:4/5;background:var(--photo-bg)}.ab .arch img{height:114%;object-position:50% 20%}
 .js.motion .ab .arch{animation:archup 1.3s var(--ease) .15s both}
 @keyframes archup{from{clip-path:inset(35% 0 0 0 round 999px 999px 16px 16px)}to{clip-path:inset(0 0 0 0 round 999px 999px 16px 16px)}}
 .story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px var(--col);padding-top:clamp(96px,14vh,160px)}
 .story .say{font-size:clamp(28px,3.2vw,46px)}
 .story .txt p+p{margin-top:20px}
-.story .txt{color:var(--ink-2);max-width:56ch}
-.story .acts{margin-top:36px}
-.studio{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px var(--col);align-items:start;padding-top:clamp(120px,18vh,200px)}
-.studio .b{margin-top:clamp(64px,14vh,160px)}
-.studio .ph{aspect-ratio:5/4}.studio img{width:100%;height:100%;object-fit:cover}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px var(--col);margin-top:clamp(96px,14vh,144px);padding-top:24px;border-top:1px solid var(--line-ink)}
-.facts b{display:block;font-weight:500;margin-bottom:8px}
-.facts div{color:var(--ink-2);font-size:16px}
+.story .txt{color:var(--cream-78);max-width:56ch}
+.story .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:36px}
+/* studio pair: v2's sizes */
+.studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:clamp(120px,18vh,200px)}
+.studio figure{margin:0}
+.studio .ph{aspect-ratio:5/4;overflow:hidden;border-radius:var(--r-md);background:var(--photo-bg)}
+.studio img{display:block;width:100%;height:100%;object-fit:cover}
+.studio .b{padding-bottom:clamp(0px,6vw,96px)}
+.studio figcaption{margin-top:12px;font-size:14px;color:var(--cream-75)}
+/* the three facts: v2's sizes */
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(80px,12vh,144px);padding-top:32px;border-top:1px solid var(--cream-16);font-size:15px;color:var(--cream-78)}
+.facts b{display:block;font:440 24px/1.2 var(--display);color:var(--cream);margin-bottom:8px}
+.facts a{color:var(--cream)}
 /* At work: five process shots in a row, a swipeable strip on phones (2026-12-07) */
 .work{padding-top:clamp(96px,14vh,160px)}
 .work h2{margin-bottom:24px}
 .work-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.work .ph{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-md);background:var(--sand)}.work img{width:100%;height:100%;object-fit:cover}
-.work figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.work .ph{aspect-ratio:4/5;overflow:hidden;border-radius:var(--r-md);background:var(--cocoa)}.work img{width:100%;height:100%;object-fit:cover}
+.work figcaption{margin-top:8px;font-size:14px;color:var(--cream-75)}
 @media (max-width:860px){.work-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--gut));padding-right:var(--gut);padding-bottom:8px}
   .work-row figure{flex:0 0 clamp(200px,44vw,300px);scroll-snap-align:start}}
-@media (max-width:860px){.ab,.story,.studio,.facts{grid-template-columns:minmax(0,1fr)}.ab .portrait{width:82%}.studio .b{margin-top:24px;width:80%;justify-self:end}}
+@media (max-width:860px){.ab,.story,.studio,.facts{grid-template-columns:minmax(0,1fr)}.ab .portrait{justify-self:start}.studio .b{padding-bottom:0}}

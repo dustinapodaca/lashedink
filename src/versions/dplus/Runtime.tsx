@@ -9,6 +9,7 @@ const PAGES: Record<string, () => Promise<{ default: () => void }>> = {
   services: () => import('./scripts/page-services.js'),
   info: () => import('./scripts/page-info.js'),
   contact: () => import('./scripts/page-contact.js'),
+  about: () => import('./scripts/page-about.js'),
 };
 
 declare global {

@@ -15,6 +15,8 @@ export const metadata: Metadata = {
 export default function DAboutPage() {
   return (
     <>
+      {/* dark page, as v2's About (owner, 2026-12-10) */}
+      <BodyClass name="dark" />
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav" id="nav">
         <button className="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">
@@ -23,7 +25,8 @@ export default function DAboutPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
@@ -71,9 +74,9 @@ export default function DAboutPage() {
               <div className="rule draw" style={{ marginTop: "40px" }} aria-hidden="true"></div>
               <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             </div>
-            <figure className="portrait">
+            <figure className="portrait" id="portrait">
               <div className="arch">
-                <img {...responsive('/images/d/tati-smile.jpg', SLOT.portrait)} alt="Tatiana Herran in her studio" />
+                <img id="tatiImg" {...responsive('/images/d/tati-smile.jpg', SLOT.portraitV2)} alt="Tatiana Herran in her studio" />
               </div>
             </figure>
           </section>
@@ -90,22 +93,22 @@ export default function DAboutPage() {
                 Book an appointment for a customized experience that enhances your natural beauty and highlights your unique features.
               </p>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book with Tati</a>
-                <a className="tl" href="/services">See services</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book with Tati</a>
+                <a className="btn btn-line" href="/services">See services</a>
               </div>
             </div>
           </section>
           <section className="studio" aria-label="The studio">
             <figure className="a rise">
               <div className="ph">
-                <img {...responsive('/images/d/tati-gloves.jpg', SLOT.wide)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
+                <img {...responsive('/images/d/tati-gloves.jpg', SLOT.studioV2)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
               </div>
               <figcaption>The studio in Englewood</figcaption>
             </figure>
             <figure className="b rise">
               <div className="ph">
                 {/* Tati's photo of the studio sign (2026-12-10) */}
-                <img {...responsive('/images/d/neon-sign.jpg', SLOT.half)} alt="Pink neon sign in the studio reading This is where the magic happens" loading="lazy" />
+                <img {...responsive('/images/d/neon-sign.jpg', SLOT.studioV2)} alt="Pink neon sign in the studio reading This is where the magic happens" loading="lazy" />
               </div>
               <figcaption>The neon sign in the studio</figcaption>
             </figure>
@@ -305,7 +308,7 @@ export default function DAboutPage() {
           </div>
         </div>
       </footer>
-      <Runtime page={null} gsap={false} site={true} />
+      <Runtime page="about" gsap={true} site={true} />
     </>
   );
 }
