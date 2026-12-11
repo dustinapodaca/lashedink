@@ -10,7 +10,7 @@ The plan from here is one version, built from the parts the owner likes in each.
 | Key | Version | Links (dev) |
 | --- | --- | --- |
 | `v2` | Lashed.Ink v2 ("The Arch"): Newsreader + Jost, pinned arch hero, service list that drives the photo, reviews carousel, "Before you book" dialog on Services | `http://localhost:3000/?version=v2` |
-| `dplus` | D+ (D with v2's parts, added 2026-12-07 after the v2 vs D critique): D (Newsreader + Hanken Grotesk, the thread line, typographic service rows), plus v2's home hero layout (2026-12-07), v2's fact rows on each service (Fills, Before, First session, Touch-up, Starts with), the home service list at v2's size with the active description under the sticky photo, and v2's swipeable photo cards for services on phones | `http://localhost:3000/?version=dplus` |
+| `dplus` | D+ (D with v2's parts, added 2026-12-07 after the v2 vs D critique; text font switched to v2's Jost on 2026-12-10, owner): D (Newsreader + Hanken Grotesk, the thread line, typographic service rows), plus v2's home hero layout (2026-12-07), v2's fact rows on each service (Fills, Before, First session, Touch-up, Starts with), the home service list at v2's size with the active description under the sticky photo, and v2's swipeable photo cards for services on phones | `http://localhost:3000/?version=dplus` |
 
 Same for `/services`, `/about`, `/info` and `/contact`.
 
