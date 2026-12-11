@@ -49,7 +49,6 @@ ul{margin:0;padding:0;list-style:none}
 
 /* nav (from v2): menu left, wordmark centred, booking right; the menu opens as a full-screen sheet */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(3vw,16px);background:var(--navbg,var(--paper));transition:transform .32s cubic-bezier(.23,1,.32,1),background-color .3s ease,color .3s ease}
-.nav.hide{transform:translateY(-100%)}
 .nav-logo .c{display:none}
 .menu-btn{justify-self:start;display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:500 15px var(--text);min-height:44px;padding:0;cursor:pointer}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
@@ -89,7 +88,7 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
 .menu-foot{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line-strong);padding-top:20px}
 .menu-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
 @media (prefers-reduced-motion:reduce){.menu,.menu-open .menu{transition:none}.menu li a,.menu-open .menu li a{transform:none;transition:none}
-  .nav,.menu-open .nav{transition:opacity .2s ease,background-color .26s ease-out}.nav.hide{transform:none;opacity:0;pointer-events:none}
+  .nav,.menu-open .nav{transition:opacity .2s ease,background-color .26s ease-out}
   .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
 }
 @media (max-width:860px){

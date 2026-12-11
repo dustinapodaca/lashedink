@@ -15,7 +15,7 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
  /* the menu photos load only when the menu is about to open, and only where they show (not on phones) */
  let picsLoaded=false;const loadPics=()=>{if(picsLoaded||!picBox||getComputedStyle(picBox).display==='none')return;picsLoaded=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src;p.removeAttribute('data-src')}})};
  mb.addEventListener('pointerenter',loadPics);mb.addEventListener('focus',loadPics);
- const set=o=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o){nav&&nav.classList.remove('hide');menu.querySelector('a').focus({preventScroll:true})}};
+ const set=o=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o){menu.querySelector('a').focus({preventScroll:true})}};
  mb.addEventListener('click',()=>set(!isOpen()));
  /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover
     slides up over the open menu, and closing it first showed the page behind for a moment (2026-12-07) */
@@ -30,7 +30,7 @@ else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e
 
 /* the nav and the pull-back all read the same scroll frame (the side thread was removed 2026-12-07) */
 const pulls=[...d.querySelectorAll('[data-pull]')];
-let ticking=false,lastY=scrollY;
+let ticking=false;
 function frame(){ticking=false;
  /* read every position first, then write, so a scroll frame costs one layout */
  const y=scrollY,vh=innerHeight;
@@ -39,15 +39,11 @@ function frame(){ticking=false;
   const t=Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height*.35)));pullTo.push([el,(1+(+el.dataset.pull)*(1-t)).toFixed(4)]);}
  const heroEnd=window.__heroEnd||vh*.6;
  if(nav){nav.classList.toggle('logo-on',y>heroEnd*.35);nav.classList.toggle('solid',y>vh*.5);// v2's line under the nav, from half a screen down
-  const open=isOpen();
-  if(!open&&y>heroEnd&&y>lastY+2)nav.classList.add('hide');// v2's 2px thresholds
-  if(y<lastY-2||y<120)nav.classList.remove('hide');}
- lastY=y;
+  /* the nav stays in view on every page, desktop and phone (owner, 2026-12-10): it no longer hides on the way down */}
  for(const [el,s] of pullTo)el.querySelector('img').style.transform='scale('+s+')';
 }
 function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
-nav&&nav.addEventListener('focusin',()=>nav.classList.remove('hide'));
 
 /* lightbox: any [data-lb] button inside a [data-lb-set] */
 const lb=d.getElementById('lb');
