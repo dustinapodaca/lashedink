@@ -28,7 +28,7 @@ const archC=document.getElementById('archC'),arches=document.getElementById('arc
 const IW=2000,IH=1018,FX=.53,/* mirrored photo: her face is at 53% across */ibox=()=>{const op=getComputedStyle(img).objectPosition.split(' ').map(v=>parseFloat(v)/100);return{l:img.offsetLeft,t:img.offsetTop,w:img.offsetWidth,h:img.offsetHeight,px:op[0],py:op[1]}};
 const S0=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH);return Math.min(1.3,Math.max(.7,.55*archC.offsetWidth/(250*sc)))},FY=()=>S0()<1.1?.47:.40;
 const box=()=>{const t=arches.offsetTop+archC.offsetTop,l=arches.offsetLeft+archC.offsetLeft,w=archC.offsetWidth,h=archC.offsetHeight;return{t,l,w,h,r:hero.offsetWidth-(l+w),b:hero.offsetHeight-(t+h)}};
-const clip=()=>{const a=box(),rad=a.w/2;return `inset(${a.t}px ${a.r}px ${a.b}px ${a.l}px round ${rad}px ${rad}px 16px 16px)`};
+const clip=()=>{const a=box(),rad=a.w/2;return `inset(${a.t}px ${a.r}px ${a.b}px ${a.l}px round ${rad}px ${rad}px 0px 0px)`};
 const focus=()=>{const b=ibox(),sc=Math.max(b.w/IW,b.h/IH),dw=IW*sc,dh=IH*sc,ex=b.l+FX*dw+(b.w-dw)*b.px,ey=b.t+FY()*dh+(b.h-dh)*b.py,a=box();return{o:(ex-b.l)+'px '+(ey-b.t)+'px',dx:(a.l+a.w/2)-ex,dy:(a.t+a.h*.45)-ey}};
 gsap.set('.hero-say .say-l',{y:24,opacity:0});
 const tl=gsap.timeline({scrollTrigger:{trigger:hero,start:'top top+='+document.querySelector('.nav').offsetHeight,end:'+=110%',pin:true,scrub:true,invalidateOnRefresh:true,onRefresh:s=>{window.__heroEnd=s.end}}});
@@ -47,7 +47,7 @@ const open=tl.getChildren()[0];
 /* load-in: the wordmark writes itself in, then the arches rise. The start states are set in CSS under .motion,
    so the first paint shows nothing that then vanishes. The photo rises inside #heroRise, never on #heroMedia's
    clip-path (the scroll timeline owns that), and its top edge meets the arch's current top, wherever scroll has it. */
-const R='round 999px 999px 16px 16px',up={p:0};
+const R='round 999px 999px 0px 0px',up={p:0};
 const riseTo=()=>{const a=box(),from=a.t+a.h,to=a.t*(1-open.ratio);rise.style.clipPath=`inset(${(from+(to-from)*up.p).toFixed(2)}px 0px 0px 0px)`};
 gsap.timeline({defaults:{ease:'expo.out'}})
   .fromTo('.hero-word',{clipPath:'inset(0% 100% 0% 0%)'},{clipPath:'inset(0% 0% 0% 0%)',duration:1.3,ease:'power3.inOut'})

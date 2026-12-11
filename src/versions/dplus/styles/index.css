@@ -10,6 +10,8 @@
 .arches .arch{margin:0;width:clamp(96px,21vw,290px);height:min(36vh,360px)}
 .arches .arch.c{width:clamp(130px,26vw,370px);height:min(46vh,470px)}
 .arches .arch img{object-position:var(--op,50% 40%)}
+/* square bottoms on the hero arches (owner, 2026-12-10); the scroll and load-in clip-paths in page-index.js match */
+.arches .arch{border-radius:999px 999px 0 0}
 .arches figcaption{position:absolute;left:0;right:0;bottom:12px;width:max-content;margin:0 auto;padding:8px 16px;border-radius:var(--r-pill);background:var(--cocoa);color:var(--cream);font:500 14px/1.3 var(--text)}
 .hero-media{position:absolute;inset:0;z-index:1;display:none;overflow:hidden}
 .hero-rise{position:absolute;inset:0;overflow:hidden;background:var(--photo-bg)}
@@ -26,7 +28,7 @@
 /* load-in start states, so the first paint never shows the finished hero (page-index.js animates from these) */
 .motion .hero-word{clip-path:inset(0% 100% 0% 0%)}
 .motion .hero-tag,.motion .hero-sub{opacity:0;transform:translateY(14px)}
-.motion .arches .arch.l,.motion .arches .arch.r{clip-path:inset(100% 0% 0% 0% round 999px 999px 16px 16px)}
+.motion .arches .arch.l,.motion .arches .arch.r{clip-path:inset(100% 0% 0% 0% round 999px 999px 0px 0px)}
 .motion .arches figcaption{opacity:0;transform:translateY(8px)}
 .motion .hero-rise{clip-path:inset(100% 0px 0px 0px)}
 .motion .hero-say .say-l{opacity:0;transform:translateY(24px)}

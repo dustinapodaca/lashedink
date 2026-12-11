@@ -77,8 +77,9 @@ export default async function DHomePage() {
             <p className="hero-sub">Lash extensions and permanent makeup in Englewood, Colorado</p>
           </div>
           <div className="arches" id="arches">
-            <figure className="arch l" style={{ "--op": "50% 50%" } as React.CSSProperties}>
-              <img {...responsive('/images/d/arch-brows-healed.jpg', SLOT.arch)} alt="Healed powder brows" />
+            {/* brow close-up from the owner, flipped (2026-12-10); --op centres the arch on the lower brow */}
+            <figure className="arch l" style={{ "--op": "72% 55%" } as React.CSSProperties}>
+              <img {...responsive('/images/d/brows-arch.jpg', SLOT.arch)} alt="Brows and lash extensions, close-up" />
               <figcaption>Brows</figcaption>
             </figure>
             <figure className="arch c" id="archC" style={{ "--op": "53% 40%" } as React.CSSProperties}>
