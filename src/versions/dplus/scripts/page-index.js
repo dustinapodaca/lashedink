@@ -19,6 +19,11 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 const qs=[...document.querySelectorAll('.q-stage blockquote')],cnt=document.getElementById('qCount');let qi=0;
 function q(n){qi=(n+qs.length)%qs.length;qs.forEach((b,k)=>b.setAttribute('aria-hidden',k!==qi));cnt.textContent=(qi+1)+' of '+qs.length}
 document.getElementById('qPrev').onclick=()=>q(qi-1);document.getElementById('qNext').onclick=()=>q(qi+1);
+/* Before you book: v2's dialog, copied (2026-12-10); the button is a link to the list on Services until this runs */
+const dlg=document.getElementById('byb');
+document.getElementById('openByb').onclick=e=>{e.preventDefault();dlg.showModal()};
+['closeByb','okByb'].forEach(id=>document.getElementById(id).onclick=()=>dlg.close());
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);

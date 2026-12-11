@@ -491,13 +491,13 @@ export default async function DHomePage() {
             </p>
           </div>
         </section>
-        {/* v2's short version (owner, 2026-12-10); the full list is on Services */}
+        {/* v2's short version (owner, 2026-12-10); Read the full list opens v2's dialog (below), and is a link to the list on Services without the script */}
         <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
           <div className="w bybs">
             <div>
               <h2 className="h2" id="byb-h">Before you book</h2>
               <div className="more">
-                <a className="btn btn-line" href="/services#before">Read the full list</a>
+                <a className="btn btn-line" id="openByb" href="/services#before">Read the full list</a>
                 <a href="/info">FAQ and policies</a>
               </div>
             </div>
@@ -599,6 +599,50 @@ export default async function DHomePage() {
               </svg>
             </button>
           </div>
+        </div>
+      </dialog>
+      {/* v2's Before you book dialog, copied (owner, 2026-12-10) */}
+      <dialog id="byb" aria-labelledby="bybTitle">
+        <div className="dlg-h">
+          <h2 id="bybTitle">Before you book</h2>
+          <button className="dlg-x" id="closeByb" aria-label="Close">×</button>
+        </div>
+        <div className="dlg-b">
+          <div>
+            <h3>Lash extensions</h3>
+            <ul>
+              <li>No waterproof eye makeup for 48 hours and no caffeine for 3 hours before.</li>
+              <li>Come with clean lashes.</li>
+              <li>Fills must be within 4 weeks. After that, even by a day, it’s booked as a full set.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Permanent makeup</h3>
+            <ul>
+              <li>
+                Every permanent makeup appointment is approved by Tati first. Reach out for a free consultation in person or by phone.
+              </li>
+              <li>
+                Have previous permanent makeup? Send clear photos with no makeup or filters before booking.
+              </li>
+              <li>Avoid blood thinners for 48 hours and caffeine for 24 hours before.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Policies</h3>
+            <ul>
+              <li>15-minute grace period, then the appointment is cancelled and 50% is charged.</li>
+              <li>
+                Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
+              </li>
+              <li>
+                No refunds, but Tati will always work with you to make sure you’re happy with your results.
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div className="dlg-f">
+          <button className="btn btn-ink" id="okByb">I understand</button>
         </div>
       </dialog>
       <Runtime page="index" gsap={true} site={true} />

@@ -196,3 +196,18 @@ html.menu-open .home .nav.solid{background:transparent;box-shadow:none}
 .bybs .more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
 .bybs .btn{letter-spacing:0;padding:0 24px}
 @media (max-width:900px){.bybs{grid-template-columns:minmax(0,1fr)}}
+/* v2's Before you book dialog, copied (2026-12-10), on D+'s colours */
+dialog#byb{border:0;padding:0;width:min(620px,calc(100% - 32px));border-radius:var(--r-lg);background:var(--paper);color:var(--ink)}
+dialog#byb::backdrop{background:var(--scrim)}
+dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
+@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+#byb .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:24px 28px 0}
+#byb .dlg-h h2{font-size:34px}
+#byb .dlg-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font:20px var(--text);color:inherit}
+#byb .dlg-b{padding:16px 28px 8px;display:grid;gap:16px;font-size:16px}
+#byb .dlg-b h3{font:440 22px var(--display);margin-bottom:8px}
+#byb .dlg-b ul{margin:0;padding-left:16px;color:var(--muted);display:grid;gap:8px;list-style:disc}
+#byb .dlg-f{display:flex;justify-content:flex-end;padding:16px 28px 24px}
+#byb .btn{letter-spacing:0}
+@media (prefers-reduced-motion:reduce){dialog#byb[open]{animation:dlgfade .15s ease!important}}
+@keyframes dlgfade{from{opacity:0}}
