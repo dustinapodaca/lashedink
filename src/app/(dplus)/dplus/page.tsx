@@ -281,15 +281,15 @@ export default async function DHomePage() {
               </div>
               <figure className="svc-pic" aria-hidden="true">
                 <div className="arch">
-                  <img {...responsive('/images/d/s-classic.jpg', SLOT.svcPic)} alt="" className="on" loading="lazy" />
-                  <img {...responsive('/images/d/s-hybrid-arch.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-27.jpg', SLOT.svcPic)} alt="" style={{ objectPosition: "55% 50%" }} className="on" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-07.jpg', SLOT.svcPic)} alt="" style={{ objectPosition: "60% 50%" }} loading="lazy" />
                   <img {...responsive('/images/d/s-volume.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/d/s-microblading.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-18.jpg', SLOT.svcPic)} alt="" style={{ objectPosition: "40% 50%" }} loading="lazy" />
                   <img {...responsive('/images/picks/home-cover-powder.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/picks/home-cover-combo.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/d/s-corrections.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-51.jpg', SLOT.svcPic)} alt="" style={{ objectPosition: "60% 50%" }} loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-49.jpg', SLOT.svcPic)} alt="" style={{ objectPosition: "60% 50%" }} loading="lazy" />
                   <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/instagram/lips/lip-04.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                 </div>
                 <figcaption id="svcCap">Classic lashes</figcaption>
@@ -302,7 +302,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-classic.jpg', SLOT.svcCard)} alt="Classic lashes result" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-27.jpg', SLOT.svcCard)} alt="Classic lashes on a brown eye, from the side" style={{ objectPosition: "55% 50%" }} loading="lazy" />
                 </div>
                 <h3>Classic lashes</h3>
                 <p>One extension on each natural lash. The most natural option, in place of mascara.</p>
@@ -311,7 +311,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-hybrid-arch.jpg', SLOT.svcCard)} alt="Hybrid lashes result" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-07.jpg', SLOT.svcCard)} alt="Hybrid lashes on a brown eye" style={{ objectPosition: "60% 50%" }} loading="lazy" />
                 </div>
                 <h3>Hybrid lashes</h3>
                 <p>Classic lashes mixed with light volume fans for texture and fullness without full drama.</p>
@@ -329,7 +329,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-microblading.jpg', SLOT.svcCard)} alt="Microblading result" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-18.jpg', SLOT.svcCard)} alt="Microblading before and after, eyes open" style={{ objectPosition: "40% 50%" }} loading="lazy" />
                 </div>
                 <h3>Microblading</h3>
                 <p>Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.</p>
@@ -347,7 +347,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img {...responsive('/images/picks/home-cover-combo.jpg', SLOT.svcCard)} alt="Combo brows, close-up" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-51.jpg', SLOT.svcCard)} alt="Combo brows before and after" style={{ objectPosition: "60% 50%" }} loading="lazy" />
                 </div>
                 <h3>Combo brows</h3>
                 <p>Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.</p>
@@ -356,7 +356,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
                 <div className="arch">
-                  <img {...responsive('/images/d/s-corrections.jpg', SLOT.svcCard)} alt="Corrections result" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-49.jpg', SLOT.svcCard)} alt="Brow correction before and after: faded old brows, then redone" style={{ objectPosition: "60% 50%" }} loading="lazy" />
                 </div>
                 <h3>Corrections</h3>
                 <p>Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.</p>
@@ -374,7 +374,7 @@ export default async function DHomePage() {
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
                 <div className="arch">
-                  <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.svcCard)} alt="Lip blush before and after" loading="lazy" />
+                  <img {...responsive('/images/instagram/lips/lip-04.jpg', SLOT.svcCard)} alt="Lip blush before and after" loading="lazy" />
                 </div>
                 <h3>Lip blush</h3>
                 <p>Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.</p>

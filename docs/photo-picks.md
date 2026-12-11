@@ -53,3 +53,22 @@ studio door with the Lashed.Ink sign) beside the address, alt "The Lashed.Ink st
 
 Viewport screenshots at 390, 768, 1024 and 1440 while scrolling the home and Services pages. Confirm
 no full client faces remain on the home page, the hero is unchanged, and the image audit is clean.
+
+## Home service photos and Services lead photos (2026-12-11, owner)
+
+The owner asked for the most attractive shot of each service on Home, and for the four most attractive photos to come first in each Services row. These are Claude's picks.
+
+| Service | Home (4:5 arch, desktop list and phone card) | First four on Services |
+|---|---|---|
+| Classic | lash-27 | lash-27, s-classic, l1, lash-26 |
+| Hybrid | lash-07 | lash-07, lash-20, lash-23, lash-58 |
+| Volume | s-volume (unchanged) | s-volume, lash-21, lash-30, lash-24 |
+| Microblading | brow-18 | brow-18, brow-06, brow-48, brow-17 |
+| Powder | picks/home-cover-powder (unchanged) | s-powder, brow-47, brow-10, brow-08 |
+| Combo | brow-51 | brow-51, brow-28, brow-60, brow-27 |
+| Corrections | brow-49 | brow-49, brow-55, brow-74, brow-33 |
+| Brow tint and lamination | d/tati-gloves (no tint photos) | none (row has no photos) |
+| Lip blush | lip-04 | lip-04, g2, lip-09, lip-08 |
+| Lip neutralization | s-darklip (only photo) | s-darklip |
+
+Home still shows close-ups only, with no full faces. The Instagram originals are 656 to 929px wide, so the new Home crops are a little softer than the 1000px+ prototype covers they replace. Now unused: d/s-hybrid-arch, picks/home-cover-combo and d/s-corrections.
