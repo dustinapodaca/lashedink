@@ -239,8 +239,9 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 .ig-head{align-items:center}
 .ig-h,.bybs .h2{font-size:clamp(32px,3.4vw,52px);line-height:1.05}
 .bybs{padding-top:var(--gap);padding-bottom:calc(var(--gap)*.75)}
-/* phones: Before you book reads heading, the three summaries, then its two links */
-@media (max-width:900px){.bybs>div:first-child{display:contents}.bybs .h2{order:0}.bybs dl{order:1}.bybs .more{order:2;margin-top:0}}
+/* phones: Before you book as v2 has it (owner, 2026-12-11): v2's heading size (42px on a phone), its two links under
+   the heading, then the three summaries; the text link gets v2's 44px tap height */
+@media (max-width:900px){.bybs .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}.bybs .more a:not(.btn){display:inline-flex;align-items:center;min-height:44px}}
 
 /* colour, two options to compare (owner, 2026-12-11; docs/options.md):
    photos (default, ?flow=photos): the tan starts halfway down the Instagram photos, so the photos join paper and tan
