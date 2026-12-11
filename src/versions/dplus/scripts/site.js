@@ -84,7 +84,7 @@ const dds=[...d.querySelectorAll('main details')].filter(x=>x.querySelector(':sc
 const EASE_OPEN='cubic-bezier(.22,1,.36,1)',EASE_CLOSE='cubic-bezier(.45,0,.2,1)';
 const busy=new Map();
 const body=det=>[...det.children].filter(c=>c.tagName!=='SUMMARY');
-function setDD(det,want,{hold=null}={}){
+function setDD(det,want){
   const sum=det.querySelector(':scope>summary');
   const cur=busy.get(det);if(cur&&cur.want===want)return;if(!cur&&det.open===want)return;
   const from=det.offsetHeight;/* read before stopping a running animation, so a reversal starts where it is */
@@ -101,22 +101,41 @@ function setDD(det,want,{hold=null}={}){
     body(det).forEach(c=>kids.push(c.animate({opacity:[0,1],transform:['translateY(10px)','none'],filter:['blur(3px)','blur(0)']},{duration:dur*.9,delay:70,easing:EASE_OPEN,fill:'backwards'})));
     det.querySelectorAll('.strip figure').forEach((f,i)=>{if(i<8)kids.push(f.animate({opacity:[0,1],transform:['translateY(14px) scale(.97)','none']},{duration:620,delay:110+i*55,easing:EASE_OPEN,fill:'backwards'}))});
   }else body(det).forEach(c=>kids.push(c.animate({opacity:[1,0],transform:['none','translateY(-4px)']},{duration:Math.min(220,dur*.5),easing:'ease-out',fill:'forwards'})));
-  /* keep the clicked row where it is while something above it changes height */
-  let raf=0;if(hold){const y0=hold.getBoundingClientRect().top;const keep=()=>{const dy=hold.getBoundingClientRect().top-y0;if(Math.abs(dy)>.5)scrollBy({top:dy,behavior:'instant'});raf=requestAnimationFrame(keep)};raf=requestAnimationFrame(keep)}
-  const done=()=>{cancelAnimationFrame(raf);busy.delete(det);det.style.overflow='';det.style.height='';kids.forEach(k=>k.cancel());if(!want)det.open=false};
-  busy.set(det,{want,stop:()=>{a.cancel();cancelAnimationFrame(raf);kids.forEach(k=>k.cancel());busy.delete(det);det.style.overflow='';det.style.height=''}});
+  const done=()=>{busy.delete(det);det.style.overflow='';det.style.height='';kids.forEach(k=>k.cancel());if(!want)det.open=false};
+  busy.set(det,{want,stop:()=>{a.cancel();kids.forEach(k=>k.cancel());busy.delete(det);det.style.overflow='';det.style.height=''}});
   a.onfinish=done;
+  return {to,dur};
 }
+/* opening keeps the panel in view: the page moves with the opening, on the same curve, so the whole panel ends
+   on screen (24px clear of the bottom). The row you clicked never goes under the nav; a panel taller than the
+   screen settles with its row just under it. While another one folds above, the row is held against that too.
+   Scrolling, touching or a key during the move hands the page straight back to you. */
+let reveal=null;
 function openDD(det,open){
   const grp=det.parentElement&&det.parentElement.closest('[data-one]');
-  if(open&&grp)grp.querySelectorAll('details').forEach(o=>{if(o!==det&&(o.open||busy.has(o)))setDD(o,false,{hold:det})});
-  setDD(det,open);
+  const sum=det.querySelector(':scope>summary'),y0=sum.getBoundingClientRect().top;
+  if(open&&grp)grp.querySelectorAll('details').forEach(o=>{if(o!==det&&(o.open||busy.has(o)))setDD(o,false)});
+  const r=setDD(det,open);
+  if(!open)return;
+  if(reveal)reveal.abort();
+  const to=r?r.to:det.offsetHeight,dur=r?r.dur:0,top=(nav?nav.offsetHeight:0)+16;
+  const shift=Math.max(0,Math.min(y0+to-(innerHeight-24),y0-top));
+  const others=grp?[...grp.querySelectorAll('details')].filter(o=>o!==det&&busy.has(o)):[];
+  if(!shift&&!others.length)return;
+  if(reduce||!dur){scrollBy({top:sum.getBoundingClientRect().top-(y0-shift),behavior:'instant'});return}
+  const ac=new AbortController();reveal=ac;
+  ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>ac.abort(),{passive:true,signal:ac.signal}));
+  const t0=performance.now(),ease=p=>1-Math.pow(1-p,4);
+  const step=now=>{if(ac.signal.aborted)return;const p=Math.min(1,(now-t0)/dur);
+    const dy=sum.getBoundingClientRect().top-(y0-shift*ease(p));if(Math.abs(dy)>.5)scrollBy({top:dy,behavior:'instant'});
+    if(p<1||others.some(o=>busy.has(o)))requestAnimationFrame(step);else{ac.abort();if(reveal===ac)reveal=null}};
+  requestAnimationFrame(step);
 }
 dds.forEach(det=>{
   det.classList.toggle('is-open',det.open);
   det.querySelector(':scope>summary').addEventListener('click',e=>{e.preventDefault();const b=busy.get(det);openDD(det,b?!b.want:!det.open)});
   /* the browser opens a closed one itself for find-in-page and links to text inside it */
-  det.addEventListener('toggle',()=>{if(busy.has(det))return;det.classList.toggle('is-open',det.open);if(det.open){const grp=det.parentElement.closest('[data-one]');grp&&grp.querySelectorAll('details[open]').forEach(o=>{if(o!==det)setDD(o,false,{hold:det})})}});
+  det.addEventListener('toggle',()=>{if(busy.has(det))return;det.classList.toggle('is-open',det.open);if(det.open){const grp=det.parentElement.closest('[data-one]');grp&&grp.querySelectorAll('details[open]').forEach(o=>{if(o!==det)setDD(o,false)})}});
 });
 window.site={reduce,frame,openDD};
 })();
