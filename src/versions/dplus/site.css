@@ -55,11 +55,11 @@ ul{margin:0;padding:0;list-style:none}
 .menu-open .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-open .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
 .nav-logo{display:flex;align-items:center;min-height:44px}
 .nav-logo img{height:22px;width:auto}
+@media (min-width:861px){.nav-logo img{height:30px}}
 .nav-book{justify-self:end}
 .nav .btn{min-height:44px;padding:0 20px;font-size:14px}
 .js .home .nav .nav-logo{opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease)}
 .home .nav.logo-on .nav-logo,.menu-open .home .nav .nav-logo{opacity:1;transform:none}
-.progress{position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:0 50%;display:none}
 .menu{position:fixed;inset:0;z-index:49;background:var(--sand);color:var(--ink);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:5vw;padding:calc(var(--nav) + 6vh) max(5vw,20px) 5vh;overflow:auto;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .26s ease-out,visibility 0s .26s}
 /* opens in 420ms, closes in 260ms; the nav's colour moves on the same curve as the sheet so no seam shows */
 .menu-open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .42s cubic-bezier(.77,0,.175,1)}
@@ -85,7 +85,6 @@ ul{margin:0;padding:0;list-style:none}
   .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
 }
 @media (max-width:860px){
-  .progress{display:block}
   .menu{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--nav) + 4vh)}.menu-pic{display:none}
   .menu li a{font-size:clamp(40px,11vw,56px);padding:4px 0}
   .menu-foot{flex-direction:column;gap:4px}

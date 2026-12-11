@@ -27,8 +27,6 @@ export default function DServicesPage() {
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
-        {" "}
-        <span className="progress" aria-hidden="true"></span>
       </header>
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
