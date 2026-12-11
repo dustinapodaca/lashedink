@@ -6,7 +6,7 @@ export default function init() {
 (function(){
 const d=document,root=d.documentElement,nav=d.querySelector('.nav');root.classList.add('js');
 /* home colour options to compare (owner, 2026-12-11): ?flow=photos (default) or ?flow=panels; see docs/options.md */
-{const f=new URLSearchParams(location.search).get('flow');if(f==='panels'||f==='photos')root.dataset.flow=f}
+{const q=new URLSearchParams(location.search),f=q.get('flow'),ft=q.get('footer');if(f==='panels'||f==='photos')root.dataset.flow=f;if(['split','columns','centred','index'].includes(ft))root.dataset.footer=ft}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce)root.classList.add('motion');
 

@@ -19,7 +19,6 @@ export const SLOT = {
   instagram: '(max-width: 900px) 180px, (max-width: 1100px) 205px, 280px',
   beforeAfter: '(max-width: 900px) 295px, (max-width: 1100px) 390px, 520px',
   baDplus: '(max-width: 860px) 295px, 260px', // D+ Services: half size on desktop (owner, 2026-12-10)
-  footTile: '(max-width: 600px) 64px, 141px', // D+ home footer marquee: arch photos at 0.8 of the wordmark's height (2026-12-11)
   svcCard: '(max-width: 600px) 122vw, 565px',
   // D+
   svcPic: '(max-width: 1100px) 570px, 700px',

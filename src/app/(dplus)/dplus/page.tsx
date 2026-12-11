@@ -493,7 +493,7 @@ export default async function DHomePage() {
           </div>
         </section>
         {/* v2's short version (owner, 2026-12-10); Read the full list opens v2's dialog (below), and is a link to the list on Services without the script */}
-        <section className="byb-band" id="before" data-bg="sand" data-bg-panels="paper" aria-labelledby="byb-h">
+        <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
           <div className="w bybs">
             <div>
               <h2 className="h2" id="byb-h">Before you book</h2>
@@ -525,10 +525,10 @@ export default async function DHomePage() {
           </div>
         </section>
       </main>
-      <footer className="close on-cocoa" data-bg="cocoa" data-bg-panels="paper">
+      <footer className="close on-cocoa" data-bg="cocoa">
         <div className="w">
           <div className="close-grid">
-            <div>
+            <div className="foot-book">
               <h2 className="h2">Book an appointment</h2>
               <p className="lead">
                 Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.
@@ -544,6 +544,7 @@ export default async function DHomePage() {
               </div>
             </div>
             <nav className="foot-nav" aria-label="Pages">
+              <b className="foot-nav-h">Pages</b>
               <a href="/">Home</a>
               <a href="/services">Services</a>
               <a href="/about">About</a>
@@ -574,26 +575,8 @@ export default async function DHomePage() {
             </div>
           </div>
         </div>
-        {/* the wordmark and three work photos drift past, after details.so's Footer 1 (owner, 2026-12-11) */}
-        <div className="foot-mq" aria-hidden="true">
-          <div className="mq-row">
-            <div className="mq-set">
-              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
-              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
-              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
-              <span className="mq-pic arch"><img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
-              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
-              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
-            </div>
-            <div className="mq-set" aria-hidden="true">
-              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
-              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
-              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
-              <span className="mq-pic arch"><img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
-              <img className="mq-word" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} loading="lazy" />
-              <span className="mq-pic arch"><img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.footTile)} alt="" data-decorative loading="lazy" /></span>
-            </div>
-          </div>
+        <div className="bigword">
+          <img src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} loading="lazy" />
         </div>
         <div className="w">
           <div className="legal">

@@ -25,15 +25,22 @@ document.getElementById('openByb').onclick=e=>{e.preventDefault();dlg.showModal(
 ['closeByb','okByb'].forEach(id=>document.getElementById(id).onclick=()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
-/* the footer marquee only runs while it's on screen */
-{const mq=document.querySelector('.foot-mq');if(mq&&'IntersectionObserver' in window)new IntersectionObserver(es=>mq.classList.toggle('paused',!es[0].isIntersecting)).observe(mq)}
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
-/* footer reveal (owner, 2026-12-11, after details.so's Footer 1): the footer's content comes up from under the
-   rounded end of Before you book at about 70% of the scroll speed, settling at the foot of the page */
-{const foot=document.querySelector('footer.close');
-  if(foot)gsap.fromTo([...foot.children],{y:()=>-Math.round(foot.offsetHeight*.3)},{y:0,ease:'none',immediateRender:false,
-    scrollTrigger:{trigger:foot,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})}
+/* footer reveal (owner, 2026-12-11, measured from details.so's Footer 1): while the footer comes up, Before you book
+   draws in from both sides (scale, to an inset of about 3.3% of the width a side) and rounds its bottom corners, both in
+   step with the scroll until the footer's top is a third of the way down the screen; the footer's content rises at 70% of the scroll speed from under it. Same on every footer option. */
+{const card=document.getElementById('before'),foot=document.querySelector('footer.close');
+  if(card&&foot){
+    const inset=()=>Math.min(48,Math.max(12,innerWidth*.033)),rad=()=>Math.min(32,Math.max(18,innerWidth*.022));
+    /* the cocoa behind the card's sides is the footer's ::before, as tall as the card */
+    foot.style.setProperty('--card-h',card.offsetHeight+'px');
+    const st={onRefresh:()=>foot.style.setProperty('--card-h',card.offsetHeight+'px'),trigger:foot,start:'top bottom',scrub:true,invalidateOnRefresh:true,
+      /* done when the footer's top is a third of the way down the screen, as in the reference, or at the foot of the page if the footer is shorter */
+      end:()=>'top '+Math.round(Math.max(innerHeight*.32,innerHeight-foot.offsetHeight))+'px'};
+    gsap.fromTo(card,{scale:1,borderBottomLeftRadius:0,borderBottomRightRadius:0},
+      {scale:()=>1-2*inset()/card.offsetWidth,borderBottomLeftRadius:()=>rad(),borderBottomRightRadius:()=>rad(),ease:'none',immediateRender:false,scrollTrigger:st});
+    gsap.fromTo([...foot.children],{y:()=>-Math.round(foot.offsetHeight*.3)},{y:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:foot,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})}}
 /* Tati's photo drifts inside its arch, as on v2 (2026-12-10) */
 gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#tatiFrame',start:'top bottom',end:'bottom top',scrub:true}});
 /* hero: the middle arch opens into the full-screen photo */
