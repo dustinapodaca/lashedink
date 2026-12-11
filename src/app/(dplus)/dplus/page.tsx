@@ -303,7 +303,8 @@ export default async function DHomePage() {
                 <p className="svc-desc" id="svcDesc">One extension on each natural lash. The most natural option, in place of mascara.</p>
               </figure>
             </div>
-            {/* v2 part: on phones, swipeable service cards with a photo each (hidden above 860px) */}
+            {/* v2 part: on phones, swipeable service cards with a photo each (hidden above 860px). Each links to its service on
+                the Services page, opened (owner, 2026-12-11; they used to book on Square or go to Contact) */}
             <div className="svc-cards">
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
@@ -312,7 +313,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Classic lashes</h3>
                 <p>One extension on each natural lash. The most natural option, in place of mascara.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book classic lashes</a>
+                <a href="/services#classic">More on classic lashes</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
@@ -321,7 +322,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Hybrid lashes</h3>
                 <p>Classic lashes mixed with light volume fans for texture and fullness without full drama.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book hybrid lashes</a>
+                <a href="/services#hybrid">More on hybrid lashes</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Lashes</p>
@@ -330,7 +331,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Volume lashes</h3>
                 <p>Several fine extensions fanned on each lash. The fullest, fluffiest set.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book volume lashes</a>
+                <a href="/services#volume">More on volume lashes</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -339,7 +340,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Microblading</h3>
                 <p>Fine, hair-like strokes made by hand for the most natural brow. Best for even brow hair and normal to dry skin.</p>
-                <a href="/contact">Book a free consultation</a>
+                <a href="/services#microblading">More on microblading</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -348,7 +349,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Powder brows</h3>
                 <p>Soft shading made with a machine, like brows filled in with makeup. Suits every skin type.</p>
-                <a href="/contact">Book a free consultation</a>
+                <a href="/services#powder">More on powder brows</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -357,7 +358,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Combo brows</h3>
                 <p>Hair strokes at the front, shading through the tail. More strokes keep it natural; more shading adds boldness.</p>
-                <a href="/contact">Book a free consultation</a>
+                <a href="/services#combo">More on combo brows</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Brows</p>
@@ -366,7 +367,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Corrections</h3>
                 <p>Color correction for older permanent makeup. Starts with a free in-person consultation and often takes more than one session.</p>
-                <a href="/contact">Book a free consultation</a>
+                <a href="/services#corrections">More on corrections</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
@@ -375,7 +376,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Lip blush</h3>
                 <p>Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.</p>
-                <a href="/contact">Book a free consultation</a>
+                <a href="/services#lip-blush">More on lip blush</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Lips</p>
@@ -384,7 +385,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Lip neutralization</h3>
                 <p>Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</p>
-                <a href="/contact">Book a free consultation</a>
+                <a href="/services#lip-neutralization">More on lip neutralization</a>
               </article>
               <article className="svc-card">
                 <p className="card-grp">Also</p>
@@ -393,7 +394,7 @@ export default async function DHomePage() {
                 </div>
                 <h3>Brow tint and lamination</h3>
                 <p>Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.</p>
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint and lamination</a>
+                <a href="/services#tint">More on brow tint and lamination</a>
               </article>
             </div>
           </div>
