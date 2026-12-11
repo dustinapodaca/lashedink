@@ -448,7 +448,18 @@ export default async function DHomePage() {
           </div>
           {/* the rating sits under the quote (2026-12-11); it was at the far right of the controls */}
           <p className="q-rating">
-            <span>Rated 5.0 from 12 Google reviews.</span>
+            {/* five rose stars by the rating, which fill in one by one the first time they come into view (owner, 2026-12-11) */}
+            <span className="q-score">
+              <span className="stars" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => (
+                  <svg key={i} viewBox="0 0 24 24" width="18" height="18" style={{ '--i': i } as React.CSSProperties}>
+                    <path className="e" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" />
+                    <path className="f" d="M12 2.8l2.85 5.78 6.38.93-4.62 4.5 1.09 6.35L12 17.36l-5.7 3 1.09-6.35-4.62-4.5 6.38-.93z" />
+                  </svg>
+                ))}
+              </span>
+              Rated 5.0 from 12 Google reviews.
+            </span>
             <a className="tl" href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
           </p>
           <div className="q-ctl">

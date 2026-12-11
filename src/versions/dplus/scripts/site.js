@@ -26,7 +26,7 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
  d.addEventListener('keydown',e=>{if(e.key==='Escape'&&isOpen()){set(false);mb.focus()}});}
 
 /* reveal: hairlines draw, images rise a little, the footer wordmark rises. Text is never hidden. */
-const els=[...d.querySelectorAll('.rule.draw,.rise,.bigword')];
+const els=[...d.querySelectorAll('.rule.draw,.rise,.bigword,.stars')];
 if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
 

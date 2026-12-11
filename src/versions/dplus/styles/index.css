@@ -221,8 +221,19 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
    each quote sits at the foot of the space, so quote, name, rating and arrows stay one block */
 .q-stage p{font-size:clamp(36px,4.8vw,72px);max-width:none}
 .q-stage>blockquote{align-self:end}
-.qm{color:var(--rose)}
+/* the opening mark is in the quote's own ink again (owner, 2026-12-11); the rose moved to the stars */
 .q-rating{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;margin-top:32px;font-size:15px;color:var(--ink-2)}
+/* five rose stars before "Rated 5.0". The first time they come into view they fill in, left to right, over their
+   outlines: each grows from half size as it fades in, 70ms apart, so the row reads as the rating filling up to five.
+   Once only; filled from the start without JS or with reduced motion */
+.q-score{display:inline-flex;align-items:center;gap:12px}
+.stars{display:inline-flex;gap:3px;margin-top:-2px}
+.stars svg{display:block;overflow:visible}
+.stars .e{fill:none;stroke:var(--line-strong);stroke-width:1.25;stroke-linejoin:round}
+.stars .f{fill:var(--rose);stroke:var(--rose);stroke-width:1.25;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 55%}
+.js.motion .stars .e{opacity:.55}
+.js.motion .stars .f{opacity:0;transform:scale(.5);transition:opacity .3s ease-out,transform .55s cubic-bezier(.16,1,.3,1);transition-delay:calc(.15s + var(--i)*70ms)}
+.js.motion .stars.in .f{opacity:1;transform:none}
 .ig{padding-top:var(--gap);padding-bottom:0}
 .ig-row a{flex-basis:var(--tile)}
 .ig-head{align-items:center}
