@@ -70,14 +70,47 @@ if(svcBody&&svcList)ScrollTrigger.matchMedia({'(min-width: 861px)':()=>{
     onUpdate:s=>{show(Math.round(s.progress*(N-1)));const o=over();svcList.style.transform=o?`translate3d(0,${(-o*s.progress).toFixed(1)}px,0)`:''}});
   return()=>{stepped=false;svcBody.classList.remove('stepped');svcList.style.transform='';st.kill()};
 }});
-/* instagram drifts, and speeds up with scroll velocity */
-const igRow=document.getElementById('igRow');igRow.innerHTML+=igRow.innerHTML;igRow.querySelectorAll('a').forEach((a,i)=>{if(i>=igRow.children.length/2){a.setAttribute('aria-hidden','true');a.tabIndex=-1}});
-let x=0,boost=0,paused=false;const half=()=>igRow.scrollWidth/2;
+/* instagram drifts left, and speeds up with scroll velocity. Like the before and afters on Services, the track is
+   a real scroll box, so it can also be swiped, scrolled sideways with a trackpad or dragged with a mouse; the drift
+   waits while someone is scrolling it, on hover, on keyboard focus, off screen and with the pause button, and picks
+   up again 1.5s after they stop. A copy of the posts follows the originals so it loops. */
+(function(){
+const igRow=document.getElementById('igRow'),track=igRow.parentElement;igRow.innerHTML+=igRow.innerHTML;
+const n=igRow.children.length/2;igRow.querySelectorAll('a').forEach((a,i)=>{if(i>=n){a.setAttribute('aria-hidden','true');a.tabIndex=-1}});
+track.classList.add('ig-on');
+const period=()=>igRow.children[n].offsetLeft-igRow.children[0].offsetLeft;
+const SPEED=.45,REST=1500;
+let pos=0,setTo=-1,userUntil=0,boost=0,hover=false,focus=false,held=false,touching=false,seen=true,last=performance.now();
 ScrollTrigger.create({trigger:'#ig',start:'top bottom',end:'bottom top',onUpdate:s=>{boost=Math.min(12,Math.abs(s.getVelocity())/200)}});
-igRow.addEventListener('mouseenter',()=>paused=true);igRow.addEventListener('mouseleave',()=>paused=false);igRow.addEventListener('focusin',()=>paused=true);igRow.addEventListener('focusout',()=>paused=false);
-const pb=document.getElementById('igPause'),pl=document.getElementById('igPauseL');let held=false;pb.hidden=false;
+/* whole pixels go to scrollLeft and the fraction to a transform, so it moves smoothly */
+const apply=()=>{const whole=Math.floor(pos);setTo=whole;track.scrollLeft=whole;igRow.style.transform='translate3d('+(-(pos-whole)).toFixed(2)+'px,0,0)'};
+const byHand=()=>{userUntil=performance.now()+REST;pos=track.scrollLeft;igRow.style.transform='none'};
+/* any scroll the drift didn't make is the visitor's */
+track.addEventListener('scroll',()=>{if(Math.abs(track.scrollLeft-setTo)>1)byHand()},{passive:true});
+track.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))byHand()},{passive:true});
+track.addEventListener('touchstart',()=>{touching=true;byHand()},{passive:true});
+addEventListener('touchend',()=>{if(touching){touching=false;userUntil=performance.now()+REST}},{passive:true});
+/* mouse drag; a drag doesn't count as a click on the post */
+let drag=null,moved=false;
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;drag={x:e.clientX,s:track.scrollLeft};moved=false});
+addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x;if(!moved&&Math.abs(dx)>5){moved=true;track.classList.add('dragging')}
+  if(moved){track.scrollLeft=drag.s-dx;byHand()}});
+addEventListener('pointerup',()=>{if(!drag)return;drag=null;track.classList.remove('dragging')});
+track.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
+track.addEventListener('dragstart',e=>e.preventDefault());
+igRow.addEventListener('mouseenter',()=>hover=true);igRow.addEventListener('mouseleave',()=>hover=false);
+igRow.addEventListener('focusin',e=>{if(!e.target.matches(':focus-visible'))return;focus=true;byHand()});igRow.addEventListener('focusout',()=>focus=false);
+const pb=document.getElementById('igPause'),pl=document.getElementById('igPauseL');pb.hidden=false;
 pb.addEventListener('click',()=>{held=!held;pl.textContent=held?'Play the moving photos':'Pause the moving photos';pb.querySelector('.i-pause').hidden=held;pb.querySelector('.i-play').hidden=!held});
-gsap.ticker.add(()=>{if(paused||held)return;x-=(.45+boost);boost*=.92;if(-x>=half())x+=half();igRow.style.transform=`translate3d(${x}px,0,0)`});
+if('IntersectionObserver' in window)new IntersectionObserver(es=>{seen=es[0].isIntersecting}).observe(track);
+gsap.ticker.add(()=>{const now=performance.now(),dt=Math.min(64,now-last);last=now;
+  if(!seen||hover||focus||held||drag||touching||now<userUntil){boost*=.92;return}
+  pos+=(SPEED+boost)*dt/16.67;boost*=.92;
+  /* past the first set, jump back one set: the copy looks the same, so the jump can't be seen */
+  const p=period();if(pos>=p)pos-=p;
+  const max=track.scrollWidth-track.clientWidth;if(pos>max)pos-=p;
+  apply()});
+})();
 if(document.readyState==='complete')ScrollTrigger.refresh();else addEventListener('load',()=>ScrollTrigger.refresh());
 })();
 }
