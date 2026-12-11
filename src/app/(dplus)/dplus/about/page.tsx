@@ -167,69 +167,9 @@ export default function DAboutPage() {
               </figure>
               <figure>
                 <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-71.jpg', SLOT.work)} alt="Two views of a lash set on under-eye pads" loading="lazy" />
-                </div>
-                <figcaption>Mid-set on pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-72.jpg', SLOT.work)} alt="Finished lashes from above, then on pads" loading="lazy" />
-                </div>
-                <figcaption>Finished, then on pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-73.jpg', SLOT.work)} alt="A lash set on pads, then finished" loading="lazy" />
-                </div>
-                <figcaption>On pads, then finished</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-74.jpg', SLOT.work)} alt="Two views of a lash set on under-eye pads" loading="lazy" />
-                </div>
-                <figcaption>Mid-set on pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-75.jpg', SLOT.work)} alt="A lash set on pads, then finished" loading="lazy" />
-                </div>
-                <figcaption>On pads, then finished</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-76.jpg', SLOT.work)} alt="Two views of a lash set on under-eye pads" loading="lazy" />
-                </div>
-                <figcaption>Mid-set on pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-77.jpg', SLOT.work)} alt="Brushing the brow with a spoolie after a lash set" loading="lazy" />
-                </div>
-                <figcaption>Brushing through</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-78.jpg', SLOT.work)} alt="A lash set on pads, then finished" loading="lazy" />
-                </div>
-                <figcaption>On pads, then finished</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
                   <img {...responsive('/images/instagram/brows/brow-72.jpg', SLOT.work)} alt="Brushing finished brows with a spoolie" loading="lazy" />
                 </div>
                 <figcaption>Brushing the brows</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/brows/brow-73.jpg', SLOT.work)} alt="Brushing a finished brow with a spoolie" loading="lazy" />
-                </div>
-                <figcaption>Brushing a brow</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/brows/brow-74.jpg', SLOT.work)} alt="One brow finished, mapped and before" loading="lazy" />
-                </div>
-                <figcaption>Finished, mapped, before</figcaption>
               </figure>
               <figure>
                 <div className="ph">
