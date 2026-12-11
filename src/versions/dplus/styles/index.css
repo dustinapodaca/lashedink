@@ -186,3 +186,13 @@
 .home .nav.solid{background:var(--navbg,var(--paper));box-shadow:0 1px 0 var(--line)}
 html.on-dark:not(.menu-open) .home .nav.solid{box-shadow:0 1px 0 rgba(243,235,228,.16)}
 html.menu-open .home .nav.solid{background:transparent;box-shadow:none}
+/* Before you book, home: v2's short version and its sizes (owner, 2026-12-10); the full list is on Services */
+.bybs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 6vw;padding-block:clamp(96px,14vh,160px)}
+.bybs.w{max-width:1240px;padding-inline:max(5vw,20px)}
+.bybs .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}
+.bybs dl{margin:0;display:grid;gap:28px}
+.bybs dt{font:440 26px/1.2 var(--display)}
+.bybs dd{margin:8px 0 0;color:var(--muted);line-height:1.65}
+.bybs .more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
+.bybs .btn{letter-spacing:0;padding:0 24px}
+@media (max-width:900px){.bybs{grid-template-columns:minmax(0,1fr)}}
