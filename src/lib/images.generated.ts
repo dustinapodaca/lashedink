@@ -1299,10 +1299,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 774
   },
   "/images/instagram/lashes/lash-36.jpg": {
-    "src": "/images/opt/instagram-lashes-lash-36-774.d60f003d.webp",
-    "srcSet": "/images/opt/instagram-lashes-lash-36-480.a07cdfb5.webp 480w, /images/opt/instagram-lashes-lash-36-774.d60f003d.webp 774w",
-    "width": 774,
-    "height": 709
+    "src": "/images/opt/instagram-lashes-lash-36-640.6dfeb9eb.webp",
+    "srcSet": "/images/opt/instagram-lashes-lash-36-480.0c94ae98.webp 480w, /images/opt/instagram-lashes-lash-36-640.6dfeb9eb.webp 640w",
+    "width": 640,
+    "height": 640
   },
   "/images/instagram/lashes/lash-37.jpg": {
     "src": "/images/opt/instagram-lashes-lash-37-774.22744a9f.webp",
