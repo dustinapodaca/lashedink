@@ -91,7 +91,7 @@
 .svc-cards{display:none}
 
 /* Tatiana: v2's section (owner, 2026-12-10), its sizes and layout; phones below in the 860px block */
-.tati{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 6vw;align-items:center;padding-top:clamp(96px,14vh,160px);padding-bottom:clamp(96px,14vh,160px)}
+.tati{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 6vw;align-items:center;padding-top:clamp(96px,14vh,160px);padding-bottom:clamp(40px,6vh,72px)}
 .tati.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .tati .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}
 .tati .btn{letter-spacing:0;padding:0 24px}
@@ -105,10 +105,7 @@
 .js.motion .tati-p.in .arch{clip-path:inset(0 0 0 0 round 999px 999px 16px 16px)}
 
 /* reviews: one large quote at a time, with previous and next */
-/* home order from Tatiana down (owner, 2026-12-10): Tatiana, reviews on the tan, Instagram, Before you book, footer.
-   The same room above and below each tan band, as on v2 */
-.words-band{background:var(--sand)}
-.words{padding-block:clamp(96px,14vh,160px)}
+.words{padding-top:clamp(160px,22vh,260px)}
 .q-stage{display:grid}
 /* the outgoing quote only fades (150ms); the incoming one waits 120ms, then fades and rises 8px, so two never overlap */
 .q-stage>blockquote{grid-area:1/1;margin:0;transition:opacity .25s ease .12s,transform .3s var(--ease) .12s}
@@ -123,7 +120,7 @@
 .q-ctl .stat{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:15px;color:var(--ink-2)}
 
 /* instagram: drifts sideways, faster while you scroll */
-.ig{padding-top:clamp(96px,14vh,160px)}
+.ig{padding-top:clamp(112px,16vh,176px)}
 /* the Instagram banner is v2's (owner, 2026-12-07): big heading, outlined Follow button, 48px pause, larger tiles */
 .ig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
 .ig-h{font-size:clamp(42px,6vw,88px);line-height:1.02;letter-spacing:-.015em}
@@ -177,7 +174,7 @@
 @media (max-width:900px){.hero-media img,.say-static>img{object-position:40% 40%}}
 @media (max-width:600px){.hero-media img,.say-static>img{object-position:50% 40%}}
 /* the Instagram strip gets room above the sand Before you book band */
-.ig{padding-bottom:clamp(96px,14vh,160px)}
+.ig{padding-bottom:clamp(88px,12vh,136px)}
 /* the footer at v2's home sizes */
 .close{padding-top:clamp(112px,16vh,180px)}
 .close .h2{font-size:clamp(42px,6vw,88px)}
@@ -214,9 +211,3 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 #byb .btn{letter-spacing:0}
 @media (prefers-reduced-motion:reduce){dialog#byb[open]{animation:dlgfade .15s ease!important}}
 @keyframes dlgfade{from{opacity:0}}
-/* one canvas, several tones (owner, 2026-12-10): with the script, the sections from the results down have no fills
-   of their own and sit on one background that blends between their tones as you scroll (page-index.js), so no
-   edges. Without it, the bands stay as they were. */
-:root{--flowbg:var(--sand)}
-html.flow #main{background:var(--flowbg)}
-html.flow .band,html.flow .svc,html.flow .words-band,html.flow .byb-band{background:transparent}

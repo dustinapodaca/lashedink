@@ -131,7 +131,7 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
-        <section className="w res" id="results" data-bg="flow" data-lb-set aria-labelledby="res-h">
+        <section className="w res" id="results" data-bg="paper" data-lb-set aria-labelledby="res-h">
           <div className="res-head">
             <h2 className="h2" id="res-h">Natural and subtle to bold and dramatic.</h2>
             <div>
@@ -163,10 +163,10 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
-        <div className="band" data-bg="flow" data-pull=".3" aria-hidden="true">
+        <div className="band" data-bg="paper" data-pull=".3" aria-hidden="true">
           <img {...responsive('/images/d/hero-lash.jpg', SLOT.band)} alt="" loading="lazy" />
         </div>
-        <section className="svc" id="services" data-bg="flow" aria-labelledby="menu-h">
+        <section className="svc" id="services" data-bg="sand" aria-labelledby="menu-h">
           <div className="w">
             <div className="svc-head">
               <h2 className="h2" id="menu-h">Lashes, brows and lips</h2>
@@ -399,7 +399,7 @@ export default async function DHomePage() {
           </div>
         </section>
         {/* v2's Tatiana section (owner, 2026-12-10): same photo, copy, buttons and layout on desktop and phones */}
-        <section className="w tati" id="tati" data-bg="flow" aria-labelledby="tati-h">
+        <section className="w tati" id="tati" data-bg="paper" aria-labelledby="tati-h">
           <div className="tati-t">
             <h2 className="h2" id="tati-h">Tatiana Herran</h2>
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
@@ -422,52 +422,49 @@ export default async function DHomePage() {
             </div>
           </figure>
         </section>
-        {/* reviews right after Tatiana (owner, 2026-12-10) */}
-        <section className="words-band" id="words" data-bg="flow" aria-labelledby="words-h">
-          <div className="w words">
-            <h2 className="sr" id="words-h">What clients say</h2>
-            <div className="q-stage" aria-live="polite">
-              <blockquote id="q0">
-                <p>“I also gained so much knowledge about skin and permanent makeup from Tatiana.”</p>
-                <footer>Marissa P., correction</footer>
-              </blockquote>
-              <blockquote id="q1" aria-hidden="true">
-                <p>“Hands down the best lash artist in Denver!”</p>
-                <footer>Rachel S., lash extensions for almost four years</footer>
-              </blockquote>
-              <blockquote id="q2" aria-hidden="true">
-                <p>“My brows have held up for 4+ years.”</p>
-                <footer>Deidre H., microblading and lashes</footer>
-              </blockquote>
-              <blockquote id="q3" aria-hidden="true">
-                <p>“Extremely detail oriented, responsive, professional & so sweet.”</p>
-                <footer>Summer V.</footer>
-              </blockquote>
-              <blockquote id="q4" aria-hidden="true">
-                <p>“Tatiana is by far the most talented, she’s like an artist.”</p>
-                <footer>Heidi S., lash extensions</footer>
-              </blockquote>
-            </div>
-            <div className="q-ctl">
-              <button className="ib" id="qPrev" aria-label="Previous review">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m15 18-6-6 6-6" />
-                </svg>
-              </button>
-              <button className="ib" id="qNext" aria-label="Next review">
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="m9 18 6-6-6-6" />
-                </svg>
-              </button>
-              <span className="count" id="qCount">1 of 5</span>
-              <p className="stat">
-                <span>Rated 5.0 from 12 Google reviews.</span>
-                <a className="tl" href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
-              </p>
-            </div>
+        <section className="w words" id="words" data-bg="paper" aria-labelledby="words-h">
+          <h2 className="sr" id="words-h">What clients say</h2>
+          <div className="q-stage" aria-live="polite">
+            <blockquote id="q0">
+              <p>“I also gained so much knowledge about skin and permanent makeup from Tatiana.”</p>
+              <footer>Marissa P., correction</footer>
+            </blockquote>
+            <blockquote id="q1" aria-hidden="true">
+              <p>“Hands down the best lash artist in Denver!”</p>
+              <footer>Rachel S., lash extensions for almost four years</footer>
+            </blockquote>
+            <blockquote id="q2" aria-hidden="true">
+              <p>“My brows have held up for 4+ years.”</p>
+              <footer>Deidre H., microblading and lashes</footer>
+            </blockquote>
+            <blockquote id="q3" aria-hidden="true">
+              <p>“Extremely detail oriented, responsive, professional & so sweet.”</p>
+              <footer>Summer V.</footer>
+            </blockquote>
+            <blockquote id="q4" aria-hidden="true">
+              <p>“Tatiana is by far the most talented, she’s like an artist.”</p>
+              <footer>Heidi S., lash extensions</footer>
+            </blockquote>
+          </div>
+          <div className="q-ctl">
+            <button className="ib" id="qPrev" aria-label="Previous review">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button className="ib" id="qNext" aria-label="Next review">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+            <span className="count" id="qCount">1 of 5</span>
+            <p className="stat">
+              <span>Rated 5.0 from 12 Google reviews.</span>
+              <a className="tl" href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
+            </p>
           </div>
         </section>
-        <section className="ig" id="ig" data-bg="flow" aria-labelledby="ig-h">
+        <section className="ig" id="ig" data-bg="paper" aria-labelledby="ig-h">
           <div className="w ig-head">
             <h2 className="h2 ig-h" id="ig-h">@lashed.ink</h2>
             <div className="ig-acts">
@@ -495,7 +492,7 @@ export default async function DHomePage() {
           </div>
         </section>
         {/* v2's short version (owner, 2026-12-10); Read the full list opens v2's dialog (below), and is a link to the list on Services without the script */}
-        <section className="byb-band" id="before" data-bg="flow" aria-labelledby="byb-h">
+        <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
           <div className="w bybs">
             <div>
               <h2 className="h2" id="byb-h">Before you book</h2>
