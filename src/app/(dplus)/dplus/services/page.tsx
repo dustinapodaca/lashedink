@@ -74,132 +74,6 @@ export default function DServicesPage() {
             <a className="tl" href="#before">Before you book</a>
           </nav>
         </div>
-        {/* v2's "Recent before and afters" row (owner, 2026-12-07), drifting sideways from page load like the
-            Instagram strip but slower; page-services.js runs it, with a pause button and hover/focus pause */}
-        <section className="results" id="results" data-bg="paper" data-lb-set aria-labelledby="r-h">
-          <div className="w results-head">
-            <h2 className="h2" id="r-h">Recent before and afters</h2>
-            <div className="results-acts">
-              <button className="ib ba-pause" id="baPause" type="button" hidden>
-                <span className="sr" id="baPauseL">Pause the moving photos</span>
-                <span className="i-pause">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" />
-                  </svg>
-                </span>
-                <span className="i-play" hidden>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z" />
-                  </svg>
-                </span>
-              </button>
-              <a className="tl" href="https://www.instagram.com/lashed.ink/">More on Instagram</a>
-            </div>
-          </div>
-          <div className="ba-track">
-            <div className="ba-row" id="baRow">
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
-                  <img {...responsive('/images/d/ba-lash1.jpg', SLOT.beforeAfter)} alt="Before and after: Lash extensions" loading="eager" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Lash extensions</figcaption>
-              </figure>
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/b4.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="eager" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Brows</figcaption>
-              </figure>
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba1.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="eager" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Brows</figcaption>
-              </figure>
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/b3.jpg', SLOT.beforeAfter)} alt="Before and after: Brows, eyes closed" loading="lazy" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Brows</figcaption>
-              </figure>
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/b5.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Brows</figcaption>
-              </figure>
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
-                  <img {...responsive('/images/instagram/lashes/lash-11.jpg', SLOT.beforeAfter)} alt="Before and after: Lash extensions" loading="lazy" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Lash extensions</figcaption>
-              </figure>
-              <figure>
-                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/ba6.jpg', SLOT.beforeAfter)} alt="Before and after: Brows" loading="lazy" />
-                  <span className="zm" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M15 3h6v6" />
-                      <path d="M9 21H3v-6" />
-                      <path d="m21 3-7 7" />
-                      <path d="m3 21 7-7" />
-                    </svg>
-                  </span>
-                </button>
-                <figcaption>Brows</figcaption>
-              </figure>
-            </div>
-          </div>
-        </section>
         <section className="w sgrp" id="lashes" data-bg="paper" aria-labelledby="lashes-h">
           <div className="sgrp-head">
             <h2 className="h2" id="lashes-h">Lash extensions</h2>
@@ -1310,6 +1184,132 @@ export default function DServicesPage() {
               </div>
             </div>
           </details>
+        </section>
+        {/* v2's "Recent before and afters" row (owner, 2026-12-07), after the services (owner, 2026-12-10), drifting sideways from page load like the
+            Instagram strip but slower; page-services.js runs it, with a pause button and hover/focus pause */}
+        <section className="results" id="results" data-bg="paper" data-lb-set aria-labelledby="r-h">
+          <div className="w results-head">
+            <h2 className="h2" id="r-h">Recent before and afters</h2>
+            <div className="results-acts">
+              <button className="ib ba-pause" id="baPause" type="button" hidden>
+                <span className="sr" id="baPauseL">Pause the moving photos</span>
+                <span className="i-pause">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </span>
+                <span className="i-play" hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z" />
+                  </svg>
+                </span>
+              </button>
+              <a className="tl" href="https://www.instagram.com/lashed.ink/">More on Instagram</a>
+            </div>
+          </div>
+          <div className="ba-track">
+            <div className="ba-row" id="baRow">
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
+                  <img {...responsive('/images/d/ba-lash1.jpg', SLOT.baDplus)} alt="Before and after: Lash extensions" loading="eager" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Lash extensions</figcaption>
+              </figure>
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                  <img {...responsive('/images/d/b4.jpg', SLOT.baDplus)} alt="Before and after: Brows" loading="eager" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Brows</figcaption>
+              </figure>
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                  <img {...responsive('/images/d/ba1.jpg', SLOT.baDplus)} alt="Before and after: Brows" loading="eager" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Brows</figcaption>
+              </figure>
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                  <img {...responsive('/images/d/b3.jpg', SLOT.baDplus)} alt="Before and after: Brows, eyes closed" loading="lazy" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Brows</figcaption>
+              </figure>
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                  <img {...responsive('/images/d/b5.jpg', SLOT.baDplus)} alt="Before and after: Brows" loading="lazy" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Brows</figcaption>
+              </figure>
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
+                  <img {...responsive('/images/instagram/lashes/lash-11.jpg', SLOT.baDplus)} alt="Before and after: Lash extensions" loading="lazy" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Lash extensions</figcaption>
+              </figure>
+              <figure>
+                <button type="button" className="zoom" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                  <img {...responsive('/images/d/ba6.jpg', SLOT.baDplus)} alt="Before and after: Brows" loading="lazy" />
+                  <span className="zm" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M15 3h6v6" />
+                      <path d="M9 21H3v-6" />
+                      <path d="m21 3-7 7" />
+                      <path d="m3 21 7-7" />
+                    </svg>
+                  </span>
+                </button>
+                <figcaption>Brows</figcaption>
+              </figure>
+            </div>
+          </div>
         </section>
         <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
           <div className="w byb">

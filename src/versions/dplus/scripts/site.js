@@ -70,7 +70,7 @@ if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gs
   const secs=[...d.querySelectorAll('[data-bg]')];
   secs.forEach((sec,i)=>{
     const c=cols[sec.dataset.bg],next=secs[i+1];
-    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':0,endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
+    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':-1,/* -1: a section starting at 0 isn't active at the very top */endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
   });
   /* not in v2: D+'s FAQ and service panels open and close, so re-measure when the page's height changes */
   let rt=0,lastH=d.body.scrollHeight;

@@ -1,5 +1,7 @@
 .jump{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:32px}
-.results{padding-top:8px}
+/* the before and afters sit after the services (owner, 2026-12-10): spaced like a service group, and the first group takes the small gap under the page title they had */
+.results{padding-top:clamp(96px,14vh,152px)}
+.ph-head+.sgrp{padding-top:8px}
  /* recent before and afters: v2's row (owner, 2026-12-07). --ba-edge is the page's left text edge, set by
    page-services.js, so the first photo starts in line with the heading */
 .results-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
@@ -10,6 +12,8 @@
 .ba-track::-webkit-scrollbar{display:none}
 .ba-row{display:flex;gap:20px;width:max-content;padding:0 var(--gut) 8px var(--ba-edge)}
 .ba-row figure{margin:0;flex:0 0 clamp(280px,38vw,520px);scroll-snap-align:start}
+/* half size on desktop (owner, 2026-12-10); phones and tablets keep the size above */
+@media (min-width:861px){.ba-row figure{flex-basis:clamp(180px,19vw,260px)}}
 /* drifting (page-services.js adds .ba-on): the script moves the scroll position, so swiping, trackpads and
    dragging still scroll it by hand; snapping is off so it doesn't fight the drift */
 .ba-on{scroll-snap-type:none;overscroll-behavior-x:contain;cursor:grab}

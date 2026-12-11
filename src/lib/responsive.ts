@@ -18,6 +18,7 @@ export const SLOT = {
   ask: '200px',
   instagram: '(max-width: 900px) 180px, (max-width: 1100px) 205px, 280px',
   beforeAfter: '(max-width: 900px) 295px, (max-width: 1100px) 390px, 520px',
+  baDplus: '(max-width: 860px) 295px, 260px', // D+ Services: half size on desktop (owner, 2026-12-10)
   svcCard: '(max-width: 600px) 122vw, 565px',
   // D+
   svcPic: '(max-width: 1100px) 570px, 700px',
