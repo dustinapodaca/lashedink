@@ -40,6 +40,10 @@ gsap.registerPlugin(ScrollTrigger);
       end:()=>'top '+Math.round(Math.max(innerHeight*.32,innerHeight-foot.offsetHeight))+'px'};
     gsap.fromTo(card,{scale:1,borderBottomLeftRadius:0,borderBottomRightRadius:0},
       {scale:()=>1-2*inset()/card.offsetWidth,borderBottomLeftRadius:()=>rad(),borderBottomRightRadius:()=>rad(),ease:'none',immediateRender:false,scrollTrigger:st});
+    /* the Instagram strip's own background turns cocoa over the first 12% of a screen once the footer shows, while the sides are a few pixels in, so the gaps between photos next to the card's sides
+       never show the paper or tan behind them (owner, 2026-12-11) */
+    const strip=document.querySelector('.ig-track');
+    if(strip)gsap.fromTo(strip,{'--strip':0},{'--strip':1,ease:'none',immediateRender:false,scrollTrigger:{trigger:foot,start:'top bottom',end:'top 88%',scrub:true}});
     gsap.fromTo([...foot.children],{y:()=>-Math.round(Math.min(foot.offsetHeight,innerHeight)*.3)},{y:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:foot,start:'top bottom',end:'bottom bottom',scrub:true,invalidateOnRefresh:true}})}}
 /* Tati's photo drifts inside its arch, as on v2 (2026-12-10) */
 gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#tatiFrame',start:'top bottom',end:'bottom top',scrub:true}});
