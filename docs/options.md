@@ -38,21 +38,13 @@ Same for `/services`, `/about`, `/info` and `/contact`.
    switch and `src/lib/versions.ts`.
 3. Update this list.
 
-## D+ open menu layout (2026-12-10)
+## D+ open menu layout (2026-12-10): decided
 
-The owner said the open menu's links and photo sat too far apart with too much empty space. Four layouts,
-on one param on any D+ page: `?menu=<key>`. The pick is kept in localStorage so links inside the site keep
-it; `?menu=current` goes back. **`current` is the default** until one is picked. Code: the option list and
-the param in `src/versions/dplus/scripts/site.js`, the layouts in `src/versions/dplus/site.css` (search
-"menu layout options"), keyed on `html[data-menu]`.
+The owner said the open menu's links and photo sat too far apart. Four layouts were compared at
+`?menu=close|split|rows|cover`; the owner picked **close** (links and arch photo side by side, centred
+together on desktop; phones unchanged), now the only menu (`src/versions/dplus/site.css`, "menu on desktop").
+The param is gone.
 
-| Key | Layout | Link (dev) |
-| --- | --- | --- |
-| `current` | As it was: big links left, arch photo far right | `http://localhost:3000/services?menu=current` |
-| `close` | Links and arch photo side by side, centred together; phones as now | `http://localhost:3000/services?menu=close` |
-| `split` | Links on the left half, photo fills the right half under the nav (H&M on Mobbin); on phones the photo fills the space between the links and the address | `http://localhost:3000/services?menu=split` |
-| `rows` | Numbered full-width rows between fine lines; a small arch photo floats level with the row you point at (Open on Mobbin); phones get the numbered rows | `http://localhost:3000/services?menu=rows` |
-| `cover` | The photo fills the sheet under the nav, darkened on the left, links in cream (A24 on Mobbin); same on phones | `http://localhost:3000/services?menu=cover` |
-
-When one is picked: make its rules the plain `.menu` rules, remove the `data-menu` code and the other
-layouts, and update this list.
+- **Kept for later**: `split` (links on the left half, photo filling the right half; on phones the photo
+  fills the space between the links and the address). Tag `menu-split-option` (commit 4442935) has it, with
+  `rows` and `cover` too, all behind `?menu=`.
