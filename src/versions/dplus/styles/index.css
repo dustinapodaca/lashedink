@@ -105,7 +105,7 @@
 .js.motion .tati-p.in .arch{clip-path:inset(0 0 0 0 round 999px 999px 16px 16px)}
 
 /* reviews: one large quote at a time, with previous and next */
-.words{padding-top:clamp(160px,22vh,260px)}
+.words{padding-top:clamp(112px,16vh,176px);padding-bottom:clamp(88px,12vh,136px)}/* Instagram now comes before the reviews (owner, 2026-12-10): each takes the spacing of the spot it moved into */
 .q-stage{display:grid}
 /* the outgoing quote only fades (150ms); the incoming one waits 120ms, then fades and rises 8px, so two never overlap */
 .q-stage>blockquote{grid-area:1/1;margin:0;transition:opacity .25s ease .12s,transform .3s var(--ease) .12s}
@@ -120,7 +120,7 @@
 .q-ctl .stat{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;font-size:15px;color:var(--ink-2)}
 
 /* instagram: drifts sideways, faster while you scroll */
-.ig{padding-top:clamp(112px,16vh,176px)}
+.ig{padding-top:clamp(160px,22vh,260px)}
 /* the Instagram banner is v2's (owner, 2026-12-07): big heading, outlined Follow button, 48px pause, larger tiles */
 .ig-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:40px}
 .ig-h{font-size:clamp(42px,6vw,88px);line-height:1.02;letter-spacing:-.015em}
@@ -174,7 +174,7 @@
 @media (max-width:900px){.hero-media img,.say-static>img{object-position:40% 40%}}
 @media (max-width:600px){.hero-media img,.say-static>img{object-position:50% 40%}}
 /* the Instagram strip gets room above the sand Before you book band */
-.ig{padding-bottom:clamp(88px,12vh,136px)}
+.ig{padding-bottom:0}
 /* the footer at v2's home sizes */
 .close{padding-top:clamp(112px,16vh,180px)}
 .close .h2{font-size:clamp(42px,6vw,88px)}

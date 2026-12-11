@@ -422,6 +422,33 @@ export default async function DHomePage() {
             </div>
           </figure>
         </section>
+        <section className="ig" id="ig" data-bg="paper" aria-labelledby="ig-h">
+          <div className="w ig-head">
+            <h2 className="h2 ig-h" id="ig-h">@lashed.ink</h2>
+            <div className="ig-acts">
+              <button className="ib ig-pause" id="igPause" type="button" hidden>
+                <span className="sr" id="igPauseL">Pause the moving photos</span>
+                <span className="i-pause">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="5" width="4" height="14" rx="1" />
+                    <rect x="14" y="5" width="4" height="14" rx="1" />
+                  </svg>
+                </span>
+                <span className="i-play" hidden>
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z" />
+                  </svg>
+                </span>
+              </button>
+              <a className="btn btn-line" href="https://www.instagram.com/lashed.ink/">Follow @lashed.ink</a>
+            </div>
+          </div>
+          <div className="ig-track">
+            <div className="ig-row" id="igRow">
+              <InstagramItems posts={posts} version="dplus" />
+            </div>
+          </div>
+        </section>
         <section className="w words" id="words" data-bg="paper" aria-labelledby="words-h">
           <h2 className="sr" id="words-h">What clients say</h2>
           <div className="q-stage" aria-live="polite">
@@ -462,33 +489,6 @@ export default async function DHomePage() {
               <span>Rated 5.0 from 12 Google reviews.</span>
               <a className="tl" href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
             </p>
-          </div>
-        </section>
-        <section className="ig" id="ig" data-bg="paper" aria-labelledby="ig-h">
-          <div className="w ig-head">
-            <h2 className="h2 ig-h" id="ig-h">@lashed.ink</h2>
-            <div className="ig-acts">
-              <button className="ib ig-pause" id="igPause" type="button" hidden>
-                <span className="sr" id="igPauseL">Pause the moving photos</span>
-                <span className="i-pause">
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <rect x="6" y="5" width="4" height="14" rx="1" />
-                    <rect x="14" y="5" width="4" height="14" rx="1" />
-                  </svg>
-                </span>
-                <span className="i-play" hidden>
-                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
-                    <path d="M7 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L8.5 4.64A1 1 0 0 0 7 5.5z" />
-                  </svg>
-                </span>
-              </button>
-              <a className="btn btn-line" href="https://www.instagram.com/lashed.ink/">Follow @lashed.ink</a>
-            </div>
-          </div>
-          <div className="ig-track">
-            <div className="ig-row" id="igRow">
-              <InstagramItems posts={posts} version="dplus" />
-            </div>
           </div>
         </section>
         <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
