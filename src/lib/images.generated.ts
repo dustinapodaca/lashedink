@@ -212,6 +212,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1100,
     "height": 1100
   },
+  "/images/d/lash-cover.jpg": {
+    "src": "/images/opt/d-lash-cover-1200.8fc215e8.webp",
+    "srcSet": "/images/opt/d-lash-cover-480.47a35f7f.webp 480w, /images/opt/d-lash-cover-800.8a71d7c9.webp 800w, /images/opt/d-lash-cover-1200.8fc215e8.webp 1200w, /images/opt/d-lash-cover-1600.18a14d86.webp 1600w, /images/opt/d-lash-cover-1688.797cd18a.webp 1688w",
+    "width": 1688,
+    "height": 1686
+  },
   "/images/d/neon-sign.jpg": {
     "src": "/images/opt/d-neon-sign-1200.b813492b.webp",
     "srcSet": "/images/opt/d-neon-sign-480.40a070d8.webp 480w, /images/opt/d-neon-sign-800.378efe13.webp 800w, /images/opt/d-neon-sign-1200.b813492b.webp 1200w, /images/opt/d-neon-sign-1600.7e5b7711.webp 1600w, /images/opt/d-neon-sign-1786.d6ee5987.webp 1786w",

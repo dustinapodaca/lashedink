@@ -139,8 +139,9 @@ export default async function DHomePage() {
           </div>
           <div className="res-grid">
             <figure className="a rise">
-              <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Before and after: Lash extensions">
-                <img {...responsive('/images/d/ba-lash1.jpg', SLOT.wide)} alt="Before and after: Lash extensions" loading="lazy" />
+              {/* Tati's lash photo (classiccoverphoto, 2026-12-10) */}
+              <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Lash extensions, close-up">
+                <img {...responsive('/images/d/lash-cover.jpg', SLOT.wide)} alt="Lash extensions, close-up of a brown eye" loading="lazy" />
               </button>
               <figcaption>Lash extensions</figcaption>
             </figure>
