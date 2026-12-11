@@ -235,10 +235,11 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 /* colour, two options to compare (owner, 2026-12-11; docs/options.md):
    photos (default, ?flow=photos): the tan starts halfway down the Instagram photos, so the photos join paper and tan
    and the page darkens once, paper, tan, cocoa, with no stripe */
-/* the tan behind the photos' lower half is Before you book itself, reaching up under them, not a background on the
-   Instagram section: so when the card draws in for the footer, nothing is left beside the photos (owner, 2026-12-11) */
-html:not([data-flow=panels]) #before{margin-top:calc(var(--tile)/-2)}
-html:not([data-flow=panels]) .bybs{padding-top:calc(var(--gap) + var(--tile)/2)}
+/* Before you book reaches up behind the whole photo row, its tan feathering in from white across the photos (centred
+   halfway down them, as before), so there is no background of the Instagram section's own beside the photos. When
+   the card draws in for the footer, the brown at the sides fades in the same way (.close::before) (owner, 2026-12-11) */
+html:not([data-flow=panels]) #before{margin-top:calc(-1*var(--tile));background:linear-gradient(to bottom,var(--paper) calc(var(--tile)*.2),var(--sand) calc(var(--tile)*.8))}
+html:not([data-flow=panels]) .bybs{padding-top:calc(var(--gap) + var(--tile))}
 .ig-track{z-index:47}
 /* panels (?flow=panels): the photos stay on paper (its rounded Before you book and footer panels gave way to the footer reveal
    below, 2026-12-11) */
@@ -251,6 +252,7 @@ html[data-flow=panels]{--inset:clamp(12px,2vw,32px);--panel-r:clamp(20px,2.4vw,3
 /* more room above the footer's content, so the card's rounded end has distance from it (owner, 2026-12-11) */
 .close{padding-top:clamp(160px,15vw,240px)}
 .close::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:var(--card-h,0);background:#231B17}
+html:not([data-flow=panels]) .close::before{background:linear-gradient(to bottom,rgb(35 27 23/0) calc(var(--tile)*.2),#231B17 calc(var(--tile)*.8))}
 .foot-nav-h{display:none}
 .close .foot-nav a{text-decoration:none}
 
