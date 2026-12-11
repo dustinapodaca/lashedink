@@ -30,7 +30,7 @@ dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
    behind the lash photo. Paper for the results, tan for the services, warm cream for Tatiana, tan for the
    reviews and Instagram, a deeper nude for Before you book. The nav follows (data-bg="flow" in site.js).
    A colour change, not motion, so it runs with reduced motion too. */
-if(window.gsap&&window.ScrollTrigger){const ST=window.ScrollTrigger,PAPER=[253,252,250],TAN=[241,232,224],CREAM=[248,243,238],NUDE=[236,225,215];
+if(window.gsap&&window.ScrollTrigger){const ST=window.ScrollTrigger,PAPER=[253,252,250],TAN=[241,232,224],CREAM=[251,248,245],NUDE=[232,219,208];
   const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')',ease=t=>t*t*(3-2*t);
   const steps=[['.band',TAN,'top 75%','bottom 45%'],['#tati',CREAM,'top 70%','top 30%'],['#words',TAN,'top 70%','top 30%'],['#before',NUDE,'top 70%','top 30%']];
   const sts=[];const paint=()=>{let c=PAPER.map(v=>v),out=mix(PAPER,PAPER,0);
