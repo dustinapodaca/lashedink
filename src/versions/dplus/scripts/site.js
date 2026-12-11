@@ -65,7 +65,7 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
    v2's home-page code, copied (2026-12-10), on every page, with D+'s colours (and dark for About);
    refreshPriority so it's measured after the home page's pinned sections */
 if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gsap.registerPlugin(ScrollTrigger);
-  const cols={paper:'#FDFCFA',sand:'#F1E8E0',cocoa:'#2A201B',foot:'#231B17',dark:'#140F0C'};/* foot: v2's footer brown (owner, 2026-12-11) */
+  const cols={paper:'#FDFCFA',sand:'#F1E8E0',cocoa:'#231B17',foot:'#231B17',dark:'#140F0C'};/* foot: v2's footer brown (owner, 2026-12-11) */
   /* two changes from v2, both for D+'s layout: each section runs until the next one starts (D+ has margins between
      sections, and v2's version kept the old colour across them), and the first starts at the top of the page (the home
      hero is pinned, so its own start is measured after the pin) */
