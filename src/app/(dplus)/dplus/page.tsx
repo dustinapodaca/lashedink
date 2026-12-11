@@ -35,7 +35,7 @@ export default async function DHomePage() {
           <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
-        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
@@ -109,7 +109,7 @@ export default async function DHomePage() {
                   Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood, CO.
                 </p>
                 <div className="acts say-l">
-                  <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book an appointment</a>
+                  <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book an appointment</a>
                   <a className="tl" href="#services">See services</a>
                 </div>
               </div>
@@ -125,7 +125,7 @@ export default async function DHomePage() {
                 Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood, CO.
               </p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book an appointment</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book an appointment</a>
                 <a className="tl" href="#services">See services</a>
               </div>
             </div>
@@ -406,7 +406,7 @@ export default async function DHomePage() {
               </p>
             </div>
             <div className="acts">
-              <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book with Tati</a>
+              <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book with Tati</a>
               <a className="btn btn-line" href="/about">More about Tati</a>
             </div>
           </div>
@@ -537,7 +537,7 @@ export default async function DHomePage() {
               <h2 className="h2">Book an appointment</h2>
               <p className="lead">Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.</p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>

@@ -27,7 +27,7 @@ export default function DServicesPage() {
           <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
-        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
@@ -159,7 +159,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book classic lashes</a>
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book classic lashes</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -274,7 +274,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book hybrid lashes</a>
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book hybrid lashes</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -474,7 +474,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book volume lashes</a>
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book volume lashes</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -1032,7 +1032,7 @@ export default function DServicesPage() {
                 Not permanent makeup. Tint darkens and defines, lasting up to 2 weeks on skin and 4 on hair. Lamination relaxes brow hairs so they sit lifted, for fuller-looking brows.
               </p>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint and lamination</a>
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book brow tint and lamination</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -1540,7 +1540,7 @@ export default function DServicesPage() {
               <h2 className="h2" id="byb-h">Before you book</h2>
               <p className="lead">A few things to know first. Then booking is one tap.</p>
               <div className="acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
                 <a className="tl" href="/info">Full FAQ and policies</a>
               </div>
             </div>
@@ -1577,7 +1577,7 @@ export default function DServicesPage() {
                 </ul>
               </div>
               <div className="acts byb-end">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
               </div>
             </div>
           </div>
@@ -1590,7 +1590,7 @@ export default function DServicesPage() {
               <h2 className="h2">Book an appointment</h2>
               <p className="lead">Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.</p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>

@@ -27,7 +27,7 @@ export default function DInfoPage() {
           <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
-        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
@@ -260,7 +260,7 @@ export default function DInfoPage() {
               <h2 className="h2">Still have a question?</h2>
               <p className="lead">Send a message and Tati will get back to you, or book when you’re ready.</p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Ask Tati</a>
               </div>
             </div>

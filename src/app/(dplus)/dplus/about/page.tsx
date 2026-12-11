@@ -29,7 +29,7 @@ export default function DAboutPage() {
           <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
-        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
@@ -93,7 +93,7 @@ export default function DAboutPage() {
                 Book an appointment for a customized experience that enhances your natural beauty and highlights your unique features.
               </p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book with Tati</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book with Tati</a>
                 <a className="btn btn-line" href="/services">See services</a>
               </div>
             </div>
@@ -265,7 +265,7 @@ export default function DAboutPage() {
               <h2 className="h2">Book an appointment</h2>
               <p className="lead">Lash appointments book directly. Permanent makeup starts with a free consultation, so send a message or book one online.</p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
                 <a className="btn btn-line" href="/contact">Send a message</a>
               </div>
             </div>

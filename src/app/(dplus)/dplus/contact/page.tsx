@@ -27,7 +27,7 @@ export default function DContactPage() {
           <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
-        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
+        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
@@ -220,7 +220,7 @@ export default function DContactPage() {
               <h2 className="h3">Thank you, your message is on its way.</h2>
               <p>
                 {"Tati will reply by email or text. To book right away, use "}
-                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">online booking</a>
+                <a href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">online booking</a>
                 .
               </p>
             </div>
@@ -234,7 +234,7 @@ export default function DContactPage() {
               <h2 className="h2">Ready to book?</h2>
               <p className="lead">Lash appointments book directly on Square. Permanent makeup starts with a free consultation.</p>
               <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book on Square</a>
+                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
                 <a className="btn btn-line" href="/services">See services</a>
               </div>
             </div>
