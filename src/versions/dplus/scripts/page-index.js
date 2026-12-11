@@ -24,6 +24,20 @@ const dlg=document.getElementById('byb');
 document.getElementById('openByb').onclick=e=>{e.preventDefault();dlg.showModal()};
 ['closeByb','okByb'].forEach(id=>document.getElementById(id).onclick=()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+/* one canvas, several tones (owner, 2026-12-10: the hard paper and tan bands read cookie cutter, but one colour
+   is too flat; no extra motion). Each section keeps a tone, and the background blends from one to the next while
+   the next section's top crosses the middle of the screen, so there is never an edge. The first change happens
+   behind the lash photo. Paper for the results, tan for the services, warm cream for Tatiana, tan for the
+   reviews and Instagram, a deeper nude for Before you book. The nav follows (data-bg="flow" in site.js).
+   A colour change, not motion, so it runs with reduced motion too. */
+if(window.gsap&&window.ScrollTrigger){const ST=window.ScrollTrigger,PAPER=[253,252,250],TAN=[241,232,224],CREAM=[248,243,238],NUDE=[236,225,215];
+  const mix=(a,b,t)=>'rgb('+a.map((v,i)=>Math.round(v+(b[i]-v)*t)).join(',')+')',ease=t=>t*t*(3-2*t);
+  const steps=[['.band',TAN,'top 75%','bottom 45%'],['#tati',CREAM,'top 70%','top 30%'],['#words',TAN,'top 70%','top 30%'],['#before',NUDE,'top 70%','top 30%']];
+  const sts=[];const paint=()=>{let c=PAPER.map(v=>v),out=mix(PAPER,PAPER,0);
+    for(let i=0;i<steps.length;i++){const st=sts[i];if(!st)break;const p=st.progress;if(p<=0)break;out=mix(c,steps[i][1],ease(p));if(p<1)break;c=steps[i][1]}
+    root.style.setProperty('--flowbg',out)};
+  steps.forEach(([sel,,start,end])=>{const el=document.querySelector(sel);if(el)sts.push(ST.create({trigger:el,start,end,refreshPriority:-1,onUpdate:paint,onRefresh:paint}))});
+  paint();root.classList.add('flow')}
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);

@@ -214,3 +214,9 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 #byb .btn{letter-spacing:0}
 @media (prefers-reduced-motion:reduce){dialog#byb[open]{animation:dlgfade .15s ease!important}}
 @keyframes dlgfade{from{opacity:0}}
+/* one canvas, several tones (owner, 2026-12-10): with the script, the sections from the results down have no fills
+   of their own and sit on one background that blends between their tones as you scroll (page-index.js), so no
+   edges. Without it, the bands stay as they were. */
+:root{--flowbg:var(--sand)}
+html.flow #main{background:var(--flowbg)}
+html.flow .band,html.flow .svc,html.flow .words-band,html.flow .byb-band{background:transparent}
