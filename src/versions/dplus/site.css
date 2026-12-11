@@ -241,6 +241,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 /* footer reveal (site.js): the card above the footer sits over it; the brown round its sides is this ::before, as tall
    as the card, overlapping the footer by 1px so their fractional-pixel seam doesn't show */
 [data-foot-card]{position:relative;z-index:46;transform-origin:50% 0}
-main[data-foot-card]{background:var(--paper)}
+/* flow-root keeps the last child's bottom margin inside the card (Contact's panel had 126px poking out, which the footer's brown filled above its words) */
+main[data-foot-card]{background:var(--paper);display:flow-root}
 .close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) + 1px);background:#231B17}
 

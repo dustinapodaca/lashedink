@@ -146,8 +146,16 @@ dds.forEach(det=>{
    ::before, kept as tall as the card. Transform and clip are cleared above the reveal, so nothing changes elsewhere. */
 {const card=d.querySelector('[data-foot-card]'),foot=d.querySelector('footer.close'),gsap=window.gsap;
   if(card&&foot&&!reduce&&gsap&&window.ScrollTrigger){
-    const setH=()=>foot.style.setProperty('--card-h',card.offsetHeight+'px');setH();
+    /* the card scales from its top (CSS), so its bottom lifts off the footer by the whole height it loses. On Home
+       the card is Before you book, about a screen tall, so the lift is about 60px. Where the card is the whole page
+       (<main> on Services, Info, Contact) that was 220 to 400px: the page's end ran off the top before the reveal was
+       done and left a band of brown over the footer's words. Those pages scale from one screen above their bottom
+       instead, so their end lifts about as much as Home's (owner, 2026-12-11) */
+    const page=card.tagName==='MAIN';
+    const setH=()=>{foot.style.setProperty('--card-h',card.offsetHeight+'px');
+      if(page)card.style.transformOrigin='50% '+Math.max(0,card.offsetHeight-innerHeight)+'px'};setH();
     if('ResizeObserver' in window)new ResizeObserver(setH).observe(card,{box:'border-box'});
+    if(page)addEventListener('resize',setH,{passive:true});
     const inset=()=>Math.min(48,Math.max(12,innerWidth*.033)),rad=()=>Math.min(32,Math.max(18,innerWidth*.022));
     gsap.fromTo(card,{scale:1,clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'},
       {scale:()=>1-2*inset()/card.offsetWidth,clipPath:()=>'inset(0px 0px 0px 0px round 0px 0px '+rad()+'px '+rad()+'px)',ease:'none',immediateRender:false,
