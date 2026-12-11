@@ -5,6 +5,8 @@
 export default function init() {
 (function(){
 const d=document,root=d.documentElement,nav=d.querySelector('.nav');root.classList.add('js');
+/* home colour options to compare (owner, 2026-12-11): ?flow=photos (default) or ?flow=panels; see docs/options.md */
+{const f=new URLSearchParams(location.search).get('flow');if(f==='panels'||f==='photos')root.dataset.flow=f}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 if(!reduce)root.classList.add('motion');
 
@@ -69,8 +71,8 @@ if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gs
      hero is pinned, so its own start is measured after the pin) */
   const secs=[...d.querySelectorAll('[data-bg]')];
   secs.forEach((sec,i)=>{
-    const c=cols[sec.dataset.bg],next=secs[i+1];
-    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':-1,/* -1: a section starting at 0 isn't active at the very top */endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',sec.dataset.bg==='cocoa')}}});
+    const c=cols[(root.dataset.flow==='panels'&&sec.dataset.bgPanels)||sec.dataset.bg],next=secs[i+1];/* with ?flow=panels the nav stays paper over the panels */
+    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':-1,/* -1: a section starting at 0 isn't active at the very top */endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',c===cols.cocoa)}}});
   });
   /* not in v2: D+'s FAQ and service panels open and close, so re-measure when the page's height changes */
   let rt=0,lastH=d.body.scrollHeight;

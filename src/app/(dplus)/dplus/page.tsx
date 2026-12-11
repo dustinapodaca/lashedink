@@ -426,26 +426,31 @@ export default async function DHomePage() {
           <h2 className="sr" id="words-h">What clients say</h2>
           <div className="q-stage" aria-live="polite">
             <blockquote id="q0">
-              <p>“I also gained so much knowledge about skin and permanent makeup from Tatiana.”</p>
-              <footer>Marissa P., correction</footer>
-            </blockquote>
-            <blockquote id="q1" aria-hidden="true">
-              <p>“Hands down the best lash artist in Denver!”</p>
+              <p><span className="qm">“</span>Hands down the best lash artist in Denver!”</p>
               <footer>Rachel S., lash extensions for almost four years</footer>
             </blockquote>
+            <blockquote id="q1" aria-hidden="true">
+              <p><span className="qm">“</span>I also gained so much knowledge about skin and permanent makeup from Tatiana.”</p>
+              <footer>Marissa P., correction</footer>
+            </blockquote>
             <blockquote id="q2" aria-hidden="true">
-              <p>“My brows have held up for 4+ years.”</p>
+              <p><span className="qm">“</span>My brows have held up for 4+ years.”</p>
               <footer>Deidre H., microblading and lashes</footer>
             </blockquote>
             <blockquote id="q3" aria-hidden="true">
-              <p>“Extremely detail oriented, responsive, professional & so sweet.”</p>
+              <p><span className="qm">“</span>Extremely detail oriented, responsive, professional & so sweet.”</p>
               <footer>Summer V.</footer>
             </blockquote>
             <blockquote id="q4" aria-hidden="true">
-              <p>“Tatiana is by far the most talented, she’s like an artist.”</p>
+              <p><span className="qm">“</span>Tatiana is by far the most talented, she’s like an artist.”</p>
               <footer>Heidi S., lash extensions</footer>
             </blockquote>
           </div>
+          {/* the rating sits under the quote (2026-12-11); it was at the far right of the controls */}
+          <p className="q-rating">
+            <span>Rated 5.0 from 12 Google reviews.</span>
+            <a className="tl" href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
+          </p>
           <div className="q-ctl">
             <button className="ib" id="qPrev" aria-label="Previous review">
               <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -458,10 +463,6 @@ export default async function DHomePage() {
               </svg>
             </button>
             <span className="count" id="qCount">1 of 5</span>
-            <p className="stat">
-              <span>Rated 5.0 from 12 Google reviews.</span>
-              <a className="tl" href="https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1">Read them all on Google</a>
-            </p>
           </div>
         </section>
         <section className="ig" id="ig" data-bg="paper" aria-labelledby="ig-h">
@@ -492,7 +493,7 @@ export default async function DHomePage() {
           </div>
         </section>
         {/* v2's short version (owner, 2026-12-10); Read the full list opens v2's dialog (below), and is a link to the list on Services without the script */}
-        <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
+        <section className="byb-band" id="before" data-bg="sand" data-bg-panels="paper" aria-labelledby="byb-h">
           <div className="w bybs">
             <div>
               <h2 className="h2" id="byb-h">Before you book</h2>
@@ -524,7 +525,7 @@ export default async function DHomePage() {
           </div>
         </section>
       </main>
-      <footer className="close on-cocoa" data-bg="cocoa">
+      <footer className="close on-cocoa" data-bg="cocoa" data-bg-panels="paper">
         <div className="w">
           <div className="close-grid">
             <div>

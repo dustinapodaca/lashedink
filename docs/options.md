@@ -58,3 +58,19 @@ The param is gone.
 - **Kept for later**: `split` (links on the left half, photo filling the right half; on phones the photo
   fills the space between the links and the address). Tag `menu-split-option` (commit 4442935) has it, with
   `rows` and `cover` too, all behind `?menu=`.
+
+## D+ home colour from Tatiana down: photos or panels (2026-12-11)
+
+After the Impeccable critique of the D+ home (Tatiana down), the owner asked to compare two ways of going from
+paper to tan to the cocoa footer, with no motion added. Everything else from that pass (one gap between sections,
+one left edge, quieter Instagram and Before you book headings, the reviews leading with Rachel's quote) is in both.
+URL param `?flow=`, read in `src/versions/dplus/scripts/site.js`; CSS at the end of `src/versions/dplus/styles/index.css`.
+**`photos` is the default** (the critique's recommendation, 2026-12-11), and what shows without JavaScript.
+
+| Key | Option | Links (dev) |
+| --- | --- | --- |
+| `photos` | The tan starts halfway down the Instagram photos and runs into Before you book, then the cocoa footer: the page darkens once, with no stripe | `http://localhost:3000/dplus?flow=photos` |
+| `panels` | The page stays paper; Before you book and the footer are rounded panels set in from the edges (Flora and Framer on Mobbin). The nav stays paper over them (`data-bg-panels` on the sections) | `http://localhost:3000/dplus?flow=panels` |
+
+The param isn't remembered between pages (only the home page uses it). When one is picked: make it the only
+version, remove the other's CSS, the `?flow` lines in site.js and the `data-bg-panels` tags if panels lost.
