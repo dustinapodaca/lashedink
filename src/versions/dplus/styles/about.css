@@ -46,3 +46,6 @@ html:not(.menu-open) .dark .nav-book:hover{background:var(--cream-hover)}
 @media (max-width:860px){.ab,.story,.studio,.facts{grid-template-columns:minmax(0,1fr)}.ab .portrait{justify-self:start}.studio .b{padding-bottom:0}}
 /* the footer in the page's own dark colour, on this page only (owner, 2026-12-10) */
 .dark .close{background:var(--photo-bg)}
+/* no card slides over this footer, so its full top padding showed: 216px from the line to the heading (owner, 2026-12-11: too big);
+   now about what the other pages show as their footer comes up */
+.dark .close{padding-top:clamp(64px,7vw,104px)}
