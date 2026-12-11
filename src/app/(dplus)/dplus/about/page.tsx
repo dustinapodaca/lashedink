@@ -104,9 +104,10 @@ export default function DAboutPage() {
             </figure>
             <figure className="b rise">
               <div className="ph">
-                <img {...responsive('/images/d/studio-lash.jpg', SLOT.half)} alt="Close-up of a lash extension set being brushed through" loading="lazy" />
+                {/* Tati's photo of the studio sign (2026-12-10) */}
+                <img {...responsive('/images/d/neon-sign.jpg', SLOT.half)} alt="Pink neon sign in the studio reading This is where the magic happens" loading="lazy" />
               </div>
-              <figcaption>A fresh set of lash extensions</figcaption>
+              <figcaption>The neon sign in the studio</figcaption>
             </figure>
           </section>
           {/* process shots from Instagram (2026-12-07) */}

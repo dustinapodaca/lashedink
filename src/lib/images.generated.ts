@@ -212,6 +212,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1100,
     "height": 1100
   },
+  "/images/d/neon-sign.jpg": {
+    "src": "/images/opt/d-neon-sign-1200.b813492b.webp",
+    "srcSet": "/images/opt/d-neon-sign-480.40a070d8.webp 480w, /images/opt/d-neon-sign-800.378efe13.webp 800w, /images/opt/d-neon-sign-1200.b813492b.webp 1200w, /images/opt/d-neon-sign-1600.7e5b7711.webp 1600w, /images/opt/d-neon-sign-1786.d6ee5987.webp 1786w",
+    "width": 1786,
+    "height": 1910
+  },
   "/images/d/s-classic.jpg": {
     "src": "/images/opt/d-s-classic-1000.dfea8ffc.webp",
     "srcSet": "/images/opt/d-s-classic-480.5c1441e1.webp 480w, /images/opt/d-s-classic-800.f1789dcc.webp 800w, /images/opt/d-s-classic-1000.dfea8ffc.webp 1000w",
