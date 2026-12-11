@@ -1,6 +1,6 @@
 # Photo sort check (2026-12-11)
 
-This compares the "Lashed.Ink Instagram sorted" artifact (10 December) with where the photos sit on D+ Services, then re-sorts every lash and brow photo blind. Four separate passes saw no earlier labels, and Claude then looked again at every disagreement in large contact sheets. These are all guesses from photos, so Tati should confirm them. Nothing on the site has changed yet.
+This compares the "Lashed.Ink Instagram sorted" artifact (10 December) with where the photos sit on D+ Services, then re-sorts every lash and brow photo blind. Four separate passes saw no earlier labels, and Claude then looked again at every disagreement in large contact sheets. These are all guesses from photos, so Tati should confirm them. Applied 2026-12-11 (owner): the brow rows below, and the clear Classic fixes (lash-40, 42, 44 and the lash-14 graphic removed). Off the site: s-corrections (still on Home), ba1 and b3. Brows that stay off: 04, 41, 45, 02 (02 and 04 are still in Recent before and afters). Not applied: lash style moves, held for Tati.
 
 ## Artifact vs site
 
