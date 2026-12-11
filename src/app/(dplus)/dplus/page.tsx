@@ -104,7 +104,7 @@ export default async function DHomePage() {
               <div className="in">
                 <h2 className="say-l">Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
                 <p className="say-l">
-                  Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood.
+                  Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood, CO.
                 </p>
                 <div className="acts say-l">
                   <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book an appointment</a>
@@ -120,7 +120,7 @@ export default async function DHomePage() {
             <div className="in">
               <h2>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
               <p>
-                Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood.
+                Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood, CO.
               </p>
               <div className="acts">
                 <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book an appointment</a>
