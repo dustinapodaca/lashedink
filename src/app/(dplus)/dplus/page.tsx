@@ -163,7 +163,7 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
-        <div className="band" data-pull=".3" aria-hidden="true">
+        <div className="band" data-bg="paper" data-pull=".3" aria-hidden="true">
           <img {...responsive('/images/d/hero-lash.jpg', SLOT.band)} alt="" loading="lazy" />
         </div>
         <section className="svc" id="services" data-bg="sand" aria-labelledby="menu-h">
