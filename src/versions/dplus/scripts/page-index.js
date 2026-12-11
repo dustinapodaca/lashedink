@@ -35,6 +35,8 @@ gsap.registerPlugin(ScrollTrigger);
     const inset=()=>Math.min(48,Math.max(12,innerWidth*.033)),rad=()=>Math.min(32,Math.max(18,innerWidth*.022));
     /* the cocoa behind the card's sides is the footer's ::before, as tall as the card */
     foot.style.setProperty('--card-h',card.offsetHeight+'px');
+    /* and whenever the card's size changes (fonts, a resize, a style change), so the brown never stops short beside the photos */
+    if('ResizeObserver' in window)new ResizeObserver(()=>foot.style.setProperty('--card-h',card.offsetHeight+'px')).observe(card,{box:'border-box'});
     const st={onRefresh:()=>foot.style.setProperty('--card-h',card.offsetHeight+'px'),trigger:foot,start:'top bottom',scrub:true,invalidateOnRefresh:true,
       /* done when the footer's top is a third of the way down the screen, as in the reference, or at the foot of the page if the footer is shorter */
       end:()=>'top '+Math.round(Math.max(innerHeight*.32,innerHeight-foot.offsetHeight))+'px'};
