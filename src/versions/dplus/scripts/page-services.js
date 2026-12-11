@@ -4,7 +4,11 @@
 // @ts-nocheck
 export default function init() {
 (function(){const open=t=>{if(!t||t.tagName!=='DETAILS')return;if(window.site&&window.site.openDD)window.site.openDD(t,true);else t.open=true};
-const h=location.hash.slice(1);open(h&&document.getElementById(h));
+const h=location.hash.slice(1),t0=h&&document.getElementById(h);open(t0);
+/* a target with no dropdown (brow tint and lamination, 2026-12-11): the browser's own jump lands before the page above
+   it has its full height, so set it again, just under the nav as an opened row would be, now and once everything has loaded */
+if(t0&&t0.tagName!=='DETAILS'){const nav=document.querySelector('.nav'),go=()=>scrollTo({top:t0.getBoundingClientRect().top+scrollY-((nav?nav.offsetHeight:0)+16),behavior:'instant'});
+  requestAnimationFrame(go);if(document.readyState!=='complete')addEventListener('load',go,{once:true})}
 document.querySelectorAll('a[href^="/services#"],a[href^="#"]').forEach(a=>a.addEventListener('click',()=>open(document.getElementById(a.hash.slice(1)))));})();
 
 /* recent before and afters: the row drifts left from page load, slower than the Instagram strip and a little

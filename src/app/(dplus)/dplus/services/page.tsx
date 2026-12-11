@@ -70,7 +70,7 @@ export default function DServicesPage() {
             <a className="tl" href="#lashes">Lash extensions</a>
             <a className="tl" href="#brows">Brows</a>
             <a className="tl" href="#lips">Lips</a>
-            <a className="tl" href="#also">Brow tint and lamination</a>
+            <a className="tl" href="#tint">Brow tint and lamination</a>
             <a className="tl" href="#before">Before you book</a>
           </nav>
         </div>
@@ -1023,6 +1023,20 @@ export default function DServicesPage() {
               </div>
             </div>
           </details>
+          {/* brow tint and lamination sits under Brows as a row of its own with no dropdown: there are no photos of it, so its
+              words and booking show at once (owner, 2026-12-11; it was its own "Also" group with a dropdown) */}
+          <div className="item item-flat" id="tint">
+            <h3 className="n">Brow tint and lamination</h3>
+            <div className="flat-b">
+              <p className="d">
+                Not permanent makeup. Tint darkens and defines, lasting up to 2 weeks on skin and 4 on hair. Lamination relaxes brow hairs so they sit lifted, for fuller-looking brows.
+              </p>
+              <div className="acts">
+                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint and lamination</a>
+                <a className="tl" href="#before">Before you book</a>
+              </div>
+            </div>
+          </div>
         </section>
         <section className="w sgrp" id="lips" data-bg="paper" data-one aria-labelledby="lips-h">
           <div className="sgrp-head">
@@ -1150,36 +1164,6 @@ export default function DServicesPage() {
               </dl>
               <div className="acts item-acts">
                 <a className="btn btn-ink" href="/contact">Book a free consultation</a>
-                <a className="tl" href="#before">Before you book</a>
-              </div>
-            </div>
-          </details>
-        </section>
-        <section className="w sgrp" id="also" data-bg="paper" data-one aria-labelledby="also-h">
-          <div className="sgrp-head">
-            <h2 className="h2" id="also-h">Also</h2>
-            <div>
-              <p>Not permanent makeup. A quick way to define, darken and shape your natural brows.</p>
-            </div>
-          </div>
-          <details className="item" id="tint">
-            <summary>
-              <span className="n">Brow tint and lamination</span>
-              <span className="d">
-                Tint darkens and defines, lasting up to 2 weeks on skin and 4 on hair. Lamination relaxes brow hairs so they sit lifted, for fuller-looking brows.
-              </span>
-              <span className="pm" aria-hidden="true"></span>
-            </summary>
-            <div className="item-b">
-              <div className="strip" tabIndex={0} role="region" aria-label="Brow tint and lamination photos">
-                <figure>
-                  <div className="ph">
-                    <img {...responsive('/images/d/tati-gloves.jpg', SLOT.strip)} alt="Tatiana Herran putting on black gloves in her studio" loading="lazy" />
-                  </div>
-                </figure>
-              </div>
-              <div className="acts item-acts">
-                <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book brow tint and lamination</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>

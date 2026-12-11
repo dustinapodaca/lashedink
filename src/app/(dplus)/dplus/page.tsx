@@ -245,6 +245,15 @@ export default async function DHomePage() {
                         </span>
                       </a>
                     </li>
+                    {/* brow tint and lamination is a row under Brows (owner, 2026-12-11; it was its own "Also" group) */}
+                    <li>
+                      <a href="/services#tint" data-i="7">
+                        <span className="n">Brow tint and lamination</span>
+                        <span className="d">
+                          Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.
+                        </span>
+                      </a>
+                    </li>
                   </ul>
                 </div>
                 <div className="grp">
@@ -254,7 +263,7 @@ export default async function DHomePage() {
                   </div>
                   <ul className="rows">
                     <li>
-                      <a href="/services#lip-blush" data-i="7">
+                      <a href="/services#lip-blush" data-i="8">
                         <span className="n">Lip blush</span>
                         <span className="d">
                           Color and definition for your lips, from a soft tint to a saturated, lipstick-inspired look.
@@ -262,25 +271,9 @@ export default async function DHomePage() {
                       </a>
                     </li>
                     <li>
-                      <a href="/services#lip-neutralization" data-i="8">
+                      <a href="/services#lip-neutralization" data-i="9">
                         <span className="n">Lip neutralization</span>
                         <span className="d">Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</span>
-                      </a>
-                    </li>
-                  </ul>
-                </div>
-                <div className="grp">
-                  <div className="grp-l">
-                    <h3>Also</h3>
-                    <p>Not permanent makeup.</p>
-                  </div>
-                  <ul className="rows">
-                    <li>
-                      <a href="/services#tint" data-i="9">
-                        <span className="n">Brow tint and lamination</span>
-                        <span className="d">
-                          Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.
-                        </span>
                       </a>
                     </li>
                   </ul>
@@ -295,9 +288,9 @@ export default async function DHomePage() {
                   <img {...responsive('/images/picks/home-cover-powder.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/picks/home-cover-combo.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-corrections.jpg', SLOT.svcPic)} alt="" loading="lazy" />
+                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                   <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcPic)} alt="" loading="lazy" />
-                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="" loading="lazy" />
                 </div>
                 <figcaption id="svcCap">Classic lashes</figcaption>
                 <p className="svc-desc" id="svcDesc">One extension on each natural lash. The most natural option, in place of mascara.</p>
@@ -370,6 +363,15 @@ export default async function DHomePage() {
                 <a href="/services#corrections">More on corrections</a>
               </article>
               <article className="svc-card">
+                <p className="card-grp">Brows</p>
+                <div className="arch">
+                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcCard)} alt="Tatiana Herran putting on gloves in her studio" loading="lazy" />
+                </div>
+                <h3>Brow tint and lamination</h3>
+                <p>Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.</p>
+                <a href="/services#tint">More on brow tint and lamination</a>
+              </article>
+              <article className="svc-card">
                 <p className="card-grp">Lips</p>
                 <div className="arch">
                   <img {...responsive('/images/instagram/lips/lip-03.jpg', SLOT.svcCard)} alt="Lip blush before and after" loading="lazy" />
@@ -386,15 +388,6 @@ export default async function DHomePage() {
                 <h3>Lip neutralization</h3>
                 <p>Gradually neutralizes dark or uneven pigment on the lips over a few sessions.</p>
                 <a href="/services#lip-neutralization">More on lip neutralization</a>
-              </article>
-              <article className="svc-card">
-                <p className="card-grp">Also</p>
-                <div className="arch">
-                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcCard)} alt="Tatiana Herran putting on gloves in her studio" loading="lazy" />
-                </div>
-                <h3>Brow tint and lamination</h3>
-                <p>Not permanent makeup. Tint darkens and defines; lamination sets brow hairs lifted for a fuller look.</p>
-                <a href="/services#tint">More on brow tint and lamination</a>
               </article>
             </div>
           </div>
