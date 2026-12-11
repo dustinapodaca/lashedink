@@ -22,6 +22,13 @@ document.getElementById('qPrev').onclick=()=>q(qi-1);document.getElementById('qN
 if(!reduce&&(!window.gsap||!window.ScrollTrigger))root.classList.remove('motion');// without GSAP, show the plain version rather than the hidden load-in states
 if(reduce||!window.gsap||!window.ScrollTrigger)return;
 gsap.registerPlugin(ScrollTrigger);
+/* the nav takes the colour of the section under it, as on v2 (2026-12-10): paper, sand, or dark over the footer */
+(function(){const nav=document.getElementById('nav');if(!nav)return;let t=0;
+  document.querySelectorAll('[data-bg]').forEach(sec=>{const k=sec.dataset.bg;
+    ScrollTrigger.create({trigger:sec,start:'top top+=34',end:'bottom top+=34',refreshPriority:-1,/* measured after the pinned sections */onToggle:self=>{if(!self.isActive)return;
+      nav.classList.add('tint');clearTimeout(t);t=setTimeout(()=>nav.classList.remove('tint'),400);// v2's .3s fade for these changes only; the menu keeps its own timing
+      nav.style.setProperty('--navbg',`var(--${k})`);root.classList.toggle('on-dark',k==='cocoa')}});
+  });})();
 /* Tati's photo drifts inside its arch, as on v2 (2026-12-10) */
 gsap.fromTo('#tatiImg',{yPercent:-10},{yPercent:0,ease:'none',scrollTrigger:{trigger:'#tatiFrame',start:'top bottom',end:'bottom top',scrub:true}});
 /* hero: the middle arch opens into the full-screen photo */

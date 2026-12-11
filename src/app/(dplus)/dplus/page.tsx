@@ -31,7 +31,8 @@ export default async function DHomePage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS">Book now</a>
@@ -68,7 +69,7 @@ export default async function DHomePage() {
         </div>
       </nav>
       <main id="main">
-        <section className="hero" id="hero" aria-labelledby="h1">
+        <section className="hero" id="hero" data-bg="paper" aria-labelledby="h1">
           <div className="hero-top" id="heroTop">
             <h1 id="h1">
               <img className="hero-word" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
@@ -130,7 +131,7 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
-        <section className="w res" id="results" data-lb-set aria-labelledby="res-h">
+        <section className="w res" id="results" data-bg="paper" data-lb-set aria-labelledby="res-h">
           <div className="res-head">
             <h2 className="h2" id="res-h">Natural and subtle to bold and dramatic.</h2>
             <div>
@@ -165,7 +166,7 @@ export default async function DHomePage() {
         <div className="band" data-pull=".3" aria-hidden="true">
           <img {...responsive('/images/d/hero-lash.jpg', SLOT.band)} alt="" loading="lazy" />
         </div>
-        <section className="svc" id="services" aria-labelledby="menu-h">
+        <section className="svc" id="services" data-bg="sand" aria-labelledby="menu-h">
           <div className="w">
             <div className="svc-head">
               <h2 className="h2" id="menu-h">Lashes, brows and lips</h2>
@@ -398,7 +399,7 @@ export default async function DHomePage() {
           </div>
         </section>
         {/* v2's Tatiana section (owner, 2026-12-10): same photo, copy, buttons and layout on desktop and phones */}
-        <section className="w tati" id="tati" aria-labelledby="tati-h">
+        <section className="w tati" id="tati" data-bg="paper" aria-labelledby="tati-h">
           <div className="tati-t">
             <h2 className="h2" id="tati-h">Tatiana Herran</h2>
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
@@ -421,7 +422,7 @@ export default async function DHomePage() {
             </div>
           </figure>
         </section>
-        <section className="w words" id="words" aria-labelledby="words-h">
+        <section className="w words" id="words" data-bg="paper" aria-labelledby="words-h">
           <h2 className="sr" id="words-h">What clients say</h2>
           <div className="q-stage" aria-live="polite">
             <blockquote id="q0">
@@ -463,7 +464,7 @@ export default async function DHomePage() {
             </p>
           </div>
         </section>
-        <section className="ig" id="ig" aria-labelledby="ig-h">
+        <section className="ig" id="ig" data-bg="paper" aria-labelledby="ig-h">
           <div className="w ig-head">
             <h2 className="h2 ig-h" id="ig-h">@lashed.ink</h2>
             <div className="ig-acts">
@@ -490,7 +491,7 @@ export default async function DHomePage() {
             </div>
           </div>
         </section>
-        <section className="byb-band" id="before" aria-labelledby="byb-h">
+        <section className="byb-band" id="before" data-bg="sand" aria-labelledby="byb-h">
           <div className="w byb">
             <div className="byb-h">
               <h2 className="h2" id="byb-h">Before you book</h2>
@@ -539,7 +540,7 @@ export default async function DHomePage() {
           </div>
         </section>
       </main>
-      <footer className="close on-cocoa">
+      <footer className="close on-cocoa" data-bg="cocoa">
         <div className="w">
           <div className="close-grid">
             <div>
