@@ -258,7 +258,7 @@ export default function DAboutPage() {
           </div>
         </div>
       </main>
-      <footer className="close on-cocoa" data-bg="cocoa">
+      <footer className="close on-cocoa" data-bg="dark">
         <div className="w">
           <div className="close-grid">
             <div>

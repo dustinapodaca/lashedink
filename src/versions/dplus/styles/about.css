@@ -44,3 +44,5 @@ html:not(.menu-open) .dark .nav-book:hover{background:var(--cream-hover)}
 @media (max-width:860px){.work-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--gut));padding-right:var(--gut);padding-bottom:8px}
   .work-row figure{flex:0 0 clamp(200px,44vw,300px);scroll-snap-align:start}}
 @media (max-width:860px){.ab,.story,.studio,.facts{grid-template-columns:minmax(0,1fr)}.ab .portrait{justify-self:start}.studio .b{padding-bottom:0}}
+/* the footer in the page's own dark colour, on this page only (owner, 2026-12-10) */
+.dark .close{background:var(--photo-bg)}
