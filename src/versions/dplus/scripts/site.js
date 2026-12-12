@@ -50,7 +50,7 @@ addEventListener('scroll',req,{passive:true});addEventListener('resize',req);fra
 /* lightbox: any [data-lb] button inside a [data-lb-set] */
 const lb=d.getElementById('lb');
 if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let set=[],k=0,last=null;
- function show(i){k=(i+set.length)%set.length;const b=set[k],im=b.querySelector('img'),src=b.dataset.full||im.src;cap.textContent=(b.dataset.cap||'')+', '+(k+1)+' of '+set.length;
+ function show(i){k=(i+set.length)%set.length;const b=set[k],im=[...b.querySelectorAll('img')].find(i=>i.getClientRects().length)||b.querySelector('img'),/* the one shown, where a button holds options */src=b.dataset.full||im.src;cap.textContent=(b.dataset.cap||'')+', '+(k+1)+' of '+set.length;
   if(!lb.open||img.src===src){img.src=src;img.alt=im.alt;return}
   /* a new photo while open: drop to transparent, swap, then fade it in over 150ms */
   img.style.transition='none';img.style.opacity='0';img.src=src;img.alt=im.alt;

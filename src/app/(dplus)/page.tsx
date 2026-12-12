@@ -150,8 +150,12 @@ export default async function DHomePage() {
             </figure>
             <div>
               <figure className="b rise">
-                <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
+                <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Brows">
                   <img {...responsive('/images/d/b4.jpg', SLOT.half)} alt="Before and after: Brows" loading="lazy" />
+                  {/* options for this photo (owner, 2026-12-11), shown by ?brows= (HeadScript); hidden ones don't load (lazy, display:none) */}
+                  <img data-opt="before" {...responsive('/images/instagram/brows/brow-47.jpg', SLOT.half)} alt="Brows before and after, a fuller, darker shape" loading="lazy" />
+                  <img data-opt="face" {...responsive('/images/d/s-powder.jpg', SLOT.half)} alt="Powder brows on a client resting with her eyes closed" loading="lazy" />
+                  <img data-opt="close" {...responsive('/images/instagram/brows/brow-71.jpg', SLOT.half)} alt="Brow close-up with the eye closed" loading="lazy" />
                 </button>
                 <figcaption>Brows</figcaption>
               </figure>

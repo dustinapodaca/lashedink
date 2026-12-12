@@ -4,6 +4,21 @@
 > proxy that served it and the compare pages were removed; tag `v2-final-2026-12-11` has them. The section
 > below is the history.
 
+## Home results: the Brows photo (2026-12-11)
+
+The Brows photo in "Natural and subtle to bold and dramatic." on Home. Pick with `?brows=` on Home; the choice is
+remembered for the tab. Markup in `src/app/(dplus)/page.tsx` (`.res .b`), CSS at the end of
+`src/versions/dplus/styles/index.css`, the switch in `src/components/HeadScript.tsx`.
+
+| Key | Photo | Link (dev) |
+| --- | --- | --- |
+| `current` (default) | d/b4, before and after, eyes closed | `http://localhost:3000/?brows=current` |
+| `before` (Claude's pick) | brow-47, before and after with a bigger change, eyes open (also on Services) | `http://localhost:3000/?brows=before` |
+| `face` | s-powder, finished brows on a client resting, the softest and most editorial (Services' Powder photo) | `http://localhost:3000/?brows=face` |
+| `close` | brow-71, a finished brow up close, eye closed (not used elsewhere) | `http://localhost:3000/?brows=close` |
+
+Tag before this round: `safe-2026-12-11-before-brows-options`.
+
 ## Footer links (2026-12-11)
 
 Below 390px wide, the five footer links wrap to two rows ("Contact" drops down), which the owner sees on a
