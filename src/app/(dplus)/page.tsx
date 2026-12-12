@@ -142,23 +142,17 @@ export default async function DHomePage() {
           </div>
           <div className="res-grid">
             <figure className="a rise">
-              {/* Tati's lash photo (classiccoverphoto, 2026-12-10) */}
+              {/* from Tati's emailed photos, picked by the owner (2026-12-11); before that her classic cover photo, d/lash-cover */}
               <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Lash extensions">
-                <img {...responsive('/images/d/lash-cover.jpg', SLOT.wide)} alt="Lash extensions, close-up of a brown eye" loading="lazy" />
-                {/* option (owner, 2026-12-11), shown by ?lashes=pads (HeadScript): from Tati's emailed photos */}
-                <img data-opt="pads" {...responsive('/images/picks/lash-ba-pads.jpg', SLOT.wide)} alt="Lash extensions before and after, eyes closed on pads, then open" loading="lazy" />
+                <img {...responsive('/images/picks/lash-ba-pads.jpg', SLOT.wide)} alt="Lash extensions before and after, eyes closed on pads, then open" loading="lazy" />
               </button>
               <figcaption>Lash extensions</figcaption>
             </figure>
             <div>
               <figure className="b rise">
                 <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Brows">
-                  <img {...responsive('/images/d/b4.jpg', SLOT.half)} alt="Before and after: Brows" loading="lazy" />
-                  {/* options for this photo (owner, 2026-12-11), shown by ?brows= (HeadScript); hidden ones don't load (lazy, display:none) */}
-                  <img data-opt="before" {...responsive('/images/instagram/brows/brow-47.jpg', SLOT.half)} alt="Brows before and after, a fuller, darker shape" loading="lazy" />
-                  <img data-opt="face" {...responsive('/images/d/s-powder.jpg', SLOT.half)} alt="Powder brows on a client resting with her eyes closed" loading="lazy" />
-                  <img data-opt="close" {...responsive('/images/instagram/brows/brow-71.jpg', SLOT.half)} alt="Brow close-up with the eye closed" loading="lazy" />
-                  <img data-opt="upward" {...responsive('/images/picks/brows-upward.jpg', SLOT.half)} alt="Brows and lash extensions, close-up of a client looking up" loading="lazy" />
+                  {/* from Tati's emailed photos, picked by the owner (2026-12-11); before that d/b4 */}
+                  <img {...responsive('/images/picks/brows-upward.jpg', SLOT.half)} alt="Brows and lash extensions, close-up of a client looking up" loading="lazy" />
                 </button>
                 <figcaption>Brows</figcaption>
               </figure>
