@@ -29,6 +29,9 @@ body{background:var(--sand)}
 .pick{position:relative}
 .pick select{width:100%;min-height:48px;appearance:none;-webkit-appearance:none;font:400 17px/1.4 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-ink);border-radius:0;padding:12px 32px 12px 0;cursor:pointer;transition:border-color .2s ease}
 .pick select:hover{border-bottom-color:var(--ink)}
+/* the "Choose a service" placeholder reads as a hint until a service is picked; the list itself stays ink */
+.pick select:has(option[value='']:checked){color:var(--muted)}
+.pick option{color:var(--ink)}
 .pick select:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .pick select:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .pick svg{position:absolute;right:2px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--ink)}

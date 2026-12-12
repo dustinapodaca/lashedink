@@ -157,7 +157,8 @@ export default function DContactPage() {
                 <div className="f full">
                   <label htmlFor="svc">What’s it about?</label>
                   <div className="pick">
-                    <select id="svc" name="service" defaultValue="Not sure yet">
+                    <select id="svc" name="service" defaultValue="">
+                      <option value="" disabled hidden>Choose a service</option>
                     <option>Not sure yet</option>
                     <option>Lash extensions</option>
                     <option>Microblading</option>
