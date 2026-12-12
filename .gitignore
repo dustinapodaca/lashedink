@@ -157,3 +157,6 @@ next-env.d.ts
 
 # Full-size image masters too big for git (see the site-images skill)
 assets/masters/
+
+# IndexNow list saved by `npm run indexnow -- --prepare`, sent after the deploy
+.indexnow-pending.json

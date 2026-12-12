@@ -1,16 +1,14 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/services.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Services: ported from the static prototype (public/d/services.html in the first patch).
-export const metadata: Metadata = {
-  title: "Services | Lashed.Ink, Englewood CO",
-  description: "Classic, hybrid and volume lash extensions, microblading, powder and combo brows, lip blush, lip neutralization and corrections in Englewood, Colorado.",
-  alternates: { canonical: '/services' },
-};
+export const metadata: Metadata = pageMeta('/services');
 
 export default function DServicesPage() {
   return (
@@ -23,8 +21,8 @@ export default function DServicesPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
-          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
@@ -48,11 +46,11 @@ export default function DServicesPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -61,6 +59,8 @@ export default function DServicesPage() {
         </div>
       </nav>
       <main id="main" data-foot-card>
+        {/* the groups as a list beside the title (owner, 2026-12-11; they were a row of underlined links, which left
+            the right half empty on desktop). Brow tint and lamination isn't listed; it's under Brows */}
         <div className="w ph-head" data-bg="paper">
           <h1 className="h1">Services</h1>
           <p className="lead">
@@ -70,7 +70,6 @@ export default function DServicesPage() {
             <a className="tl" href="#lashes">Lash extensions</a>
             <a className="tl" href="#brows">Brows</a>
             <a className="tl" href="#lips">Lips</a>
-            <a className="tl" href="#tint">Brow tint and lamination</a>
             <a className="tl" href="#before">Before you book</a>
           </nav>
         </div>
@@ -104,12 +103,12 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-classic.jpg', SLOT.strip)} alt="Classic lashes, example 2 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/s-classic.jpg', SLOT.strip)} alt="Classic lashes, one eye close up, masked client" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/l1.jpg', SLOT.strip)} alt="Classic lashes, example 3 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/l1.jpg', SLOT.strip)} alt="Classic lashes on a client lying back" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -134,12 +133,12 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba-lash2.jpg', SLOT.strip)} alt="Classic lashes, example 5 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/ba-lash2.jpg', SLOT.strip)} alt="Classic lashes, one eye close up" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/l2.jpg', SLOT.strip)} alt="Classic lashes, example 6 of 7" loading="lazy" />
+                    <img {...responsive('/images/d/l2.jpg', SLOT.strip)} alt="Classic lashes, both eyes seen from above" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -214,22 +213,22 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-hybrid.jpg', SLOT.strip)} alt="Hybrid lashes, example 5 of 18" loading="lazy" />
+                    <img {...responsive('/images/d/s-hybrid.jpg', SLOT.strip)} alt="Hybrid lashes, one eye from three angles" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba-lash1.jpg', SLOT.strip)} alt="Hybrid lashes, example 6 of 18" loading="lazy" />
+                    <img {...responsive('/images/d/ba-lash1.jpg', SLOT.strip)} alt="Hybrid lashes, before and after, both eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/l3.jpg', SLOT.strip)} alt="Hybrid lashes, example 7 of 18" loading="lazy" />
+                    <img {...responsive('/images/d/l3.jpg', SLOT.strip)} alt="Hybrid lashes, side and front views" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/l4.jpg', SLOT.strip)} alt="Hybrid lashes, example 8 of 18" loading="lazy" />
+                    <img {...responsive('/images/d/l4.jpg', SLOT.strip)} alt="Hybrid lashes, before and after, both eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -314,7 +313,7 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Volume lashes photos">
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-volume.jpg', SLOT.strip)} alt="Volume lashes, example 1 of 35" loading="lazy" />
+                    <img {...responsive('/images/d/s-volume.jpg', SLOT.strip)} alt="Volume lashes, one green eye close up" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -344,12 +343,12 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/l5.jpg', SLOT.strip)} alt="Volume lashes, example 5 of 35" loading="lazy" />
+                    <img {...responsive('/images/d/l5.jpg', SLOT.strip)} alt="Volume lashes, before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/g1.jpg', SLOT.strip)} alt="Volume lashes, example 6 of 35" loading="lazy" />
+                    <img {...responsive('/images/d/g1.jpg', SLOT.strip)} alt="Volume lashes and brows, masked client from above" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -716,32 +715,32 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-microblading.jpg', SLOT.strip)} alt="Microblading, example 1 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/s-microblading.jpg', SLOT.strip)} alt="Microblading, before and after, both brows" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba5.jpg', SLOT.strip)} alt="Microblading, example 2 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/ba5.jpg', SLOT.strip)} alt="Microblading, before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba2.jpg', SLOT.strip)} alt="Microblading, example 3 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/ba2.jpg', SLOT.strip)} alt="Microblading on an older client, before and after" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/b6.jpg', SLOT.strip)} alt="Microblading, example 4 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/b6.jpg', SLOT.strip)} alt="Microblading, before and after, eyes closed" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba3.jpg', SLOT.strip)} alt="Microblading, example 5 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/ba3.jpg', SLOT.strip)} alt="Microblading, before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/b5.jpg', SLOT.strip)} alt="Microblading, example 6 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/b5.jpg', SLOT.strip)} alt="Microblading, before and after, both brows" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -760,7 +759,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="btn btn-ink" href="/contact?service=microblading">Book a free consultation</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -782,7 +781,7 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-powder.jpg', SLOT.strip)} alt="Powder brows, example 1 of 1" loading="lazy" />
+                    <img {...responsive('/images/d/s-powder.jpg', SLOT.strip)} alt="Powder brows on a client with eyes closed" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -846,7 +845,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="btn btn-ink" href="/contact?service=powder-brows">Book a free consultation</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -958,32 +957,32 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-combo.jpg', SLOT.strip)} alt="Combo brows, example 1 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/s-combo.jpg', SLOT.strip)} alt="Combo brows, before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba4.jpg', SLOT.strip)} alt="Combo brows, example 2 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/ba4.jpg', SLOT.strip)} alt="Combo brows, before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/b1.jpg', SLOT.strip)} alt="Combo brows, example 3 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/b1.jpg', SLOT.strip)} alt="Combo brows on a client with eyes closed" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/b2.jpg', SLOT.strip)} alt="Combo brows, example 4 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/b2.jpg', SLOT.strip)} alt="Combo brows, before and after, eyes closed" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/ba6.jpg', SLOT.strip)} alt="Combo brows, example 5 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/ba6.jpg', SLOT.strip)} alt="Combo brows, before and after, both brows" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/b4.jpg', SLOT.strip)} alt="Combo brows, example 6 of 6" loading="lazy" />
+                    <img {...responsive('/images/d/b4.jpg', SLOT.strip)} alt="Combo brows, before and after, both brows" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -1007,7 +1006,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="btn btn-ink" href="/contact?service=combo-brows">Book a free consultation</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -1063,7 +1062,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="btn btn-ink" href="/contact?service=correction">Book a free consultation</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -1146,7 +1145,7 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/g2.jpg', SLOT.strip)} alt="Lip blush, example 1 of 2" loading="lazy" />
+                    <img {...responsive('/images/d/g2.jpg', SLOT.strip)} alt="Lip blush, before and after, close up" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -1171,7 +1170,7 @@ export default function DServicesPage() {
                 </figure>
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-lipblush.jpg', SLOT.strip)} alt="Lip blush, example 2 of 2" loading="lazy" />
+                    <img {...responsive('/images/d/s-lipblush.jpg', SLOT.strip)} alt="Lip blush, before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -1220,7 +1219,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="btn btn-ink" href="/contact?service=lip-blush">Book a free consultation</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -1235,7 +1234,7 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Lip neutralization photos">
                 <figure>
                   <div className="ph">
-                    <img {...responsive('/images/d/s-darklip.jpg', SLOT.strip)} alt="Lip neutralization, example 1 of 1" loading="lazy" />
+                    <img {...responsive('/images/d/s-darklip.jpg', SLOT.strip)} alt="Lip neutralization, before and after, close up" loading="lazy" />
                   </div>
                 </figure>
               </div>
@@ -1254,7 +1253,7 @@ export default function DServicesPage() {
                 </div>
               </dl>
               <div className="acts item-acts">
-                <a className="btn btn-ink" href="/contact">Book a free consultation</a>
+                <a className="btn btn-ink" href="/contact?service=lip-neutralization">Book a free consultation</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
@@ -1724,7 +1723,8 @@ export default function DServicesPage() {
             <span>© 2026 Lashed.Ink</span>
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
-              <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
@@ -1740,7 +1740,7 @@ export default function DServicesPage() {
             </button>
           </div>
           <div className="lb-img">
-            <img id="lbImg" alt="" />
+            <img id="lbImg" alt="Enlarged photo" />
           </div>
           <div className="lb-nav">
             <button className="ib" id="lbP" aria-label="Previous photo">
@@ -1756,6 +1756,7 @@ export default function DServicesPage() {
           </div>
         </div>
       </dialog>
+      <JsonLd path="/services" />
       <Runtime page="services" gsap={true} site={true} />
     </>
   );

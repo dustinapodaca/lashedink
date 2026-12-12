@@ -5,6 +5,8 @@
 .toc a.on{color:var(--ink)}.toc a.on::before{transform:none;background:var(--rose)}
 .toc .ask{margin:28px 0 0;width:min(200px,100%)}.toc .ask .arch{aspect-ratio:4/5}.toc .ask img{object-position:50% 15%}.toc .ask figcaption{font-size:14px;color:var(--muted);padding:0}.toc .ask figcaption a{padding:0;color:var(--ink);text-decoration:underline}.toc .ask figcaption a::before{display:none}
 .block+.block{margin-top:clamp(88px,12vh,128px)}
+/* a link to a section (the footer's Policies, the contents list) stops with its heading just under the fixed nav, not behind it (owner, 2026-12-11) */
+.block{scroll-margin-top:calc(var(--nav) + 40px)}
 .block>h2{margin-bottom:28px}
 .prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px var(--col)}
 /* serif, between D+'s old 16px and v2's 28px (owner, 2026-12-10) */
@@ -38,3 +40,9 @@
 /* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */
 html:not(.js) .qa[open] .pm::after{transform:rotate(0)}
 @media (prefers-reduced-motion:reduce){.qa .pm,.qa .pm::before,.qa .pm::after{transition:none}}
+/* document pages (Privacy, Accessibility; 2026-12-11): Info's layout with plain running text */
+.doc .block>p{max-width:66ch;color:var(--ink-2);font-size:clamp(17px,1.3vw,19px);line-height:1.65}
+.doc .block>p+p{margin-top:16px}
+.doc .check{max-width:66ch}
+.doc .tl{display:inline;min-height:0;font:inherit;text-underline-offset:4px}
+.doc-date{margin-top:clamp(64px,9vh,96px);font-size:14px;color:var(--muted)}

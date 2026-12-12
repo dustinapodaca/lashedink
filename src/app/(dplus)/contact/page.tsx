@@ -1,16 +1,14 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/contact.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Contact: ported from the static prototype (public/d/contact.html in the first patch).
-export const metadata: Metadata = {
-  title: "Contact Tati | Lashed.Ink, Englewood CO",
-  description: "Questions or a free permanent makeup consultation: call, text, email or send Tati a message. Lashed.Ink, Englewood, Colorado, by appointment only.",
-  alternates: { canonical: '/contact' },
-};
+export const metadata: Metadata = pageMeta('/contact');
 
 export default function DContactPage() {
   return (
@@ -23,8 +21,8 @@ export default function DContactPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
-          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
@@ -48,11 +46,11 @@ export default function DContactPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -114,9 +112,6 @@ export default function DContactPage() {
                     <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
                   </span>
                 </span>
-                <div className="studio-pic ph">
-                  <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.studioDoor)} alt="The Lashed.Ink studio entrance" loading="lazy" />
-                </div>
               </li>
               {" "}
               <li>
@@ -156,47 +151,27 @@ export default function DContactPage() {
                   <label htmlFor="p">Phone (optional)</label>
                   <input id="p" name="phone" type="tel" autoComplete="tel" />
                 </div>
-                <fieldset className="f full">
-                  <legend>What’s it about?</legend>
-                  <div className="chips">
-                    <label>
-                      <input type="radio" name="service" value="Not sure yet" defaultChecked />
-                      <span>Not sure yet</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Lash extensions" />
-                      <span>Lash extensions</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Microblading" />
-                      <span>Microblading</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Powder brows" />
-                      <span>Powder brows</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Combo brows" />
-                      <span>Combo brows</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Lip blush" />
-                      <span>Lip blush</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Lip neutralization" />
-                      <span>Lip neutralization</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Correction consultation" />
-                      <span>Correction consultation</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Brow tint and lamination" />
-                      <span>Brow tint and lamination</span>
-                    </label>
+                {/* a dropdown, on phones and desktop (owner, 2026-12-11; it was a row of pills) */}
+                <div className="f full">
+                  <label htmlFor="svc">What’s it about?</label>
+                  <div className="pick">
+                    <select id="svc" name="service" defaultValue="">
+                      <option value="" disabled hidden>Choose a service</option>
+                    <option>Not sure yet</option>
+                    <option>Lash extensions</option>
+                    <option>Microblading</option>
+                    <option>Powder brows</option>
+                    <option>Combo brows</option>
+                    <option>Lip blush</option>
+                    <option>Lip neutralization</option>
+                    <option>Correction consultation</option>
+                    <option>Brow tint and lamination</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
                   </div>
-                </fieldset>
+                </div>
                 <div className="pmu" id="pmuMore" hidden>
                   <p className="pmu-note">For permanent makeup, Tati looks at your skin and any previous work first.</p>
                   <fieldset className="f">
@@ -301,11 +276,13 @@ export default function DContactPage() {
             <span>© 2026 Lashed.Ink</span>
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
-              <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
       </footer>
+      <JsonLd path="/contact" />
       <Runtime page="contact" gsap={true} site={true} />
     </>
   );

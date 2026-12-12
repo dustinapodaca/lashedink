@@ -36,7 +36,7 @@ PHOTOS = [
 
 # Whole folders: every .jpg in each folder below becomes '/images/<folder>/<name>.jpg'. The two
 # versions' photo folders (d is D+'s) and the Instagram captures (650 to 930px, so they only get
-# 480w plus their own width). assets/images-src/instagram/review and old-site are not deployed.
+# 480w plus their own width). Photos not on the site live in assets/images-unused/ (not deployed).
 # tati: photos from Tati's emails that weren't on the site, named by service (owner, 2026-12-11)
 PHOTO_FOLDERS = ['d', 'picks', 'tati', 'instagram/brows', 'instagram/lashes', 'instagram/lips', 'instagram/studio']
 for folder in PHOTO_FOLDERS:

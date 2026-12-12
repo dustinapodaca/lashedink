@@ -1,16 +1,14 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/about.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d About: ported from the static prototype (public/d/about.html in the first patch).
-export const metadata: Metadata = {
-  title: "About Tatiana Herran | Lashed.Ink",
-  description: "Tatiana Herran is a licensed esthetician and permanent makeup and lash artist with a private studio in Englewood, Colorado.",
-  alternates: { canonical: '/about' },
-};
+export const metadata: Metadata = pageMeta('/about');
 
 export default function DAboutPage() {
   return (
@@ -25,8 +23,8 @@ export default function DAboutPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
-          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
@@ -50,11 +48,11 @@ export default function DAboutPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -249,11 +247,13 @@ export default function DAboutPage() {
             <span>© 2026 Lashed.Ink</span>
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
-              <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
       </footer>
+      <JsonLd path="/about" />
       <Runtime page="about" gsap={true} site={true} />
     </>
   );

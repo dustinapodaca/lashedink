@@ -1,7 +1,14 @@
 .jump{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:32px}
 /* the before and afters sit after the services (owner, 2026-12-10): spaced like a service group, and the first group takes the small gap under the page title they had */
 .results{padding-top:clamp(96px,14vh,152px)}
-.ph-head+.sgrp{padding-top:8px}
+.ph-head+.sgrp{padding-top:24px}
+/* the header's Lash extensions link stops with the same gap above the heading as Brows and Lips get from their padding,
+   and with the line under Before you book tucked behind the nav (24px of padding keeps it there at any window height) (owner, 2026-12-11) */
+.ph-head+.sgrp{scroll-margin-top:calc(clamp(96px,14vh,152px) - 24px)}
+/* a link to one service (/services#microblading) lands with its row just under the nav, as opening a row does */
+details.item{scroll-margin-top:calc(var(--nav) + 16px)}
+/* Before you book lands at its start: the band's top edge 2px under the nav line (owner, 2026-12-11) */
+#before{scroll-margin-top:calc(var(--nav) - 2px)}
  /* recent before and afters: v2's row (owner, 2026-12-07). --ba-edge is the page's left text edge, set by
    page-services.js, so the first photo starts in line with the heading */
 .results-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
@@ -25,9 +32,12 @@
 .ba-row .zm{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(28,23,20,.1)}
 .ba-row figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .sgrp{padding-top:clamp(96px,14vh,152px)}
-.sgrp-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px var(--col);align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line-ink)}
+.sgrp-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px var(--col);align-items:start;padding-bottom:28px;border-bottom:1px solid var(--line-ink)}
 .sgrp-head p{color:var(--ink-2);max-width:52ch}
 .sgrp-head .fact{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+/* desktop: heading and description start on one line in every group (owner, 2026-12-11), so the jump links stop at the
+   same place; the description rises 3px so its capitals meet the heading's (the body text has more room above its first line) */
+@media (min-width:861px){.sgrp-head>div{margin-top:-3px}}
 .item{border-bottom:1px solid var(--line)}
 /* name and description share the group heading's 5:7 columns; the plus sits in the right margin of the description */
 .item summary{list-style:none;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col);align-items:baseline;padding:24px 0;cursor:pointer}
@@ -44,11 +54,7 @@
 .item-b{display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 36px}
 /* a row with no dropdown (brow tint and lamination, under Brows): the same name and description columns as the rows
    above it, with its buttons under the description, always showing (owner, 2026-12-11) */
-.item-flat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col);align-items:baseline;padding:24px 0 32px}
-.item-flat .n{letter-spacing:normal}
-.item-flat .d{margin:0}
 .flat-b .acts{margin-top:20px}
-@media (max-width:860px){.item-flat{grid-template-columns:minmax(0,1fr);gap:4px}}
 .strip{grid-column:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .strip figure{flex:0 0 clamp(200px,22vw,300px);scroll-snap-align:start}
 .strip .ph{aspect-ratio:4/5}.strip img{width:100%;height:100%;object-fit:cover}
@@ -82,3 +88,16 @@
 /* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */
 html:not(.js) .item[open] .pm::after{transform:rotate(0)}
 @media (prefers-reduced-motion:reduce){.item .pm,.item .pm::before,.item .pm::after{transition:none}}
+
+
+/* the groups as a list in large serif, one per line between hairlines (owner, 2026-12-11): beside the title on
+   desktop, under the lead on phones */
+.ph-head .jump{display:block;margin-top:40px;border-top:1px solid var(--line-ink)}
+.ph-head .jump .tl{display:flex;align-items:center;min-height:60px;padding-block:8px;border-bottom:1px solid var(--line);text-decoration:none;font:400 clamp(24px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.01em}
+@media (min-width:861px){
+  .ph-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--col)}
+  .ph-head .lead{grid-column:1;align-self:start}
+  .ph-head .jump{grid-column:2;grid-row:1/3;align-self:end;margin:0}
+  .ph-head .jump .tl{min-height:clamp(60px,7.4vh,76px)}
+}
+@media (hover:hover) and (pointer:fine){.ph-head .jump .tl:hover{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:1px;text-underline-offset:8px}}

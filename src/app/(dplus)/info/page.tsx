@@ -1,16 +1,15 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/info.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
+import { FAQ, POLICIES } from '@/seo/facts';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Info: ported from the static prototype (public/d/info.html in the first patch).
-export const metadata: Metadata = {
-  title: "Info, FAQ and policies | Lashed.Ink",
-  description: "How to prepare for lash extensions and permanent makeup, answers to common questions, and studio policies for Lashed.Ink in Englewood, CO.",
-  alternates: { canonical: '/info' },
-};
+export const metadata: Metadata = pageMeta('/info');
 
 export default function DInfoPage() {
   return (
@@ -23,8 +22,8 @@ export default function DInfoPage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
-          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
@@ -48,11 +47,11 @@ export default function DInfoPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -153,101 +152,25 @@ export default function DInfoPage() {
             </section>
             <section className="block" id="faq">
               <h2 className="h2">Questions</h2>
-              <details className="qa">
-                <summary>
-                  <span>How long does permanent makeup last?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>
-                  Usually 1 to 3 years. Pigment fades naturally over time, so a yearly touch-up keeps it looking its best. How long it lasts depends on your skin type and lifestyle.
-                </p>
-              </details>
-              <details className="qa">
-                <summary>
-                  <span>How often will I need a touch-up?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>
-                  It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, Tati checks how your skin held the pigment and adjusts.
-                </p>
-              </details>
-              <details className="qa">
-                <summary>
-                  <span>Does it hurt?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>
-                  Most clients say it feels no worse than tweezing or threading. A numbing cream is used before and during. Following the pre-care steps closely makes a real difference.
-                </p>
-              </details>
-              <details className="qa">
-                <summary>
-                  <span>How long does the appointment take?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>First sessions take 2 to 3 hours. Touch-ups take about 1 to 2 hours.</p>
-              </details>
-              <details className="qa">
-                <summary>
-                  <span>What will my brows look like right after?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>
-                  Darker, bolder and warmer than the healed result, sometimes a little red or swollen for up to 48 hours. Light flaking starts around day 3, so don’t pick. Brows are fully healed in 4 to 6 weeks.
-                </p>
-              </details>
-              <details className="qa">
-                <summary>
-                  <span>How many sessions will I need?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>
-                  At least two: the first session and a perfecting touch-up 6 weeks later, where color and density are adjusted.
-                </p>
-              </details>
-              <details className="qa">
-                <summary>
-                  <span>How will my lips look right after lip blush?</span>
-                  <span className="pm" aria-hidden="true"></span>
-                </summary>
-                <p>
-                  Slightly fuller and darker, like lipstick. Swelling settles and color fades up to 50% within about 4 days, then softens into a natural flush.
-                </p>
-              </details>
+              {FAQ.map(({ q, a }) => (
+                <details className="qa" key={q}>
+                  <summary>
+                    <span>{q}</span>
+                    <span className="pm" aria-hidden="true"></span>
+                  </summary>
+                  <p>{a}</p>
+                </details>
+              ))}
             </section>
             <section className="block" id="policies">
               <h2 className="h2">Policies</h2>
               <ul className="pol">
-                <li>
-                  <b>Grace period</b>
-                  <span>15 minutes. After that the appointment is cancelled and 50% of the service is charged.</span>
-                </li>
-                <li>
-                  <b>Cancelling</b>
-                  <span>
-                    Cancel or reschedule at least 24 hours ahead. Later cancellations are charged 50% of the service.
-                  </span>
-                </li>
-                <li>
-                  <b>No-shows</b>
-                  <span>Charged 100%.</span>
-                </li>
-                <li>
-                  <b>Permanent makeup</b>
-                  <span>
-                    Needs a free consultation first. Previous permanent makeup needs clear photos for approval.
-                  </span>
-                </li>
-                <li>
-                  <b>Lash fills</b>
-                  <span>Must be within 4 weeks. After 4 weeks it’s a full set.</span>
-                </li>
-                <li>
-                  <b>No refunds</b>
-                  <span>
-                    Tati invests her time in every appointment and will always work with you on a resolution if you’re not satisfied.
-                  </span>
-                </li>
+                {POLICIES.map(({ name, text }) => (
+                  <li key={name}>
+                    <b>{name}</b>
+                    <span>{text}</span>
+                  </li>
+                ))}
               </ul>
             </section>
           </div>
@@ -303,11 +226,13 @@ export default function DInfoPage() {
             <span>© 2026 Lashed.Ink</span>
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
-              <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
       </footer>
+      <JsonLd path="/info" />
       <Runtime page="info" gsap={true} site={true} />
     </>
   );
