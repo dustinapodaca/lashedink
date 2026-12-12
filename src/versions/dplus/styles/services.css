@@ -82,3 +82,16 @@
 /* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */
 html:not(.js) .item[open] .pm::after{transform:rotate(0)}
 @media (prefers-reduced-motion:reduce){.item .pm,.item .pm::before,.item .pm::after{transition:none}}
+
+
+/* the groups as a list in large serif, one per line between hairlines (owner, 2026-12-11): beside the title on
+   desktop, under the lead on phones */
+.ph-head .jump{display:block;margin-top:40px;border-top:1px solid var(--line-ink)}
+.ph-head .jump .tl{display:flex;align-items:center;min-height:60px;padding-block:8px;border-bottom:1px solid var(--line);text-decoration:none;font:400 clamp(24px,2.2vw,32px)/1.15 var(--display);letter-spacing:-.01em}
+@media (min-width:861px){
+  .ph-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:var(--col)}
+  .ph-head .lead{grid-column:1;align-self:start}
+  .ph-head .jump{grid-column:2;grid-row:1/3;align-self:end;margin:0}
+  .ph-head .jump .tl{min-height:clamp(60px,7.4vh,76px)}
+}
+@media (hover:hover) and (pointer:fine){.ph-head .jump .tl:hover{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:1px;text-underline-offset:8px}}

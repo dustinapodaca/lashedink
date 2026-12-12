@@ -61,6 +61,8 @@ export default function DServicesPage() {
         </div>
       </nav>
       <main id="main" data-foot-card>
+        {/* the groups as a list beside the title (owner, 2026-12-11; they were a row of underlined links, which left
+            the right half empty on desktop). Brow tint and lamination isn't listed; it's under Brows */}
         <div className="w ph-head" data-bg="paper">
           <h1 className="h1">Services</h1>
           <p className="lead">
@@ -70,7 +72,6 @@ export default function DServicesPage() {
             <a className="tl" href="#lashes">Lash extensions</a>
             <a className="tl" href="#brows">Brows</a>
             <a className="tl" href="#lips">Lips</a>
-            <a className="tl" href="#tint">Brow tint and lamination</a>
             <a className="tl" href="#before">Before you book</a>
           </nav>
         </div>
