@@ -1,5 +1,7 @@
 # Options that are live
 
+> **2026-12-11: no switches are live.** The owner kept the current site; every option below is decided.
+
 > **2026-12-11: the version choice is settled.** The owner kept D+ only. v2, the `?version=` switch, the
 > proxy that served it and the compare pages were removed; tag `v2-final-2026-12-11` has them. The section
 > below is the history.
@@ -11,21 +13,11 @@ In "Natural and subtle to bold and dramatic." the owner picked two of Tati's ema
 d/lash-cover and d/b4 there, and the `?lashes` and `?brows` switches were removed. The other options tried (brow-47,
 s-powder, brow-71) are at tag `safe-2026-12-11-before-hires-swap`.
 
-## Footer links (2026-12-11)
+## Footer links: decided, dots (owner, 2026-12-11)
 
-Below 390px wide, the five footer links wrap to two rows ("Contact" drops down), which the owner sees on a
-Galaxy Ultra (about 384px). Pick with `?foot=` on any page; the choice is remembered for the tab, and
-with no pick, dots shows. CSS in `src/versions/dplus/site.css` (html[data-foot]); the switch is in
-`src/components/HeadScript.tsx`.
-
-| Key | Version | Link (dev) |
-| --- | --- | --- |
-| `current` | The footer before this round: serif links, wrap below 390px | `http://localhost:3000/?foot=current` |
-| `fit` | Same serif links, shrinking with the screen on phones so they always stay on one row (16px at 320, 20px from 392) | `http://localhost:3000/?foot=fit` |
-| `dots` (default, owner's pick 2026-12-11) | One row of small spaced capitals with a dot between, on every screen | `http://localhost:3000/?foot=dots` |
-| `list` | Phones: the links stacked one per line in the big serif; desktop keeps the row | `http://localhost:3000/?foot=list` |
-
-Tag before this round: `safe-2026-12-11-before-foot-options`.
+One row of small spaced capitals with a dot between, on every screen (the serif row before it wrapped "Contact" to a
+second row below 390px). The `?foot=` switch and the other options (current, fit, list) were removed; tag
+`safe-2026-12-11-before-remove-switches` has them.
 
 ## Redesign version: v2 or D+ (2026-12-07)
 
@@ -86,21 +78,11 @@ The param is gone.
   fills the space between the links and the address). Tag `menu-split-option` (commit 4442935) has it, with
   `rows` and `cover` too, all behind `?menu=`.
 
-## D+ home colour from Tatiana down: photos or panels (2026-12-11)
+## D+ home colour from Tatiana down: decided, photos (owner, 2026-12-11)
 
-After the Impeccable critique of the D+ home (Tatiana down), the owner asked to compare two ways of going from
-paper to tan to the cocoa footer, with no motion added. Everything else from that pass (one gap between sections,
-one left edge, quieter Instagram and Before you book headings, the reviews leading with Rachel's quote) is in both.
-URL param `?flow=`, read in `src/versions/dplus/scripts/site.js`; CSS at the end of `src/versions/dplus/styles/index.css`.
-**`photos` is the default** (the critique's recommendation, 2026-12-11), and what shows without JavaScript.
-
-| Key | Option | Links (dev) |
-| --- | --- | --- |
-| `photos` | The tan starts halfway down the Instagram photos and runs into Before you book, then the cocoa footer: the page darkens once, with no stripe | `http://localhost:3000/dplus?flow=photos` |
-| `panels` | The Instagram photos stay on paper. (Until 2026-12-11 Before you book and the footer were also rounded panels set in from the edges; the footer reveal below replaced that, and the nav now follows the sections as in `photos`.) | `http://localhost:3000/dplus?flow=panels` |
-
-The param isn't remembered between pages (only the home page uses it). When one is picked: make it the only
-version, remove the other's CSS and the `?flow` lines in site.js.
+The tan starts halfway down the Instagram photos and runs into Before you book, then the cocoa footer: the page darkens
+once, with no stripe. The `?flow=` switch and the `panels` option were removed; tag
+`safe-2026-12-11-before-remove-switches` has them.
 
 ## D+ footer: decided, `centred` (owner, 2026-12-11)
 

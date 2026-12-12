@@ -241,16 +241,11 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .close .foot-nav a{display:inline-block;padding:6px 0;font:440 clamp(20px,1.8vw,24px)/1.2 var(--display);color:var(--cream-78);text-decoration:none;transition:color .2s ease}
 .close .foot-nav a[aria-current=page]{color:var(--cream)}
 @media (hover:hover) and (pointer:fine){.close .foot-nav a:hover{color:var(--cream)}}
-/* Footer link options (2026-12-11), to compare at ?foot=current|fit|dots|list (HeadScript keeps the pick for the tab).
-   dots is the default (owner, 2026-12-11). current is the serif row from before, which wraps to two rows below 390px.
-   fit: the same links, shrinking with the screen on phones so the five always stay on one row. */
-@media (max-width:600px){html[data-foot=fit] .foot-nav{flex-wrap:nowrap;gap:0 clamp(12px,4vw,20px)}html[data-foot=fit] .close .foot-nav a{font-size:clamp(15px,5.1vw,20px)}}
-/* dots: one row of small capitals with a dot between, on every screen */
-html[data-foot=dots] .foot-nav{flex-wrap:nowrap;gap:0}
-html[data-foot=dots] .close .foot-nav a{flex:none;white-space:nowrap;font:500 clamp(10px,3vw,14px)/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;padding:12px 0}
-html[data-foot=dots] .close .foot-nav a+a::before{content:"\00b7";padding:0 clamp(5px,1.6vw,18px);color:var(--cream-55);letter-spacing:0;font-weight:700}
-/* list: on phones the links stack one per line in the big serif; desktop stays a row */
-@media (max-width:600px){html[data-foot=list] .foot-nav{flex-direction:column;align-items:center;gap:0}html[data-foot=list] .close .foot-nav a{font-size:30px;padding:8px 0}}
+/* the links in one row on every screen: small spaced capitals with a dot between (owner's pick, 2026-12-11; the
+   serif row before it wrapped "Contact" to a second row below 390px) */
+.foot-nav{flex-wrap:nowrap;gap:0}
+.close .foot-nav a{flex:none;white-space:nowrap;font:500 clamp(10px,3vw,14px)/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;padding:12px 0}
+.close .foot-nav a+a::before{content:"\00b7";padding:0 clamp(5px,1.6vw,18px);color:var(--cream-55);letter-spacing:0;font-weight:700}
 .close-info{text-align:center;margin-top:clamp(40px,6vh,64px)}
 /* footer reveal (site.js): the card above the footer sits over it; the brown round its sides is this ::before, as tall
    as the card, overlapping the footer by 1px so their fractional-pixel seam doesn't show */
