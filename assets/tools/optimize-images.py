@@ -37,7 +37,7 @@ PHOTOS = [
 # Whole folders: every .jpg in each folder below becomes '/images/<folder>/<name>.jpg'. The two
 # versions' photo folders (d is D+'s) and the Instagram captures (650 to 930px, so they only get
 # 480w plus their own width). assets/images-src/instagram/review and old-site are not deployed.
-PHOTO_FOLDERS = ['d', 'v2', 'picks', 'instagram/brows', 'instagram/lashes', 'instagram/lips', 'instagram/studio']
+PHOTO_FOLDERS = ['d', 'picks', 'instagram/brows', 'instagram/lashes', 'instagram/lips', 'instagram/studio']
 for folder in PHOTO_FOLDERS:
     for name in sorted(os.listdir(os.path.join(ROOT, 'assets', 'images-src', folder))):
         if name.lower().endswith('.jpg'):

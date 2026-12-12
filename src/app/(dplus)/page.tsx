@@ -413,7 +413,7 @@ export default async function DHomePage() {
           </div>
           <figure className="tati-p rise">
             <div className="arch" id="tatiFrame">
-              <img id="tatiImg" {...responsive('/images/v2/tati-work.jpg', SLOT.portraitV2)} alt="Tati applying lash extensions in her studio" loading="lazy" />
+              <img id="tatiImg" {...responsive('/images/picks/tati-work.jpg', SLOT.portraitV2)} alt="Tati applying lash extensions in her studio" loading="lazy" />
             </div>
           </figure>
         </section>
