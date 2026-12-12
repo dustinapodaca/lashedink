@@ -1,9 +1,10 @@
 .jump{display:flex;flex-wrap:wrap;gap:4px 28px;margin-top:32px}
 /* the before and afters sit after the services (owner, 2026-12-10): spaced like a service group, and the first group takes the small gap under the page title they had */
 .results{padding-top:clamp(96px,14vh,152px)}
-.ph-head+.sgrp{padding-top:8px}
-/* the header's Lash extensions link stops with the same gap above the heading as Brows and Lips get from their padding (owner, 2026-12-11) */
-.ph-head+.sgrp{scroll-margin-top:calc(clamp(96px,14vh,152px) - 8px)}
+.ph-head+.sgrp{padding-top:24px}
+/* the header's Lash extensions link stops with the same gap above the heading as Brows and Lips get from their padding,
+   and with the line under Before you book tucked behind the nav (24px of padding keeps it there at any window height) (owner, 2026-12-11) */
+.ph-head+.sgrp{scroll-margin-top:calc(clamp(96px,14vh,152px) - 24px)}
 /* a link to one service (/services#microblading) lands with its row just under the nav, as opening a row does */
 details.item{scroll-margin-top:calc(var(--nav) + 16px)}
  /* recent before and afters: v2's row (owner, 2026-12-07). --ba-edge is the page's left text edge, set by
@@ -29,9 +30,12 @@ details.item{scroll-margin-top:calc(var(--nav) + 16px)}
 .ba-row .zm{position:absolute;right:12px;bottom:12px;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 2px 10px rgba(28,23,20,.1)}
 .ba-row figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .sgrp{padding-top:clamp(96px,14vh,152px)}
-.sgrp-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px var(--col);align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line-ink)}
+.sgrp-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px var(--col);align-items:start;padding-bottom:28px;border-bottom:1px solid var(--line-ink)}
 .sgrp-head p{color:var(--ink-2);max-width:52ch}
 .sgrp-head .fact{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
+/* desktop: heading and description start on one line in every group (owner, 2026-12-11), so the jump links stop at the
+   same place; the description rises 3px so its capitals meet the heading's (the body text has more room above its first line) */
+@media (min-width:861px){.sgrp-head>div{margin-top:-3px}}
 .item{border-bottom:1px solid var(--line)}
 /* name and description share the group heading's 5:7 columns; the plus sits in the right margin of the description */
 .item summary{list-style:none;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col);align-items:baseline;padding:24px 0;cursor:pointer}
