@@ -1,5 +1,9 @@
 # Options that are live
 
+> **2026-12-11: the version choice is settled.** The owner kept D+ only. v2, the `?version=` switch, the
+> proxy that served it and the compare pages were removed; tag `v2-final-2026-12-11` has them. The section
+> below is the history.
+
 ## Redesign version: v2 or D+ (2026-12-07)
 
 The whole site comes in two versions while the owner refines toward one. Every page has both, on one

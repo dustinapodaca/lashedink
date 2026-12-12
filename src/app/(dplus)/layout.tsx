@@ -2,12 +2,10 @@ import type { Metadata, Viewport } from 'next';
 import HeadScript from '@/components/HeadScript';
 import PageCover from '@/components/PageCover';
 import JsonLd from '@/components/JsonLd';
-import VersionSwitch from '@/components/VersionSwitch';
 import { SITE_URL } from '@/lib/site';
 import { ICONS } from '@/lib/icons';
 
-// Root layout for version dplus (D with v2 parts, 2026-12-07). Each version has its own root layout so its CSS never mixes with
-// the other's; moving between versions is a full page load.
+// Root layout for the site (D+, the only version since 2026-12-11; v2 and the version switch were removed, tag v2-final-2026-12-11).
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   ...ICONS,
@@ -29,7 +27,6 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <body suppressHydrationWarning>
         <PageCover wordmark="/assets/d/logo-stacked-black.svg" />
         {children}
-        <VersionSwitch current="dplus" />
         <JsonLd />
       </body>
     </html>
