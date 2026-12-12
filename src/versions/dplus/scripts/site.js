@@ -69,11 +69,19 @@ if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gs
   /* two changes from v2, both for D+'s layout: each section runs until the next one starts (D+ has margins between
      sections, and v2's version kept the old colour across them), and the first starts at the top of the page (the home
      hero is pinned, so its own start is measured after the pin) */
+  const fcard=d.querySelector('[data-foot-card]'),fsec=d.querySelector('footer[data-bg]');
+  let cur=null,shown=null;
+  const paint=()=>{const f=fcard&&fsec&&fcard.getBoundingClientRect().bottom<=nav.offsetHeight,c=f?cols[fsec.dataset.bg]:cur;
+    if(!c||c===shown)return;shown=c;nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',c===cols.cocoa||c===cols.foot)};
   const secs=[...d.querySelectorAll('[data-bg]')];
   secs.forEach((sec,i)=>{
     const c=cols[(root.dataset.flow==='panels'&&sec.dataset.bgPanels)||sec.dataset.bg],next=secs[i+1];/* with ?flow=panels the nav stays paper over the panels */
-    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':-1,/* -1: a section starting at 0 isn't active at the very top */endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',c===cols.cocoa||c===cols.foot)}}});
+    ScrollTrigger.create({trigger:sec,start:i?'top top+=34':-1,/* -1: a section starting at 0 isn't active at the very top */endTrigger:next||sec,end:next?'top top+=34':'bottom top+=34',refreshPriority:-1,onToggle:self=>{if(self.isActive){cur=c;paint()}}});
   });
+  /* the footer (owner, 2026-12-11): the nav turns brown the moment the last of the light page above it passes the nav's
+     bottom line. The page above shrinks and lifts off the footer as you reach it (below), so this follows where it is
+     drawn, not where it sits in the layout */
+  ScrollTrigger.create({trigger:fsec||d.body,start:'top bottom',end:'max',onUpdate:paint,onToggle:paint,refreshPriority:-1});
   /* not in v2: D+'s FAQ and service panels open and close, so re-measure when the page's height changes */
   let rt=0,lastH=d.body.scrollHeight;
   new ResizeObserver(()=>{const h=d.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),150)}).observe(d.body);

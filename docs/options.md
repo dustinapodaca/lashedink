@@ -8,14 +8,14 @@
 
 Below 390px wide, the five footer links wrap to two rows ("Contact" drops down), which the owner sees on a
 Galaxy Ultra (about 384px). Pick with `?foot=` on any page; the choice is remembered for the tab, and
-`?foot=current` clears it. CSS in `src/versions/dplus/site.css` (html[data-foot]); the switch is in
+with no pick, dots shows. CSS in `src/versions/dplus/site.css` (html[data-foot]); the switch is in
 `src/components/HeadScript.tsx`.
 
 | Key | Version | Link (dev) |
 | --- | --- | --- |
-| `current` (default) | Today's footer: serif links, wrap below 390px | `http://localhost:3000/?foot=current` |
-| `fit` (Claude's pick) | Same serif links, shrinking with the screen on phones so they always stay on one row (16px at 320, 20px from 392) | `http://localhost:3000/?foot=fit` |
-| `dots` | One row of small spaced capitals with a dot between, on every screen | `http://localhost:3000/?foot=dots` |
+| `current` | The footer before this round: serif links, wrap below 390px | `http://localhost:3000/?foot=current` |
+| `fit` | Same serif links, shrinking with the screen on phones so they always stay on one row (16px at 320, 20px from 392) | `http://localhost:3000/?foot=fit` |
+| `dots` (default, owner's pick 2026-12-11) | One row of small spaced capitals with a dot between, on every screen | `http://localhost:3000/?foot=dots` |
 | `list` | Phones: the links stacked one per line in the big serif; desktop keeps the row | `http://localhost:3000/?foot=list` |
 
 Tag before this round: `safe-2026-12-11-before-foot-options`.

@@ -51,11 +51,13 @@ ul{margin:0;padding:0;list-style:none}
 
 /* nav (from v2): menu left, wordmark centred, booking right; the menu opens as a full-screen sheet */
 .nav{position:sticky;top:0;z-index:50;height:var(--nav);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;padding:0 max(3vw,16px);background:var(--navbg,var(--paper));transition:transform .32s cubic-bezier(.23,1,.32,1),background-color .3s ease,color .3s ease}
-.nav-logo .c{display:none}
+.nav-logo .c{opacity:0}
 .menu-btn{justify-self:start;display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:500 15px var(--text);min-height:44px;padding:0;cursor:pointer}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
 .menu-open .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-open .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
-.nav-logo{display:flex;align-items:center;min-height:44px}
+.nav-logo{display:grid;align-items:center;min-height:44px}
+/* the two wordmarks sit on top of each other and cross-fade with the nav's colour (owner, 2026-12-11) */
+.nav-logo img{grid-area:1/1;transition:opacity .3s ease}
 .nav-logo img{height:22px;width:auto}
 @media (min-width:861px){.nav-logo img{height:30px}}
 .nav-book{justify-self:end}
@@ -72,8 +74,8 @@ ul{margin:0;padding:0;list-style:none}
 @media (prefers-contrast:more){.nav,.home .nav.solid{box-shadow:0 1px 0 rgba(28,23,20,.5)}}
 /* the nav's colour follows the section under it on every page (v2's home rules, 2026-12-10): over the footer it goes dark with cream type */
 html.on-dark:not(.menu-open) .nav{color:var(--cream);box-shadow:0 1px 0 rgba(243,235,228,.16)}
-html.on-dark:not(.menu-open) .nav-logo .b{display:none}
-html.on-dark:not(.menu-open) .nav-logo .c{display:block}
+html.on-dark:not(.menu-open) .nav-logo .b{opacity:0}
+html.on-dark:not(.menu-open) .nav-logo .c{opacity:1}
 html.on-dark:not(.menu-open) .nav-book{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
 html.on-dark:not(.menu-open) .nav-book:hover{background:var(--cream-hover)}
 html.on-dark:not(.menu-open) .nav :focus-visible{outline-color:var(--cream)}
@@ -239,8 +241,8 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .close .foot-nav a{display:inline-block;padding:6px 0;font:440 clamp(20px,1.8vw,24px)/1.2 var(--display);color:var(--cream-78);text-decoration:none;transition:color .2s ease}
 .close .foot-nav a[aria-current=page]{color:var(--cream)}
 @media (hover:hover) and (pointer:fine){.close .foot-nav a:hover{color:var(--cream)}}
-/* Footer link options (2026-12-11), for the owner to compare at ?foot=current|fit|dots|list (HeadScript keeps the pick for the
-   tab). current, today's footer, stays the default until the owner picks. Below 390px today's links wrap to two rows.
+/* Footer link options (2026-12-11), to compare at ?foot=current|fit|dots|list (HeadScript keeps the pick for the tab).
+   dots is the default (owner, 2026-12-11). current is the serif row from before, which wraps to two rows below 390px.
    fit: the same links, shrinking with the screen on phones so the five always stay on one row. */
 @media (max-width:600px){html[data-foot=fit] .foot-nav{flex-wrap:nowrap;gap:0 clamp(12px,4vw,20px)}html[data-foot=fit] .close .foot-nav a{font-size:clamp(15px,5.1vw,20px)}}
 /* dots: one row of small capitals with a dot between, on every screen */
