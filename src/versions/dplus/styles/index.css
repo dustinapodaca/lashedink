@@ -256,7 +256,9 @@ html:not([data-flow=panels]) .bybs{padding-top:calc(var(--gap) + var(--tile))}
    below, 2026-12-11) */
 html[data-flow=panels]{--inset:clamp(12px,2vw,32px);--panel-r:clamp(20px,2.4vw,32px)}
 
-/* Results Brows photo options (2026-12-11, docs/options.md): ?brows=before|face|close; with none, today's photo (d/b4) */
+/* Results photo options (2026-12-11, docs/options.md): ?brows=before|face|close|upward and ?lashes=pads; with none, today's photos */
 .res img[data-opt]{display:none}
 html[data-brows] .res .b img:not([data-opt]){display:none}
-html[data-brows=before] .res .b img[data-opt=before],html[data-brows=face] .res .b img[data-opt=face],html[data-brows=close] .res .b img[data-opt=close]{display:block}
+html[data-brows=upward] .res .b img[data-opt=upward],html[data-brows=before] .res .b img[data-opt=before],html[data-brows=face] .res .b img[data-opt=face],html[data-brows=close] .res .b img[data-opt=close]{display:block}
+html[data-lashes] .res .a img:not([data-opt]){display:none}
+html[data-lashes=pads] .res .a img[data-opt=pads]{display:block}

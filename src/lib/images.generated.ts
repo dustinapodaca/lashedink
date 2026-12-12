@@ -320,6 +320,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1440,
     "height": 1440
   },
+  "/images/picks/brows-upward.jpg": {
+    "src": "/images/opt/picks-brows-upward-1200.32a7bcf5.webp",
+    "srcSet": "/images/opt/picks-brows-upward-480.2efef51e.webp 480w, /images/opt/picks-brows-upward-800.f81f5a16.webp 800w, /images/opt/picks-brows-upward-1200.32a7bcf5.webp 1200w, /images/opt/picks-brows-upward-1440.7c646a0a.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
   "/images/picks/hero-brows.jpg": {
     "src": "/images/opt/picks-hero-brows-520.f2cdb0b0.webp",
     "srcSet": "/images/opt/picks-hero-brows-480.361c22c6.webp 480w, /images/opt/picks-hero-brows-520.f2cdb0b0.webp 520w",
@@ -337,6 +343,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "srcSet": "/images/opt/picks-home-cover-powder-480.8b07c3f9.webp 480w, /images/opt/picks-home-cover-powder-800.99718363.webp 800w, /images/opt/picks-home-cover-powder-950.4f5163c7.webp 950w",
     "width": 950,
     "height": 950
+  },
+  "/images/picks/lash-ba-pads.jpg": {
+    "src": "/images/opt/picks-lash-ba-pads-1200.ff99c763.webp",
+    "srcSet": "/images/opt/picks-lash-ba-pads-480.cad8d60c.webp 480w, /images/opt/picks-lash-ba-pads-800.bbb53aef.webp 800w, /images/opt/picks-lash-ba-pads-1200.ff99c763.webp 1200w, /images/opt/picks-lash-ba-pads-1600.ad5b1eb1.webp 1600w, /images/opt/picks-lash-ba-pads-2000.24a4d66f.webp 2000w, /images/opt/picks-lash-ba-pads-2048.b246c93a.webp 2048w",
+    "width": 2048,
+    "height": 2048
   },
   "/images/picks/statement-band-tati.jpg": {
     "src": "/images/opt/picks-statement-band-tati-1200.f4a8e2d5.webp",

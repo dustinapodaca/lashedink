@@ -4,7 +4,7 @@
 > proxy that served it and the compare pages were removed; tag `v2-final-2026-12-11` has them. The section
 > below is the history.
 
-## Home results: the Brows photo (2026-12-11)
+## Home results: the Brows and Lash extensions photos (2026-12-11)
 
 The Brows photo in "Natural and subtle to bold and dramatic." on Home. Pick with `?brows=` on Home; the choice is
 remembered for the tab. Markup in `src/app/(dplus)/page.tsx` (`.res .b`), CSS at the end of
@@ -16,6 +16,14 @@ remembered for the tab. Markup in `src/app/(dplus)/page.tsx` (`.res .b`), CSS at
 | `before` (Claude's pick) | brow-47, before and after with a bigger change, eyes open (also on Services) | `http://localhost:3000/?brows=before` |
 | `face` | s-powder, finished brows on a client resting, the softest and most editorial (Services' Powder photo) | `http://localhost:3000/?brows=face` |
 | `close` | brow-71, a finished brow up close, eye closed (not used elsewhere) | `http://localhost:3000/?brows=close` |
+| `upward` (owner's pick to try, 2026-12-11) | picks/brows-upward, from Tati's emailed photos: brows and lashes, client looking up | `http://localhost:3000/?brows=upward` |
+
+The Lash extensions photo beside it switches with `?lashes=` (owner, 2026-12-11):
+
+| Key | Photo | Link (dev) |
+| --- | --- | --- |
+| `current` (default) | d/lash-cover, Tati's classic cover photo | `http://localhost:3000/?lashes=current` |
+| `pads` (owner's pick to try) | picks/lash-ba-pads, from Tati's emailed photos: before on eye pads, after with eyes open | `http://localhost:3000/?lashes=pads` |
 
 Tag before this round: `safe-2026-12-11-before-brows-options`.
 

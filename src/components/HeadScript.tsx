@@ -13,12 +13,12 @@ const CODE =
 const FOOT =
   "try{var q=new URLSearchParams(location.search).get('foot');if(q)sessionStorage.setItem('lashedink-foot',q);document.documentElement.setAttribute('data-foot',sessionStorage.getItem('lashedink-foot')||'dots')}catch(e){document.documentElement.setAttribute('data-foot','dots')}";
 
-// Home "Natural and subtle to bold and dramatic" Brows photo options (2026-12-11, docs/options.md): ?brows=before|face|close
-// sets html[data-brows], remembered for the tab; ?brows=current (or anything else) shows today's photo, the default until
-// the owner picks.
-const BROWS =
-  "try{var b=new URLSearchParams(location.search).get('brows');if(b)sessionStorage.setItem('lashedink-brows',b);b=sessionStorage.getItem('lashedink-brows');if(b==='before'||b==='face'||b==='close')document.documentElement.setAttribute('data-brows',b)}catch(e){}";
+// Home "Natural and subtle to bold and dramatic" photo options (2026-12-11, docs/options.md): ?brows=before|face|close|upward
+// and ?lashes=pads set html[data-brows] / html[data-lashes], remembered for the tab; current (or anything else) shows
+// today's photo, the default until the owner picks.
+const RES =
+  "try{var o={brows:['before','face','close','upward'],lashes:['pads']};for(var p in o){var v=new URLSearchParams(location.search).get(p);if(v)sessionStorage.setItem('lashedink-'+p,v);v=sessionStorage.getItem('lashedink-'+p);if(o[p].indexOf(v)>-1)document.documentElement.setAttribute('data-'+p,v)}}catch(e){}";
 
 export default function HeadScript() {
-  return <script dangerouslySetInnerHTML={{ __html: CODE + FOOT + BROWS }} />;
+  return <script dangerouslySetInnerHTML={{ __html: CODE + FOOT + RES }} />;
 }
