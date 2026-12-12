@@ -129,14 +129,17 @@ function openDD(det,open){
   if(!open)return;
   if(reveal)reveal.abort();
   const to=r?r.to:det.offsetHeight,dur=r?r.dur:0,top=(nav?nav.offsetHeight:0)+16;
-  const shift=Math.max(0,Math.min(y0+to-(innerHeight-24),y0-top));
+  /* Services rows and Info questions (owner, 2026-12-11): a row opened below the middle rises so it and its panel are centred in the space
+     under the nav, instead of stopping 24px from the bottom edge (a row above the middle stays put); a panel taller than that space still ends with its row under the nav */
+  const centre=!!(det.closest('.sgrp')||det.matches('.qa')),navH=nav?nav.offsetHeight:0;
+  const shift=centre?Math.max(0,y0-Math.max(top,navH+(innerHeight-navH-to)/2)):Math.max(0,Math.min(y0+to-(innerHeight-24),y0-top));
   const others=grp?[...grp.querySelectorAll('details')].filter(o=>o!==det&&busy.has(o)):[];
   if(!shift&&!others.length)return;
   if(reduce||!dur){scrollBy({top:sum.getBoundingClientRect().top-(y0-shift),behavior:'instant'});return}
   const ac=new AbortController();reveal=ac;
   ['wheel','touchstart','keydown','pointerdown'].forEach(ev=>addEventListener(ev,()=>ac.abort(),{passive:true,signal:ac.signal}));
   const t0=performance.now(),ease=p=>1-Math.pow(1-p,4);
-  const step=now=>{if(ac.signal.aborted)return;const p=Math.min(1,(now-t0)/dur);
+  const step=now=>{if(ac.signal.aborted)return;const p=Math.max(0,Math.min(1,(now-t0)/dur)); /* the first frame's time can be just before the click: never below 0, or the page steps back */
     const dy=sum.getBoundingClientRect().top-(y0-shift*ease(p));if(Math.abs(dy)>.5)scrollBy({top:dy,behavior:'instant'});
     if(p<1||others.some(o=>busy.has(o)))requestAnimationFrame(step);else{ac.abort();if(reveal===ac)reveal=null}};
   requestAnimationFrame(step);
