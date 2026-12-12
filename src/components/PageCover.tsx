@@ -6,7 +6,7 @@ export default function PageCover({ wordmark }: { wordmark: string }) {
   return (
     <div className="pt" aria-hidden="true">
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={wordmark} alt="" />
+      <img src={wordmark} alt="" data-decorative />
     </div>
   );
 }

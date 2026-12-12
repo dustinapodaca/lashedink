@@ -26,8 +26,8 @@ export default function DocPage({ path, title, lead, toc, updated, children }: {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img className="b" src="/assets/d/wordmark-black.svg" alt="" width={492} height={114} />
-          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="" data-decorative width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
@@ -51,11 +51,11 @@ export default function DocPage({ path, title, lead, toc, updated, children }: {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" data-decorative />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" data-decorative />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" data-decorative />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" data-decorative />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" data-decorative />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
