@@ -8,7 +8,7 @@ export default function init() {
   var R=matchMedia('(prefers-reduced-motion: reduce)').matches,root=document.documentElement,K='lashedink-pt';
   /* the cover is in the server HTML (PageCover) so it covers the first paint; made here only as a fallback */
   var p=document.querySelector('.pt');
-  if(!p){p=document.createElement('div');p.className='pt';p.setAttribute('aria-hidden','true');var w=document.createElement('img');w.src='/assets/d/logo-stacked-black.svg';w.alt='';p.appendChild(w);document.body.appendChild(p)}
+  if(!p){p=document.createElement('div');p.className='pt';p.setAttribute('aria-hidden','true');var w=document.createElement('img');w.src='/assets/d/logo-stacked-black.svg';w.alt='Lashed.Ink';p.appendChild(w);document.body.appendChild(p)}
   function lift(){if(!root.classList.contains('pt-in'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('go');root.classList.remove('pt-in');p.addEventListener('transitionend',function(){p.classList.remove('go')},{once:true})})})}
   try{sessionStorage.removeItem(K)}catch(e){}
   lift();

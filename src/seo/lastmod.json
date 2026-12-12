@@ -1,1 +1,30 @@
-{}
+{
+  "/": {
+    "date": "2026-12-12",
+    "fp": "b67a992bddad1393"
+  },
+  "/services": {
+    "date": "2026-12-12",
+    "fp": "993cfb2f3d929b1d"
+  },
+  "/about": {
+    "date": "2026-12-12",
+    "fp": "806029db91ff1595"
+  },
+  "/info": {
+    "date": "2026-12-12",
+    "fp": "1d0453ecc37847c5"
+  },
+  "/contact": {
+    "date": "2026-12-12",
+    "fp": "0c06fe776ab61b92"
+  },
+  "/privacy": {
+    "date": "2026-12-12",
+    "fp": "b8c6ffefebc35a6c"
+  },
+  "/accessibility": {
+    "date": "2026-12-12",
+    "fp": "42ecaaf4ca1c1cff"
+  }
+}

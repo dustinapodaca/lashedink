@@ -29,8 +29,8 @@ export default async function DHomePage() {
         </button>
         {" "}
         <a className="nav-logo" href="/" aria-label="Lashed.Ink home">
-          <img className="b" src="/assets/d/wordmark-black.svg" alt="" data-decorative width={492} height={114} />
-          <img className="c" src="/assets/d/wordmark-cream.svg" alt="" data-decorative width={492} height={114} />
+          <img className="b" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
+          <img className="c" src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} />
         </a>
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
@@ -54,11 +54,11 @@ export default async function DHomePage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="" data-decorative />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="" data-decorative />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="" data-decorative />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="" data-decorative />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="" data-decorative />
+          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
+          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
         </div>
         <div className="menu-foot">
           <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
@@ -95,7 +95,7 @@ export default async function DHomePage() {
               {/* full-resolution photo (2026-12-10): files to 3840w for full-screen desktops; phones stop at 2400w */}
               <picture>
                 <source media="(max-width: 860px)" sizes={SLOT.heroDplus} srcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} />
-                <img {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)} alt="" data-decorative />
+                <img {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)} alt="Tatiana Herran placing lash extensions in her studio" />
               </picture>
             </div>
             <div className="hero-shade" id="heroShade"></div>
@@ -164,7 +164,7 @@ export default async function DHomePage() {
           </div>
         </section>
         <div className="band" data-bg="paper" data-pull=".3" aria-hidden="true">
-          <img {...responsive('/images/d/hero-lash.jpg', SLOT.band)} alt="" data-decorative loading="lazy" />
+          <img {...responsive('/images/d/hero-lash.jpg', SLOT.band)} alt="Lash extensions being brushed through on a client" loading="lazy" />
         </div>
         <section className="svc" id="services" data-bg="sand" aria-labelledby="menu-h">
           <div className="w">
@@ -281,16 +281,16 @@ export default async function DHomePage() {
               </div>
               <figure className="svc-pic" aria-hidden="true">
                 <div className="arch">
-                  <img {...responsive('/images/instagram/lashes/lash-27.jpg', SLOT.svcPic)} alt="" data-decorative style={{ objectPosition: "55% 50%" }} className="on" loading="lazy" />
-                  <img {...responsive('/images/instagram/lashes/lash-07.jpg', SLOT.svcPic)} alt="" data-decorative style={{ objectPosition: "60% 50%" }} loading="lazy" />
-                  <img {...responsive('/images/d/s-volume.jpg', SLOT.svcPic)} alt="" data-decorative loading="lazy" />
-                  <img {...responsive('/images/instagram/brows/brow-18.jpg', SLOT.svcPic)} alt="" data-decorative style={{ objectPosition: "40% 50%" }} loading="lazy" />
-                  <img {...responsive('/images/picks/home-cover-powder.jpg', SLOT.svcPic)} alt="" data-decorative loading="lazy" />
-                  <img {...responsive('/images/instagram/brows/brow-51.jpg', SLOT.svcPic)} alt="" data-decorative style={{ objectPosition: "60% 50%" }} loading="lazy" />
-                  <img {...responsive('/images/instagram/brows/brow-49.jpg', SLOT.svcPic)} alt="" data-decorative style={{ objectPosition: "60% 50%" }} loading="lazy" />
-                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="" data-decorative loading="lazy" />
-                  <img {...responsive('/images/instagram/lips/lip-04.jpg', SLOT.svcPic)} alt="" data-decorative loading="lazy" />
-                  <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcPic)} alt="" data-decorative loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-27.jpg', SLOT.svcPic)} alt="Classic lashes on a brown eye, from the side" style={{ objectPosition: "55% 50%" }} className="on" loading="lazy" />
+                  <img {...responsive('/images/instagram/lashes/lash-07.jpg', SLOT.svcPic)} alt="Hybrid lashes on a brown eye" style={{ objectPosition: "60% 50%" }} loading="lazy" />
+                  <img {...responsive('/images/d/s-volume.jpg', SLOT.svcPic)} alt="Volume lashes, one green eye close up" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-18.jpg', SLOT.svcPic)} alt="Brows before and after, soft and even" style={{ objectPosition: "40% 50%" }} loading="lazy" />
+                  <img {...responsive('/images/picks/home-cover-powder.jpg', SLOT.svcPic)} alt="Powder brows, close-up with eyes closed" loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-51.jpg', SLOT.svcPic)} alt="Brows before and after, with lash extensions" style={{ objectPosition: "60% 50%" }} loading="lazy" />
+                  <img {...responsive('/images/instagram/brows/brow-49.jpg', SLOT.svcPic)} alt="Brow correction before and after" style={{ objectPosition: "60% 50%" }} loading="lazy" />
+                  <img {...responsive('/images/d/tati-gloves.jpg', SLOT.svcPic)} alt="Tatiana Herran putting on gloves in her studio" loading="lazy" />
+                  <img {...responsive('/images/instagram/lips/lip-04.jpg', SLOT.svcPic)} alt="Lip blush before and after, warm red" loading="lazy" />
+                  <img {...responsive('/images/d/s-darklip.jpg', SLOT.svcPic)} alt="Lip neutralization, before and after, close up" loading="lazy" />
                 </div>
                 <figcaption id="svcCap">Classic lashes</figcaption>
                 <p className="svc-desc" id="svcDesc">One extension on each natural lash. The most natural option, in place of mascara.</p>
@@ -598,7 +598,7 @@ export default async function DHomePage() {
             </button>
           </div>
           <div className="lb-img">
-            <img id="lbImg" alt="" data-decorative />
+            <img id="lbImg" alt="Enlarged photo" />
           </div>
           <div className="lb-nav">
             <button className="ib" id="lbP" aria-label="Previous photo">

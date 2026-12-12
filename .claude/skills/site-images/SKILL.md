@@ -67,8 +67,9 @@ script, run the audit.
 ## Alt text
 
 Every `<img>` gets a short, true description of what's in the photo (under about 8 words; no
-"image of", no keywords stuffed in). Empty `alt=""` only with `data-decorative`, since Bing reports an
-empty alt as missing. `check:seo` errors on a missing alt and warns on an empty one.
+"image of", no keywords stuffed in). Never an empty `alt=""`, not even for decorative images (owner, 2026-12-11):
+Bing reports an empty alt as missing. A logo inside a labelled link gets the brand name; a photo inside an
+`aria-hidden` block still gets its description. `check:seo` errors on a missing or empty alt.
 
 ## Link preview card
 

@@ -70,20 +70,20 @@ for (const [p, meta] of Object.entries(routes)) {
     try { JSON.parse(m[1]); } catch (e) { errors.push(`${p}: invalid JSON-LD: ${e.message}`); }
   }
 
-  // every <img> describes itself: a missing alt is an error; an empty alt="" warns (Bing reports it as missing)
-  // unless the image carries data-decorative
+  // every <img> describes itself: a missing or empty alt is an error (owner, 2026-12-11: Bing reports an empty alt
+  // as missing, so no image is left silent, decorative or not)
   for (const m of html.matchAll(/<img\b[^>]*>/gi)) {
     imgCount += 1;
     const tag = m[0];
     if (!/\salt(\s*=|[\s/>])/i.test(tag)) errors.push(`${p}: <img> without alt: ${tag.slice(0, 160)}`);
-    else if (/\salt(\s*=\s*(""|''))?(?=[\s/>])/i.test(tag) && !/\sdata-decorative\b/i.test(tag)) {
-      const src = (tag.match(/\ssrc="([^"]+)"/i)?.[1] ?? '?').replace(/\.[0-9a-f]{8}\./, '.');
+    else if (/\salt(\s*=\s*(""|''))?(?=[\s/>])/i.test(tag)) {
+      const src = (tag.match(/\ssrc="([^"]+)"/i)?.[1] ?? tag.match(/\sdata-src="([^"]+)"/i)?.[1] ?? '?').replace(/\.[0-9a-f]{8}\./, '.');
       if (!emptyAlt.has(src)) emptyAlt.set(src, new Set());
       emptyAlt.get(src).add(p);
     }
   }
 }
-for (const [src, pages] of emptyAlt) warnings.push(`empty alt="": ${src} on ${[...pages].join(', ')}`);
+for (const [src, pages] of emptyAlt) errors.push(`empty alt="": ${src} on ${[...pages].join(', ')}`);
 
 const sitemap = builtFile('sitemap.xml');
 if (!existsSync(sitemap)) errors.push('sitemap.xml: MISSING from the build');

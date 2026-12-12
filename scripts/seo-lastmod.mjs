@@ -13,7 +13,7 @@ import { pageFile, root } from './seo-built.mjs';
 const { routes } = JSON.parse(readFileSync(join(root, 'src/seo/routes.json'), 'utf8'));
 const file = join(root, 'src/seo/lastmod.json');
 const saved = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-const today = new Date().toISOString().slice(0, 10);
+const today = new Date().toLocaleDateString('en-CA'); // local date, YYYY-MM-DD
 
 function fingerprint(html) {
   const pick = (re) => [...html.matchAll(re)].map((m) => m[1]).join('\n');
