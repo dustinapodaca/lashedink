@@ -1,16 +1,14 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/about.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d About: ported from the static prototype (public/d/about.html in the first patch).
-export const metadata: Metadata = {
-  title: "About Tatiana Herran | Lashed.Ink",
-  description: "Tatiana Herran is a licensed esthetician and permanent makeup and lash artist with a private studio in Englewood, Colorado.",
-  alternates: { canonical: '/about' },
-};
+export const metadata: Metadata = pageMeta('/about');
 
 export default function DAboutPage() {
   return (
@@ -250,10 +248,13 @@ export default function DAboutPage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
       </footer>
+      <JsonLd path="/about" />
       <Runtime page="about" gsap={true} site={true} />
     </>
   );

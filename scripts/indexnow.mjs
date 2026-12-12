@@ -1,0 +1,151 @@
+/**
+ * IndexNow: tells Bing (and through it Copilot), Yandex, Seznam, and Naver which URLs changed after a
+ * deploy, so nobody submits them by hand. (Google does not use IndexNow; it reads the sitemap.)
+ *
+ * Ported to Next and Netlify (2026-12-11): the built sitemap is the one `next build` writes to .next/server/app/.
+ * Netlify deploys on merge, so the flow is: build locally, `--prepare` before the merge (compares the build with
+ * the live site and saves the list), then `--send-pending` once the deploy is live.
+ *
+ *   npm run indexnow -- --dry-run         what changed between the local build and the live site; sends nothing
+ *   npm run indexnow -- --all             every sitemap URL, for a first run or a full resubmit
+ *   npm run indexnow -- --urls a,b        just these URLs
+ *   npm run indexnow -- --prepare         before the merge: compare, save the list to .indexnow-pending.json
+ *   npm run indexnow -- --send-pending    after the deploy is live: send that list
+ *
+ * What counts as changed, compared with the live site before the upload:
+ *   pages  every sitemap <loc> that is new, or whose <lastmod> differs from the live sitemap's. The
+ *          lastmod is each page's last real content change (scripts/sitemap.mjs fingerprints the
+ *          words, title, description, and JSON-LD), so new asset hashes alone don't count.
+ *
+ * The key is public by design: IndexNow fetches <host>/<key>.txt to check the site
+ * is ours. It lives in public/<key>.txt (32 hex characters, the file holds only the key).
+ *
+ * Never fails a deploy: every error is a warning and the exit code is always 0.
+ */
+import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { builtFile, root } from './seo-built.mjs';
+
+const pendingFile = join(root, '.indexnow-pending.json');
+// The production origin comes from src/seo/routes.json (`host`), the same as the sitemap and canonicals.
+const ORIGIN = JSON.parse(readFileSync(join(root, 'src/seo/routes.json'), 'utf8')).host.replace(/\/$/, '');
+const HOST = new URL(ORIGIN).host;
+const ENDPOINT = 'https://api.indexnow.org/indexnow';
+const MAX_URLS = 10000;
+
+const args = process.argv.slice(2);
+const has = (flag) => args.includes(flag);
+const valueOf = (flag) => {
+  const i = args.indexOf(flag);
+  return i >= 0 ? args[i + 1] : undefined;
+};
+const log = (msg) => console.log(`IndexNow: ${msg}`);
+
+/** The one public/<32 hex>.txt whose content is its own name. */
+function readKey() {
+  const dir = join(root, 'public');
+  for (const name of readdirSync(dir)) {
+    const m = name.match(/^([0-9a-f]{32})\.txt$/);
+    if (m && readFileSync(join(dir, name), 'utf8').trim() === m[1]) return m[1];
+  }
+  return null;
+}
+
+/** loc -> lastmod for every <url> in a sitemap. */
+function parseSitemap(xml) {
+  const map = new Map();
+  for (const m of xml.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = m[1].match(/<loc>\s*([^<\s]+)\s*<\/loc>/)?.[1];
+    const lastmod = m[1].match(/<lastmod>\s*([^<\s]+)\s*<\/lastmod>/)?.[1] ?? '';
+    if (loc) map.set(loc, lastmod);
+  }
+  return map;
+}
+
+async function fetchLive(path) {
+  const res = await fetch(`${ORIGIN}${path}`, { redirect: 'follow', headers: { 'Cache-Control': 'no-cache' } });
+  if (res.status === 404) return null;
+  if (!res.ok) throw new Error(`${path} on the live site returned HTTP ${res.status}`);
+  return res.text();
+}
+
+/** The sitemap URLs whose lastmod differs between the local build and the live site. */
+async function changedUrls() {
+  const builtXml = builtFile('sitemap.xml');
+  if (!existsSync(builtXml)) throw new Error('the built sitemap is missing; run npm run build first');
+  const built = parseSitemap(readFileSync(builtXml, 'utf8'));
+  const liveXml = await fetchLive('/sitemap.xml');
+  const live = liveXml ? parseSitemap(liveXml) : new Map();
+  const urls = [];
+  for (const [loc, lastmod] of built) if (live.get(loc) !== lastmod) urls.push(loc);
+  return urls;
+}
+
+async function submit(key, urlList) {
+  if (!urlList.length) {
+    log('nothing changed, nothing sent.');
+    return;
+  }
+  const list = urlList.slice(0, MAX_URLS);
+  const res = await fetch(ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json; charset=utf-8' },
+    body: JSON.stringify({ host: HOST, key, keyLocation: `${ORIGIN}/${key}.txt`, urlList: list }),
+  });
+  const ok = res.status === 200 || res.status === 202;
+  log(`submitted ${list.length} URL${list.length === 1 ? '' : 's'}, HTTP ${res.status}${ok ? '' : ` (not accepted: ${(await res.text()).slice(0, 200)})`}`);
+  for (const u of list) console.log(`  ${u}`);
+}
+
+function print(urls, what) {
+  log(`${urls.length} URL${urls.length === 1 ? '' : 's'} ${what}`);
+  for (const u of urls) console.log(`  ${u}`);
+}
+
+async function main() {
+  const key = readKey();
+  if (!key) {
+    log('no key file (public/<32 hex>.txt holding its own name); skipped.');
+    return;
+  }
+  const dry = has('--dry-run');
+
+  if (has('--send-pending')) {
+    if (!existsSync(pendingFile)) {
+      log('no pending list (the compare did not run or failed); nothing sent.');
+      return;
+    }
+    const urls = JSON.parse(readFileSync(pendingFile, 'utf8'));
+    rmSync(pendingFile, { force: true });
+    await submit(key, urls);
+    return;
+  }
+
+  let urls;
+  if (has('--urls')) {
+    urls = (valueOf('--urls') ?? '').split(',').map((u) => u.trim()).filter(Boolean)
+      .map((u) => (u.startsWith('http') ? u : `${ORIGIN}${u.startsWith('/') ? '' : '/'}${u}`));
+  } else if (has('--all')) {
+    const xml = existsSync(builtFile('sitemap.xml')) ? readFileSync(builtFile('sitemap.xml'), 'utf8') : await fetchLive('/sitemap.xml');
+    urls = [...parseSitemap(xml ?? '').keys()];
+  } else {
+    urls = await changedUrls();
+  }
+
+  if (has('--prepare')) {
+    writeFileSync(pendingFile, JSON.stringify(urls, null, 2));
+    print(urls, dry ? 'would be sent after the upload' : 'to send after the upload');
+    if (dry) rmSync(pendingFile, { force: true });
+    return;
+  }
+  if (dry) {
+    print(urls, 'would be sent (dry run, nothing sent)');
+    return;
+  }
+  await submit(key, urls);
+}
+
+main().catch((err) => {
+  console.log(`IndexNow warning (the deploy goes on): ${err.message}`);
+});

@@ -1,0 +1,37 @@
+{
+  "host": "https://lashedink.netlify.app",
+  "siteName": "Lashed.Ink",
+  "brand": "Lashed.Ink",
+  "ogImage": "/images/og/studio.jpg",
+  "ogImageAlt": "Inside the Lashed.Ink studio in Englewood, Colorado",
+  "routes": {
+    "/": {
+      "title": "Lashes and permanent makeup in Englewood, CO | Lashed.Ink",
+      "description": "Lash extensions, microblading, powder and combo brows and lip blush by Tatiana Herran in a private Englewood, Colorado studio, by appointment."
+    },
+    "/services": {
+      "title": "Lash, brow and lip services in Englewood, CO | Lashed.Ink",
+      "description": "Classic, hybrid and volume lash extensions, microblading, powder and combo brows, lip blush, lip neutralization and corrections, with photos of each."
+    },
+    "/about": {
+      "title": "About Tatiana Herran | Lashed.Ink",
+      "description": "Tatiana Herran is a licensed esthetician and permanent makeup and lash artist with a private studio in Englewood, Colorado."
+    },
+    "/info": {
+      "title": "Info, FAQ and policies | Lashed.Ink",
+      "description": "How to prepare for lash extensions and permanent makeup, answers to common questions, and studio policies for Lashed.Ink in Englewood, CO."
+    },
+    "/contact": {
+      "title": "Contact Tati in Englewood, CO | Lashed.Ink",
+      "description": "Questions or a free permanent makeup consultation: call, text, email or send Tati a message. Lashed.Ink is open by appointment only."
+    },
+    "/privacy": {
+      "title": "Privacy | Lashed.Ink",
+      "description": "What the Lashed.Ink site collects through its contact form, why, who else handles it, and how to have your messages and photos deleted."
+    },
+    "/accessibility": {
+      "title": "Accessibility | Lashed.Ink",
+      "description": "How the Lashed.Ink site works with keyboards, screen readers and reduced motion, its known limits, and how to get help or book another way."
+    }
+  }
+}

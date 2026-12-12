@@ -44,11 +44,7 @@
 .item-b{display:grid;grid-template-columns:minmax(0,1fr);padding:0 0 36px}
 /* a row with no dropdown (brow tint and lamination, under Brows): the same name and description columns as the rows
    above it, with its buttons under the description, always showing (owner, 2026-12-11) */
-.item-flat{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col);align-items:baseline;padding:24px 0 32px}
-.item-flat .n{letter-spacing:normal}
-.item-flat .d{margin:0}
 .flat-b .acts{margin-top:20px}
-@media (max-width:860px){.item-flat{grid-template-columns:minmax(0,1fr);gap:4px}}
 .strip{grid-column:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .strip figure{flex:0 0 clamp(200px,22vw,300px);scroll-snap-align:start}
 .strip .ph{aspect-ratio:4/5}.strip img{width:100%;height:100%;object-fit:cover}

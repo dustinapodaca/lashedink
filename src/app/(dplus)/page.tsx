@@ -1,6 +1,8 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/index.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import InstagramItems from '@/components/InstagramItems';
@@ -9,11 +11,7 @@ import { deferred, responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 
 // dplus Home (2026-12-07): D's home with v2's parts. Desktop service names at v2's size with the
 // active description under the sticky photo; on phones, v2's swipeable service cards with photos.
-export const metadata: Metadata = {
-  title: "Lashed.Ink | Lash extensions and permanent makeup in Englewood, CO",
-  description: "Lash extensions, microblading, powder and combo brows and lip blush by Tatiana Herran, licensed esthetician. Private studio in Englewood, Colorado, by appointment only.",
-  alternates: { canonical: '/' },
-};
+export const metadata: Metadata = pageMeta('/');
 
 // The Instagram strip refreshes from the API at most every 10 minutes.
 export const revalidate = 600;
@@ -583,6 +581,8 @@ export default async function DHomePage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
@@ -658,6 +658,7 @@ export default async function DHomePage() {
           <button className="btn btn-ink" id="okByb">I understand</button>
         </div>
       </dialog>
+      <JsonLd path="/" />
       <Runtime page="index" gsap={true} site={true} />
     </>
   );

@@ -1,16 +1,14 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/contact.css';
 import type { Metadata } from 'next';
+import { pageMeta } from '@/seo/meta';
+import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 
 // d Contact: ported from the static prototype (public/d/contact.html in the first patch).
-export const metadata: Metadata = {
-  title: "Contact Tati | Lashed.Ink, Englewood CO",
-  description: "Questions or a free permanent makeup consultation: call, text, email or send Tati a message. Lashed.Ink, Englewood, Colorado, by appointment only.",
-  alternates: { canonical: '/contact' },
-};
+export const metadata: Metadata = pageMeta('/contact');
 
 export default function DContactPage() {
   return (
@@ -279,10 +277,13 @@ export default function DContactPage() {
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/info#faq">FAQ</a>
+              <a href="/privacy">Privacy</a>
+              <a href="/accessibility">Accessibility</a>
             </nav>
           </div>
         </div>
       </footer>
+      <JsonLd path="/contact" />
       <Runtime page="contact" gsap={true} site={true} />
     </>
   );

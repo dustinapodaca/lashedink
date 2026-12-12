@@ -7,6 +7,9 @@ import { submitContact } from '@/lib/contactSubmit';
 export default function init() {
 (function(){const PMU=['Microblading','Powder brows','Combo brows','Lip blush','Lip neutralization','Correction consultation'];const more=document.getElementById('pmuMore');
 const svc=document.getElementById('svc');function sync(){more.hidden=!PMU.includes(svc.value)}
+/* "Book a free consultation" on Services links here with ?service=<name> (2026-12-11): pick that service */
+const asked=(new URLSearchParams(location.search).get('service')||'').replace(/-/g,' ').toLowerCase();
+if(asked)for(const o of svc.options){if(o.value&&o.value.toLowerCase().startsWith(asked)){svc.value=o.value;break}}
 svc.addEventListener('change',sync);sync();
 const ph=document.getElementById('ph'),pl=document.getElementById('phList');ph.addEventListener('change',()=>{const n=ph.files.length;pl.textContent=n?n+(n===1?' photo added':' photos added'):'Daylight, facing a window: one straight on, one of each side.'});
 const f=document.getElementById('form'),ok=document.getElementById('sent');

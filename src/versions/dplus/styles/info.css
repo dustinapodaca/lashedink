@@ -38,3 +38,9 @@
 /* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */
 html:not(.js) .qa[open] .pm::after{transform:rotate(0)}
 @media (prefers-reduced-motion:reduce){.qa .pm,.qa .pm::before,.qa .pm::after{transition:none}}
+/* document pages (Privacy, Accessibility; 2026-12-11): Info's layout with plain running text */
+.doc .block>p{max-width:66ch;color:var(--ink-2);font-size:clamp(17px,1.3vw,19px);line-height:1.65}
+.doc .block>p+p{margin-top:16px}
+.doc .check{max-width:66ch}
+.doc .tl{display:inline;min-height:0;font:inherit;text-underline-offset:4px}
+.doc-date{margin-top:clamp(64px,9vh,96px);font-size:14px;color:var(--muted)}
