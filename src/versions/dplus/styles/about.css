@@ -3,8 +3,9 @@
 .dark :focus-visible{outline-color:var(--cream)}
 /* the nav goes dark with the page, and light again while the menu (a light panel) is open */
 html:not(.menu-open) .dark .nav{background:var(--navbg,var(--photo-bg));color:var(--cream);box-shadow:0 1px 0 var(--cream-16)}
-html:not(.menu-open) .dark .nav-logo .b{display:none}
-html:not(.menu-open) .dark .nav-logo .c{display:block}
+/* the cream wordmark on the dark nav: the two logos sit stacked and cross-fade (site.css), so swap by opacity */
+html:not(.menu-open) .dark .nav-logo .b{opacity:0}
+html:not(.menu-open) .dark .nav-logo .c{opacity:1}
 html:not(.menu-open) .dark .nav-book{background:var(--cream);color:var(--cocoa)}
 html:not(.menu-open) .dark .nav-book:hover{background:var(--cream-hover)}
 .menu-open .dark .nav,.dark .menu{color:var(--ink)}

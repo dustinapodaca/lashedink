@@ -58,3 +58,18 @@ If all of this were applied, Classic would be thin: lash-27, ba-lash2, l1 and 38
 ## Lips
 
 All are lip blush, as placed. lip-04 has an orange-coral after and could be a light neutralization. s-darklip is neutralization, which is correct.
+
+## Tati's emailed photos (2026-12-11)
+
+32 photos from Tati's emails that weren't in the project are now on Services, in `assets/images-src/tati/` and named by
+service. Their service comes from the email Tati sent each one in (the owner's list, `where-each-image-came-from.md`),
+not from guessing. Each row keeps its top four; Tati's 2024 cover for a row goes first, and her other photos follow the
+top four, strongest first.
+
+- Covers first: Classic (`d/lash-cover`, her classiccoverphoto), Hybrid, Microblading and Powder. Volume keeps
+  `s-volume`, as her email of 2024-08-26 asked.
+- Brow tint and lamination now has a row of photos (her "Brow Tint images" email of 2024-01-17). It leads with the
+  photo she asked for as its header (pink shirt, mint background) and includes `d/b3`, which was her thumbnail_IMG_7056.
+- Turned upright: hybrid-1, hybrid-2, hybrid-4, powder-3 and powder-4 (the before is on top).
+- Left out: 16BD4AE0 (already on Home as `picks/lash-ba-pads`), 57B44B6F (the same photo as classic-1) and
+  thumbnail_IMG_5469 (the same photo as tint-3, which she also sent as a hybrid example).

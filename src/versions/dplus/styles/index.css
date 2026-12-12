@@ -243,15 +243,11 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
    the heading, then the three summaries; the text link gets v2's 44px tap height */
 @media (max-width:900px){.bybs .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}.bybs .more a:not(.btn){display:inline-flex;align-items:center;min-height:44px}}
 
-/* colour, two options to compare (owner, 2026-12-11; docs/options.md):
-   photos (default, ?flow=photos): the tan starts halfway down the Instagram photos, so the photos join paper and tan
+/* colour (owner's pick, 2026-12-11): the tan starts halfway down the Instagram photos, so the photos join paper and tan
    and the page darkens once, paper, tan, cocoa, with no stripe */
 /* Before you book reaches up behind the whole photo row, its tan feathering in from white across the photos (centred
    halfway down them, as before), so there is no background of the Instagram section's own beside the photos. When
    the card draws in for the footer, the sides beside it, photos included, are solid brown (owner, 2026-12-11) */
-html:not([data-flow=panels]) #before{margin-top:calc(-1*var(--tile));background:linear-gradient(to bottom,var(--paper) calc(var(--tile)*.2),var(--sand) calc(var(--tile)*.8))}
-html:not([data-flow=panels]) .bybs{padding-top:calc(var(--gap) + var(--tile))}
+#before{margin-top:calc(-1*var(--tile));background:linear-gradient(to bottom,var(--paper) calc(var(--tile)*.2),var(--sand) calc(var(--tile)*.8))}
+.bybs{padding-top:calc(var(--gap) + var(--tile))}
 .ig-track{z-index:47}
-/* panels (?flow=panels): the photos stay on paper (its rounded Before you book and footer panels gave way to the footer reveal
-   below, 2026-12-11) */
-html[data-flow=panels]{--inset:clamp(12px,2vw,32px);--panel-r:clamp(20px,2.4vw,32px)}

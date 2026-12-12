@@ -142,16 +142,17 @@ export default async function DHomePage() {
           </div>
           <div className="res-grid">
             <figure className="a rise">
-              {/* Tati's lash photo (classiccoverphoto, 2026-12-10) */}
-              <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Lash extensions, close-up">
-                <img {...responsive('/images/d/lash-cover.jpg', SLOT.wide)} alt="Lash extensions, close-up of a brown eye" loading="lazy" />
+              {/* from Tati's emailed photos, picked by the owner (2026-12-11); before that her classic cover photo, d/lash-cover */}
+              <button type="button" className="zoom ph" data-lb data-cap="Lash extensions" aria-label="Enlarge: Lash extensions">
+                <img {...responsive('/images/picks/lash-ba-pads.jpg', SLOT.wide)} alt="Lash extensions before and after, eyes closed on pads, then open" loading="lazy" />
               </button>
               <figcaption>Lash extensions</figcaption>
             </figure>
             <div>
               <figure className="b rise">
-                <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Before and after: Brows">
-                  <img {...responsive('/images/d/b4.jpg', SLOT.half)} alt="Before and after: Brows" loading="lazy" />
+                <button type="button" className="zoom ph" data-lb data-cap="Brows" aria-label="Enlarge: Brows">
+                  {/* from Tati's emailed photos, picked by the owner (2026-12-11); before that d/b4 */}
+                  <img {...responsive('/images/picks/brows-upward.jpg', SLOT.half)} alt="Brows and lash extensions, close-up of a client looking up" loading="lazy" />
                 </button>
                 <figcaption>Brows</figcaption>
               </figure>

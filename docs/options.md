@@ -1,8 +1,23 @@
 # Options that are live
 
+> **2026-12-11: no switches are live.** The owner kept the current site; every option below is decided.
+
 > **2026-12-11: the version choice is settled.** The owner kept D+ only. v2, the `?version=` switch, the
 > proxy that served it and the compare pages were removed; tag `v2-final-2026-12-11` has them. The section
 > below is the history.
+
+## Home results photos: decided (owner, 2026-12-11)
+
+In "Natural and subtle to bold and dramatic." the owner picked two of Tati's emailed photos: `picks/lash-ba-pads`
+(Lash extensions, before on eye pads and after) and `picks/brows-upward` (Brows, a client looking up). They replaced
+d/lash-cover and d/b4 there, and the `?lashes` and `?brows` switches were removed. The other options tried (brow-47,
+s-powder, brow-71) are at tag `safe-2026-12-11-before-hires-swap`.
+
+## Footer links: decided, dots (owner, 2026-12-11)
+
+One row of small spaced capitals with a dot between, on every screen (the serif row before it wrapped "Contact" to a
+second row below 390px). The `?foot=` switch and the other options (current, fit, list) were removed; tag
+`safe-2026-12-11-before-remove-switches` has them.
 
 ## Redesign version: v2 or D+ (2026-12-07)
 
@@ -63,21 +78,11 @@ The param is gone.
   fills the space between the links and the address). Tag `menu-split-option` (commit 4442935) has it, with
   `rows` and `cover` too, all behind `?menu=`.
 
-## D+ home colour from Tatiana down: photos or panels (2026-12-11)
+## D+ home colour from Tatiana down: decided, photos (owner, 2026-12-11)
 
-After the Impeccable critique of the D+ home (Tatiana down), the owner asked to compare two ways of going from
-paper to tan to the cocoa footer, with no motion added. Everything else from that pass (one gap between sections,
-one left edge, quieter Instagram and Before you book headings, the reviews leading with Rachel's quote) is in both.
-URL param `?flow=`, read in `src/versions/dplus/scripts/site.js`; CSS at the end of `src/versions/dplus/styles/index.css`.
-**`photos` is the default** (the critique's recommendation, 2026-12-11), and what shows without JavaScript.
-
-| Key | Option | Links (dev) |
-| --- | --- | --- |
-| `photos` | The tan starts halfway down the Instagram photos and runs into Before you book, then the cocoa footer: the page darkens once, with no stripe | `http://localhost:3000/dplus?flow=photos` |
-| `panels` | The Instagram photos stay on paper. (Until 2026-12-11 Before you book and the footer were also rounded panels set in from the edges; the footer reveal below replaced that, and the nav now follows the sections as in `photos`.) | `http://localhost:3000/dplus?flow=panels` |
-
-The param isn't remembered between pages (only the home page uses it). When one is picked: make it the only
-version, remove the other's CSS and the `?flow` lines in site.js.
+The tan starts halfway down the Instagram photos and runs into Before you book, then the cocoa footer: the page darkens
+once, with no stripe. The `?flow=` switch and the `panels` option were removed; tag
+`safe-2026-12-11-before-remove-switches` has them.
 
 ## D+ footer: decided, `centred` (owner, 2026-12-11)
 
