@@ -150,7 +150,7 @@ export default function DInfoPage() {
                 </figure>
               </div>
             </section>
-            <section className="block" id="faq">
+            <section className="block" id="faq" data-one>
               <h2 className="h2">Questions</h2>
               {FAQ.map(({ q, a }) => (
                 <details className="qa" key={q}>
