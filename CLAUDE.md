@@ -1,10 +1,9 @@
 # Lashed.Ink site
 
 Next.js 16 (App Router, TypeScript), React 19, GSAP 3 + ScrollTrigger on native scroll (no Lenis),
-plain CSS, deployed on Netlify. Two redesign versions, v2 and D, run side by side behind a switch
-until one is picked: see `docs/options.md`. Each lives in `src/app/(v2)/v2/` or `src/app/(d)/d/`
-with its CSS and scripts in `src/versions/<v>/`; `src/proxy.ts` serves the public URLs from the
-chosen version. Studio facts are in `src/lib/site.ts`; the Instagram feed is `src/lib/instagram.ts`.
+plain CSS, deployed on Netlify. The site is D+ only (v2 and the version switch were removed 2026-12-11;
+tag `v2-final-2026-12-11` has them). Pages are in `src/app/(dplus)/` at their public paths, with their
+CSS and scripts in `src/versions/dplus/`. Studio facts are in `src/lib/site.ts`; the Instagram feed is `src/lib/instagram.ts`.
 
 When the design system is written, put it in DESIGN.md (and product context in PRODUCT.md) and import
 it here with `@DESIGN.md`; it becomes the single design authority for UI work. The `impeccable` skill

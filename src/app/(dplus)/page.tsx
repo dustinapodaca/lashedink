@@ -494,7 +494,7 @@ export default async function DHomePage() {
           </div>
           <div className="ig-track">
             <div className="ig-row" id="igRow">
-              <InstagramItems posts={posts} version="dplus" />
+              <InstagramItems posts={posts} />
             </div>
           </div>
         </section>
