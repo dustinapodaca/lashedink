@@ -45,53 +45,49 @@ function frame(){ticking=false;
 function req(){if(!ticking){ticking=true;requestAnimationFrame(frame)}}
 addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
 
-/* lightbox: any [data-lb] button inside a [data-lb-set] */
+/* lightbox: any [data-lb] button inside a [data-lb-set] (delegated so live option switches work seamlessly) */
 const lb=d.getElementById('lb');
 if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let set=[],k=0,last=null;
- function show(i){k=(i+set.length)%set.length;const b=set[k],im=b.querySelector('img'),src=b.dataset.full||im.src;cap.textContent=(b.dataset.cap||'')+', '+(k+1)+' of '+set.length;
-  if(!lb.open||img.src===src){img.src=src;img.alt=im.alt;return}
+ function show(i){if(!set.length)return;k=(i+set.length)%set.length;const b=set[k],im=b.querySelector('img'),src=b.dataset.full||(im?im.currentSrc||im.src:'');cap.textContent=(b.dataset.cap||'')+', '+(k+1)+' of '+set.length;
+  if(!lb.open||img.src===src){img.src=src;img.alt=im?im.alt:'Enlarged photo';return}
   /* a new photo while open: drop to transparent, swap, then fade it in over 150ms */
-  img.style.transition='none';img.style.opacity='0';img.src=src;img.alt=im.alt;
+  img.style.transition='none';img.style.opacity='0';img.src=src;img.alt=im?im.alt:'Enlarged photo';
   const fade=()=>requestAnimationFrame(()=>{img.style.transition='';img.style.opacity='1'});
   (img.decode?img.decode():Promise.resolve()).then(fade,fade)}
- d.querySelectorAll('[data-lb-set]').forEach(g=>{const bs=[...g.querySelectorAll('[data-lb]')];bs.forEach((b,i)=>b.addEventListener('click',()=>{set=bs;last=b;show(i);lb.showModal()}))});
+ d.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-lb]');if(!b)return;const g=b.closest('[data-lb-set]');if(!g)return;const bs=[...g.querySelectorAll('[data-lb]')];const idx=bs.indexOf(b);if(idx<0)return;set=bs;last=b;show(idx);lb.showModal()});
  lb.querySelector('#lbP').onclick=()=>show(k-1);lb.querySelector('#lbN').onclick=()=>show(k+1);lb.querySelector('#lbX').onclick=()=>lb.close();
  lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
  lb.addEventListener('close',()=>last&&last.focus());}
 /* each section paints its own background (CSS); the nav takes the colour of the section under it.
-   v2's home-page code, copied (2026-12-10), on every page, with D+'s colours (and dark for About);
-   refreshPriority so it's measured after the home page's pinned sections */
+   Queries sections live so dynamic option switches update the nav colour accurately. */
 if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gsap.registerPlugin(ScrollTrigger);
-  const cols={paper:'#FDFCFA',sand:'#F1E8E0',cocoa:'#231B17',foot:'#231B17',dark:'#140F0C'};/* foot: v2's footer brown (owner, 2026-12-11) */
-  /* the nav takes the colour of what is drawn under its bottom line (owner, 2026-12-11): a section's colour takes over the
-     moment its top reaches that line, so the one before lets go as its last pixel passes behind the nav, and it runs
-     until the next one starts (D+ has margins between sections). Read from where each section is drawn on every
-     scroll, so it's exact to the pixel and follows the home page's pinned sections (v2 switched halfway up the nav) */
-  const fcard=d.querySelector('[data-foot-card]'),fsec=d.querySelector('footer[data-bg]');
-  const secs=[...d.querySelectorAll('[data-bg]')].filter(x=>x!==fsec);
+  const cols={paper:'#FDFCFA',sand:'#F1E8E0',cocoa:'#231B17',foot:'#231B17',dark:'#140F0C'};
   let shown=null;
-  /* edges as the browser paints them: snapped to the screen's device pixels */
   const px=v=>{const r=devicePixelRatio||1;return Math.round(v*r)/r};
-  const paint=()=>{const line=nav.offsetHeight;let c=null;
-    /* the footer: the nav turns brown the moment the last of the light page above it passes the nav's bottom line. The
-       page above shrinks and lifts off the footer as you reach it (below), so this follows where it is drawn */
+  const paint=()=>{const line=nav.offsetHeight+2;let c=null;
+    const fcard=d.querySelector('[data-foot-card]'),fsec=d.querySelector('footer[data-bg]');
+    const secs=[...d.querySelectorAll('[data-bg]')].filter(x=>x!==fsec&&x.getBoundingClientRect().height>0);
     if(fcard&&fsec&&px(fcard.getBoundingClientRect().bottom)<=line)c=cols[fsec.dataset.bg];
     else for(const sec of secs){if(px(sec.getBoundingClientRect().top)<=line)c=cols[sec.dataset.bg];else break}
     c=c||(secs[0]&&cols[secs[0].dataset.bg]);
-    if(!c||c===shown)return;shown=c;nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',c===cols.cocoa||c===cols.foot)};
-  ScrollTrigger.create({start:0,end:'max',onUpdate:paint,onRefresh:paint,refreshPriority:-1});
-  addEventListener('scroll',paint,{passive:true});paint();
-  /* not in v2: D+'s FAQ and service panels open and close, so re-measure when the page's height changes */
+    if(!c||c===shown)return;shown=c;nav.style.setProperty('--navbg',c);root.classList.toggle('on-dark',c===cols.cocoa||c===cols.foot||c===cols.dark)};
+  let paintQ=false;
+  const reqPaint=()=>{if(paintQ)return;paintQ=true;requestAnimationFrame(()=>{paintQ=false;paint()})};
+  ScrollTrigger.create({start:0,end:'max',onUpdate:reqPaint,onRefresh:reqPaint,refreshPriority:-1});
+  addEventListener('scroll',reqPaint,{passive:true});
+  addEventListener('dplus:nav',reqPaint);
+  addEventListener('dplus:layout',()=>{shown=null;paint();ScrollTrigger.refresh()});
+  paint();
   let rt=0,lastH=d.body.scrollHeight;
-  new ResizeObserver(()=>{const h=d.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(rt);rt=setTimeout(()=>ScrollTrigger.refresh(),150)}).observe(d.body);
+  new ResizeObserver(()=>{const h=d.body.scrollHeight;if(h===lastH)return;lastH=h;clearTimeout(rt);rt=setTimeout(()=>{shown=null;paint();ScrollTrigger.refresh()},150)}).observe(d.body);
 }
 /* dropdowns (services, FAQ), owner 2026-12-10: the panel grows open on a long soft ease and settles; the content
    rises out of a light blur, and photos follow one after another; the plus twirls into a minus. Closing folds it
    away a little quicker. Where a section is marked data-one, opening one closes the other, and the row you
    clicked holds still on screen while the other folds above it. Reduced motion: open and close at once. */
 const dds=[...d.querySelectorAll('main details')].filter(x=>x.querySelector(':scope>summary'));
-const EASE_OPEN='cubic-bezier(.22,1,.36,1)',EASE_CLOSE='cubic-bezier(.45,0,.2,1)';
+const EASE_OPEN='cubic-bezier(.23,1,.32,1)',EASE_CLOSE='cubic-bezier(.23,1,.32,1)';
 const busy=new Map();
 const body=det=>[...det.children].filter(c=>c.tagName!=='SUMMARY');
 function setDD(det,want){
@@ -103,14 +99,14 @@ function setDD(det,want){
   if(reduce){det.open=want;return}
   if(want)det.open=true;
   const to=want?(det.style.height='auto',det.offsetHeight):sum.offsetHeight+(det.offsetHeight-det.clientHeight);
-  const dist=Math.abs(to-from),dur=want?Math.min(760,420+dist*.35):Math.min(520,300+dist*.22);
+  const dist=Math.abs(to-from),dur=want?Math.min(250,175+dist*.08):Math.min(190,140+dist*.06);
   det.style.overflow='hidden';
   const a=det.animate({height:[from+'px',to+'px']},{duration:dur,easing:want?EASE_OPEN:EASE_CLOSE});
   const kids=[];
   if(want){
-    body(det).forEach(c=>kids.push(c.animate({opacity:[0,1],transform:['translateY(10px)','none'],filter:['blur(3px)','blur(0)']},{duration:dur*.9,delay:70,easing:EASE_OPEN,fill:'backwards'})));
-    det.querySelectorAll('.strip figure').forEach((f,i)=>{if(i<8)kids.push(f.animate({opacity:[0,1],transform:['translateY(14px) scale(.97)','none']},{duration:620,delay:110+i*55,easing:EASE_OPEN,fill:'backwards'}))});
-  }else body(det).forEach(c=>kids.push(c.animate({opacity:[1,0],transform:['none','translateY(-4px)']},{duration:Math.min(220,dur*.5),easing:'ease-out',fill:'forwards'})));
+    body(det).forEach(c=>kids.push(c.animate({opacity:[0,1],transform:['translateY(6px)','none']},{duration:Math.min(220,dur),delay:25,easing:EASE_OPEN,fill:'backwards'})));
+    det.querySelectorAll('.strip figure').forEach((f,i)=>{if(i<8)kids.push(f.animate({opacity:[0,1],transform:['translateY(8px) scale(.98)','none']},{duration:220,delay:30+i*35,easing:EASE_OPEN,fill:'backwards'}))});
+  }else body(det).forEach(c=>kids.push(c.animate({opacity:[1,0],transform:['none','translateY(-3px)']},{duration:Math.min(140,dur*.7),easing:'ease-out',fill:'forwards'})));
   const done=()=>{busy.delete(det);det.style.overflow='';det.style.height='';kids.forEach(k=>k.cancel());if(!want)det.open=false};
   busy.set(det,{want,stop:()=>{a.cancel();kids.forEach(k=>k.cancel());busy.delete(det);det.style.overflow='';det.style.height=''}});
   a.onfinish=done;

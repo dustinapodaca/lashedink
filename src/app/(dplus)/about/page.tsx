@@ -48,7 +48,7 @@ export default function DAboutPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img className="on" {...deferred('/images/d/lash-cover.jpg', SLOT.menuPic)} alt="Classic lash extensions, close-up of brown eye" />
           <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
           <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
           <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
@@ -78,17 +78,14 @@ export default function DAboutPage() {
               </div>
             </figure>
           </section>
-          <section className="story" aria-label="Tati\u2019s story">
-            <p className="say">Results from natural and subtle to bold and dramatic.</p>
+          <section className="story" aria-label="Tati’s story">
+            <p className="say">One artist, private studio, by appointment in Englewood.</p>
             <div className="txt">
               <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver, and I take pride in striving for perfection and making sure every client leaves happy.
+                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Englewood, serving south Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
               </p>
               <p>
-                My passion for the beauty community, and for helping people feel better about themselves through cosmetic enhancements, drives me to be a better artist every day.
-              </p>
-              <p>
-                Book an appointment for a customized experience that enhances your natural beauty and highlights your unique features.
+                Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.
               </p>
               <div className="acts">
                 <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book with Tati</a>

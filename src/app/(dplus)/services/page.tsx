@@ -46,7 +46,7 @@ export default function DServicesPage() {
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/neon-sign.jpg', SLOT.menuPic)} alt="Pink neon sign in the studio reading This is where the magic happens" />
+          <img className="on" {...deferred('/images/d/lash-cover.jpg', SLOT.menuPic)} alt="Classic lash extensions, close-up of brown eye" />
           <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
           <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
           <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
@@ -64,7 +64,7 @@ export default function DServicesPage() {
         <div className="w ph-head" data-bg="paper">
           <h1 className="h1">Services</h1>
           <p className="lead">
-            Where skilled hands and an eye for detail combine to create beauty that enhances your individuality and elevates your confidence.
+            Lash extensions book directly online. Permanent makeup for brows and lips starts with a free consultation.
           </p>
           <nav className="jump" aria-label="Service groups">
             <a className="tl" href="#lashes">Lash extensions</a>

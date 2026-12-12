@@ -158,7 +158,7 @@
   .svc-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--line-ink)}
   .rows li:first-child a{padding-top:4px}
   .tati{grid-template-columns:minmax(0,1fr)}
-  .tati-p .arch{max-width:460px}
+  .tati-p .arch{max-width:460px;margin-inline:auto}
   .q-stage p{text-indent:0}
 }
 @media (max-width:600px){.arches .arch{width:26vw;height:34vh}.arches .arch.c{width:36vw;height:44vh}.hero-say{bottom:6vh}}
@@ -176,11 +176,11 @@
 .close .lead{margin-top:22px}
 .close .btn{padding:0 24px}
 .legal{padding-bottom:32px}
-/* nav on the home page (v2's rules, 2026-12-10): see-through over the hero, then from half a screen down the colour of the section under it */
+/* nav on the home page: transparent with no logo at top of logo-first heroes, then solid section colour on scroll */
 .home .nav{background:transparent;box-shadow:none}
 .home .nav.solid{background:var(--navbg,var(--paper));box-shadow:0 1px 0 var(--line)}
 html.on-dark:not(.menu-open) .home .nav.solid{box-shadow:0 1px 0 rgba(243,235,228,.16)}
-html.menu-open .home .nav.solid{background:transparent;box-shadow:none}
+html.menu-open .home .nav,html.menu-open .home .nav.solid{background:transparent;box-shadow:none}
 /* Before you book, home: v2's short version and its sizes (owner, 2026-12-10); the full list is on Services */
 .bybs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 6vw;padding-block:clamp(96px,14vh,160px)}
 .bybs.w{max-width:1240px;padding-inline:max(5vw,20px)}
@@ -189,6 +189,7 @@ html.menu-open .home .nav.solid{background:transparent;box-shadow:none}
 .bybs dt{font:440 26px/1.2 var(--display)}
 .bybs dd{margin:8px 0 0;color:var(--muted);line-height:1.65}
 .bybs .more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
+.bybs .more a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:var(--line-ink);text-underline-offset:6px;text-decoration-thickness:1px}
 .bybs .btn{letter-spacing:0;padding:0 24px}
 @media (max-width:900px){.bybs{grid-template-columns:minmax(0,1fr)}}
 /* v2's Before you book dialog, copied (2026-12-10), on D+'s colours */
@@ -198,7 +199,8 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 @keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
 #byb .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:24px 28px 0}
 #byb .dlg-h h2{font-size:34px}
-#byb .dlg-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font:20px var(--text);color:inherit}
+#byb .dlg-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font:20px var(--text);color:inherit;transition:background-color .18s ease,transform .14s var(--ease-out)}
+#byb .dlg-x:active{transform:scale(.97)}
 #byb .dlg-b{padding:16px 28px 8px;display:grid;gap:16px;font-size:16px}
 #byb .dlg-b h3{font:440 22px var(--display);margin-bottom:8px}
 #byb .dlg-b ul{margin:0;padding-left:16px;color:var(--muted);display:grid;gap:8px;list-style:disc}
@@ -230,10 +232,12 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 .stars{display:inline-flex;gap:3px;margin-top:-2px}
 .stars svg{display:block;overflow:visible}
 .stars .e{fill:none;stroke:var(--line-strong);stroke-width:1.25;stroke-linejoin:round}
-.stars .f{fill:var(--rose);stroke:var(--rose);stroke-width:1.25;stroke-linejoin:round;transform-box:fill-box;transform-origin:50% 55%}
-.js.motion .stars .e{opacity:.55}
-.js.motion .stars .f{opacity:0;transform:scale(.5);transition:opacity .3s ease-out,transform .55s cubic-bezier(.16,1,.3,1);transition-delay:calc(.15s + var(--i)*70ms)}
-.js.motion .stars.in .f{opacity:1;transform:none}
+.stars .f{fill:var(--rose);stroke:var(--rose);stroke-width:1.25;stroke-linejoin:round}
+.stars--static .e{opacity:0}
+.stars--static .f{opacity:1;transform:none}
+.js.motion .stars:not(.stars--static) .e{opacity:.55}
+.js.motion .stars:not(.stars--static) .f{opacity:0;transform:scale(.92);transition:opacity .18s ease-out,transform .22s var(--ease-out);transition-delay:calc(var(--i)*30ms)}
+.js.motion .stars:not(.stars--static).in .f{opacity:1;transform:none}
 .ig{padding-top:var(--gap);padding-bottom:0}
 .ig-row a{flex-basis:var(--tile)}
 .ig-head{align-items:center}

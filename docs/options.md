@@ -1,6 +1,25 @@
 # Options that are live
 
-> **2026-12-11: no switches are live.** The owner kept the current site; every option below is decided.
+## Scrollytelling Round 2 — Hero Evolutions & Brand-New Services (2026-12-12, branch `antigravity-design-test`)
+
+Owner kept logo-first hero simplicity (no nav logo at scroll 0), `results=marquee`, and `proof=rail`, and asked for refined evolutions of the current arch hero plus 3 brand-new editorial Services concepts.
+
+- **Comparison Studio:** `http://localhost:3000/compare` (side-by-side with **Scroll Sync**, or single explorer across `1440px`, `768px`, and `375px`).
+- **Live floating switcher dock on `/`:** append `?compare=1` (or any option param below); pass `?switch=off` to hide it.
+- **Recommended defaults (2026-12-12):** `hero=logo-arch`, `results=marquee`, `services=cinema`, `proof=rail`.
+
+| Parameter | Values | Default | Notes & Direct Dev Links |
+| --- | --- | --- | --- |
+| `hero` | `logo-arch` \| `logo-mono` \| `logo-triptych` \| `current` | `logo-arch` | `logo-arch` Elevated Current 3-Arch (`http://localhost:3000/?hero=logo-arch`), `logo-mono` Single Monumental Arch (`http://localhost:3000/?hero=logo-mono`), `logo-triptych` Architectural Triptych (`http://localhost:3000/?hero=logo-triptych`), `current` Original 3-arch hero (`http://localhost:3000/?hero=current`) |
+| `services` | `cinema` \| `sheets` \| `gallery` \| `current` | `cinema` | `cinema` Full-Bleed Atmospheric Collection Stage (`http://localhost:3000/?services=cinema#services`), `sheets` Sticky Stacking Editorial Category Sheets (`http://localhost:3000/?services=sheets#services`), `gallery` Sticky Intro + 2-Up Photographic Lookbook (`http://localhost:3000/?services=gallery#services`), `current` Original stepped list (`http://localhost:3000/?services=current#services`) |
+| `results` | `marquee` \| `depth` \| `current` | `marquee` | `marquee` Pinned Horizontal Editorial Reel (`http://localhost:3000/?results=marquee#results`), `depth` Parallax Contact Sheet (`http://localhost:3000/?results=depth#results`), `current` Original grid (`http://localhost:3000/?results=current#results`) |
+| `proof` | `rail` \| `scale` \| `current` | `rail` | `rail` Scroll-Gliding Proof Rail + Instant 5.0 (`http://localhost:3000/?proof=rail#words`), `scale` Scroll-Reveal 2-Quote Pair + Rulebook (`http://localhost:3000/?proof=scale#words`), `current` Original carousel (`http://localhost:3000/?proof=current#words`) |
+
+**Files added for this round:** `src/versions/dplus/HomeExperience.tsx`, `src/versions/dplus/styles/options.css`, `src/versions/dplus/CompareStudio.tsx`, `src/versions/dplus/styles/compare.css`, `src/app/(dplus)/compare/page.tsx`.
+
+---
+
+## Archive: 2026-12-11 settled decisions
 
 > **2026-12-11: the version choice is settled.** The owner kept D+ only. v2, the `?version=` switch, the
 > proxy that served it and the compare pages were removed; tag `v2-final-2026-12-11` has them. The section

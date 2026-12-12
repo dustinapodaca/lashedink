@@ -35,7 +35,7 @@ html:not(.menu-open) .dark .nav-book:hover{background:var(--cream-hover)}
 /* the three facts: v2's sizes */
 .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(80px,12vh,144px);padding-top:32px;border-top:1px solid var(--cream-16);font-size:15px;color:var(--cream-78)}
 .facts b{display:block;font:440 24px/1.2 var(--display);color:var(--cream);margin-bottom:8px}
-.facts a{color:var(--cream)}
+.facts a{color:var(--cream);display:inline-flex;align-items:center;min-height:44px;padding:4px 0}
 /* At work: five process shots in a row, a swipeable strip on phones (2026-12-07) */
 .work{padding-top:clamp(96px,14vh,160px)}
 .work h2{margin-bottom:24px}
