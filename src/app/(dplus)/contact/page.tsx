@@ -114,9 +114,6 @@ export default function DContactPage() {
                     <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
                   </span>
                 </span>
-                <div className="studio-pic ph">
-                  <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.studioDoor)} alt="The Lashed.Ink studio entrance" loading="lazy" />
-                </div>
               </li>
               {" "}
               <li>
@@ -156,47 +153,26 @@ export default function DContactPage() {
                   <label htmlFor="p">Phone (optional)</label>
                   <input id="p" name="phone" type="tel" autoComplete="tel" />
                 </div>
-                <fieldset className="f full">
-                  <legend>What’s it about?</legend>
-                  <div className="chips">
-                    <label>
-                      <input type="radio" name="service" value="Not sure yet" defaultChecked />
-                      <span>Not sure yet</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Lash extensions" />
-                      <span>Lash extensions</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Microblading" />
-                      <span>Microblading</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Powder brows" />
-                      <span>Powder brows</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Combo brows" />
-                      <span>Combo brows</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Lip blush" />
-                      <span>Lip blush</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Lip neutralization" />
-                      <span>Lip neutralization</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Correction consultation" />
-                      <span>Correction consultation</span>
-                    </label>
-                    <label>
-                      <input type="radio" name="service" value="Brow tint and lamination" />
-                      <span>Brow tint and lamination</span>
-                    </label>
+                {/* a dropdown, on phones and desktop (owner, 2026-12-11; it was a row of pills) */}
+                <div className="f full">
+                  <label htmlFor="svc">What’s it about?</label>
+                  <div className="pick">
+                    <select id="svc" name="service" defaultValue="Not sure yet">
+                    <option>Not sure yet</option>
+                    <option>Lash extensions</option>
+                    <option>Microblading</option>
+                    <option>Powder brows</option>
+                    <option>Combo brows</option>
+                    <option>Lip blush</option>
+                    <option>Lip neutralization</option>
+                    <option>Correction consultation</option>
+                    <option>Brow tint and lamination</option>
+                    </select>
+                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
                   </div>
-                </fieldset>
+                </div>
                 <div className="pmu" id="pmuMore" hidden>
                   <p className="pmu-note">For permanent makeup, Tati looks at your skin and any previous work first.</p>
                   <fieldset className="f">

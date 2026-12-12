@@ -6,8 +6,8 @@ import { submitContact } from '@/lib/contactSubmit';
 
 export default function init() {
 (function(){const PMU=['Microblading','Powder brows','Combo brows','Lip blush','Lip neutralization','Correction consultation'];const more=document.getElementById('pmuMore');
-function sync(){const v=(document.querySelector('input[name=service]:checked')||{}).value;more.hidden=!PMU.includes(v)}
-document.querySelectorAll('input[name=service]').forEach(r=>r.addEventListener('change',sync));sync();
+const svc=document.getElementById('svc');function sync(){more.hidden=!PMU.includes(svc.value)}
+svc.addEventListener('change',sync);sync();
 const ph=document.getElementById('ph'),pl=document.getElementById('phList');ph.addEventListener('change',()=>{const n=ph.files.length;pl.textContent=n?n+(n===1?' photo added':' photos added'):'Daylight, facing a window: one straight on, one of each side.'});
 const f=document.getElementById('form'),ok=document.getElementById('sent');
 f.addEventListener('submit',e=>{e.preventDefault();let bad=null;

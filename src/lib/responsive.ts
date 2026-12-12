@@ -29,7 +29,6 @@ export const SLOT = {
   portrait: '(max-width: 860px) 79vw, (max-width: 1100px) 435px, 540px',
   small: '(max-width: 600px) 78vw, 260px',
   work: '(max-width: 860px) 300px, 220px',
-  studioDoor: '280px',
   // v2
   carousel: '(max-width: 600px) 141vw, 660px',
   svcFrame: '730px',
