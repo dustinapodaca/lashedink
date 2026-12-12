@@ -1,12 +1,14 @@
 // Runs before first paint: marks JS and motion on <html> so the starting states apply without a flash, and
 // holds the page-transition cover when arriving from an internal link (dropped after 4s if the page script
 // never lifts it).
+// A page opened at a section (/info#policies) lands there at once: smooth scrolling is off until the page has
+// loaded, or the browser glides down from the top through everything above and can stop short (owner, 2026-12-11).
 // First it removes comments and blank text from <head>. Netlify adds a comment with line breaks after
 // <meta charset> on *.netlify.app; the blank text makes React's hydration fail (error #418), React then
 // rebuilds the page in the browser and the body class ("home", "dark") is lost (2026-12-11). Next's own
 // <head> has neither, so nothing of ours is removed.
 const CODE =
-  "try{var h=document.head;for(var n=h.firstChild;n;){var x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.nodeValue.trim()))h.removeChild(n);n=x}}catch(e){}try{var r=document.documentElement;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('motion');if(sessionStorage.getItem('lashedink-pt')){r.classList.add('pt-in');setTimeout(function(){r.classList.remove('pt-in')},4000)}}}catch(e){}";
+  "try{var h=document.head;for(var n=h.firstChild;n;){var x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.nodeValue.trim()))h.removeChild(n);n=x}}catch(e){}try{if(location.hash){var q=document.documentElement;q.style.scrollBehavior='auto';addEventListener('load',function(){setTimeout(function(){q.style.scrollBehavior=''},300)})}}catch(e){}try{var r=document.documentElement;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('motion');if(sessionStorage.getItem('lashedink-pt')){r.classList.add('pt-in');setTimeout(function(){r.classList.remove('pt-in')},4000)}}}catch(e){}";
 
 export default function HeadScript() {
   return <script dangerouslySetInnerHTML={{ __html: CODE }} />;
