@@ -8,6 +8,11 @@
 const CODE =
   "try{var h=document.head;for(var n=h.firstChild;n;){var x=n.nextSibling;if(n.nodeType===8||(n.nodeType===3&&!n.nodeValue.trim()))h.removeChild(n);n=x}}catch(e){}try{var r=document.documentElement;r.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches){r.classList.add('motion');if(sessionStorage.getItem('lashedink-pt')){r.classList.add('pt-in');setTimeout(function(){r.classList.remove('pt-in')},4000)}}}catch(e){}";
 
+// Footer options (2026-12-11, docs/options.md): ?foot=fit|dots|list sets html[data-foot] and is remembered for the
+// tab (sessionStorage) so the pick follows you between pages; ?foot=current clears it.
+const FOOT =
+  "try{var q=new URLSearchParams(location.search).get('foot');if(q){if(q==='current')sessionStorage.removeItem('lashedink-foot');else sessionStorage.setItem('lashedink-foot',q)}var f=sessionStorage.getItem('lashedink-foot');if(f)document.documentElement.setAttribute('data-foot',f)}catch(e){}";
+
 export default function HeadScript() {
-  return <script dangerouslySetInnerHTML={{ __html: CODE }} />;
+  return <script dangerouslySetInnerHTML={{ __html: CODE + FOOT }} />;
 }
