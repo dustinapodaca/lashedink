@@ -5,6 +5,8 @@
 .toc a.on{color:var(--ink)}.toc a.on::before{transform:none;background:var(--rose)}
 .toc .ask{margin:28px 0 0;width:min(200px,100%)}.toc .ask .arch{aspect-ratio:4/5}.toc .ask img{object-position:50% 15%}.toc .ask figcaption{font-size:14px;color:var(--muted);padding:0}.toc .ask figcaption a{padding:0;color:var(--ink);text-decoration:underline}.toc .ask figcaption a::before{display:none}
 .block+.block{margin-top:clamp(88px,12vh,128px)}
+/* a link to a section (the footer's Policies, the contents list) stops with its heading just under the fixed nav, not behind it (owner, 2026-12-11) */
+.block{scroll-margin-top:calc(var(--nav) + 40px)}
 .block>h2{margin-bottom:28px}
 .prep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px var(--col)}
 /* serif, between D+'s old 16px and v2's 28px (owner, 2026-12-10) */

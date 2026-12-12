@@ -580,7 +580,6 @@ export default async function DHomePage() {
             <span>© 2026 Lashed.Ink</span>
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
-              <a href="/info#faq">FAQ</a>
               <a href="/privacy">Privacy</a>
               <a href="/accessibility">Accessibility</a>
             </nav>
