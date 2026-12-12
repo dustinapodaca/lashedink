@@ -362,6 +362,204 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2861,
     "height": 3576
   },
+  "/images/tati/classic-1.jpg": {
+    "src": "/images/opt/tati-classic-1-1200.09840fc3.webp",
+    "srcSet": "/images/opt/tati-classic-1-480.dc773599.webp 480w, /images/opt/tati-classic-1-800.87a4de63.webp 800w, /images/opt/tati-classic-1-1200.09840fc3.webp 1200w, /images/opt/tati-classic-1-1600.9de738fe.webp 1600w, /images/opt/tati-classic-1-2000.da6f00ba.webp 2000w, /images/opt/tati-classic-1-2048.aa205af0.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/classic-2.jpg": {
+    "src": "/images/opt/tati-classic-2-1200.b6927179.webp",
+    "srcSet": "/images/opt/tati-classic-2-480.c5a4a04b.webp 480w, /images/opt/tati-classic-2-800.ea24ca98.webp 800w, /images/opt/tati-classic-2-1200.b6927179.webp 1200w, /images/opt/tati-classic-2-1600.0b3202be.webp 1600w, /images/opt/tati-classic-2-2000.ed72cc73.webp 2000w, /images/opt/tati-classic-2-2048.23374fa9.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/classic-3.jpg": {
+    "src": "/images/opt/tati-classic-3-1200.a00a3548.webp",
+    "srcSet": "/images/opt/tati-classic-3-480.31eb136e.webp 480w, /images/opt/tati-classic-3-800.dcc27ef3.webp 800w, /images/opt/tati-classic-3-1200.a00a3548.webp 1200w, /images/opt/tati-classic-3-1600.6ec0d102.webp 1600w, /images/opt/tati-classic-3-2000.27ccf226.webp 2000w, /images/opt/tati-classic-3-2400.921ec7a9.webp 2400w, /images/opt/tati-classic-3-4032.5bfe5788.webp 4032w",
+    "width": 4032,
+    "height": 3024
+  },
+  "/images/tati/combo-1.jpg": {
+    "src": "/images/opt/tati-combo-1-1200.38d4460a.webp",
+    "srcSet": "/images/opt/tati-combo-1-480.76b47467.webp 480w, /images/opt/tati-combo-1-800.04456139.webp 800w, /images/opt/tati-combo-1-1200.38d4460a.webp 1200w, /images/opt/tati-combo-1-1600.e038d501.webp 1600w, /images/opt/tati-combo-1-2000.28b6dcf8.webp 2000w, /images/opt/tati-combo-1-2048.b751a586.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/combo-2.jpg": {
+    "src": "/images/opt/tati-combo-2-1200.237e12d6.webp",
+    "srcSet": "/images/opt/tati-combo-2-480.3cd0a548.webp 480w, /images/opt/tati-combo-2-800.33c8df44.webp 800w, /images/opt/tati-combo-2-1200.237e12d6.webp 1200w, /images/opt/tati-combo-2-1600.a2602b26.webp 1600w, /images/opt/tati-combo-2-2000.dc0f7aba.webp 2000w, /images/opt/tati-combo-2-2048.db97e0cd.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/combo-3.jpg": {
+    "src": "/images/opt/tati-combo-3-1200.1c793087.webp",
+    "srcSet": "/images/opt/tati-combo-3-480.48a1ede6.webp 480w, /images/opt/tati-combo-3-800.9939adfd.webp 800w, /images/opt/tati-combo-3-1200.1c793087.webp 1200w, /images/opt/tati-combo-3-1600.7dce5cb9.webp 1600w, /images/opt/tati-combo-3-2000.08577aac.webp 2000w, /images/opt/tati-combo-3-2048.65632536.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/combo-4.jpg": {
+    "src": "/images/opt/tati-combo-4-1200.d9474bd3.webp",
+    "srcSet": "/images/opt/tati-combo-4-480.709b0f4d.webp 480w, /images/opt/tati-combo-4-800.cd41a35f.webp 800w, /images/opt/tati-combo-4-1200.d9474bd3.webp 1200w, /images/opt/tati-combo-4-1600.f7ca1885.webp 1600w, /images/opt/tati-combo-4-2000.b3d45f9c.webp 2000w, /images/opt/tati-combo-4-2048.db7e900b.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/combo-5.jpg": {
+    "src": "/images/opt/tati-combo-5-1200.7580495d.webp",
+    "srcSet": "/images/opt/tati-combo-5-480.e85f70cb.webp 480w, /images/opt/tati-combo-5-800.476fc7b2.webp 800w, /images/opt/tati-combo-5-1200.7580495d.webp 1200w, /images/opt/tati-combo-5-1364.57935d3f.webp 1364w",
+    "width": 1364,
+    "height": 1205
+  },
+  "/images/tati/hybrid-1.jpg": {
+    "src": "/images/opt/tati-hybrid-1-1200.d061235e.webp",
+    "srcSet": "/images/opt/tati-hybrid-1-480.cf230133.webp 480w, /images/opt/tati-hybrid-1-800.92275297.webp 800w, /images/opt/tati-hybrid-1-1200.d061235e.webp 1200w, /images/opt/tati-hybrid-1-1600.79ed4c14.webp 1600w, /images/opt/tati-hybrid-1-2000.6621ee1d.webp 2000w, /images/opt/tati-hybrid-1-2048.5ffdfbfa.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/hybrid-2.jpg": {
+    "src": "/images/opt/tati-hybrid-2-1200.f80ceb28.webp",
+    "srcSet": "/images/opt/tati-hybrid-2-480.4760ad2f.webp 480w, /images/opt/tati-hybrid-2-800.64e7dae1.webp 800w, /images/opt/tati-hybrid-2-1200.f80ceb28.webp 1200w, /images/opt/tati-hybrid-2-1600.d5519130.webp 1600w, /images/opt/tati-hybrid-2-2000.7ea46443.webp 2000w, /images/opt/tati-hybrid-2-2048.7e85f3cf.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/hybrid-3.jpg": {
+    "src": "/images/opt/tati-hybrid-3-1200.a0094c7d.webp",
+    "srcSet": "/images/opt/tati-hybrid-3-480.8be876cd.webp 480w, /images/opt/tati-hybrid-3-800.d6fcd5cb.webp 800w, /images/opt/tati-hybrid-3-1200.a0094c7d.webp 1200w, /images/opt/tati-hybrid-3-1600.c83ef307.webp 1600w, /images/opt/tati-hybrid-3-2000.1016ea7c.webp 2000w, /images/opt/tati-hybrid-3-2048.1e7ab28a.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/hybrid-4.jpg": {
+    "src": "/images/opt/tati-hybrid-4-1200.5e6be234.webp",
+    "srcSet": "/images/opt/tati-hybrid-4-480.19f7a532.webp 480w, /images/opt/tati-hybrid-4-800.47cf9656.webp 800w, /images/opt/tati-hybrid-4-1200.5e6be234.webp 1200w, /images/opt/tati-hybrid-4-1600.507d3440.webp 1600w, /images/opt/tati-hybrid-4-2000.0c0535e3.webp 2000w, /images/opt/tati-hybrid-4-2048.1a1c3ddb.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/hybrid-cover.jpg": {
+    "src": "/images/opt/tati-hybrid-cover-1200.88ec72a4.webp",
+    "srcSet": "/images/opt/tati-hybrid-cover-480.0d0b555a.webp 480w, /images/opt/tati-hybrid-cover-800.bbb3dd7d.webp 800w, /images/opt/tati-hybrid-cover-1200.88ec72a4.webp 1200w, /images/opt/tati-hybrid-cover-1600.f156adfe.webp 1600w, /images/opt/tati-hybrid-cover-1688.25711106.webp 1688w",
+    "width": 1688,
+    "height": 1686
+  },
+  "/images/tati/lips-1.jpg": {
+    "src": "/images/opt/tati-lips-1-1200.c4cbb320.webp",
+    "srcSet": "/images/opt/tati-lips-1-480.3e730715.webp 480w, /images/opt/tati-lips-1-800.d36182af.webp 800w, /images/opt/tati-lips-1-1200.c4cbb320.webp 1200w, /images/opt/tati-lips-1-1600.9a83919a.webp 1600w, /images/opt/tati-lips-1-2000.e56658b8.webp 2000w, /images/opt/tati-lips-1-2048.e19f9be8.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/lips-2.jpg": {
+    "src": "/images/opt/tati-lips-2-1200.89bf3d55.webp",
+    "srcSet": "/images/opt/tati-lips-2-480.07d15ddf.webp 480w, /images/opt/tati-lips-2-800.019ab0ae.webp 800w, /images/opt/tati-lips-2-1200.89bf3d55.webp 1200w, /images/opt/tati-lips-2-1440.6c1c49f5.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
+  "/images/tati/microblading-1.jpg": {
+    "src": "/images/opt/tati-microblading-1-1200.b9c1a6cc.webp",
+    "srcSet": "/images/opt/tati-microblading-1-480.f46e4cdf.webp 480w, /images/opt/tati-microblading-1-800.91c25152.webp 800w, /images/opt/tati-microblading-1-1200.b9c1a6cc.webp 1200w, /images/opt/tati-microblading-1-1600.24453614.webp 1600w, /images/opt/tati-microblading-1-2000.b8b7d3f3.webp 2000w, /images/opt/tati-microblading-1-2048.fe5666e0.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/microblading-2.jpg": {
+    "src": "/images/opt/tati-microblading-2-1200.4b8bb8b4.webp",
+    "srcSet": "/images/opt/tati-microblading-2-480.aaddb24c.webp 480w, /images/opt/tati-microblading-2-800.573d7cc7.webp 800w, /images/opt/tati-microblading-2-1200.4b8bb8b4.webp 1200w, /images/opt/tati-microblading-2-1600.383af6fa.webp 1600w, /images/opt/tati-microblading-2-2000.373adee0.webp 2000w, /images/opt/tati-microblading-2-2048.22e892e6.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/microblading-3.jpg": {
+    "src": "/images/opt/tati-microblading-3-1200.4910f672.webp",
+    "srcSet": "/images/opt/tati-microblading-3-480.30c62ef4.webp 480w, /images/opt/tati-microblading-3-800.635e4b9e.webp 800w, /images/opt/tati-microblading-3-1200.4910f672.webp 1200w, /images/opt/tati-microblading-3-1440.4c0e7442.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
+  "/images/tati/microblading-4.jpg": {
+    "src": "/images/opt/tati-microblading-4-1200.40444b51.webp",
+    "srcSet": "/images/opt/tati-microblading-4-480.e950c575.webp 480w, /images/opt/tati-microblading-4-800.a2bdc880.webp 800w, /images/opt/tati-microblading-4-1200.40444b51.webp 1200w, /images/opt/tati-microblading-4-1440.8868ec3b.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
+  "/images/tati/microblading-5.jpg": {
+    "src": "/images/opt/tati-microblading-5-1200.d4d1136d.webp",
+    "srcSet": "/images/opt/tati-microblading-5-480.e6f65822.webp 480w, /images/opt/tati-microblading-5-800.e9528cbe.webp 800w, /images/opt/tati-microblading-5-1200.d4d1136d.webp 1200w, /images/opt/tati-microblading-5-1600.72042efe.webp 1600w, /images/opt/tati-microblading-5-2000.fd0b3865.webp 2000w, /images/opt/tati-microblading-5-2048.042d5c92.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/microblading-cover.jpg": {
+    "src": "/images/opt/tati-microblading-cover-1200.c9f2b8db.webp",
+    "srcSet": "/images/opt/tati-microblading-cover-480.e234b869.webp 480w, /images/opt/tati-microblading-cover-800.cca01117.webp 800w, /images/opt/tati-microblading-cover-1200.c9f2b8db.webp 1200w, /images/opt/tati-microblading-cover-1284.9f27780d.webp 1284w",
+    "width": 1284,
+    "height": 1277
+  },
+  "/images/tati/powder-1.jpg": {
+    "src": "/images/opt/tati-powder-1-1200.bd72148c.webp",
+    "srcSet": "/images/opt/tati-powder-1-480.3a210636.webp 480w, /images/opt/tati-powder-1-800.9114395f.webp 800w, /images/opt/tati-powder-1-1200.bd72148c.webp 1200w, /images/opt/tati-powder-1-1600.135966fa.webp 1600w, /images/opt/tati-powder-1-2000.a59c3c82.webp 2000w, /images/opt/tati-powder-1-2048.aff651f0.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/powder-2.jpg": {
+    "src": "/images/opt/tati-powder-2-1200.9c495d9e.webp",
+    "srcSet": "/images/opt/tati-powder-2-480.b2862260.webp 480w, /images/opt/tati-powder-2-800.db3205b8.webp 800w, /images/opt/tati-powder-2-1200.9c495d9e.webp 1200w, /images/opt/tati-powder-2-1600.9f9d1ee2.webp 1600w, /images/opt/tati-powder-2-2000.6166fa59.webp 2000w, /images/opt/tati-powder-2-2048.77d6e04a.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/powder-3.jpg": {
+    "src": "/images/opt/tati-powder-3-1200.e3318d5d.webp",
+    "srcSet": "/images/opt/tati-powder-3-480.6c1c9fca.webp 480w, /images/opt/tati-powder-3-800.dcbf7c02.webp 800w, /images/opt/tati-powder-3-1200.e3318d5d.webp 1200w, /images/opt/tati-powder-3-1600.272d0fff.webp 1600w, /images/opt/tati-powder-3-2000.0bfd13ff.webp 2000w, /images/opt/tati-powder-3-2017.93488230.webp 2017w",
+    "width": 2017,
+    "height": 1970
+  },
+  "/images/tati/powder-4.jpg": {
+    "src": "/images/opt/tati-powder-4-1200.590ab078.webp",
+    "srcSet": "/images/opt/tati-powder-4-480.cb2e6900.webp 480w, /images/opt/tati-powder-4-800.a60cac90.webp 800w, /images/opt/tati-powder-4-1200.590ab078.webp 1200w, /images/opt/tati-powder-4-1600.1ea2733b.webp 1600w, /images/opt/tati-powder-4-2000.026ec2c6.webp 2000w, /images/opt/tati-powder-4-2048.66c27f3e.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/powder-cover.jpg": {
+    "src": "/images/opt/tati-powder-cover-1200.03afe93a.webp",
+    "srcSet": "/images/opt/tati-powder-cover-480.e55c7fed.webp 480w, /images/opt/tati-powder-cover-800.d3b40ada.webp 800w, /images/opt/tati-powder-cover-1200.03afe93a.webp 1200w, /images/opt/tati-powder-cover-1600.4cc6d9a6.webp 1600w, /images/opt/tati-powder-cover-1688.61f2e1fe.webp 1688w",
+    "width": 1688,
+    "height": 1686
+  },
+  "/images/tati/tint-1.jpg": {
+    "src": "/images/opt/tati-tint-1-1200.ac104201.webp",
+    "srcSet": "/images/opt/tati-tint-1-480.ee66f79b.webp 480w, /images/opt/tati-tint-1-800.9321e7cc.webp 800w, /images/opt/tati-tint-1-1200.ac104201.webp 1200w, /images/opt/tati-tint-1-1600.7dc3ed11.webp 1600w, /images/opt/tati-tint-1-1920.ec59d824.webp 1920w",
+    "width": 1920,
+    "height": 1920
+  },
+  "/images/tati/tint-2.jpg": {
+    "src": "/images/opt/tati-tint-2-1200.8d1123ba.webp",
+    "srcSet": "/images/opt/tati-tint-2-480.ca6f45c9.webp 480w, /images/opt/tati-tint-2-800.83a19f0b.webp 800w, /images/opt/tati-tint-2-1200.8d1123ba.webp 1200w, /images/opt/tati-tint-2-1600.6f3230ca.webp 1600w, /images/opt/tati-tint-2-1920.0d6b6caa.webp 1920w",
+    "width": 1920,
+    "height": 1920
+  },
+  "/images/tati/tint-3.jpg": {
+    "src": "/images/opt/tati-tint-3-1200.0b218e02.webp",
+    "srcSet": "/images/opt/tati-tint-3-480.fca80ff7.webp 480w, /images/opt/tati-tint-3-800.54778c43.webp 800w, /images/opt/tati-tint-3-1200.0b218e02.webp 1200w, /images/opt/tati-tint-3-1600.fedd5b0a.webp 1600w, /images/opt/tati-tint-3-2000.8ff09db1.webp 2000w, /images/opt/tati-tint-3-2048.c060e326.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
+  "/images/tati/tint-4.jpg": {
+    "src": "/images/opt/tati-tint-4-1200.903c5e52.webp",
+    "srcSet": "/images/opt/tati-tint-4-480.0fcdf2c5.webp 480w, /images/opt/tati-tint-4-800.89da3c04.webp 800w, /images/opt/tati-tint-4-1200.903c5e52.webp 1200w, /images/opt/tati-tint-4-1440.8e3d1bab.webp 1440w",
+    "width": 1440,
+    "height": 1440
+  },
+  "/images/tati/tint-header.jpg": {
+    "src": "/images/opt/tati-tint-header-1200.0d79973a.webp",
+    "srcSet": "/images/opt/tati-tint-header-480.e4504213.webp 480w, /images/opt/tati-tint-header-800.9c7ff47d.webp 800w, /images/opt/tati-tint-header-1200.0d79973a.webp 1200w, /images/opt/tati-tint-header-1600.70e835d1.webp 1600w, /images/opt/tati-tint-header-1920.672efcf8.webp 1920w",
+    "width": 1920,
+    "height": 1722
+  },
+  "/images/tati/volume-1.jpg": {
+    "src": "/images/opt/tati-volume-1-1200.07e8b28e.webp",
+    "srcSet": "/images/opt/tati-volume-1-480.b4f1b1ac.webp 480w, /images/opt/tati-volume-1-800.a871361d.webp 800w, /images/opt/tati-volume-1-1200.07e8b28e.webp 1200w, /images/opt/tati-volume-1-1600.174b10a8.webp 1600w, /images/opt/tati-volume-1-2000.9564bb4d.webp 2000w, /images/opt/tati-volume-1-2400.2301c3c2.webp 2400w, /images/opt/tati-volume-1-3024.85817ed1.webp 3024w",
+    "width": 3024,
+    "height": 3759
+  },
+  "/images/tati/volume-2.jpg": {
+    "src": "/images/opt/tati-volume-2-1200.b371087a.webp",
+    "srcSet": "/images/opt/tati-volume-2-480.9e1fc721.webp 480w, /images/opt/tati-volume-2-800.70c025c9.webp 800w, /images/opt/tati-volume-2-1200.b371087a.webp 1200w, /images/opt/tati-volume-2-1600.d40921ac.webp 1600w, /images/opt/tati-volume-2-2000.315711b3.webp 2000w, /images/opt/tati-volume-2-2048.72736546.webp 2048w",
+    "width": 2048,
+    "height": 2048
+  },
   "/images/instagram/brows/brow-01.jpg": {
     "src": "/images/opt/instagram-brows-brow-01-1200.cd1d445f.webp",
     "srcSet": "/images/opt/instagram-brows-brow-01-480.cf9b195c.webp 480w, /images/opt/instagram-brows-brow-01-800.0dd75bb1.webp 800w, /images/opt/instagram-brows-brow-01-1200.cd1d445f.webp 1200w, /images/opt/instagram-brows-brow-01-1600.ddf2b1d6.webp 1600w, /images/opt/instagram-brows-brow-01-2000.f0a83d3e.webp 2000w, /images/opt/instagram-brows-brow-01-2048.4b74e78c.webp 2048w",

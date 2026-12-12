@@ -94,6 +94,11 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Classic lashes photos">
                 <figure>
                   <div className="ph">
+                    <img {...responsive('/images/d/lash-cover.jpg', SLOT.strip)} alt="Classic lashes, one eye close up" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
                     <img {...responsive('/images/instagram/lashes/lash-27.jpg', SLOT.strip)} alt="Classic lashes, side view of the lash line" loading="lazy" />
                   </div>
                 </figure>
@@ -110,6 +115,21 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/lashes/lash-26.jpg', SLOT.strip)} alt="Classic lashes with color at the outer corner" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/classic-1.jpg', SLOT.strip)} alt="Classic lashes before and after, brown eyes" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/classic-2.jpg', SLOT.strip)} alt="Classic lashes before and after, from the side" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/classic-3.jpg', SLOT.strip)} alt="Classic lashes on brown eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -154,6 +174,11 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Hybrid lashes photos">
                 <figure>
                   <div className="ph">
+                    <img {...responsive('/images/tati/hybrid-cover.jpg', SLOT.strip)} alt="Hybrid lashes, one eye close up" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
                     <img {...responsive('/images/instagram/lashes/lash-07.jpg', SLOT.strip)} alt="Hybrid lashes on a brown eye" loading="lazy" />
                   </div>
                 </figure>
@@ -170,6 +195,21 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/lashes/lash-58.jpg', SLOT.strip)} alt="Hybrid lashes on blue eyes, both eyes at an angle" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/hybrid-1.jpg', SLOT.strip)} alt="Hybrid lashes on green eyes, three views" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/hybrid-2.jpg', SLOT.strip)} alt="Hybrid lashes before and after, both eyes" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/hybrid-3.jpg', SLOT.strip)} alt="Hybrid lashes before and after, from above" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -200,6 +240,11 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/lashes/lash-29.jpg', SLOT.strip)} alt="Hybrid lashes, one eye" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/hybrid-4.jpg', SLOT.strip)} alt="Hybrid lashes before and after, brown eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -285,6 +330,16 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/lashes/lash-24.jpg', SLOT.strip)} alt="Volume lashes, one eye" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/volume-1.jpg', SLOT.strip)} alt="Volume lashes before and after on green eyes" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/volume-2.jpg', SLOT.strip)} alt="Volume lashes before and after, full face" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -481,7 +536,14 @@ export default function DServicesPage() {
             <div className="item-b">
               <div className="strip" tabIndex={0} role="region" aria-label="Microblading photos">
                 {/* Brows sorted by technique from the after half, rechecked blind (docs/photo-sort-check.md, 2026-12-11): Claude's
-                    guesses for Tati to confirm. Every row leads with its four most attractive shots (owner, 2026-12-11) */}
+                    guesses for Tati to confirm. Every row leads with its four most attractive shots (owner, 2026-12-11).
+                    Tati's emailed photos (images/tati, owner 2026-12-11) follow her own email labels: her 2024 cover photo for a
+                    row goes first, the rest after the top four, strongest first */}
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/microblading-cover.jpg', SLOT.strip)} alt="Microblading before and after, full face" loading="lazy" />
+                  </div>
+                </figure>
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/brows/brow-18.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
@@ -500,6 +562,26 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/brows/brow-17.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/microblading-1.jpg', SLOT.strip)} alt="Microblading before and after, fine hair strokes" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/microblading-2.jpg', SLOT.strip)} alt="Microblading before and after, soft hair strokes" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/microblading-3.jpg', SLOT.strip)} alt="Microblading before and after, eyes open" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/microblading-4.jpg', SLOT.strip)} alt="Microblading before and after on blue eyes" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -530,6 +612,11 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/brows/brow-42.jpg', SLOT.strip)} alt="Brows before and after, from the side" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/microblading-5.jpg', SLOT.strip)} alt="Microblading before and after on a man" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -690,6 +777,11 @@ export default function DServicesPage() {
               <div className="strip" tabIndex={0} role="region" aria-label="Powder brows photos">
                 <figure>
                   <div className="ph">
+                    <img {...responsive('/images/tati/powder-cover.jpg', SLOT.strip)} alt="Powder brows before and after, full face" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
                     <img {...responsive('/images/d/s-powder.jpg', SLOT.strip)} alt="Powder brows, example 1 of 1" loading="lazy" />
                   </div>
                 </figure>
@@ -706,6 +798,26 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/brows/brow-08.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/powder-1.jpg', SLOT.strip)} alt="Powder brows before and after, looking up" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/powder-2.jpg', SLOT.strip)} alt="Powder brows before and after, eyes closed" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/powder-3.jpg', SLOT.strip)} alt="Powder brows before and after, close up" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/powder-4.jpg', SLOT.strip)} alt="Powder brows, two views, eyes closed" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -767,6 +879,26 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/brows/brow-27.jpg', SLOT.strip)} alt="Brows before and after" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/combo-1.jpg', SLOT.strip)} alt="Combo brows before and after, sparse to full" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/combo-2.jpg', SLOT.strip)} alt="Combo brows before and after, full face" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/combo-3.jpg', SLOT.strip)} alt="Combo brows before and after, eyes half closed" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/combo-4.jpg', SLOT.strip)} alt="Combo brows before and after, eyes closed" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
@@ -854,6 +986,11 @@ export default function DServicesPage() {
                     <img {...responsive('/images/d/b4.jpg', SLOT.strip)} alt="Combo brows, example 6 of 6" loading="lazy" />
                   </div>
                 </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/combo-5.jpg', SLOT.strip)} alt="Combo brows before and after on mature skin" loading="lazy" />
+                  </div>
+                </figure>
               </div>
               <dl className="facts">
                 <div>
@@ -931,20 +1068,56 @@ export default function DServicesPage() {
               </div>
             </div>
           </details>
-          {/* brow tint and lamination sits under Brows as a row of its own with no dropdown: there are no photos of it, so its
-              words and booking show at once (owner, 2026-12-11; it was its own "Also" group with a dropdown) */}
-          <div className="item item-flat" id="tint">
-            <h3 className="n">Brow tint and lamination</h3>
-            <div className="flat-b">
-              <p className="d">
+          {/* brow tint and lamination: a row with photos like the others, from Tati's "Brow Tint images" email (2024-01-17;
+              owner, 2026-12-11). The first is the one she asked for as its header (pink shirt, mint background). It was a flat
+              row with no dropdown while there were no photos. */}
+          <details className="item" id="tint">
+            <summary>
+              <span className="n">Brow tint and lamination</span>
+              <span className="d">
                 Not permanent makeup. Tint darkens and defines, lasting up to 2 weeks on skin and 4 on hair. Lamination relaxes brow hairs so they sit lifted, for fuller-looking brows.
-              </p>
-              <div className="acts">
+              </span>
+              <span className="pm" aria-hidden="true"></span>
+            </summary>
+            <div className="item-b">
+              <div className="strip" tabIndex={0} role="region" aria-label="Brow tint and lamination photos">
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/tint-header.jpg', SLOT.strip)} alt="Brow tint and lashes, before and after" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/tint-1.jpg', SLOT.strip)} alt="Brow tint before and after, full face" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/tint-2.jpg', SLOT.strip)} alt="Brow lamination and lashes, before and after" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/tint-3.jpg', SLOT.strip)} alt="Brow tint and lashes before and after, side view" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/d/b3.jpg', SLOT.strip)} alt="Brow tint before and after, eyes closed" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/tint-4.jpg', SLOT.strip)} alt="Brow tint before and after, with a face mask" loading="lazy" />
+                  </div>
+                </figure>
+              </div>
+              <div className="acts item-acts">
                 <a className="btn btn-ink" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book brow tint and lamination</a>
                 <a className="tl" href="#before">Before you book</a>
               </div>
             </div>
-          </div>
+          </details>
         </section>
         <section className="w sgrp" id="lips" data-bg="paper" data-one aria-labelledby="lips-h">
           <div className="sgrp-head">
@@ -984,6 +1157,16 @@ export default function DServicesPage() {
                 <figure>
                   <div className="ph">
                     <img {...responsive('/images/instagram/lips/lip-08.jpg', SLOT.strip)} alt="Lip blush before and after in red" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/lips-1.jpg', SLOT.strip)} alt="Lip blush before and after, glossy red" loading="lazy" />
+                  </div>
+                </figure>
+                <figure>
+                  <div className="ph">
+                    <img {...responsive('/images/tati/lips-2.jpg', SLOT.strip)} alt="Lip blush before and after, bold red" loading="lazy" />
                   </div>
                 </figure>
                 <figure>
