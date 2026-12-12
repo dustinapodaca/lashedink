@@ -416,10 +416,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
           };
           const S0 = () => {
             const b = ibox();
-            const a = box();
             const sc = Math.max(b.w / IW, b.h / IH);
             const sh = Math.max(el.offsetWidth / IW, el.offsetHeight / IH);
-            return Math.max((s0h() * sh) / sc, a.w / b.w, a.h / b.h);
+            return (s0h() * sh) / sc;
           };
           const FY = () => (s0h() < 1.1 ? 0.47 : 0.4);
           const box = () => {
@@ -441,17 +440,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             const dh = IH * sc;
             const ex = b.l + FX * dw + (b.w - dw) * b.px;
             const ey = b.t + FY() * dh + (b.h - dh) * b.py;
-            const ox = ex - b.l;
-            const oy = ey - b.t;
             const a = box();
-            const s = S0();
-            const minDx = a.l + a.w - b.l - ox * (1 - s) - b.w * s;
-            const maxDx = a.l - b.l - ox * (1 - s);
-            const minDy = a.t + a.h - b.t - oy * (1 - s) - b.h * s;
-            const maxDy = a.t - b.t - oy * (1 - s);
-            const dx = Math.min(maxDx, Math.max(minDx, a.l + a.w / 2 - ex));
-            const dy = Math.min(maxDy, Math.max(minDy, a.t + a.h * 0.45 - ey));
-            return { o: `${ox}px ${oy}px`, dx, dy };
+            return { o: `${ex - b.l}px ${ey - b.t}px`, dx: a.l + a.w / 2 - ex, dy: a.t + a.h * 0.45 - ey };
           };
 
           if (sayLines?.length) gsap.set(sayLines, { y: 22, opacity: 0 });
@@ -494,6 +484,15 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             0
           );
 
+          if (window.innerWidth <= 680) {
+            tl.fromTo(
+              img,
+              { objectPosition: '56% 18%' },
+              { objectPosition: '45% 18%', ease: 'power2.inOut', duration: 0.56 },
+              0
+            );
+          }
+
           if (leftSide) {
             tl.to(
               leftSide,
@@ -531,21 +530,17 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               const to = a.t * (1 - openTween.ratio);
               riseEl.style.clipPath = `inset(${(from + (to - from) * up.p).toFixed(2)}px 0px 0px 0px)`;
             };
-            if (wordEl) gsap.set(wordEl, { clipPath: 'inset(0% 100% 0% 0%)' });
             if (tagSubs.length) gsap.set(tagSubs, { y: 14, opacity: 0 });
-            if (sideArches.length) gsap.set(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` });
-            if (sideCaps.length) gsap.set(sideCaps, { opacity: 0, y: 8 });
-            if (riseEl) riseTo();
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
             if (wordEl) {
-              intro.to(wordEl, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: 'power3.inOut' });
+              intro.fromTo(wordEl, { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.05, ease: 'power3.inOut' });
             }
             if (tagSubs.length) {
-              intro.to(tagSubs, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.45');
+              intro.fromTo(tagSubs, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.45');
             }
             if (sideArches.length) {
-              intro.to(sideArches, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
+              intro.fromTo(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` }, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
             }
             if (riseEl) {
               intro.fromTo(
@@ -564,7 +559,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               );
             }
             if (sideCaps.length) {
-              intro.to(sideCaps, { opacity: 1, y: 0, duration: 0.45 }, '-=0.5');
+              intro.fromTo(sideCaps, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45 }, '-=0.5');
             }
           }
         }
