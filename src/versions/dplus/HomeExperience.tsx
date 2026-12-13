@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
+import BrandDot from '@/components/BrandDot';
 
 // Home scrollytelling round 2 (2026-12-12), tailored to owner direction:
 //   - Kept: logo-first hero simplicity (no nav logo at scroll 0), Results=marquee, Proof=rail
@@ -1312,9 +1313,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                         }}
                       >
                         {grp.label}
-                        <span className="dot" aria-hidden="true">
-                          .
-                        </span>
+                        <BrandDot className="dot" />
                       </button>
                     ))}
                   </div>

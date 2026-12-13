@@ -1,19 +1,19 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/about.css';
+import '@/versions/dplus/styles/inner-options.css';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/seo/meta';
 import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
-import { deferred, responsive, SLOT } from '@/lib/responsive';
+import { deferred, SLOT } from '@/lib/responsive';
+import AboutExperience from '@/versions/dplus/AboutExperience';
 
-// d About: ported from the static prototype (public/d/about.html in the first patch).
 export const metadata: Metadata = pageMeta('/about');
 
 export default function DAboutPage() {
   return (
     <>
-      {/* dark page, as v2's About (owner, 2026-12-10) */}
       <BodyClass name="dark" />
       <a className="skip" href="#main">Skip to content</a>
       <header className="nav" id="nav">
@@ -60,139 +60,8 @@ export default function DAboutPage() {
           <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
         </div>
       </nav>
-      <main id="main" data-bg="dark" style={{ paddingBottom: "clamp(96px,14vh,160px)" }}>
-        <div className="w">
-          <section className="ab" aria-labelledby="h1">
-            <div>
-              <h1 className="h1" id="h1">
-                Tatiana
-                <br />
-                Herran
-              </h1>
-              <div className="rule draw" style={{ marginTop: "40px" }} aria-hidden="true"></div>
-              <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
-            </div>
-            <figure className="portrait" id="portrait">
-              <div className="arch">
-                <img id="tatiImg" {...responsive('/images/d/tati-smile.jpg', SLOT.portraitV2)} alt="Tatiana Herran in her studio" />
-              </div>
-            </figure>
-          </section>
-          <section className="story" aria-label="Tati’s story">
-            <p className="say">One artist, private studio, by appointment in Englewood.</p>
-            <div className="txt">
-              <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Englewood, serving south Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
-              </p>
-              <p>
-                Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.
-              </p>
-              <div className="acts">
-                <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book with Tati</a>
-                <a className="btn btn-line" href="/services">See services</a>
-              </div>
-            </div>
-          </section>
-          <section className="studio" aria-label="The studio">
-            <figure className="a rise">
-              <div className="ph">
-                <img {...responsive('/images/d/tati-gloves.jpg', SLOT.studioV2)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
-              </div>
-              <figcaption>The studio in Englewood</figcaption>
-            </figure>
-            <figure className="b rise">
-              <div className="ph">
-                {/* Tati's photo of the studio sign (2026-12-10) */}
-                <img {...responsive('/images/d/neon-sign.jpg', SLOT.studioV2)} alt="Pink neon sign in the studio reading This is where the magic happens" loading="lazy" />
-              </div>
-              <figcaption>The neon sign in the studio</figcaption>
-            </figure>
-          </section>
-          {/* process shots from Instagram (2026-12-07) */}
-          <section className="work" aria-labelledby="work-h">
-            <h2 className="h3" id="work-h">At work</h2>
-            <div className="work-row" tabIndex={0} role="region" aria-label="Photos of Tati at work">
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-05.jpg', SLOT.work)} alt="Lashes being placed with tweezers over under-eye pads" loading="lazy" />
-                </div>
-                <figcaption>Lashes placed with tweezers</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/brows/brow-15.jpg', SLOT.work)} alt="Brow mapped with string, then the finished brow" loading="lazy" />
-                </div>
-                <figcaption>Brow mapping, then the finished brow</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-22.jpg', SLOT.work)} alt="Client resting with eyes closed on under-eye pads during a lash set" loading="lazy" />
-                </div>
-                <figcaption>Eyes rest closed on pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  {/* wide photo: frame the brow being brushed and the spoolie, not the gap between the brows (owner, 2026-12-11) */}
-                  <img {...responsive('/images/instagram/brows/brow-72.jpg', SLOT.work)} alt="Brushing finished brows with a spoolie" loading="lazy" style={{ objectPosition: "80% 50%" }} />
-                </div>
-                <figcaption>Brushing the brows</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-08.jpg', SLOT.work)} alt="A fresh lash set brushed through with a spoolie" loading="lazy" />
-                </div>
-                <figcaption>Brushing through a fresh set</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/studio/studio-02.jpg', SLOT.work)} alt="A drawn brow beside a permanent makeup machine" loading="lazy" />
-                </div>
-                <figcaption>A brow sketch and the machine</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-69.jpg', SLOT.work)} alt="A lash set from above on under-eye pads" loading="lazy" />
-                </div>
-                <figcaption>On under-eye pads</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-77.jpg', SLOT.work)} alt="Brushing the brow with a spoolie after a lash set" loading="lazy" />
-                </div>
-                <figcaption>Brushing through</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-68.jpg', SLOT.work)} alt="Lid lifted to show volume fans, on an under-eye pad" loading="lazy" />
-                </div>
-                <figcaption>Checking the fans</figcaption>
-              </figure>
-              <figure>
-                <div className="ph">
-                  <img {...responsive('/images/instagram/lashes/lash-70.jpg', SLOT.work)} alt="A lash set on pads, then finished" loading="lazy" />
-                </div>
-                <figcaption>On pads, then finished</figcaption>
-              </figure>
-            </div>
-          </section>
-          <div className="facts">
-            <div>
-              <b>The studio</b>
-              3333 S Bannock St, Suite 425, Englewood. Private and by appointment only.
-            </div>
-            <div>
-              <b>Consultations</b>
-              Every permanent makeup service starts with a free consultation, in person or by phone.
-            </div>
-            <div>
-              <b>Questions</b>
-              <a href="/info">Read the FAQ</a>
-              {" or "}
-              <a href="/contact">send a message</a>
-              .
-            </div>
-          </div>
-        </div>
+      <main id="main" data-bg="dark" style={{ paddingBottom: 'clamp(96px,14vh,160px)' }}>
+        <AboutExperience />
       </main>
       <footer className="close on-cocoa" data-bg="dark">
         <div className="w">
@@ -250,6 +119,33 @@ export default function DAboutPage() {
           </div>
         </div>
       </footer>
+      <dialog className="lb" id="lb" aria-label="Photo">
+        <div className="lb-in">
+          <div className="lb-top">
+            <span id="lbCap"></span>
+            <button className="ib" id="lbX" aria-label="Close">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <div className="lb-img">
+            <img id="lbImg" alt="Enlarged photo" />
+          </div>
+          <div className="lb-nav">
+            <button className="ib" id="lbP" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button className="ib" id="lbN" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </dialog>
       <JsonLd path="/about" />
       <Runtime page="about" gsap={true} site={true} />
     </>
