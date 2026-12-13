@@ -583,7 +583,7 @@ export default function ServicesExperience() {
 
             <div className="sv-diptych-copy">
               <h1 className="h1">
-                Services<BrandDot className="sv-dot" />
+                Services
               </h1>
               <p className="lead">
                 Lash extensions book directly online. Permanent makeup for brows and lips starts with a free consultation.
@@ -622,7 +622,7 @@ export default function ServicesExperience() {
           <div className="w sv-split-grid">
             <div className="sv-split-copy">
               <h1 className="h1">
-                Services<BrandDot className="sv-dot" />
+                Services
               </h1>
               <p className="lead">
                 Lash extensions book directly online. Permanent makeup for brows and lips starts with a free consultation.
@@ -630,34 +630,49 @@ export default function ServicesExperience() {
               <nav className="sv-index" aria-label="Service groups">
                 <a
                   href="#lashes"
+                  className={heroPreview === 'lashes' ? 'is-on' : undefined}
                   onMouseEnter={() => setHeroPreview('lashes')}
                   onFocus={() => setHeroPreview('lashes')}
                 >
                   <span className="sv-idx-n">01</span>
-                  <span className="sv-idx-t">Lash extensions</span>
+                  <span className="sv-idx-t">
+                    Lash extensions
+                    <BrandDot className="sv-idx-dot" />
+                  </span>
                   <span className="sv-idx-c">3 sets</span>
                 </a>
                 <a
                   href="#brows"
+                  className={heroPreview === 'brows' ? 'is-on' : undefined}
                   onMouseEnter={() => setHeroPreview('brows')}
                   onFocus={() => setHeroPreview('brows')}
                 >
                   <span className="sv-idx-n">02</span>
-                  <span className="sv-idx-t">Brows</span>
+                  <span className="sv-idx-t">
+                    Brows
+                    <BrandDot className="sv-idx-dot" />
+                  </span>
                   <span className="sv-idx-c">5 techniques</span>
                 </a>
                 <a
                   href="#lips"
+                  className={heroPreview === 'lips' ? 'is-on' : undefined}
                   onMouseEnter={() => setHeroPreview('lips')}
                   onFocus={() => setHeroPreview('lips')}
                 >
                   <span className="sv-idx-n">03</span>
-                  <span className="sv-idx-t">Lips</span>
+                  <span className="sv-idx-t">
+                    Lips
+                    <BrandDot className="sv-idx-dot" />
+                  </span>
                   <span className="sv-idx-c">2 treatments</span>
                 </a>
                 <a href="#before">
                   <span className="sv-idx-n">04</span>
-                  <span className="sv-idx-t">Before you book</span>
+                  <span className="sv-idx-t">
+                    Before you book
+                    <BrandDot className="sv-idx-dot" />
+                  </span>
                   <span className="sv-idx-c">Prep &amp; policies</span>
                 </a>
               </nav>
@@ -695,7 +710,7 @@ export default function ServicesExperience() {
             <div className="w sv-cinema-top">
               <div>
                 <h1 className="h1">
-                  Services<BrandDot className="sv-dot" />
+                  Services
                 </h1>
                 <p className="lead">
                   Lash extensions book directly online. Permanent makeup for brows and lips starts with a free consultation.
@@ -751,7 +766,7 @@ export default function ServicesExperience() {
         <section className="sv-hero-ledger" data-bg="paper" aria-label="Services">
           <div className="w ph-head sv-ledger-head">
             <h1 className="h1">
-              Services<BrandDot className="sv-dot" />
+              Services
             </h1>
             <p className="lead">
               Lash extensions book directly online. Permanent makeup for brows and lips starts with a free consultation.

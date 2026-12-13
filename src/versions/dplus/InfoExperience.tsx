@@ -3,7 +3,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { FAQ, POLICIES } from '@/seo/facts';
 import { responsive, SLOT } from '@/lib/responsive';
-import BrandDot from '@/components/BrandDot';
 
 export const INFO_HERO_OPTIONS = ['index', 'cocoa-guide', 'compact', 'current'] as const;
 export const INFO_PREP_OPTIONS = ['tabs', 'cards', 'split', 'current'] as const;
@@ -188,7 +187,7 @@ export default function InfoExperience() {
           <div className="w in-hero-grid">
             <div className="in-hero-copy">
               <h1 className="h1">
-                Info<BrandDot className="in-dot" />
+                Info
               </h1>
               <p className="lead">
                 How to get ready, what to expect after, and the studio policies. Anything not here, just ask.
@@ -214,11 +213,11 @@ export default function InfoExperience() {
 
       {hero === 'cocoa-guide' && (
         <>
-          <section className="in-cocoa-hero" data-bg="paper" aria-label="Info">
+          <section className="in-cocoa-hero in-hero-desktop" data-bg="paper" aria-label="Info">
             <div className="w in-cocoa-top">
               <div>
                 <h1 className="h1">
-                  Info<BrandDot className="in-dot" />
+                  Info
                 </h1>
                 <p className="lead">
                   How to get ready, what to expect after, and the studio policies. Anything not here, just ask.
@@ -247,6 +246,24 @@ export default function InfoExperience() {
               </a>
             </nav>
           </section>
+          <section className="in-hero-band in-hero-mobile" data-bg="paper" aria-label="Info">
+            <div className="w in-hero-grid">
+              <div className="in-hero-copy">
+                <p className="h1">Info</p>
+                <p className="lead">
+                  How to get ready, what to expect after, and the studio policies. Anything not here, just ask.
+                </p>
+              </div>
+              <div className="in-hero-side">
+                <nav className="in-ch-list" aria-label="On this page">
+                  <a href="#prep">Before your appointment</a>
+                  <a href="#after">After your appointment</a>
+                  <a href="#faq">Questions</a>
+                  <a href="#policies">Policies</a>
+                </nav>
+              </div>
+            </div>
+          </section>
         </>
       )}
 
@@ -254,7 +271,7 @@ export default function InfoExperience() {
         <>
           <div className="w ph-head" data-bg="paper" style={{ paddingBottom: '28px' }}>
             <h1 className="h1">
-              Info<BrandDot className="in-dot" />
+              Info
             </h1>
             <p className="lead">
               How to get ready, what to expect after, and the studio policies. Anything not here, just ask.

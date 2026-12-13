@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
-import BrandDot from '@/components/BrandDot';
 
 export const ABOUT_HERO_OPTIONS = ['editorial', 'cinema', 'atelier', 'current'] as const;
 export const ABOUT_STORY_OPTIONS = ['manifesto', 'sticky', 'pillars', 'current'] as const;
@@ -204,7 +203,7 @@ export default function AboutExperience() {
             <h1 className="h1" id="h1">
               Tatiana
               <br />
-              Herran<BrandDot className="in-dot" />
+              Herran
             </h1>
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             <div className="acts">
@@ -234,7 +233,7 @@ export default function AboutExperience() {
             <h1 className="h1" id="h1">
               Tatiana
               <br />
-              Herran<BrandDot className="in-dot" />
+              Herran
             </h1>
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
           </div>
@@ -246,7 +245,7 @@ export default function AboutExperience() {
           <section className="ab-center-hero ab-hero-desktop" aria-labelledby="h1">
             <div className="ab-center-head">
               <h1 className="h1" id="h1">
-                Tatiana Herran<BrandDot className="in-dot" />
+                Tatiana Herran
               </h1>
               <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             </div>
@@ -269,7 +268,7 @@ export default function AboutExperience() {
               <p className="h1" id="h1-m">
                 Tatiana
                 <br />
-                Herran<BrandDot className="in-dot" />
+                Herran
               </p>
               <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             </div>

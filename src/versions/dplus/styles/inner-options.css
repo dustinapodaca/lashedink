@@ -312,6 +312,12 @@
 @media (hover:hover) and (pointer:fine){.in-cocoa-card:hover{border-color:var(--rose);background:var(--ink-05)}}
 @media (max-width:900px){.in-cocoa-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.in-cocoa-cards{grid-template-columns:minmax(0,1fr)}}
+.in-hero-copy .h1{font-family:var(--display);font-weight:440;text-wrap:balance}
+.in-hero-mobile{display:none}
+@media (max-width:680px){
+  .in-hero-desktop{display:none}
+  .in-hero-mobile{display:block}
+}
 
 .in-readiness{margin:0;border-top:1px solid var(--line)}
 .in-readiness div{padding:12px 0;border-bottom:1px solid var(--line)}

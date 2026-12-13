@@ -4,6 +4,7 @@ import JsonLd from '@/components/JsonLd';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, responsive, SLOT } from '@/lib/responsive';
 import type { RoutePath } from '@/seo/meta';
+import BrandDot from '@/components/BrandDot';
 
 // The frame for plain document pages (Privacy, Accessibility; 2026-12-11): the Info page's nav, menu, heading,
 // side contents list and footer, with the page's sections as children. Each section is a <section className="block"
@@ -35,19 +36,19 @@ export default function DocPage({ path, title, lead, toc, updated, children }: {
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
           <li>
-            <a href="/">Home</a>
+            <a href="/">Home<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/services">Services</a>
+            <a href="/services">Services<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/about">About</a>
+            <a href="/about">About<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/info">Info</a>
+            <a href="/info">Info<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/contact">Contact</a>
+            <a href="/contact">Contact<BrandDot className="menu-dot" /></a>
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">

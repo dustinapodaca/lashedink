@@ -3,12 +3,25 @@ import HeadScript from '@/components/HeadScript';
 import PageCover from '@/components/PageCover';
 import { SITE_URL } from '@/lib/site';
 import { ICONS } from '@/lib/icons';
-import { Jost, Newsreader } from 'next/font/google';
+import localFont from 'next/font/local';
 
-// The two fonts are downloaded at build and served from this site (2026-12-11), so a visit makes no request to
-// Google (privacy) and the text shows sooner. Same families and weight ranges as the old Google Fonts link.
-const newsreader = Newsreader({ subsets: ['latin'], axes: ['opsz'], style: ['normal'], display: 'swap', variable: '--f-display' });
-const jost = Jost({ subsets: ['latin'], display: 'swap', variable: '--f-text' });
+// Self-hosted variable fonts inside src/app/fonts/ so dev and production builds never depend on Google Fonts or internet access.
+const newsreader = localFont({
+  src: '../fonts/Newsreader-Variable.woff2',
+  weight: '200 800',
+  style: 'normal',
+  display: 'swap',
+  variable: '--f-display',
+  fallback: ['Iowan Old Style', 'Georgia', 'serif'],
+});
+const jost = localFont({
+  src: '../fonts/Jost-Variable.woff2',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  variable: '--f-text',
+  fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
+});
 
 // Root layout for the site (D+, the only version since 2026-12-11; v2 and the version switch were removed, tag v2-final-2026-12-11).
 export const metadata: Metadata = {

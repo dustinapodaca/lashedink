@@ -3,7 +3,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import { submitContact } from '@/lib/contactSubmit';
-import BrandDot from '@/components/BrandDot';
 
 export const CONTACT_OPTIONS = ['studio-split', 'editorial-sheet', 'concierge', 'two-path', 'current'] as const;
 export type ContactOpt = (typeof CONTACT_OPTIONS)[number];
@@ -358,7 +357,7 @@ export default function ContactExperience() {
             <aside className="ct-split-side on-cocoa" aria-label="Other ways to reach Tati">
               <div>
                 <h1 className="h1">
-                  Contact<BrandDot className="in-dot" />
+                  Contact
                 </h1>
                 <p className="ct-split-lead" style={{ marginTop: '14px' }}>
                   Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.
@@ -396,7 +395,7 @@ export default function ContactExperience() {
           <div className="w ct-ed-head" data-bg="sand">
             <div>
               <h1 className="h1">
-                Contact me<BrandDot className="in-dot" />
+                Contact me
               </h1>
               <p className="lead">
                 Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.
@@ -433,7 +432,7 @@ export default function ContactExperience() {
           <div className="w ct-conc-grid">
             <div className="ct-conc-left">
               <h1 className="h1">
-                Contact<BrandDot className="in-dot" />
+                Contact
               </h1>
               <p className="ct-conc-lead">
                 Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.
@@ -464,7 +463,7 @@ export default function ContactExperience() {
           <div className="w">
             <div className="ct-dual-head">
               <h1 className="h1">
-                Contact<BrandDot className="in-dot" />
+                Contact
               </h1>
               <p className="lead">
                 Lash extensions book directly online. Permanent makeup starts with a free consultation.

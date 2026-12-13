@@ -8,6 +8,7 @@ import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, SLOT } from '@/lib/responsive';
 import AboutExperience from '@/versions/dplus/AboutExperience';
+import BrandDot from '@/components/BrandDot';
 
 export const metadata: Metadata = pageMeta('/about');
 
@@ -32,19 +33,19 @@ export default function DAboutPage() {
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
           <li>
-            <a href="/">Home</a>
+            <a href="/">Home<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/services">Services</a>
+            <a href="/services">Services<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/about" aria-current="page">About</a>
+            <a href="/about" aria-current="page">About<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/info">Info</a>
+            <a href="/info">Info<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/contact">Contact</a>
+            <a href="/contact">Contact<BrandDot className="menu-dot" /></a>
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">

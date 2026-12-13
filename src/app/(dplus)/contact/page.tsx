@@ -7,6 +7,7 @@ import JsonLd from '@/components/JsonLd';
 import Runtime from '@/versions/dplus/Runtime';
 import { deferred, SLOT } from '@/lib/responsive';
 import ContactExperience from '@/versions/dplus/ContactExperience';
+import BrandDot from '@/components/BrandDot';
 
 export const metadata: Metadata = pageMeta('/contact');
 
@@ -30,19 +31,19 @@ export default function DContactPage() {
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
           <li>
-            <a href="/">Home</a>
+            <a href="/">Home<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/services">Services</a>
+            <a href="/services">Services<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/about">About</a>
+            <a href="/about">About<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/info">Info</a>
+            <a href="/info">Info<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/contact" aria-current="page">Contact</a>
+            <a href="/contact" aria-current="page">Contact<BrandDot className="menu-dot" /></a>
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">

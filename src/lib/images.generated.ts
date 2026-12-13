@@ -248,6 +248,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2861,
     "height": 3576
   },
+  "/images/tati/brows-cinema.jpg": {
+    "src": "/images/opt/tati-brows-cinema-1024.d0adbb2e.webp",
+    "srcSet": "/images/opt/tati-brows-cinema-480.806d032e.webp 480w, /images/opt/tati-brows-cinema-800.fb033b4d.webp 800w, /images/opt/tati-brows-cinema-1024.d0adbb2e.webp 1024w",
+    "width": 1024,
+    "height": 1024
+  },
   "/images/tati/classic-1.jpg": {
     "src": "/images/opt/tati-classic-1-1200.09840fc3.webp",
     "srcSet": "/images/opt/tati-classic-1-480.dc773599.webp 480w, /images/opt/tati-classic-1-800.87a4de63.webp 800w, /images/opt/tati-classic-1-1200.09840fc3.webp 1200w, /images/opt/tati-classic-1-1600.9de738fe.webp 1600w, /images/opt/tati-classic-1-2000.da6f00ba.webp 2000w, /images/opt/tati-classic-1-2048.aa205af0.webp 2048w",
@@ -326,6 +332,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1688,
     "height": 1686
   },
+  "/images/tati/lash-cinema.jpg": {
+    "src": "/images/opt/tati-lash-cinema-1024.6a481fd5.webp",
+    "srcSet": "/images/opt/tati-lash-cinema-480.f580541c.webp 480w, /images/opt/tati-lash-cinema-800.0ad2798d.webp 800w, /images/opt/tati-lash-cinema-1024.6a481fd5.webp 1024w",
+    "width": 1024,
+    "height": 1024
+  },
   "/images/tati/lips-1.jpg": {
     "src": "/images/opt/tati-lips-1-1200.c4cbb320.webp",
     "srcSet": "/images/opt/tati-lips-1-480.3e730715.webp 480w, /images/opt/tati-lips-1-800.d36182af.webp 800w, /images/opt/tati-lips-1-1200.c4cbb320.webp 1200w, /images/opt/tati-lips-1-1600.9a83919a.webp 1600w, /images/opt/tati-lips-1-2000.e56658b8.webp 2000w, /images/opt/tati-lips-1-2048.e19f9be8.webp 2048w",
@@ -337,6 +349,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "srcSet": "/images/opt/tati-lips-2-480.07d15ddf.webp 480w, /images/opt/tati-lips-2-800.019ab0ae.webp 800w, /images/opt/tati-lips-2-1200.89bf3d55.webp 1200w, /images/opt/tati-lips-2-1440.6c1c49f5.webp 1440w",
     "width": 1440,
     "height": 1440
+  },
+  "/images/tati/lips-cinema.jpg": {
+    "src": "/images/opt/tati-lips-cinema-1024.35c22092.webp",
+    "srcSet": "/images/opt/tati-lips-cinema-480.309c43d2.webp 480w, /images/opt/tati-lips-cinema-800.e0638dd9.webp 800w, /images/opt/tati-lips-cinema-1024.35c22092.webp 1024w",
+    "width": 1024,
+    "height": 944
   },
   "/images/tati/microblading-1.jpg": {
     "src": "/images/opt/tati-microblading-1-1200.b9c1a6cc.webp",

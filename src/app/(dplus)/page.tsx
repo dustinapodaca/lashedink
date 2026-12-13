@@ -10,6 +10,7 @@ import InstagramItems from '@/components/InstagramItems';
 import HomeExperience from '@/versions/dplus/HomeExperience';
 import { getInstagramPosts } from '@/lib/instagram';
 import { deferred, SLOT } from '@/lib/responsive';
+import BrandDot from '@/components/BrandDot';
 
 // dplus Home: design audit upgrades + live option switches (?hero, ?results, ?services, ?proof).
 // Defaults (2026-12-12): hero=a, results=2a, services=1a, proof=3a. Compare side-by-side at /compare.
@@ -40,19 +41,19 @@ export default async function DHomePage() {
       <nav className="menu" id="menu" aria-label="Site">
         <ul>
           <li>
-            <a href="/" aria-current="page">Home</a>
+            <a href="/" aria-current="page">Home<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/services">Services</a>
+            <a href="/services">Services<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/about">About</a>
+            <a href="/about">About<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/info">Info</a>
+            <a href="/info">Info<BrandDot className="menu-dot" /></a>
           </li>
           <li>
-            <a href="/contact">Contact</a>
+            <a href="/contact">Contact<BrandDot className="menu-dot" /></a>
           </li>
         </ul>
         <div className="menu-pic arch" aria-hidden="true">
