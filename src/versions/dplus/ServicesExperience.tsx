@@ -634,7 +634,6 @@ export default function ServicesExperience() {
                   onMouseEnter={() => setHeroPreview('lashes')}
                   onFocus={() => setHeroPreview('lashes')}
                 >
-                  <span className="sv-idx-n">01</span>
                   <span className="sv-idx-t">
                     Lash extensions
                     <BrandDot className="sv-idx-dot" />
@@ -647,7 +646,6 @@ export default function ServicesExperience() {
                   onMouseEnter={() => setHeroPreview('brows')}
                   onFocus={() => setHeroPreview('brows')}
                 >
-                  <span className="sv-idx-n">02</span>
                   <span className="sv-idx-t">
                     Brows
                     <BrandDot className="sv-idx-dot" />
@@ -660,7 +658,6 @@ export default function ServicesExperience() {
                   onMouseEnter={() => setHeroPreview('lips')}
                   onFocus={() => setHeroPreview('lips')}
                 >
-                  <span className="sv-idx-n">03</span>
                   <span className="sv-idx-t">
                     Lips
                     <BrandDot className="sv-idx-dot" />
@@ -668,7 +665,6 @@ export default function ServicesExperience() {
                   <span className="sv-idx-c">2 treatments</span>
                 </a>
                 <a href="#before">
-                  <span className="sv-idx-n">04</span>
                   <span className="sv-idx-t">
                     Before you book
                     <BrandDot className="sv-idx-dot" />
@@ -773,16 +769,16 @@ export default function ServicesExperience() {
             </p>
             <nav className="jump sv-ledger-jump" aria-label="Service groups">
               <a className="tl" href="#lashes">
-                <span>01</span> Lash extensions
+                Lash extensions
               </a>
               <a className="tl" href="#brows">
-                <span>02</span> Brows
+                Brows
               </a>
               <a className="tl" href="#lips">
-                <span>03</span> Lips
+                Lips
               </a>
               <a className="tl" href="#before">
-                <span>04</span> Before you book
+                Before you book
               </a>
             </nav>
           </div>
@@ -846,7 +842,7 @@ export default function ServicesExperience() {
                   </h2>
                   <div>
                     <p>{grp.about}</p>
-                    <span className="fact">{grp.factLine}</span>
+                    {grp.factLine && <span className="fact">{grp.factLine}</span>}
                   </div>
                 </div>
 
@@ -1081,7 +1077,7 @@ export default function ServicesExperience() {
                   </h2>
                   <div>
                     <p>{grp.about}</p>
-                    <span className="fact">{grp.factLine}</span>
+                    {grp.factLine && <span className="fact">{grp.factLine}</span>}
                   </div>
                 </div>
 
@@ -1247,7 +1243,7 @@ export default function ServicesExperience() {
                   </h2>
                   <div>
                     <p>{grp.about}</p>
-                    <span className="fact">{grp.factLine}</span>
+                    {grp.factLine && <span className="fact">{grp.factLine}</span>}
                   </div>
                 </div>
 
@@ -1432,7 +1428,7 @@ export default function ServicesExperience() {
                   </h2>
                   <div>
                     <p>{grp.about}</p>
-                    <span className="fact">{grp.factLine}</span>
+                    {grp.factLine && <span className="fact">{grp.factLine}</span>}
                   </div>
                 </div>
 
@@ -1610,7 +1606,7 @@ export default function ServicesExperience() {
                       {grp.name}
                     </h2>
                     <p>{grp.about}</p>
-                    <span className="fact">{grp.factLine}</span>
+                    {grp.factLine && <span className="fact">{grp.factLine}</span>}
                   </div>
 
                   {/* Desktop sticky visual stage (CSS hides below 901px so mobile/tablet use card strips) */}
@@ -1743,7 +1739,7 @@ export default function ServicesExperience() {
                   </h2>
                   <div>
                     <p>{grp.about}</p>
-                    <span className="fact">{grp.factLine}</span>
+                    {grp.factLine && <span className="fact">{grp.factLine}</span>}
                   </div>
                 </div>
                 <div className="sv-cards-list">
@@ -1850,7 +1846,7 @@ export default function ServicesExperience() {
               </h2>
               <div>
                 <p>{grp.about}</p>
-                <span className="fact">{grp.factLine}</span>
+                {grp.factLine && <span className="fact">{grp.factLine}</span>}
               </div>
             </div>
             {grp.services.map((svc) => {

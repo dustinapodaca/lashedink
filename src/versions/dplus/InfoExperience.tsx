@@ -103,7 +103,7 @@ export default function InfoExperience() {
   const [dockDismissed, setDockDismissed] = useState(false);
 
   const [prepTab, setPrepTab] = useState<'lashes' | 'pmu'>('lashes');
-  const [openFaq, setOpenFaq] = useState<string | null>(FAQ[0]?.q ?? null);
+  const [openFaq, setOpenFaq] = useState<string | null>(null);
   const [faqTopic, setFaqTopic] = useState<FaqTopic>('all');
   const [activeToc, setActiveToc] = useState<string>('prep');
 
@@ -419,7 +419,7 @@ export default function InfoExperience() {
                   <ZoomIcon />
                 </button>
                 <div>
-                  <h3 style={{ font: '440 22px/1.2 var(--display)', marginBottom: '6px' }}>Finding the studio</h3>
+                  <h3 style={{ font: '400 22px/1.2 var(--display)', marginBottom: '6px' }}>Finding the studio</h3>
                   <p style={{ color: 'var(--ink-2)' }}>3333 S Bannock St, Suite 425, Englewood. Private and by appointment only.</p>
                 </div>
                 <a className="btn btn-line" href={DIRECTIONS_URL}>
@@ -499,7 +499,7 @@ export default function InfoExperience() {
                     <ZoomIcon />
                   </button>
                   <div>
-                    <h3 style={{ font: '440 22px/1.2 var(--display)', marginBottom: '6px' }}>Finding the studio</h3>
+                    <h3 style={{ font: '400 22px/1.2 var(--display)', marginBottom: '6px' }}>Finding the studio</h3>
                     <p style={{ color: 'var(--ink-2)' }}>3333 S Bannock St, Suite 425, Englewood. Private and by appointment only.</p>
                   </div>
                   <a className="tl" href={DIRECTIONS_URL}>

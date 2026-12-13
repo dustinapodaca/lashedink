@@ -12,10 +12,13 @@ if(!reduce)root.classList.add('motion');
 const mb=d.getElementById('menuBtn'),menu=d.getElementById('menu');
 const isOpen=()=>root.classList.contains('menu-open');
 if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.querySelector('.menu-pic');
- /* the menu photos load only when the menu is about to open, and only where they show (not on phones) */
+ const sp=new URLSearchParams(location.search);
+ const mnav=sp.get('mnav');if(mnav==='atelier'||mnav==='arch'||mnav==='editorial')menu.dataset.mnav=mnav;
+ /* the menu photos load only when the menu is about to open, and only where they show */
  let picsLoaded=false;const loadPics=()=>{if(picsLoaded||!picBox||getComputedStyle(picBox).display==='none')return;picsLoaded=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src;p.removeAttribute('data-src')}})};
  mb.addEventListener('pointerenter',loadPics);mb.addEventListener('focus',loadPics);
- const set=o=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o){menu.querySelector('a').focus({preventScroll:true})}};
+ const set=(o,skipFocus)=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
+ if(sp.get('openMenu')==='1')set(true,true);
  mb.addEventListener('click',()=>set(!isOpen()));
  /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover
     slides up over the open menu, and closing it first showed the page behind for a moment (2026-12-07) */

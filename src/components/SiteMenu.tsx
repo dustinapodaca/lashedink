@@ -1,0 +1,47 @@
+import BrandDot from '@/components/BrandDot';
+import InstagramIcon from '@/components/InstagramIcon';
+import { deferred, SLOT } from '@/lib/responsive';
+
+export type SiteRoute = '/' | '/services' | '/about' | '/info' | '/contact';
+
+const MENU_LINKS: { href: SiteRoute; label: string }[] = [
+  { href: '/', label: 'Home' },
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/info', label: 'Info' },
+  { href: '/contact', label: 'Contact' },
+];
+
+export default function SiteMenu({ current }: { current?: SiteRoute }) {
+  return (
+    <nav className="menu" id="menu" aria-label="Site" data-mnav="atelier">
+      <ul>
+        {MENU_LINKS.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} aria-current={current === link.href ? 'page' : undefined}>
+              {link.label}
+              <BrandDot className="menu-dot" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div className="menu-pic arch" aria-hidden="true">
+        <img className="on" {...deferred('/images/d/lash-cover.jpg', SLOT.menuPic)} alt="Classic lash extensions, close-up of brown eye" />
+        <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+        <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
+        <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+        <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
+      </div>
+      <div className="menu-foot">
+        <span className="menu-addr">3333 S Bannock St, Suite 425, Englewood, CO</span>
+        <div className="menu-foot-links">
+          <a className="menu-foot-tel" href="tel:+13032107403">(303) 210-7403</a>
+          <a className="menu-foot-ig" href="https://www.instagram.com/lashed.ink/">
+            <InstagramIcon size={15} />
+            <span>@lashed.ink</span>
+          </a>
+        </div>
+      </div>
+    </nav>
+  );
+}

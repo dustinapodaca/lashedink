@@ -5,6 +5,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
+import InstagramIcon from '@/components/InstagramIcon';
 
 // Home scrollytelling round 2 (2026-12-12), tailored to owner direction:
 //   - Kept: logo-first hero simplicity (no nav logo at scroll 0), Results=marquee, Proof=rail
@@ -1656,11 +1657,11 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               </p>
             </div>
             <div className="acts">
-              <a className="btn btn-ink" href={BOOKING_URL} target="_blank" rel="noopener">
-                Book with Tati
-              </a>
-              <a className="btn btn-line" href="/about">
+              <a className="btn btn-ink" href="/about">
                 More about Tati
+              </a>
+              <a className="btn btn-line" href="/contact">
+                Ask Tati
               </a>
             </div>
           </div>
@@ -1869,7 +1870,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 </span>
               </button>
               <a className="btn btn-line" href="https://www.instagram.com/lashed.ink/">
-                Follow @lashed.ink
+                <InstagramIcon size={16} />
+                <span>Follow @lashed.ink</span>
               </a>
             </div>
           </div>

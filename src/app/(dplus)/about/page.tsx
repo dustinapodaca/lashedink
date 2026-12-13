@@ -6,9 +6,9 @@ import { pageMeta } from '@/seo/meta';
 import JsonLd from '@/components/JsonLd';
 import BodyClass from '@/components/BodyClass';
 import Runtime from '@/versions/dplus/Runtime';
-import { deferred, SLOT } from '@/lib/responsive';
 import AboutExperience from '@/versions/dplus/AboutExperience';
-import BrandDot from '@/components/BrandDot';
+import SiteMenu from '@/components/SiteMenu';
+import InstagramIcon from '@/components/InstagramIcon';
 
 export const metadata: Metadata = pageMeta('/about');
 
@@ -30,37 +30,7 @@ export default function DAboutPage() {
         {" "}
         <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
-      <nav className="menu" id="menu" aria-label="Site">
-        <ul>
-          <li>
-            <a href="/">Home<BrandDot className="menu-dot" /></a>
-          </li>
-          <li>
-            <a href="/services">Services<BrandDot className="menu-dot" /></a>
-          </li>
-          <li>
-            <a href="/about" aria-current="page">About<BrandDot className="menu-dot" /></a>
-          </li>
-          <li>
-            <a href="/info">Info<BrandDot className="menu-dot" /></a>
-          </li>
-          <li>
-            <a href="/contact">Contact<BrandDot className="menu-dot" /></a>
-          </li>
-        </ul>
-        <div className="menu-pic arch" aria-hidden="true">
-          <img className="on" {...deferred('/images/d/lash-cover.jpg', SLOT.menuPic)} alt="Classic lash extensions, close-up of brown eye" />
-          <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
-          <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
-          <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
-          <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
-        </div>
-        <div className="menu-foot">
-          <span>3333 S Bannock St, Suite 425, Englewood, CO</span>
-          <a href="tel:+13032107403">(303) 210-7403</a>
-          <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
-        </div>
-      </nav>
+      <SiteMenu current="/about" />
       <main id="main" data-bg="dark" style={{ paddingBottom: 'clamp(96px,14vh,160px)' }}>
         <AboutExperience />
       </main>
@@ -102,7 +72,7 @@ export default function DAboutPage() {
             </div>
             <div>
               <b>Follow</b>
-              <a href="https://www.instagram.com/lashed.ink/">Instagram, @lashed.ink</a>
+              <a className="foot-ig" href="https://www.instagram.com/lashed.ink/"><InstagramIcon size={15} /><span>Instagram, @lashed.ink</span></a>
             </div>
           </div>
         </div>

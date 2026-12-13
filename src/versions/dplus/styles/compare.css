@@ -2,7 +2,7 @@
 .cmp-shell{min-height:100svh;display:grid;grid-template-rows:auto 1fr;background:#1A1411;color:var(--cream);font-family:var(--text)}
 .cmp-bar{position:sticky;top:0;z-index:30;background:#231B17;border-bottom:1px solid rgba(243,235,228,.14);padding:12px 20px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
 .cmp-brand{display:flex;align-items:center;gap:14px}
-.cmp-brand strong{font:440 20px/1.1 var(--display);color:var(--cream)}
+.cmp-brand strong{font:400 20px/1.1 var(--display);color:var(--cream)}
 .cmp-brand a{font-size:13px;color:var(--cream-2);text-decoration:underline;text-underline-offset:4px}
 .cmp-controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
 .cmp-seg{display:inline-flex;background:rgba(243,235,228,.08);border:1px solid rgba(243,235,228,.12);border-radius:999px;padding:3px}

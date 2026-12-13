@@ -56,7 +56,6 @@ const LASH_FACTS: ServiceFact[] = [
 const PMU_FACTS: ServiceFact[] = [
   { label: 'First session', value: '2 to 3 hours' },
   { label: 'Touch-up', value: '6 weeks later' },
-  { label: 'Starts with', value: 'A free consultation' },
 ];
 
 export const SERVICE_GROUPS: ServiceGroupData[] = [
@@ -64,7 +63,7 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     id: 'lashes',
     name: 'Lash extensions',
     about: groupAbout('lashes'),
-    factLine: 'Fills within 4 weeks. Before: clean lashes, no waterproof makeup.',
+    factLine: '',
     coverImage: '/images/d/lash-cover.jpg',
     coverAlt: 'Classic lashes, one eye close up',
     services: [
@@ -181,7 +180,7 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     id: 'brows',
     name: 'Brows',
     about: groupAbout('brows'),
-    factLine: 'First session 2 to 3 hours. Touch-up 6 weeks later.',
+    factLine: '',
     coverImage: '/images/tati/microblading-cover.jpg',
     coverAlt: 'Microblading before and after, full face',
     services: [
@@ -340,7 +339,7 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     id: 'lips',
     name: 'Lips',
     about: groupAbout('lips'),
-    factLine: 'First session 2 to 3 hours. Touch-up 6 weeks later.',
+    factLine: '',
     coverImage: '/images/instagram/lips/lip-04.jpg',
     coverAlt: 'Lip blush before and after, warm red',
     services: [

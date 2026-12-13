@@ -41,7 +41,11 @@ import {
 } from './InfoExperience';
 import { CONTACT_OPTIONS, type ContactOpt } from './ContactExperience';
 
-type ComparePageKind = 'home' | 'services' | 'about' | 'info' | 'contact';
+type ComparePageKind = 'home' | 'services' | 'about' | 'info' | 'contact' | 'nav';
+
+type NavOpt = 'atelier' | 'arch' | 'editorial';
+type NavConfig = { mnav: NavOpt };
+const NAV_OPTIONS: readonly NavOpt[] = ['atelier', 'arch', 'editorial'];
 
 type HomeConfig = {
   hero: HeroOpt;
@@ -74,7 +78,7 @@ type ContactConfig = {
   layout: ContactOpt;
 };
 
-type AnyConfig = HomeConfig | ServicesConfig | AboutConfig | InfoConfig | ContactConfig;
+type AnyConfig = HomeConfig | ServicesConfig | AboutConfig | InfoConfig | ContactConfig | NavConfig;
 
 const HOME_PRESETS: { id: string; label: string; config: HomeConfig }[] = [
   {
@@ -206,6 +210,12 @@ const CONTACT_PRESETS: { id: string; label: string; config: ContactConfig }[] = 
   { id: 'ct-current', label: 'Current Baseline (Original)', config: { layout: 'current' } },
 ];
 
+const NAV_PRESETS: { id: string; label: string; config: NavConfig }[] = [
+  { id: 'nav-atelier', label: 'Option 1: Atelier Index (Default)', config: { mnav: 'atelier' } },
+  { id: 'nav-arch', label: 'Option 2: Arch Twin', config: { mnav: 'arch' } },
+  { id: 'nav-editorial', label: 'Option 3: Editorial Sheet + Pills', config: { mnav: 'editorial' } },
+];
+
 const LABELS: Record<string, string> = {
   'logo-arch': 'Arch+',
   'logo-mono': 'Mono',
@@ -286,6 +296,7 @@ const SECTIONS_BY_PAGE: Record<ComparePageKind, readonly { id: string; label: st
     { id: 'policies', label: 'Policies' },
   ],
   contact: [{ id: 'hero', label: 'Top' }],
+  nav: [{ id: 'hero', label: 'Open Menu' }],
 };
 
 const PAGE_LABELS: Record<ComparePageKind, string> = {
@@ -294,6 +305,7 @@ const PAGE_LABELS: Record<ComparePageKind, string> = {
   about: 'About',
   info: 'Info',
   contact: 'Contact',
+  nav: 'Mobile Nav',
 };
 
 type ViewportId = (typeof VIEWPORTS)[number]['id'];
@@ -344,6 +356,15 @@ function buildUrl(page: ComparePageKind, cfg: AnyConfig, section: string, withDo
     if (withDock) sp.set('compare', '1');
     return `/contact?${sp.toString()}${hash}`;
   }
+  if (page === 'nav') {
+    const nc = cfg as NavConfig;
+    const sp = new URLSearchParams({
+      mnav: nc.mnav,
+      openMenu: '1',
+      switch: withDock ? 'on' : 'off',
+    });
+    return `/?${sp.toString()}`;
+  }
   const hc = cfg as HomeConfig;
   const sp = new URLSearchParams({
     hero: hc.hero,
@@ -392,6 +413,10 @@ function matchPreset(page: ComparePageKind, cfg: AnyConfig) {
   if (page === 'contact') {
     const cc = cfg as ContactConfig;
     return CONTACT_PRESETS.find((p) => p.config.layout === cc.layout)?.id ?? 'custom';
+  }
+  if (page === 'nav') {
+    const nc = cfg as NavConfig;
+    return NAV_PRESETS.find((p) => p.config.mnav === nc.mnav)?.id ?? 'custom';
   }
   const hc = cfg as HomeConfig;
   return (
@@ -467,7 +492,9 @@ function ComparePane({
           ? INFO_PRESETS
           : page === 'contact'
             ? CONTACT_PRESETS
-            : HOME_PRESETS;
+            : page === 'nav'
+              ? NAV_PRESETS
+              : HOME_PRESETS;
 
   const attachScrollListener = () => {
     const win = iframeRef.current?.contentWindow;
@@ -762,6 +789,25 @@ function ComparePane({
             </div>
           </div>
         )}
+        {page === 'nav' && (
+          <div className="cmp-pane-picks">
+            <div className="cmp-pick">
+              <span>Mobile Menu</span>
+              <div className="cmp-pick-btns">
+                {NAV_OPTIONS.map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    aria-pressed={(config as NavConfig).mnav === v}
+                    onClick={() => onChange({ mnav: v })}
+                  >
+                    {v === 'atelier' ? 'Atelier Index' : v === 'arch' ? 'Arch Twin' : 'Editorial Pills'}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
       <div className="cmp-frame-wrap" ref={wrapRef}>
         <div style={{ width: Math.round(viewport.width * scale), height: scaledHeight }}>
@@ -850,11 +896,15 @@ export default function CompareStudio() {
   const [contactLeftCfg, setContactLeftCfg] = useState<ContactConfig>({ layout: 'editorial-sheet' });
   const [contactRightCfg, setContactRightCfg] = useState<ContactConfig>({ layout: 'concierge' });
 
+  const [navLeftCfg, setNavLeftCfg] = useState<NavConfig>({ mnav: 'atelier' });
+  const [navRightCfg, setNavRightCfg] = useState<NavConfig>({ mnav: 'arch' });
+
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const p = sp.get('page');
-    if (p === 'services' || p === 'about' || p === 'info' || p === 'contact' || p === 'home') {
+    if (p === 'services' || p === 'about' || p === 'info' || p === 'contact' || p === 'nav' || p === 'home') {
       setPage(p);
+      if (p === 'nav') setViewportId('mobile');
     }
   }, []);
 
@@ -862,6 +912,8 @@ export default function CompareStudio() {
     setPage(next);
     setSection('hero');
     setJumpNonce(0);
+    if (next === 'nav') setViewportId('mobile');
+    else if (page === 'nav') setViewportId('desktop');
     const sp = new URLSearchParams(window.location.search);
     if (next === 'home') sp.delete('page');
     else sp.set('page', next);
@@ -905,7 +957,9 @@ export default function CompareStudio() {
           ? infoLeftCfg
           : page === 'contact'
             ? contactLeftCfg
-            : homeLeftCfg;
+            : page === 'nav'
+              ? navLeftCfg
+              : homeLeftCfg;
 
   const getRightCfg = (): AnyConfig =>
     page === 'services'
@@ -916,13 +970,16 @@ export default function CompareStudio() {
           ? infoRightCfg
           : page === 'contact'
             ? contactRightCfg
-            : homeRightCfg;
+            : page === 'nav'
+              ? navRightCfg
+              : homeRightCfg;
 
   const setLeftCfg = (next: AnyConfig) => {
     if (page === 'services') setSvcLeftCfg(next as ServicesConfig);
     else if (page === 'about') setAboutLeftCfg(next as AboutConfig);
     else if (page === 'info') setInfoLeftCfg(next as InfoConfig);
     else if (page === 'contact') setContactLeftCfg(next as ContactConfig);
+    else if (page === 'nav') setNavLeftCfg(next as NavConfig);
     else setHomeLeftCfg(next as HomeConfig);
   };
 
@@ -931,6 +988,7 @@ export default function CompareStudio() {
     else if (page === 'about') setAboutRightCfg(next as AboutConfig);
     else if (page === 'info') setInfoRightCfg(next as InfoConfig);
     else if (page === 'contact') setContactRightCfg(next as ContactConfig);
+    else if (page === 'nav') setNavRightCfg(next as NavConfig);
     else setHomeRightCfg(next as HomeConfig);
   };
 
@@ -940,13 +998,13 @@ export default function CompareStudio() {
         <header className="cmp-bar">
           <div className="cmp-brand">
             <strong>Lashed.Ink · Design Compare</strong>
-            <a href={page === 'home' ? '/?compare=1' : `/${page}?compare=1`}>
-              Open live {PAGE_LABELS[page]} with dock
+            <a href={page === 'home' ? '/?compare=1' : page === 'nav' ? '/?mnav=atelier&openMenu=1' : `/${page}?compare=1`}>
+              Open live {PAGE_LABELS[page]} {page === 'nav' ? '' : 'with dock'}
             </a>
           </div>
           <div className="cmp-controls">
             <div className="cmp-seg" role="group" aria-label="Page to compare">
-              {(['home', 'services', 'about', 'info', 'contact'] as const).map((p) => (
+              {(['home', 'services', 'about', 'info', 'contact', 'nav'] as const).map((p) => (
                 <button key={p} type="button" aria-pressed={page === p} onClick={() => switchPage(p)}>
                   {PAGE_LABELS[p]}
                 </button>

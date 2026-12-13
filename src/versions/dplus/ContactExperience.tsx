@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import { submitContact } from '@/lib/contactSubmit';
+import InstagramIcon from '@/components/InstagramIcon';
 
 export const CONTACT_OPTIONS = ['studio-split', 'editorial-sheet', 'concierge', 'two-path', 'current'] as const;
 export type ContactOpt = (typeof CONTACT_OPTIONS)[number];
@@ -403,10 +404,17 @@ export default function ContactExperience() {
             </div>
             <div className="ct-ed-quick">
               <a className="tl" href="tel:+13032107403">
-                (303) 210-7403
+                <svg className="ct-quick-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>(303) 210-7403</span>
               </a>
               <a className="tl" href={DIRECTIONS_URL} target="_blank" rel="noopener">
-                Get directions
+                <svg className="ct-quick-ic" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
+                <span>Get directions</span>
               </a>
             </div>
           </div>
@@ -514,7 +522,10 @@ export default function ContactExperience() {
               </div>
               <div>
                 <b>Instagram</b>
-                <a href="https://www.instagram.com/lashed.ink/">@lashed.ink</a>
+                <a className="ct-strip-ig" href="https://www.instagram.com/lashed.ink/">
+                  <InstagramIcon size={15} />
+                  <span>@lashed.ink</span>
+                </a>
               </div>
             </div>
           </div>

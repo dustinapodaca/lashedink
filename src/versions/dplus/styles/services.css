@@ -37,7 +37,10 @@ details.item{scroll-margin-top:calc(var(--nav) + 16px)}
 .sgrp-head .fact{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
 /* desktop: heading and description start on one line in every group (owner, 2026-12-11), so the jump links stop at the
    same place; the description rises 3px so its capitals meet the heading's (the body text has more room above its first line) */
-@media (min-width:861px){.sgrp-head>div{margin-top:-3px}}
+@media (min-width:861px){
+  .sgrp-head{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;padding-bottom:24px}
+  .sgrp-head>div{margin-top:0}
+}
 .item{border-bottom:1px solid var(--line)}
 /* name and description share the group heading's 5:7 columns; the plus sits in the right margin of the description */
 .item summary{list-style:none;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col);align-items:baseline;padding:24px 0;cursor:pointer}

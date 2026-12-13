@@ -18,7 +18,7 @@ button,summary,.btn,.menu-btn,label.chip,.chips label{-webkit-user-select:none;u
 body{overflow-x:clip;margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.6 var(--text);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
-h1,h2,h3,h4{font-family:var(--display);font-weight:440;margin:0;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;font-optical-sizing:auto}
+h1,h2,h3,h4{font-family:var(--display);font-weight:400;margin:0;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;font-optical-sizing:auto}
 p{margin:0;text-wrap:pretty}
 ul{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
@@ -37,7 +37,8 @@ ul{margin:0;padding:0;list-style:none}
 .brand-dot{display:inline-block;width:.17em;height:.23em;margin-left:.1em;vertical-align:baseline;color:var(--rose);fill:currentColor;flex:none;overflow:visible}
 
 /* buttons and links */
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 28px;border-radius:var(--r-pill);font:500 15px/1 var(--text);letter-spacing:.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .14s var(--ease-out)}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 28px;border-radius:var(--r-pill);font:500 15px/1 var(--text);letter-spacing:.01em;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .14s var(--ease-out)}
+.ig-ic{flex:none;display:inline-block}
 .btn:active{transform:scale(.97)}
 .btn:disabled{background:var(--sand-deep);color:var(--muted);border-color:var(--sand-deep);cursor:not-allowed;transform:none}
 .btn-ink{background:var(--ink);color:var(--paper)}
@@ -48,6 +49,18 @@ ul{margin:0;padding:0;list-style:none}
 .tl:active{transform:scale(.98)}
 
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
+/* mobile: center any side-by-side button/action pairs across the viewport */
+@media (max-width:680px){
+  body .acts:has(> :nth-child(2)),
+  body .bybs .more:has(> :nth-child(2)),
+  body .byb-arch-acts:has(> :nth-child(2)),
+  body .svc-sheet-acts:has(> :nth-child(2)),
+  body .sv-cinema-acts:has(> :nth-child(2)){
+    width:100%;
+    justify-content:center;
+    gap:12px 20px;
+  }
+}
 
 /* hairline that draws (decoration only, never hides content) */
 .rule{height:1px;background:var(--line-ink);transform-origin:0 50%}
@@ -90,7 +103,7 @@ html.on-dark:not(.menu-open) .nav :focus-visible{outline-color:var(--cream)}
 html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
 .menu ul{align-self:center}
 .menu li{overflow:hidden}
-.menu li a{display:block;white-space:nowrap;font:440 clamp(40px,6.4vw,88px)/1.1 var(--display);letter-spacing:-.015em;text-decoration:none;transform:translateY(105%);transition:none}
+.menu li a{display:block;white-space:nowrap;font:400 clamp(40px,6.4vw,88px)/1.1 var(--display);letter-spacing:-.015em;text-decoration:none;transform:translateY(105%);transition:none}
 .menu li a .menu-dot{opacity:0;transform:scale(.5);transform-origin:left bottom;transition:opacity .22s ease,transform .22s var(--ease-out)}
 .menu li a[aria-current=page] .menu-dot,.menu li a:hover .menu-dot,.menu li a:focus-visible .menu-dot{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){.menu ul:hover li a[aria-current=page]:not(:hover) .menu-dot{opacity:0;transform:scale(.5)}}
@@ -99,23 +112,53 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
 .menu-pic{align-self:center;justify-self:center;width:clamp(300px,26vw,400px);aspect-ratio:3/4}
 .menu-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0s linear .2s}.menu-pic img.on{opacity:1;z-index:1;transition:opacity .2s ease}
 .menu-foot{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line-strong);padding-top:20px}
+.menu-foot-links{display:contents}
 .menu-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
+.menu-foot-ig{gap:7px}
 @media (prefers-reduced-motion:reduce){.menu,.menu-open .menu{transition:none}.menu li a,.menu-open .menu li a{transform:none;transition:none}.menu li a .menu-dot{transition:none}
   .nav,.menu-open .nav{transition:opacity .2s ease,background-color .26s ease-out}
   .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
 }
-@media (max-width:860px){
-  .menu{grid-template-columns:minmax(0,1fr);padding-top:calc(var(--nav) + 4vh)}.menu-pic{display:none}
-  .menu li a{font-size:clamp(40px,11vw,56px);padding:4px 0}
+@media (max-width:680px){
+  .menu{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:24px;padding:calc(var(--nav) + 28px) var(--gut) max(24px,env(safe-area-inset-bottom))}
+  .menu-pic{display:none}
   .menu-foot{flex-direction:column;gap:4px}
+
+  /* Mobile Nav Option 1 (Default): Atelier Index */
+  .menu[data-mnav="atelier"] ul{align-self:center;border-top:1px solid rgba(36,27,23,.16)}
+  .menu[data-mnav="atelier"] li{border-bottom:1px solid rgba(36,27,23,.14)}
+  .menu[data-mnav="atelier"] li a{display:flex;align-items:baseline;gap:0;font-size:clamp(34px,9.4vw,44px);line-height:1.12;padding:14px 0}
+  .menu[data-mnav="atelier"] li a .menu-dot{margin-left:.08em}
+  .menu[data-mnav="atelier"] .menu-foot{display:flex;flex-direction:column;gap:10px;border-top:0;padding-top:0}
+  .menu[data-mnav="atelier"] .menu-foot-links{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid rgba(36,27,23,.14)}
+  .menu[data-mnav="atelier"] .menu-foot a{margin:0;min-height:44px;font-weight:500;color:var(--ink)}
+  .menu[data-mnav="atelier"] .menu-addr{order:2;font-size:13px;color:var(--muted)}
+
+  /* Mobile Nav Option 2: Desktop Twin with Centered Mini Arch */
+  .menu[data-mnav="arch"]{grid-template-rows:auto minmax(0,1fr) auto;gap:18px;padding-top:calc(var(--nav) + 18px)}
+  .menu[data-mnav="arch"] .menu-pic{display:block;order:-1;width:108px;aspect-ratio:4/5;justify-self:center;align-self:center;border-radius:999px 999px 12px 12px}
+  .menu[data-mnav="arch"] ul{align-self:center;text-align:center}
+  .menu[data-mnav="arch"] li a{display:inline-flex;align-items:baseline;justify-content:center;font-size:clamp(32px,8.8vw,40px);line-height:1.18;padding:4px 0}
+  .menu[data-mnav="arch"] .menu-foot{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding-top:16px;border-top:1px solid rgba(36,27,23,.16)}
+  .menu[data-mnav="arch"] .menu-foot-links{display:flex;align-items:center;justify-content:center;gap:20px}
+  .menu[data-mnav="arch"] .menu-foot a{margin:0;min-height:44px;font-weight:500;color:var(--ink)}
+  .menu[data-mnav="arch"] .menu-addr{order:2;font-size:13px;color:var(--muted)}
+
+  /* Mobile Nav Option 3: Editorial Sheet + Action Pills */
+  .menu[data-mnav="editorial"] ul{align-self:center;display:grid;gap:2px}
+  .menu[data-mnav="editorial"] li a{font-size:clamp(38px,10.5vw,48px);line-height:1.14;padding:6px 0}
+  .menu[data-mnav="editorial"] .menu-foot{display:flex;flex-direction:column;gap:12px;padding-top:18px;border-top:1px solid rgba(36,27,23,.16)}
+  .menu[data-mnav="editorial"] .menu-foot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .menu[data-mnav="editorial"] .menu-foot a{margin:0;min-height:44px;justify-content:center;padding:0 14px;border-radius:var(--r-pill);border:1px solid var(--line-strong);font-size:14px;font-weight:500;color:var(--ink);background:rgba(253,252,250,.45)}
+  .menu[data-mnav="editorial"] .menu-addr{order:2;font-size:13px;color:var(--muted);text-align:center}
 }
 
-/* menu on desktop: the links and the photo side by side, centred together (owner picked "close", 2026-12-10;
-   the split layout is kept on tag menu-split-option) */
-@media (min-width:861px){
+/* menu on tablet & desktop (>= 681px): links and photo side by side, centred together */
+@media (min-width:681px){
   .menu{grid-template-columns:minmax(0,1fr) auto auto minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;column-gap:0}
-  .menu ul{grid-column:2;margin-right:clamp(56px,6vw,96px)}
-  .menu-pic{grid-column:3}
+  .menu ul{grid-column:2;margin-right:clamp(32px,6vw,96px)}
+  .menu li a{font-size:clamp(42px,6vw,88px)}
+  .menu-pic{grid-column:3;width:clamp(220px,28vw,400px);aspect-ratio:3/4}
 }
 
 /* wider page margin above 1100px (it once made room for the side thread, removed 2026-12-07; kept so the layout doesn't move) */
@@ -225,6 +268,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .legal a{display:inline-flex;align-items:center;min-height:44px;padding:0}
 .close-info div:has(a){display:flex;flex-direction:column;align-items:center}
 .close-info a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 6px;margin:0}
+.close-info a.foot-ig{gap:7px}
 .close-info a+br{display:none}
 .legal nav a{padding-inline:10px;margin-inline:-10px}
 .toc a{min-height:44px;display:flex;align-items:center}
@@ -251,7 +295,7 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .close .lead{margin-inline:auto}
 .close .acts{justify-content:center}
 .foot-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px clamp(20px,3vw,44px);margin-top:clamp(56px,8vh,88px)}
-.close .foot-nav a{display:inline-block;padding:6px 0;font:440 clamp(20px,1.8vw,24px)/1.2 var(--display);color:var(--cream-78);text-decoration:none;transition:color .2s ease}
+.close .foot-nav a{display:inline-block;padding:6px 0;font:400 clamp(20px,1.8vw,24px)/1.2 var(--display);color:var(--cream-78);text-decoration:none;transition:color .2s ease}
 .close .foot-nav a[aria-current=page]{color:var(--cream)}
 @media (hover:hover) and (pointer:fine){.close .foot-nav a:hover{color:var(--cream)}}
 /* the links in one row on every screen: small spaced capitals with a dot between (owner's pick, 2026-12-11; the

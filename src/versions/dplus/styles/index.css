@@ -3,7 +3,7 @@
 .hero{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
 .hero-top{position:absolute;left:0;right:0;top:2.5vh;text-align:center;padding:0 16px;z-index:3}
 .hero-word{width:min(1040px,86vw);height:auto;margin:0 auto}
-.hero-tag{font:440 clamp(24px,2.8vw,40px)/1.2 var(--display);margin-top:1.4vh}
+.hero-tag{font:400 clamp(24px,2.8vw,40px)/1.2 var(--display);margin-top:1.4vh}
 .hero-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--muted);margin-top:.6vh}
 .arches{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px);z-index:2}
 /* hero sizes are v2's (owner, 2026-12-07); the hero starts under the nav here, so the same vh values land in the same place */
@@ -64,7 +64,7 @@
 .rows a{display:block;padding:20px 0 24px;border-top:1px solid var(--sand-deep);text-decoration:none;position:relative}
 .rows li:first-child a{border-top:0;padding-top:0}
 .rows li:last-child a{border-bottom:1px solid var(--sand-deep)}
-.rows .n{display:block;font:440 clamp(26px,2.4vw,34px)/1.12 var(--display);transition:transform .3s var(--ease)}
+.rows .n{display:block;font:400 clamp(26px,2.4vw,34px)/1.12 var(--display);transition:transform .3s var(--ease)}
 .rows .d{display:block;margin-top:8px;color:var(--muted);font-size:16px;max-width:52ch}
 .rows a::before{content:"";position:absolute;left:-22px;top:16px;width:7px;height:7px;border-radius:50%;background:var(--rose);opacity:0;transition:opacity .2s ease}
 .rows li:first-child a::before{top:-4px}
@@ -81,7 +81,7 @@
 .rows a{padding:4px 0;border-top:0}
 .rows li:first-child a{padding-top:0}
 .rows li:last-child a{border-bottom:0}
-.rows .n{font:440 min(3.3vw,5vh,52px)/1.14 var(--display);color:var(--line-strong);transition:transform .3s var(--ease),color .25s ease}
+.rows .n{font:400 min(3.3vw,5vh,52px)/1.14 var(--display);color:var(--line-strong);transition:transform .3s var(--ease),color .25s ease}
 .rows a.on .n{color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.rows a:hover .n{color:var(--ink)}}
 .rows .d{display:none}
@@ -110,7 +110,7 @@
 /* the outgoing quote only fades (150ms); the incoming one waits 120ms, then fades and rises 8px, so two never overlap */
 .q-stage>blockquote{grid-area:1/1;margin:0;transition:opacity .25s ease .12s,transform .3s var(--ease) .12s}
 .q-stage>blockquote[aria-hidden=true]{opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .15s ease-out,transform 0s linear .15s}
-.q-stage p{font:440 clamp(38px,5.6vw,86px)/1.06 var(--display);letter-spacing:-.02em;max-width:18ch;text-indent:-.4em}
+.q-stage p{font:400 clamp(38px,5.6vw,86px)/1.06 var(--display);letter-spacing:-.02em;max-width:18ch;text-indent:-.4em}
 .q-stage footer{display:flex;align-items:center;gap:16px;margin-top:36px;font-size:15px;color:var(--ink-2)}
 .q-stage footer::before{content:"";width:48px;height:1px;background:var(--ink)}
 .q-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;margin-top:clamp(48px,7vh,72px);padding-top:24px;border-top:1px solid var(--line)}
@@ -153,7 +153,7 @@
   .svc-card{flex:0 0 min(78vw,360px);scroll-snap-align:start}
   .svc-card .card-grp{font-size:14px;color:var(--muted);margin-bottom:8px}
   .svc-card .arch{aspect-ratio:4/5}
-  .svc-card h3{font:440 30px/1.15 var(--display);margin-top:20px}
+  .svc-card h3{font:400 30px/1.15 var(--display);margin-top:20px}
   .svc-card p:not(.card-grp){color:var(--ink-2);margin-top:8px}
   .svc-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:15px;font-weight:500;text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--line-ink)}
   .rows li:first-child a{padding-top:4px}
@@ -186,7 +186,7 @@ html.menu-open .home .nav,html.menu-open .home .nav.solid{background:transparent
 .bybs.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .bybs .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}
 .bybs dl{margin:0;display:grid;gap:28px}
-.bybs dt{font:440 26px/1.2 var(--display)}
+.bybs dt{font:400 26px/1.2 var(--display)}
 .bybs dd{margin:8px 0 0;color:var(--muted);line-height:1.65}
 .bybs .more{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:28px}
 .bybs .more a:not(.btn){display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-color:var(--line-ink);text-underline-offset:6px;text-decoration-thickness:1px}
@@ -202,7 +202,7 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 #byb .dlg-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font:20px var(--text);color:inherit;transition:background-color .18s ease,transform .14s var(--ease-out)}
 #byb .dlg-x:active{transform:scale(.97)}
 #byb .dlg-b{padding:16px 28px 8px;display:grid;gap:16px;font-size:16px}
-#byb .dlg-b h3{font:440 22px var(--display);margin-bottom:8px}
+#byb .dlg-b h3{font:400 22px var(--display);margin-bottom:8px}
 #byb .dlg-b ul{margin:0;padding-left:16px;color:var(--muted);display:grid;gap:8px;list-style:disc}
 #byb .dlg-f{display:flex;justify-content:flex-end;padding:16px 28px 24px}
 #byb .btn{letter-spacing:0}

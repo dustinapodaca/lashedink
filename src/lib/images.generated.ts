@@ -1221,10 +1221,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 437
   },
   "/images/instagram/studio/studio-01.jpg": {
-    "src": "/images/opt/instagram-studio-studio-01-652.06e6f274.webp",
-    "srcSet": "/images/opt/instagram-studio-studio-01-480.5c600675.webp 480w, /images/opt/instagram-studio-studio-01-652.06e6f274.webp 652w",
-    "width": 652,
-    "height": 655
+    "src": "/images/opt/instagram-studio-studio-01-1022.72617e86.webp",
+    "srcSet": "/images/opt/instagram-studio-studio-01-480.383cb91f.webp 480w, /images/opt/instagram-studio-studio-01-800.d8804052.webp 800w, /images/opt/instagram-studio-studio-01-1022.72617e86.webp 1022w",
+    "width": 1022,
+    "height": 1024
   },
   "/images/instagram/studio/studio-02.jpg": {
     "src": "/images/opt/instagram-studio-studio-02-656.2f6d9eca.webp",

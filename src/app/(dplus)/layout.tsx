@@ -5,11 +5,12 @@ import { SITE_URL } from '@/lib/site';
 import { ICONS } from '@/lib/icons';
 import localFont from 'next/font/local';
 
-// Self-hosted variable fonts inside src/app/fonts/ so dev and production builds never depend on Google Fonts or internet access.
-const newsreader = localFont({
-  src: '../fonts/Newsreader-Variable.woff2',
-  weight: '200 800',
-  style: 'normal',
+// Self-hosted fonts inside src/app/fonts/ so dev and production builds never depend on Google Fonts or internet access.
+const fragmentSerif = localFont({
+  src: [
+    { path: '../fonts/PPFragment-SerifRegular.otf', weight: '400', style: 'normal' },
+    { path: '../fonts/PPFragment-SerifLightItalic.otf', weight: '300', style: 'italic' },
+  ],
   display: 'swap',
   variable: '--f-display',
   fallback: ['Iowan Old Style', 'Georgia', 'serif'],
@@ -36,7 +37,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fragmentSerif.variable} ${jost.variable}`} suppressHydrationWarning>
       <head>
         <HeadScript />
       </head>
