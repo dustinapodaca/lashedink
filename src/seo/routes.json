@@ -2,8 +2,8 @@
   "host": "https://lashedink.netlify.app",
   "siteName": "Lashed.Ink",
   "brand": "Lashed.Ink",
-  "ogImage": "/images/og/studio.jpg",
-  "ogImageAlt": "Inside the Lashed.Ink studio in Englewood, Colorado",
+  "ogImage": "/images/og/hero-trio.jpg",
+  "ogImageAlt": "Lashed.Ink — Cosmetic Artistry in Englewood, Colorado, showing brows, Tatiana Herran at work, and lash extensions",
   "routes": {
     "/": {
       "title": "Lashes and permanent makeup in Englewood, CO | Lashed.Ink",
