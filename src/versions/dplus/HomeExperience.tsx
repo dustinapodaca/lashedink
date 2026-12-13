@@ -459,7 +459,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               },
               onUpdate: (self) => {
                 setHeroLive(self.progress > 0.44);
-                const nextBg = self.progress > 0.32 ? 'cocoa' : 'paper';
+                const nextBg = self.progress > 0.32 ? 'dark' : 'paper';
                 if (el.dataset.bg !== nextBg) {
                   el.dataset.bg = nextBg;
                   window.dispatchEvent(new Event('dplus:nav'));
@@ -631,7 +631,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 window.__heroEnd = s.end;
               },
               onUpdate: (self) => {
-                const nextBg = self.progress > 0.32 ? 'cocoa' : 'paper';
+                const nextBg = self.progress > 0.32 ? 'dark' : 'paper';
                 if (el.dataset.bg !== nextBg) {
                   el.dataset.bg = nextBg;
                   window.dispatchEvent(new Event('dplus:nav'));
@@ -1105,7 +1105,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   </div>
                 </div>
               </section>
-              <section className="say-static hero-current-static" aria-label="About the studio" data-bg="cocoa">
+              <section className="say-static hero-current-static" aria-label="About the studio" data-bg="dark">
                 <img {...responsive('/images/d/band-mirror.jpg', SLOT.band)} alt="Tatiana Herran placing lash extensions in her studio" />
                 <div className="w">
                   <div className="in">

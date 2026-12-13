@@ -9,7 +9,7 @@
    COCOA NAV INSIDE EXPANDED INNER HERO (driven by data-bg="cocoa" / on-dark)
    ========================================================= */
 html.on-dark:not(.menu-open) .home .nav,
-html.on-dark:not(.menu-open) .home .nav.solid{background:var(--cocoa);color:var(--cream);box-shadow:0 1px 0 rgba(243,235,228,.16)}
+html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo-bg));color:var(--cream);box-shadow:0 1px 0 rgba(243,235,228,.16)}
 
 /* =========================================================
    HERO: LOGO-ARCH — Elevated Evolution of Current 3-Arch Hero (Default)
