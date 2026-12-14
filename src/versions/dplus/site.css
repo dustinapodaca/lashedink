@@ -193,6 +193,13 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
   .menu{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) auto}
   .menu-mark{grid-row:2}.menu ul{grid-row:3}.menu-foot{grid-row:5;margin-top:24px}
 }
+/* short phones (iPhone SE, 360x640): a smaller logo and tighter links so the open menu still fits without scrolling */
+@media (max-width:680px) and (max-height:700px){
+  .menu{padding-top:calc(var(--nav) + 12px)}
+  .menu-mark{--mw:min(58vw,250px,27svh);margin-bottom:14px}
+  .menu[data-mnav="atelier"] li a{font-size:clamp(30px,8.6vw,38px);padding:9px 0}
+  .menu-foot{margin-top:16px}
+}
 @media (min-width:681px) and (max-width:1100px){
   .menu{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) auto}
   .menu-mark{grid-row:2;grid-column:2/4}.menu ul,.menu-pic{grid-row:3}.menu-foot{grid-row:5}
