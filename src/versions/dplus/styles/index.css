@@ -97,6 +97,8 @@
 .tati-t .role{font-size:15px;color:var(--muted);margin-top:16px}
 .tati-t .txt{display:grid;gap:16px;margin-top:32px;max-width:48ch;line-height:1.65}
 .tati-t .acts{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
+/* phones: the two buttons centred (owner, 2026-12-14) */
+@media (max-width:680px){.tati-t .acts{justify-content:center}}
 .tati-p{margin:0}
 .tati-p .arch{aspect-ratio:4/5;background:var(--photo-bg)}
 .tati-p img{height:112%;object-position:50% 0}
