@@ -4,9 +4,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import { submitContact } from '@/lib/contactSubmit';
 import InstagramIcon from '@/components/InstagramIcon';
+import BrandDot from '@/components/BrandDot';
 
 export const CONTACT_OPTIONS = ['studio-split', 'editorial-sheet', 'concierge', 'two-path', 'current'] as const;
 export type ContactOpt = (typeof CONTACT_OPTIONS)[number];
+// The header above the form (2026-12-13), for the owner to compare at /contact?head=classic|compact|dot|current:
+// three centred versions after v3's centred header, and the left-aligned one live before this round.
+// `current` is the default until the owner picks (owner, 2026-12-13).
+export const CONTACT_HEAD_OPTIONS = ['classic', 'compact', 'dot', 'current'] as const;
+export type ContactHeadOpt = (typeof CONTACT_HEAD_OPTIONS)[number];
+const HEAD_LABELS: Record<ContactHeadOpt, string> = { classic: 'Classic', compact: 'Compact', dot: 'Dot', current: 'Left' };
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
 const DIRECTIONS_URL =
@@ -118,6 +125,7 @@ function WaysList({ withDirections = false }: { withDirections?: boolean }) {
 
 export default function ContactExperience() {
   const [layout, setLayout] = useState<ContactOpt>('editorial-sheet');
+  const [head, setHead] = useState<ContactHeadOpt>('current');
   const [showDock, setShowDock] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
 
@@ -146,7 +154,11 @@ export default function ContactExperience() {
     if (param && (CONTACT_OPTIONS as readonly string[]).includes(param)) {
       setLayout(param as ContactOpt);
     }
-    if (sp.get('switch') !== 'off' && (sp.has('layout') || sp.has('opt') || sp.get('compare') === '1')) {
+    const headParam = sp.get('head');
+    if (headParam && (CONTACT_HEAD_OPTIONS as readonly string[]).includes(headParam)) {
+      setHead(headParam as ContactHeadOpt);
+    }
+    if (sp.get('switch') !== 'off' && (sp.has('layout') || sp.has('opt') || sp.has('head') || sp.get('compare') === '1')) {
       setShowDock(true);
     }
     const asked = (sp.get('service') || '').replace(/-/g, ' ').toLowerCase();
@@ -160,6 +172,14 @@ export default function ContactExperience() {
     setLayout(next);
     const sp = new URLSearchParams(window.location.search);
     sp.set('layout', next);
+    if (showDock) sp.set('compare', '1');
+    window.history.replaceState(null, '', `${window.location.pathname}?${sp.toString()}${window.location.hash}`);
+  };
+
+  const selectHead = (next: ContactHeadOpt) => {
+    setHead(next);
+    const sp = new URLSearchParams(window.location.search);
+    sp.set('head', next);
     if (showDock) sp.set('compare', '1');
     window.history.replaceState(null, '', `${window.location.pathname}?${sp.toString()}${window.location.hash}`);
   };
@@ -421,16 +441,18 @@ export default function ContactExperience() {
 
       {layout === 'editorial-sheet' && (
         <>
-          <div className="w ct-ed-head" data-bg="sand">
+          <div className={`w ct-ed-head ct-head-${head}`} data-bg="sand">
             <div>
               <h1 className="h1">
                 Contact me
+                {head === 'dot' && <BrandDot />}
               </h1>
               <p className="lead">
                 Questions about a service, or ready for a permanent makeup consultation?{' '}
                 <br className="ct-lead-br" />
                 Send a message and I’ll get back to you soon.
               </p>
+              {head === 'classic' && <div className="rule draw" aria-hidden="true"></div>}
             </div>
             <div className="ct-ed-quick">
               <a className="tl" href="tel:+13032107403">
@@ -616,6 +638,18 @@ export default function ContactExperience() {
                   ))}
                 </div>
               </div>
+              {layout === 'editorial-sheet' && (
+                <div className="opt-group">
+                  <span>Header</span>
+                  <div className="opt-pills">
+                    {CONTACT_HEAD_OPTIONS.map((v) => (
+                      <button key={v} type="button" className="opt-pill" aria-pressed={head === v} onClick={() => selectHead(v)}>
+                        {HEAD_LABELS[v]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
             <div className="opt-dock-links">
               <a className="opt-dock-link" href="/compare?page=contact">

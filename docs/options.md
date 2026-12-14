@@ -1,5 +1,15 @@
 # Options that are live
 
+## Contact header above the form (2026-12-13, branch `v4`)
+
+The owner asked for the header above the Contact form centred again, after v3, in three versions. The left-aligned
+header stays the default until they pick. On desktop (861px and up) none of them show the phone number or Get
+directions, which are in the panel beside the form; phones keep them under the lead.
+
+| Parameter | Values | Default | Links |
+| --- | --- | --- | --- |
+| `head` | `classic` \| `compact` \| `dot` \| `current` | `current` | `classic` v3's centred header with a short rule (`http://localhost:3000/contact?head=classic`), `compact` smaller title, two-line lead, form starts higher (`http://localhost:3000/contact?head=compact`), `dot` title ends in the rose brand dot (`http://localhost:3000/contact?head=dot`), `current` left-aligned (`http://localhost:3000/contact?head=current`). `?compare=1` shows the switcher. |
+
 ## Scrollytelling Round 2 — Hero Evolutions & Brand-New Services (2026-12-12, branch `antigravity-design-test`)
 
 Owner kept logo-first hero simplicity (no nav logo at scroll 0), `results=marquee`, and `proof=rail`, and asked for refined evolutions of the current arch hero plus 3 brand-new editorial Services concepts.
