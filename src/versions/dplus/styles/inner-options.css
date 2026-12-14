@@ -220,6 +220,9 @@
 .ct-ed-head .lead{margin-top:14px;max-width:72ch}
 .ct-ed-quick{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .ct-ed-quick a{gap:7px}
+/* desktop: the phone number and directions are in the panel beside the form, so not above it as well (owner,
+   2026-12-13). Under 861px the panel drops below the form, so phones keep them at the top */
+@media (min-width:861px){.ct-ed-quick{display:none}}
 .ct-quick-ic{display:none;flex:none}
 .ct-strip-ig{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:1024px){.ct-quick-ic{display:inline-block}.ct-lead-br{display:none}}
