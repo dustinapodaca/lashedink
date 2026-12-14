@@ -1,7 +1,9 @@
 // Facts the site states, in one place for structured data (JSON-LD) and /llms.txt, so search engines and AI
 // answer engines read the same words visitors do (2026-12-11).
 // SERVICES repeats each row's summary on /services word for word; check:seo fails if one stops matching.
-// FAQ and POLICIES are rendered on /info from these lists, so they can't drift.
+// FAQ and POLICIES are rendered on /info from these lists, so they can't drift. On the site Tati speaks as "I"
+// (owner, 2026-12-13); structured data and /llms.txt have no speaker, so they name her. The few answers that
+// differ only by that are in FIRST_PERSON, and /info renders FAQ_ON_PAGE and POLICIES_ON_PAGE.
 
 export const GROUPS = [
   { id: 'lashes', name: 'Lash extensions', about: 'Synthetic lashes attached to your natural lashes so they look longer and fuller, shaped to your eyes and the health of your natural lashes.' },
@@ -24,7 +26,7 @@ export const SERVICES = [
 
 export const FAQ = [
   { q: 'How long does permanent makeup last?', a: 'Usually 1 to 3 years. Pigment fades naturally over time, so a yearly touch-up keeps it looking its best. How long it lasts depends on your skin type and lifestyle.' },
-  { q: 'How often will I need a touch-up?', a: 'It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, I check how your skin held the pigment and adjust.' },
+  { q: 'How often will I need a touch-up?', a: 'It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, Tati checks how your skin held the pigment and adjusts.' },
   { q: 'Does it hurt?', a: 'Most clients say it feels no worse than tweezing or threading. A numbing cream is used before and during. Following the pre-care steps closely makes a real difference.' },
   { q: 'How long does the appointment take?', a: 'First sessions take 2 to 3 hours. Touch-ups take about 1 to 2 hours.' },
   { q: 'What will my brows look like right after?', a: 'Darker, bolder and warmer than the healed result, sometimes a little red or swollen for up to 48 hours. Light flaking starts around day 3, so don’t pick. Brows are fully healed in 4 to 6 weeks.' },
@@ -38,5 +40,13 @@ export const POLICIES = [
   { name: 'No-shows', text: 'Charged 100%.' },
   { name: 'Permanent makeup', text: 'Needs a free consultation first. Previous permanent makeup needs clear photos for approval.' },
   { name: 'Lash fills', text: 'Must be within 4 weeks. After 4 weeks it’s a full set.' },
-  { name: 'No refunds', text: 'I invest my time in every appointment and will always work with you on a resolution if you’re not satisfied.' },
+  { name: 'No refunds', text: 'Tati invests her time in every appointment and will always work with you on a resolution if you’re not satisfied.' },
 ] as const;
+
+// The same answers as Tati says them on /info (keyed by question or policy name); everything else is identical
+const FIRST_PERSON: Record<string, string> = {
+  'How often will I need a touch-up?': 'It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, I check how your skin held the pigment and adjust.',
+  'No refunds': 'I invest my time in every appointment and will always work with you on a resolution if you’re not satisfied.',
+};
+export const FAQ_ON_PAGE = FAQ.map(({ q, a }) => ({ q, a: FIRST_PERSON[q] ?? a }));
+export const POLICIES_ON_PAGE = POLICIES.map(({ name, text }) => ({ name, text: FIRST_PERSON[name] ?? text }));

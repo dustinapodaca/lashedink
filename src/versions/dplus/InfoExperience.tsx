@@ -1,7 +1,8 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { FAQ, POLICIES } from '@/seo/facts';
+// /info shows the first-person wording; structured data and /llms.txt use FAQ and POLICIES as they are (2026-12-13)
+import { FAQ_ON_PAGE as FAQ, POLICIES_ON_PAGE as POLICIES } from '@/seo/facts';
 import { responsive, SLOT } from '@/lib/responsive';
 
 export const INFO_HERO_OPTIONS = ['index', 'cocoa-guide', 'compact', 'current'] as const;
