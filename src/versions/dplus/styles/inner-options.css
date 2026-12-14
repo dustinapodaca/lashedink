@@ -315,11 +315,12 @@
 .in-cocoa-hero{background:var(--paper);color:var(--ink);padding-block:clamp(44px,7vh,80px) clamp(36px,5vh,56px);border-bottom:1px solid var(--line)}
 .in-cocoa-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px}
 .in-cocoa-top .lead{color:var(--ink-2);margin-top:16px}
-.in-cocoa-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:32px}
-.in-cocoa-card{display:grid;gap:6px;padding:18px;border-radius:var(--r-md);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .16s ease,background-color .16s ease}
+/* the four links are a plain index, a hairline over each, not outlined boxes (owner, 2026-12-13) */
+.in-cocoa-cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px;margin-top:32px}
+.in-cocoa-card{display:grid;align-content:start;gap:6px;padding:16px 0 0;border-top:1px solid var(--line-strong);text-decoration:none;color:var(--ink);transition:border-color .16s ease}
 .in-cocoa-card strong{font:400 20px/1.2 var(--display)}
 .in-cocoa-card span{font-size:13px;color:var(--muted)}
-@media (hover:hover) and (pointer:fine){.in-cocoa-card:hover{border-color:var(--photo-bg);background:var(--sand)}}
+@media (hover:hover) and (pointer:fine){.in-cocoa-card:hover{border-color:var(--photo-bg)}}
 @media (max-width:900px){.in-cocoa-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.in-cocoa-cards{grid-template-columns:minmax(0,1fr)}}
 .in-hero-copy .h1{font-family:var(--display);font-weight:400;text-wrap:balance}
