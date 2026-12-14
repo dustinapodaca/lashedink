@@ -88,6 +88,9 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 @media (max-width:680px){
   .hl-ph{--hA:clamp(320px,calc(100svh - 132px - min(47vw,212px)),640px)}
   .hl-ph .hl-side{display:flex}
+  /* hidden by opacity as well as the clip until the intro runs, so no browser shows them before Tati (owner saw them
+     flash in first on a phone, 2026-12-13) */
+  .js.motion .hl-arch.hl-ph:not(.hl-in) .hl-side .arch{opacity:0}
 
   /* fan: three arches overlapping, Tati in front and tallest, brows and lashes lower and tucked behind her
      shoulders with their round tops in view; each side arch is 37vw wide and shows about 22vw, 2vw in from the screen edge */

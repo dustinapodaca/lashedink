@@ -561,7 +561,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 img,
                 {
                   scale: S0,
-                  x: () => focus().dx,
+                  // on phones Tati sits 10px left of the arch's centre line (owner, 2026-12-13)
+                  x: () => focus().dx - (isMobile && archBase ? 10 : 0),
                   y: () => focus().dy,
                   transformOrigin: () => focus().o,
                 },
@@ -628,10 +629,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             if (tagSubs.length) {
               intro.fromTo(tagSubs, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.45');
             }
-            if (sideArches.length) {
+            // phone versions with side arches (badges and the others, 680px and down): Tati's arch rises first and the
+            // small arches follow, one after the other (owner, 2026-12-13); elsewhere they rise together as before
+            const phoneLate = el.classList.contains('hl-ph') && window.matchMedia('(max-width: 680px)').matches;
+            if (sideArches.length && !phoneLate) {
               intro.fromTo(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` }, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
             }
             if (riseEl) {
+              if (phoneLate) intro.addLabel('rise', '-=0.64');
               intro.fromTo(
                 up,
                 { p: 0 },
@@ -644,7 +649,28 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                     riseEl.style.clipPath = 'none';
                   },
                 },
-                '<+0.06'
+                phoneLate ? 'rise' : '<+0.06'
+              );
+              // on phones Tati's arch waits for her photo (at most 2.5s), so it never rises empty and the small
+              // arches, whose photos are lighter and arrive first, never come in ahead of her
+              const heroImg = img as HTMLImageElement;
+              if (phoneLate && !(heroImg.complete && heroImg.naturalWidth > 0)) {
+                const ready = new Promise<void>((res) => {
+                  heroImg.addEventListener('load', () => res(), { once: true });
+                  heroImg.addEventListener('error', () => res(), { once: true });
+                  window.setTimeout(res, 2500);
+                });
+                intro.addPause('rise', () => {
+                  void ready.then(() => intro.resume());
+                });
+              }
+            }
+            if (sideArches.length && phoneLate) {
+              intro.fromTo(
+                sideArches,
+                { clipPath: `inset(100% 0% 0% 0% ${R})`, opacity: 0, y: 14 },
+                { clipPath: `inset(0% 0% 0% 0% ${R})`, opacity: 1, y: 0, duration: 0.8, stagger: 0.12 },
+                '<+0.42'
               );
             }
             if (sideCaps.length) {
