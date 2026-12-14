@@ -419,7 +419,7 @@ export const BEFORE_PREP = {
     { key: '4-week fills', text: 'Fills must be within 4 weeks. After that, even by a day, it’s booked as a full set.' },
   ],
   pmu: [
-    { key: 'Free consultation', text: 'Every permanent makeup appointment is approved by Tati first. Reach out for a free consultation in person or by phone.' },
+    { key: 'Free consultation', text: 'I approve every permanent makeup appointment personally. Reach out for a free consultation in person or by phone.' },
     { key: 'Previous work', text: 'Have previous permanent makeup? Send clear photos with no makeup or filters before booking.' },
     { key: '48 hrs before', text: 'Avoid blood thinners for 48 hours and caffeine for 24 hours before.' },
   ],
@@ -427,6 +427,6 @@ export const BEFORE_PREP = {
     { key: '15-min grace', text: '15-minute grace period, then the appointment is cancelled and 50% is charged.' },
     { key: '24-hr notice', text: 'Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.' },
     { key: 'No refunds', text: 'No refunds.' },
-    { key: 'Resolution', text: 'Tati will always work with you to make sure you’re happy with your results.' },
+    { key: 'Resolution', text: 'I’ll always work with you to make sure you’re happy with your results.' },
   ],
 } as const;

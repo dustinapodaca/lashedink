@@ -29,18 +29,18 @@ export default function PrivacyPage() {
           <h2 className="h2">What you send</h2>
           <p>
             The contact form asks for your name, email, phone number, the service you’re asking about and your message. For permanent
-            makeup it also asks your skin type and up to three photos, so Tati can see your brows or lips before she approves an
+            makeup it also asks your skin type and up to three photos, so I can see your brows or lips before I approve an
             appointment.
           </p>
           <p>
-            Tati uses this only to reply to you and plan your appointment. It isn’t sold, shared for marketing or used for ads, and
+            I use this only to reply to you and plan your appointment. It isn’t sold, shared for marketing or used for ads, and
             you won’t be added to a mailing list.
           </p>
         </section>
         <section className="block" id="kept">
           <h2 className="h2">Where it’s kept</h2>
           <p>
-            Messages and photos are stored by Netlify, the company that hosts this site and runs the form, where Tati reads them.
+            Messages and photos are stored by Netlify, the company that hosts this site and runs the form, where I read them.
             If you call, text, email or message on Instagram instead, it stays with that service.
           </p>
         </section>
@@ -72,7 +72,7 @@ export default function PrivacyPage() {
         <section className="block" id="choices">
           <h2 className="h2">Your choices</h2>
           <p>
-            To see, correct or delete anything you’ve sent, or with any question about privacy, contact Tati at{' '}
+            To see, correct or delete anything you’ve sent, or with any question about privacy, contact me at{' '}
             <a className="tl" href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a className="tl" href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a>.
           </p>
           <p>This site isn’t meant for children under 13 and doesn’t knowingly collect their information.</p>

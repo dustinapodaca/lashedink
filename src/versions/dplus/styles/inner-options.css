@@ -178,9 +178,11 @@
 .in-hub-card h3{font:400 24px/1.2 var(--display);margin-bottom:12px}
 .in-hub-find{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:20px;align-items:center;margin-top:24px;padding:18px;border-radius:var(--r-md);border:1px solid var(--line);background:var(--paper)}
 .in-hub-find .zoom{aspect-ratio:1;border-radius:var(--r-sm)}
-.in-hub-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--col);border-top:1px solid var(--line-ink)}
+.in-hub-faq-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 var(--col);align-items:start}
+.in-hub-faq-col{display:flex;flex-direction:column;border-top:1px solid var(--line-ink);min-width:0}
 @media (max-width:860px){
   .in-hub-prep,.in-hub-faq-grid{grid-template-columns:minmax(0,1fr)}
+  .in-hub-faq-col+.in-hub-faq-col{border-top:0}
   .in-hub-find{grid-template-columns:minmax(0,1fr)}
   .in-hub-find .zoom{max-width:200px}
 }
@@ -216,12 +218,12 @@
 }
 
 .ct-ed-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px 40px;padding-block:clamp(36px,6vh,68px) clamp(28px,4vh,44px)}
-.ct-ed-head .lead{margin-top:14px}
+.ct-ed-head .lead{margin-top:14px;max-width:72ch}
 .ct-ed-quick{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center}
 .ct-ed-quick a{gap:7px}
 .ct-quick-ic{display:none;flex:none}
 .ct-strip-ig{display:inline-flex;align-items:center;gap:6px}
-@media (max-width:1024px){.ct-quick-ic{display:inline-block}}
+@media (max-width:1024px){.ct-quick-ic{display:inline-block}.ct-lead-br{display:none}}
 
 /* =========================================================
    ABOUT: ADDITIONAL HERO, STORY & WORK OPTIONS
@@ -317,7 +319,7 @@
 .in-cocoa-card{display:grid;gap:6px;padding:18px;border-radius:var(--r-md);border:1px solid var(--line-strong);text-decoration:none;color:var(--ink);background:var(--paper);transition:border-color .16s ease,background-color .16s ease}
 .in-cocoa-card strong{font:400 20px/1.2 var(--display)}
 .in-cocoa-card span{font-size:13px;color:var(--muted)}
-@media (hover:hover) and (pointer:fine){.in-cocoa-card:hover{border-color:var(--rose);background:var(--ink-05)}}
+@media (hover:hover) and (pointer:fine){.in-cocoa-card:hover{border-color:var(--photo-bg);background:var(--sand)}}
 @media (max-width:900px){.in-cocoa-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.in-cocoa-cards{grid-template-columns:minmax(0,1fr)}}
 .in-hero-copy .h1{font-family:var(--display);font-weight:400;text-wrap:balance}

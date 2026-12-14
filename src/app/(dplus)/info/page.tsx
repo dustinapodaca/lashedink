@@ -37,10 +37,10 @@ export default function DInfoPage() {
           <div className="close-grid">
             <div className="foot-book">
               <h2 className="h2">Still have a question?</h2>
-              <p className="lead">Send a message and Tati will get back to you, or book when you’re ready.</p>
+              <p className="lead">Send a message and I’ll get back to you, or book when you’re ready.</p>
               <div className="acts">
                 <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
-                <a className="btn btn-line" href="/contact">Ask Tati</a>
+                <a className="btn btn-line" href="/contact">Ask me</a>
               </div>
             </div>
             <nav className="foot-nav" aria-label="Pages">

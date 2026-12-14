@@ -48,10 +48,11 @@ fieldset.f legend{margin-bottom:12px;padding:0}
 .pmu{grid-column:1/-1;display:grid;gap:24px;padding:24px;border-radius:var(--r-md);background:var(--sand)}
 .pmu[hidden]{display:none}
 .pmu-note{color:var(--ink-2);font-size:15px}
-.drop{display:grid;gap:4px;padding:20px;border:1px dashed var(--line-ink);border-radius:var(--r-md);background:var(--paper);cursor:pointer;position:relative}
+.drop{display:grid;gap:4px;padding:20px;border:1px dashed var(--line-ink);border-radius:var(--r-md);background:var(--paper);cursor:pointer;position:relative;transition:border-color .18s ease,background-color .18s ease}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .drop .t{font-weight:500}.drop .h{font-size:14px;color:var(--muted)}
 .drop:focus-within{outline:2px solid var(--ink);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){.drop:hover{border-color:var(--ink);background:var(--sand)}}
 .send{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:8px}
 .send small{font-size:14px;color:var(--muted)}
 .sent{padding:24px 0}.sent h2{margin-bottom:16px}

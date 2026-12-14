@@ -32,7 +32,7 @@ const LASH_PREP = [
 const PMU_PREP = [
   {
     key: 'Free consultation',
-    text: 'Every permanent makeup appointment is approved by Tati first, starting with a free consultation in person or by phone.',
+    text: 'I approve every permanent makeup appointment personally, starting with a free consultation in person or by phone.',
   },
   {
     key: 'Previous work',
@@ -204,7 +204,7 @@ export default function InfoExperience() {
                 <div className="arch in-ask-arch">
                   <img {...responsive('/images/d/tati-smile.jpg', SLOT.ask)} alt="Tatiana Herran" />
                 </div>
-                <span>Something not covered here? Send Tati a message.</span>
+                <span>Something not covered here? Send me a message.</span>
               </a>
             </div>
           </div>
@@ -224,7 +224,7 @@ export default function InfoExperience() {
                 </p>
               </div>
               <a className="btn btn-ink" href="/contact">
-                Ask Tati
+                Ask me
               </a>
             </div>
             <nav className="w in-cocoa-cards" aria-label="On this page">
@@ -551,14 +551,14 @@ export default function InfoExperience() {
             <a href="#policies" className={activeToc === 'policies' ? 'on' : ''}>
               Policies
             </a>
-            <a href="/contact">Ask Tati</a>
+            <a href="/contact">Ask me</a>
             <figure className="ask">
               <div className="arch">
                 <img {...responsive('/images/d/tati-smile.jpg', SLOT.ask)} alt="Tatiana Herran" loading="lazy" />
               </div>
               <figcaption>
                 {'Something not covered here? '}
-                <a href="/contact">Send Tati a message.</a>
+                <a href="/contact">Send me a message.</a>
               </figcaption>
             </figure>
           </nav>
@@ -631,7 +631,7 @@ export default function InfoExperience() {
               <p>Common questions on healing, touch-ups, and timing.</p>
               <div className="acts">
                 <a className="btn btn-ink" href="/contact">
-                  Ask Tati
+                  Ask me
                 </a>
               </div>
             </div>
@@ -692,7 +692,7 @@ export default function InfoExperience() {
                 </div>
               </div>
               <a className="tl" href="/contact">
-                Ask Tati a question
+                Ask me a question
               </a>
             </div>
             <div className="in-faq-list in-refocus" key={faqTopic}>
@@ -729,27 +729,31 @@ export default function InfoExperience() {
               Questions
             </h2>
             <div className="in-hub-faq-grid">
-              {FAQ.map(({ q, a }) => {
-                const isOpen = openFaq === q;
-                return (
-                  <div className="in-faq-row" key={q}>
-                    <button
-                      type="button"
-                      className="in-faq-btn"
-                      aria-expanded={isOpen}
-                      onClick={() => setOpenFaq(isOpen ? null : q)}
-                    >
-                      <span>{q}</span>
-                      <span className="in-faq-pm" aria-hidden="true"></span>
-                    </button>
-                    {isOpen && (
-                      <div className="in-faq-ans in-refocus">
-                        <p>{a}</p>
+              {[FAQ.slice(0, Math.ceil(FAQ.length / 2)), FAQ.slice(Math.ceil(FAQ.length / 2))].map((col, colIdx) => (
+                <div className="in-hub-faq-col" key={colIdx}>
+                  {col.map(({ q, a }) => {
+                    const isOpen = openFaq === q;
+                    return (
+                      <div className="in-faq-row" key={q}>
+                        <button
+                          type="button"
+                          className="in-faq-btn"
+                          aria-expanded={isOpen}
+                          onClick={() => setOpenFaq(isOpen ? null : q)}
+                        >
+                          <span>{q}</span>
+                          <span className="in-faq-pm" aria-hidden="true"></span>
+                        </button>
+                        {isOpen && (
+                          <div className="in-faq-ans in-refocus">
+                            <p>{a}</p>
+                          </div>
+                        )}
                       </div>
-                    )}
-                  </div>
-                );
-              })}
+                    );
+                  })}
+                </div>
+              ))}
             </div>
           </div>
         </section>

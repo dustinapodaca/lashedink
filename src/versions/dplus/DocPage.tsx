@@ -54,7 +54,7 @@ export default function DocPage({ path, title, lead, toc, updated, children }: {
               </div>
               <figcaption>
                 {'A question about this page? '}
-                <a href="/contact">Send Tati a message.</a>
+                <a href="/contact">Send me a message.</a>
               </figcaption>
             </figure>
           </nav>
@@ -69,10 +69,10 @@ export default function DocPage({ path, title, lead, toc, updated, children }: {
           <div className="close-grid">
             <div className="foot-book">
               <h2 className="h2">Still have a question?</h2>
-              <p className="lead">Send a message and Tati will get back to you, or book when you’re ready.</p>
+              <p className="lead">Send a message and I’ll get back to you, or book when you’re ready.</p>
               <div className="acts">
                 <a className="btn btn-light" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book on Square</a>
-                <a className="btn btn-line" href="/contact">Ask Tati</a>
+                <a className="btn btn-line" href="/contact">Ask me</a>
               </div>
             </div>
             <nav className="foot-nav" aria-label="Pages">

@@ -192,7 +192,7 @@ export default function ContactExperience() {
             <div className="full">
               <h2 className="h3">Send a message</h2>
               <p className="muted" style={{ marginTop: '8px', fontSize: '16px' }}>
-                It goes straight to Tati’s inbox.
+                It goes straight to my inbox.
               </p>
             </div>
             <div className="f">
@@ -227,7 +227,7 @@ export default function ContactExperience() {
                 aria-describedby="e-e"
               />
               <span className="err" id="e-e" hidden={!errors.email}>
-                Please add an email Tati can reply to.
+                Please add an email I can reply to.
               </span>
             </div>
             <div className="f full">
@@ -261,7 +261,7 @@ export default function ContactExperience() {
             </div>
 
             <div className={`pmu ${isPmu ? 'in-refocus' : ''}`} id="pmuMore" hidden={!isPmu}>
-              <p className="pmu-note">For permanent makeup, Tati looks at your skin and any previous work first.</p>
+              <p className="pmu-note">For permanent makeup, I look at your skin and any previous work first.</p>
               <fieldset className="f">
                 <legend>Skin type</legend>
                 <div className="chips">
@@ -279,30 +279,6 @@ export default function ContactExperience() {
                   ))}
                 </div>
               </fieldset>
-              <div className="f">
-                <span className="sr" id="ph-l">
-                  Photos (optional)
-                </span>
-                <label className="drop" htmlFor="ph">
-                  <input
-                    id="ph"
-                    name="photos"
-                    type="file"
-                    accept="image/*"
-                    multiple
-                    aria-labelledby="ph-l ph-t"
-                    onChange={(e) => setPhotoCount(e.target.files?.length ?? 0)}
-                  />
-                  <span className="t" id="ph-t">
-                    Add makeup-free photos (optional)
-                  </span>
-                  <span className="h" id="phList">
-                    {photoCount > 0
-                      ? `${photoCount} ${photoCount === 1 ? 'photo added' : 'photos added'}`
-                      : 'Daylight, facing a window: one straight on, one of each side.'}
-                  </span>
-                </label>
-              </div>
             </div>
 
             <div className="f full">
@@ -318,20 +294,49 @@ export default function ContactExperience() {
                 aria-describedby="m-h m-e"
               />
               <span className="hint" id="m-h">
-                Have previous permanent makeup? Mention it, and Tati will ask for photos.
+                Have previous permanent makeup? Mention it here and attach clear, makeup-free photos below.
               </span>
               <span className="err" id="m-e" hidden={!errors.message}>
                 Please write a short message.
               </span>
             </div>
+
+            <div className="f full">
+              <label htmlFor="ph" id="ph-l">
+                Photos (optional)
+              </label>
+              <label className="drop" htmlFor="ph">
+                <input
+                  id="ph"
+                  name="photos"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  aria-labelledby="ph-l ph-t"
+                  onChange={(e) => setPhotoCount(e.target.files?.length ?? 0)}
+                />
+                <span className="t" id="ph-t">
+                  {isPmu ? 'Add makeup-free photos' : 'Attach photos (up to 3)'}
+                </span>
+                <span className="h" id="phList">
+                  {photoCount > 0
+                    ? photoCount > 3
+                      ? `${photoCount} selected — first 3 photos will be sent`
+                      : `${photoCount} ${photoCount === 1 ? 'photo' : 'photos'} attached`
+                    : isPmu
+                      ? 'Daylight, facing a window: one straight on, one of each side.'
+                      : 'Inspiration, current lashes, or makeup-free brow/lip photos in daylight.'}
+                </span>
+              </label>
+            </div>
             <div className="send">
-              <small>Tati replies by email or text.</small>
+              <small>I reply by email or text.</small>
               <button className="btn btn-ink" type="submit" disabled={sending}>
                 {sending ? 'Sending' : 'Send message'}
               </button>
             </div>
             <p className="send-err" id="sendErr" role="alert" hidden={!sendError}>
-              That didn&apos;t send. Please try again, or text Tati at (303) 210-7403.
+              That didn&apos;t send. Please try again, or text me at (303) 210-7403.
             </p>
           </div>
         </form>
@@ -339,7 +344,7 @@ export default function ContactExperience() {
         <div ref={sentRef} className="sent in-refocus" id="sent" tabIndex={-1}>
           <h2 className="h3">Thank you, your message is on its way.</h2>
           <p>
-            {'Tati will reply by email or text. To book right away, use '}
+            {'I’ll reply by email or text. To book right away, use '}
             <a href={BOOKING_URL} target="_blank" rel="noopener">
               online booking
             </a>
@@ -355,7 +360,7 @@ export default function ContactExperience() {
       {layout === 'studio-split' && (
         <div className="ct-split-wrap" data-bg="sand">
           <div className="ct-split-card">
-            <aside className="ct-split-side on-cocoa" aria-label="Other ways to reach Tati">
+            <aside className="ct-split-side on-cocoa" aria-label="Other ways to reach me">
               <div>
                 <h1 className="h1">
                   Contact
@@ -399,7 +404,9 @@ export default function ContactExperience() {
                 Contact me
               </h1>
               <p className="lead">
-                Questions about a service, or ready for a permanent makeup consultation? Send a message and I’ll get back to you soon.
+                Questions about a service, or ready for a permanent makeup consultation?{' '}
+                <br className="ct-lead-br" />
+                Send a message and I’ll get back to you soon.
               </p>
             </div>
             <div className="ct-ed-quick">
@@ -419,7 +426,7 @@ export default function ContactExperience() {
             </div>
           </div>
           <div className="panel">
-            <aside className="side on-cocoa" aria-label="Other ways to reach Tati">
+            <aside className="side on-cocoa" aria-label="Other ways to reach me">
               <div className="arch">
                 <img {...responsive('/images/d/tati-smile.jpg', SLOT.side)} alt="Tatiana Herran" />
               </div>
@@ -487,7 +494,7 @@ export default function ContactExperience() {
               </div>
               <div className="ct-path-card is-accent">
                 <h2 className="h3">Permanent makeup &amp; questions</h2>
-                <p>Every brow and lip service starts with a free consultation with Tati.</p>
+                <p>Every brow and lip service starts with a free consultation with me.</p>
                 <a
                   className="btn btn-line"
                   href="#form"
@@ -497,7 +504,7 @@ export default function ContactExperience() {
                     document.getElementById('form')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
                   }}
                 >
-                  Message Tati below
+                  Message me below
                 </a>
               </div>
             </div>
@@ -542,7 +549,7 @@ export default function ContactExperience() {
             <div className="rule draw" aria-hidden="true"></div>
           </div>
           <div className="panel">
-            <aside className="side" aria-label="Other ways to reach Tati">
+            <aside className="side" aria-label="Other ways to reach me">
               <div className="arch">
                 <img {...responsive('/images/d/tati-smile.jpg', SLOT.side)} alt="Tatiana Herran" />
               </div>

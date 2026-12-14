@@ -208,7 +208,7 @@ export default function AboutExperience() {
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             <div className="acts">
               <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
-                Book with Tati
+                Book with me
               </a>
               <a className="btn btn-line" href="/services">
                 See services
@@ -300,7 +300,7 @@ export default function AboutExperience() {
           ========================================================= */}
       {story === 'manifesto' && (
         <>
-          <section className="ab-ed-say-band" aria-label="Tati’s story">
+          <section className="ab-ed-say-band" aria-label="My story">
             <p className="ab-ed-say">One artist, private studio, by appointment in Englewood.</p>
             <div className="ab-ed-story">
               <p>
@@ -331,13 +331,13 @@ export default function AboutExperience() {
       )}
 
       {story === 'sticky' && (
-        <section className="ab-sticky-band" aria-label="Tati’s story and studio">
+        <section className="ab-sticky-band" aria-label="My story and studio">
           <div className="ab-sticky-left">
             <p className="say">One artist, private studio, by appointment in Englewood.</p>
             <p className="ab-sticky-note">Licensed esthetician serving Englewood and south Denver.</p>
             <div className="acts" style={{ marginTop: '24px' }}>
               <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
-                Book with Tati
+                Book with me
               </a>
               <a className="btn btn-line" href="/services">
                 See services
@@ -404,7 +404,7 @@ export default function AboutExperience() {
 
       {story === 'current' && (
         <>
-          <section className="story" aria-label="Tati’s story">
+          <section className="story" aria-label="My story">
             <p className="say">One artist, private studio, by appointment in Englewood.</p>
             <div className="txt">
               <p>
@@ -415,7 +415,7 @@ export default function AboutExperience() {
               </p>
               <div className="acts">
                 <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
-                  Book with Tati
+                  Book with me
                 </a>
                 <a className="btn btn-line" href="/services">
                   See services
@@ -458,7 +458,7 @@ export default function AboutExperience() {
               </button>
             </div>
           </div>
-          <div className="ab-work-track" ref={workTrackRef} tabIndex={0} role="region" aria-label="Photos of Tati at work">
+          <div className="ab-work-track" ref={workTrackRef} tabIndex={0} role="region" aria-label="Photos of me at work">
             <div className="ab-work-row">
               {AT_WORK.map((item) => (
                 <figure key={item.src} className="in-zoom-wrap">
@@ -600,7 +600,7 @@ export default function AboutExperience() {
           <h2 className="h3" id="work-h">
             At work
           </h2>
-          <div className="work-row" tabIndex={0} role="region" aria-label="Photos of Tati at work">
+          <div className="work-row" tabIndex={0} role="region" aria-label="Photos of me at work">
             {AT_WORK.map((item) => (
               <figure key={item.src}>
                 <div className="ph">

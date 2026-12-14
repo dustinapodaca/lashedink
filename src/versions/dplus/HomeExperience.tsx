@@ -119,7 +119,7 @@ const SERVICE_ITEMS: ServiceItem[] = [
     group: 'lashes',
     groupLabel: 'Lashes',
     name: 'Volume lashes',
-    desc: 'Several fine extensions fanned on each lash. The fullest, fluffiest set.',
+    desc: 'Several fine extensions fanned on each natural lash. The fullest, fluffiest look in the studio.',
     img: '/images/d/s-volume.jpg',
     alt: 'Volume lashes, one green eye close up',
   },
@@ -339,7 +339,6 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [heroLive, setHeroLive] = useState(false);
   const [reelProg, setReelProg] = useState(20);
   const [cinemaIdx, setCinemaIdx] = useState<0 | 1 | 2>(0);
-  const [cinemaProg, setCinemaProg] = useState(12);
   const [sheetOpen, setSheetOpen] = useState<Record<'lashes' | 'brows' | 'lips', string>>({
     lashes: 'classic',
     brows: 'microblading',
@@ -401,7 +400,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         const rightSide = el?.querySelector<HTMLElement>('[data-side="r"]');
         const topHead = el?.querySelector<HTMLElement>('.hl-top');
         const shade = el?.querySelector<HTMLElement>('.hl-shade');
-        const sayLines = el?.querySelectorAll<HTMLElement>('.hl-say .say-l');
+        const stackLines = el?.querySelectorAll<HTMLElement>('.hl-stack > .say-l');
+        const tailLines = el?.querySelectorAll<HTMLElement>('.hl-say-in > .say-l');
+        const allSayLines = el?.querySelectorAll<HTMLElement>('.hl-say .say-l');
 
         if (el && media && img && slot && stage) {
           const isTriptych = hero === 'logo-triptych';
@@ -446,78 +447,153 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             return { o: `${ex - b.l}px ${ey - b.t}px`, dx: a.l + a.w / 2 - ex, dy: a.t + a.h * 0.45 - ey };
           };
 
-          if (sayLines?.length) gsap.set(sayLines, { y: 22, opacity: 0 });
-          const tl = gsap.timeline({
-            scrollTrigger: {
-              trigger: el,
-              start: () => `top top+=${navH()}`,
-              end: '+=95%',
-              pin: true,
-              scrub: true,
-              invalidateOnRefresh: true,
-              onRefresh: (s) => {
-                window.__heroEnd = s.end;
-              },
-              onUpdate: (self) => {
-                setHeroLive(self.progress > 0.44);
-                const nextBg = self.progress > 0.32 ? 'dark' : 'paper';
-                if (el.dataset.bg !== nextBg) {
-                  el.dataset.bg = nextBg;
-                  window.dispatchEvent(new Event('dplus:nav'));
-                }
-              },
-            },
-          });
-
-          tl.fromTo(
-            media,
-            { clipPath: closedClip },
-            { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', ease: 'power2.inOut', duration: 0.56 },
-            0
-          ).fromTo(
-            img,
+          let getOpenRatio = () => 0;
+          const mm = gsap.matchMedia();
+          mm.add(
             {
-              scale: S0,
-              x: () => focus().dx,
-              y: () => focus().dy,
-              transformOrigin: () => focus().o,
+              isMobile: '(max-width: 680px)',
+              isDesktop: '(min-width: 681px)',
             },
-            { scale: 1, x: 0, y: 0, ease: 'power2.inOut', duration: 0.56 },
-            0
+            (context) => {
+              const { isMobile } = context.conditions ?? {};
+              if (stackLines?.length) gsap.set(stackLines, { y: 16, opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' });
+              if (tailLines?.length) gsap.set(tailLines, { y: 12, opacity: 0 });
+
+              let sayOpen = false;
+              let sayAnim: gsap.core.Animation | null = null;
+
+              const playSay = () => {
+                sayAnim?.kill();
+                const st = gsap.timeline();
+                const stackOffsets = [0, 0.09, 0.18, 0.30];
+                stackLines?.forEach((node, i) => {
+                  st.fromTo(
+                    node,
+                    { y: 16, opacity: 0, clipPath: 'inset(0% 0% 100% 0%)' },
+                    {
+                      y: 0,
+                      opacity: 1,
+                      clipPath: 'inset(0% 0% 0% 0%)',
+                      duration: i === 3 ? 0.54 : 0.50,
+                      ease: 'expo.out',
+                      overwrite: 'auto',
+                    },
+                    stackOffsets[i] ?? i * 0.09
+                  );
+                });
+                const tailOffsets = [0.40, 0.48];
+                tailLines?.forEach((node, i) => {
+                  st.fromTo(
+                    node,
+                    { y: 12, opacity: 0 },
+                    { y: 0, opacity: 1, duration: 0.46, ease: 'power3.out', overwrite: 'auto' },
+                    tailOffsets[i] ?? 0.40 + i * 0.08
+                  );
+                });
+                sayAnim = st;
+              };
+
+              const hideSay = () => {
+                sayAnim?.kill();
+                if (!allSayLines?.length) return;
+                sayAnim = gsap.to(allSayLines, {
+                  opacity: 0,
+                  y: 8,
+                  duration: 0.16,
+                  ease: 'power2.out',
+                  overwrite: 'auto',
+                  onComplete: () => {
+                    if (stackLines?.length) gsap.set(stackLines, { clipPath: 'inset(0% 0% 100% 0%)' });
+                  },
+                });
+              };
+
+              const tl = gsap.timeline({
+                scrollTrigger: {
+                  trigger: el,
+                  start: () => `top top+=${navH()}`,
+                  end: '+=95%',
+                  pin: true,
+                  scrub: true,
+                  refreshPriority: 3,
+                  invalidateOnRefresh: true,
+                  onRefresh: (s) => {
+                    window.__heroEnd = s.end;
+                  },
+                  onUpdate: (self) => {
+                    if (!sayOpen && self.progress >= 0.46) {
+                      sayOpen = true;
+                      setHeroLive(true);
+                      playSay();
+                    } else if (sayOpen && self.progress < 0.46) {
+                      sayOpen = false;
+                      setHeroLive(false);
+                      hideSay();
+                    } else if (sayOpen && self.progress > 0.92 && sayAnim?.isActive()) {
+                      sayAnim.timeScale(1.8);
+                    }
+                    const nextBg = self.progress > 0.30 ? 'dark' : 'paper';
+                    if (el.dataset.bg !== nextBg) {
+                      el.dataset.bg = nextBg;
+                      window.dispatchEvent(new Event('dplus:nav'));
+                    }
+                  },
+                },
+              });
+
+              tl.fromTo(
+                media,
+                { clipPath: closedClip },
+                { clipPath: 'inset(0px 0px 0px 0px round 0px 0px 0px 0px)', ease: 'power2.inOut', duration: 0.48 },
+                0
+              ).fromTo(
+                img,
+                {
+                  scale: S0,
+                  x: () => focus().dx,
+                  y: () => focus().dy,
+                  transformOrigin: () => focus().o,
+                },
+                { scale: 1, x: 0, y: 0, ease: 'power2.inOut', duration: 0.48 },
+                0
+              );
+
+              if (isMobile) {
+                tl.fromTo(
+                  img,
+                  { objectPosition: '56% 18%' },
+                  { objectPosition: '46% 18%', ease: 'power2.inOut', duration: 0.48 },
+                  0
+                );
+              }
+
+              if (leftSide) {
+                tl.to(
+                  leftSide,
+                  { xPercent: -135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: 0.36 },
+                  0
+                );
+              }
+              if (rightSide) {
+                tl.to(
+                  rightSide,
+                  { xPercent: 135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: 0.36 },
+                  0
+                );
+              }
+              if (topHead) tl.to(topHead, { y: -32, opacity: 0, ease: 'power1.in', duration: 0.24 }, 0);
+              if (shade) tl.to(shade, { opacity: 1, duration: 0.24 }, 0.20);
+              tl.to({}, { duration: 0.52 }, 0.48);
+
+              getOpenRatio = () => tl.getChildren()[0]?.ratio ?? 0;
+
+              return () => {
+                sayAnim?.kill();
+              };
+            }
           );
 
-          if (window.innerWidth <= 680) {
-            tl.fromTo(
-              img,
-              { objectPosition: '56% 18%' },
-              { objectPosition: '45% 18%', ease: 'power2.inOut', duration: 0.56 },
-              0
-            );
-          }
-
-          if (leftSide) {
-            tl.to(
-              leftSide,
-              { xPercent: -135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: 0.42 },
-              0
-            );
-          }
-          if (rightSide) {
-            tl.to(
-              rightSide,
-              { xPercent: 135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: 0.42 },
-              0
-            );
-          }
-          if (topHead) tl.to(topHead, { y: -32, opacity: 0, ease: 'power1.in', duration: 0.26 }, 0);
-          if (shade) tl.to(shade, { opacity: 1, duration: 0.24 }, 0.22);
-          if (sayLines?.length) {
-            tl.to(sayLines, { y: 0, opacity: 1, stagger: 0.06, duration: 0.24, ease: 'power2.out' }, 0.38);
-          }
-          tl.to({}, { duration: 0.16 });
-
           if (hero === 'logo-arch' || hero === 'logo-mono') {
-            const openTween = tl.getChildren()[0];
             const riseEl = el.querySelector<HTMLElement>('.hl-rise');
             const sideArches = el.querySelectorAll<HTMLElement>('.hl-side .arch');
             const sideCaps = el.querySelectorAll<HTMLElement>('.hl-side-cap, .hl-mono-note');
@@ -529,7 +605,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               if (!riseEl) return;
               const a = box();
               const from = a.t + a.h;
-              const to = a.t * (1 - openTween.ratio);
+              const to = a.t * (1 - getOpenRatio());
               riseEl.style.clipPath = `inset(${(from + (to - from) * up.p).toFixed(2)}px 0px 0px 0px)`;
             };
             if (tagSubs.length) gsap.set(tagSubs, { y: 14, opacity: 0 });
@@ -627,6 +703,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               end: '+=110%',
               pin: true,
               scrub: true,
+              refreshPriority: 3,
               invalidateOnRefresh: true,
               onRefresh: (s) => {
                 window.__heroEnd = s.end;
@@ -655,23 +732,27 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       }
 
       /* --- RESULTS: MARQUEE (Pinned Horizontal Editorial Reel on Desktop only >= 1025px) --- */
-      if (results === 'marquee' && window.innerWidth >= 1025) {
+      if (results === 'marquee') {
         const res = document.getElementById('results');
         const track = res?.querySelector<HTMLElement>('.res-reel-track');
         if (res && track) {
-          const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
-          gsap.to(track, {
-            x: () => -dist(),
-            ease: 'none',
-            scrollTrigger: {
-              trigger: res,
-              start: () => `top top+=${navH()}`,
-              end: () => `+=${Math.max(420, dist())}`,
-              pin: true,
-              scrub: true,
-              invalidateOnRefresh: true,
-              onUpdate: (self) => setReelProg(Math.round(18 + self.progress * 82)),
-            },
+          const reelMm = gsap.matchMedia();
+          reelMm.add('(min-width: 1025px)', () => {
+            const dist = () => Math.max(0, track.scrollWidth - window.innerWidth);
+            gsap.to(track, {
+              x: () => -dist(),
+              ease: 'none',
+              scrollTrigger: {
+                trigger: res,
+                start: () => `top top+=${navH()}`,
+                end: () => `+=${Math.max(420, dist())}`,
+                pin: true,
+                scrub: true,
+                refreshPriority: 2,
+                invalidateOnRefresh: true,
+                onUpdate: (self) => setReelProg(Math.round(18 + self.progress * 82)),
+              },
+            });
           });
         }
       }
@@ -691,27 +772,29 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       }
 
       /* --- SERVICES: CINEMA (Face Formula Full-Bleed Atmospheric Stage) --- */
-      if (services === 'cinema' && window.innerWidth >= 901) {
+      if (services === 'cinema') {
         const svc = document.querySelector<HTMLElement>('.svc-cinema-desktop');
         if (svc) {
-          let lastIdx: 0 | 1 | 2 = 0;
-          const st = ScrollTrigger.create({
-            trigger: svc,
-            start: () => `top top+=${navH()}`,
-            end: '+=135%',
-            pin: true,
-            scrub: true,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              setCinemaProg(Math.max(8, Math.round(self.progress * 100)));
-              const nextIdx = (self.progress < 0.34 ? 0 : self.progress < 0.68 ? 1 : 2) as 0 | 1 | 2;
-              if (nextIdx !== lastIdx) {
-                lastIdx = nextIdx;
-                setCinemaIdx(nextIdx);
-              }
-            },
+          const cinemaMm = gsap.matchMedia();
+          cinemaMm.add('(min-width: 901px)', () => {
+            const st = ScrollTrigger.create({
+              trigger: svc,
+              start: () => `top top+=${navH()}`,
+              end: '+=300%',
+              pin: true,
+              scrub: true,
+              refreshPriority: 1,
+              invalidateOnRefresh: true,
+              onUpdate: (self) => {
+                const nextIdx = (self.progress < 0.333 ? 0 : self.progress < 0.667 ? 1 : 2) as 0 | 1 | 2;
+                setCinemaIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+              },
+            });
+            cinemaStRef.current = st;
+            return () => {
+              cinemaStRef.current = null;
+            };
           });
-          cinemaStRef.current = st;
         }
       } else {
         cinemaStRef.current = null;
@@ -842,8 +925,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setCinemaIdx(idx);
     const st = cinemaStRef.current;
     if (st && window.innerWidth >= 901) {
-      const targetProgress = idx === 0 ? 0.04 : idx === 1 ? 0.5 : 0.92;
-      window.scrollTo({ top: st.start + (st.end - st.start) * targetProgress, behavior: 'smooth' });
+      const targetProgress = idx === 0 ? 0.167 : idx === 1 ? 0.5 : 0.833;
+      window.scrollTo({ top: st.start + (st.end - st.start) * targetProgress, behavior: 'instant' as ScrollBehavior });
     }
   };
 
@@ -925,9 +1008,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               <div className={`hl-say${heroLive ? ' live' : ''}`}>
                 <div className="w">
                   <div className="hl-say-in">
-                    <h2 className="say-l">Precision lashes, brows and lip blush, shaped to you.</h2>
+                    <h2 className="hl-stack">
+                      <span className="say-l">Lashes</span>{' '}
+                      <span className="say-l">Brows</span>{' '}
+                      <span className="say-l">Lips</span>{' '}
+                      <span className="say-l hl-stack-end">Shaped to you.</span>
+                    </h2>
                     <p className="say-l">
-                      By Tatiana Herran, licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.
+                      I’m Tatiana Herran, a licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.
                     </p>
                     <div className="acts say-l">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -976,9 +1064,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               <div className={`hl-say${heroLive ? ' live' : ''}`}>
                 <div className="w">
                   <div className="hl-say-in">
-                    <h2 className="say-l">Precision lashes, brows and lip blush, shaped to you.</h2>
+                    <h2 className="hl-stack">
+                      <span className="say-l">Lashes</span>{' '}
+                      <span className="say-l">Brows</span>{' '}
+                      <span className="say-l">Lips</span>{' '}
+                      <span className="say-l hl-stack-end">Shaped to you.</span>
+                    </h2>
                     <p className="say-l">
-                      By Tatiana Herran, licensed esthetician. Private studio, by appointment only in Englewood, CO.
+                      I’m Tatiana Herran, a licensed esthetician. Private studio, by appointment only in Englewood, CO.
                     </p>
                     <div className="acts say-l">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1037,9 +1130,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               <div className={`hl-say${heroLive ? ' live' : ''}`}>
                 <div className="w">
                   <div className="hl-say-in">
-                    <h2 className="say-l">Precision lashes, brows and lip blush, shaped to you.</h2>
+                    <h2 className="hl-stack">
+                      <span className="say-l">Lashes</span>{' '}
+                      <span className="say-l">Brows</span>{' '}
+                      <span className="say-l">Lips</span>{' '}
+                      <span className="say-l hl-stack-end">Shaped to you.</span>
+                    </h2>
                     <p className="say-l">
-                      By Tatiana Herran, licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.
+                      I’m Tatiana Herran, a licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.
                     </p>
                     <div className="acts say-l">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1092,7 +1190,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                     <div className="in">
                       <h2 className="say-l">Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
                       <p className="say-l">
-                        Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood, CO.
+                        I’m Tatiana Herran, a licensed esthetician specializing in lashes, brows and lips. Precise work and natural results, by appointment in Englewood, CO.
                       </p>
                       <div className="acts say-l">
                         <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1112,7 +1210,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   <div className="in">
                     <h2>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
                     <p>
-                      Lashes, brows and lips by Tatiana Herran, licensed esthetician. Precise work and natural results, by appointment in Englewood, CO.
+                      I’m Tatiana Herran, a licensed esthetician specializing in lashes, brows and lips. Precise work and natural results, by appointment in Englewood, CO.
                     </p>
                     <div className="acts">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1309,9 +1407,6 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                         className="svc-cinema-btn"
                         aria-pressed={cinemaIdx === idx}
                         onClick={() => jumpCinema(idx as 0 | 1 | 2)}
-                        onMouseEnter={() => {
-                          if (window.innerWidth >= 901) setCinemaIdx(idx as 0 | 1 | 2);
-                        }}
                       >
                         {grp.label}
                         <BrandDot className="dot" />
@@ -1349,7 +1444,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   </div>
                 </div>
                 <div className="svc-cinema-prog" aria-hidden="true">
-                  <i style={{ width: `${cinemaProg}%` }} />
+                  <i style={{ width: `${((cinemaIdx + 1) / 3) * 100}%` }} />
                 </div>
               </section>
               <section className="svc svc-cinema-mobile" data-bg="sand" aria-labelledby="menu-h-m">
@@ -1494,7 +1589,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                     Lashes, brows and lips
                   </h2>
                   <p className="lead">
-                    Lash sets book directly online. Permanent makeup begins with a free consultation so Tati can check your skin and any older work.
+                    Lash sets book directly online. Permanent makeup begins with a free consultation so I can look at your skin and any older work.
                   </p>
                   <nav className="svc-gal-jumps" aria-label="Service categories">
                     {SERVICE_GROUPS.map((grp) => {
@@ -1658,10 +1753,10 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             </div>
             <div className="acts">
               <a className="btn btn-ink" href="/about">
-                More about Tati
+                More about me
               </a>
               <a className="btn btn-line" href="/contact">
-                Ask Tati
+                Ask me
               </a>
             </div>
           </div>
@@ -1909,7 +2004,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 <div className="byb-arch-col">
                   <h3>Permanent makeup</h3>
                   <p>
-                    Every permanent makeup appointment is approved by Tati first, starting with a free consultation in person or by phone. Have older permanent makeup? Send clear photos with no makeup or filters before booking.
+                    I approve every permanent makeup appointment personally, starting with a free consultation in person or by phone. Have older permanent makeup? Send me clear photos with no makeup or filters before booking.
                   </p>
                 </div>
                 <div className="byb-arch-col">
@@ -1947,7 +2042,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 <div>
                   <dt>Permanent makeup</dt>
                   <dd>
-                    Every permanent makeup appointment is approved by Tati first, starting with a free consultation in person or by phone. Have older permanent makeup? Send clear photos with no makeup or filters before booking.
+                    I approve every permanent makeup appointment personally, starting with a free consultation in person or by phone. Have older permanent makeup? Send me clear photos with no makeup or filters before booking.
                   </dd>
                 </div>
                 <div>

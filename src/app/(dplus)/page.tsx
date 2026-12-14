@@ -141,7 +141,7 @@ export default async function DHomePage() {
             <h3>Permanent makeup</h3>
             <ul>
               <li>
-                Every permanent makeup appointment is approved by Tati first. Reach out for a free consultation in person or by phone.
+                I approve every permanent makeup appointment personally. Reach out for a free consultation in person or by phone.
               </li>
               <li>
                 Have previous permanent makeup? Send clear photos with no makeup or filters before booking.
@@ -157,7 +157,7 @@ export default async function DHomePage() {
                 Cancel or reschedule at least 24 hours ahead, or 50% is charged. No-shows are charged 100%.
               </li>
               <li>
-                No refunds, but Tati will always work with you to make sure you’re happy with your results.
+                No refunds, but I’ll always work with you to make sure you’re happy with your results.
               </li>
             </ul>
           </div>

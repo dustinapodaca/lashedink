@@ -24,7 +24,7 @@ export const SERVICES = [
 
 export const FAQ = [
   { q: 'How long does permanent makeup last?', a: 'Usually 1 to 3 years. Pigment fades naturally over time, so a yearly touch-up keeps it looking its best. How long it lasts depends on your skin type and lifestyle.' },
-  { q: 'How often will I need a touch-up?', a: 'It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, Tati checks how your skin held the pigment and adjusts.' },
+  { q: 'How often will I need a touch-up?', a: 'It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, I check how your skin held the pigment and adjust.' },
   { q: 'Does it hurt?', a: 'Most clients say it feels no worse than tweezing or threading. A numbing cream is used before and during. Following the pre-care steps closely makes a real difference.' },
   { q: 'How long does the appointment take?', a: 'First sessions take 2 to 3 hours. Touch-ups take about 1 to 2 hours.' },
   { q: 'What will my brows look like right after?', a: 'Darker, bolder and warmer than the healed result, sometimes a little red or swollen for up to 48 hours. Light flaking starts around day 3, so don’t pick. Brows are fully healed in 4 to 6 weeks.' },
@@ -38,5 +38,5 @@ export const POLICIES = [
   { name: 'No-shows', text: 'Charged 100%.' },
   { name: 'Permanent makeup', text: 'Needs a free consultation first. Previous permanent makeup needs clear photos for approval.' },
   { name: 'Lash fills', text: 'Must be within 4 weeks. After 4 weeks it’s a full set.' },
-  { name: 'No refunds', text: 'Tati invests her time in every appointment and will always work with you on a resolution if you’re not satisfied.' },
+  { name: 'No refunds', text: 'I invest my time in every appointment and will always work with you on a resolution if you’re not satisfied.' },
 ] as const;
