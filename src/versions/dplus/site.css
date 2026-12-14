@@ -171,6 +171,34 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
   .menu-pic{grid-column:3;width:clamp(220px,28vw,400px);aspect-ratio:3/4}
 }
 
+/* the stacked logo in the menu on phones and tablets (owner, 2026-12-14): the nav logo grows down into the wordmark
+   above Home (site.js sets --mdx/--mdy/--ms so it starts on the nav logo), the line draws out from the centre and the
+   eye comes down out from under the wordmark. Proportions are the stacked logo's (logo-stacked-black.svg): line
+   8.28% of the width below the wordmark, eye 42% wide and 8.57% below the line. */
+.menu-mark{display:none}
+@media (max-width:1100px){
+  .menu{row-gap:0}
+  .menu-mark{--mw:min(62vw,260px,26svh);display:flex;flex-direction:column;align-items:center;justify-self:center;width:var(--mw);margin-bottom:clamp(20px,4svh,40px);pointer-events:none}
+  .menu-mark-word{display:block;width:100%;height:auto;transform-origin:0 0;transform:translate(var(--mdx,0px),var(--mdy,0px)) scale(var(--ms,1));transition:transform .22s var(--ease-out)}
+  .menu-mark-line{display:block;width:100%;height:1px;background:var(--ink);margin-top:calc(var(--mw) * .0828);transform:scaleX(0);transition:transform .14s ease}
+  .menu-mark-eye{display:block;width:42.05%;margin-top:calc(var(--mw) * .0857);overflow:hidden}
+  .menu-mark-eye img{display:block;width:100%;height:auto;transform:translateY(-100%);opacity:0;transition:transform .14s ease,opacity .14s ease}
+  .menu-open .menu-mark-word{transform:none;transition:transform .55s cubic-bezier(.23,1,.32,1)}
+  .menu-open .menu-mark-line{transform:none;transition:transform .45s cubic-bezier(.23,1,.32,1) .22s}
+  .menu-open .menu-mark-eye img{transform:none;opacity:1;transition:transform .5s cubic-bezier(.23,1,.32,1) .3s,opacity .3s ease .3s}
+  /* the nav logo hands over to the menu's while it is open */
+  html.menu-open .home .nav .nav-logo,html.menu-open .nav .nav-logo{opacity:0;transition:opacity .12s ease}
+}
+@media (max-width:680px){
+  .menu{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) auto}
+  .menu-mark{grid-row:2}.menu ul{grid-row:3}.menu-foot{grid-row:5;margin-top:24px}
+}
+@media (min-width:681px) and (max-width:1100px){
+  .menu{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) auto}
+  .menu-mark{grid-row:2;grid-column:2/4}.menu ul,.menu-pic{grid-row:3}.menu-foot{grid-row:5}
+}
+@media (prefers-reduced-motion:reduce){.menu-mark-word,.menu-mark-line,.menu-mark-eye img{transition:none!important}}
+
 /* wider page margin above 1100px (it once made room for the side thread, removed 2026-12-07; kept so the layout doesn't move) */
 @media (min-width:1101px){.w{padding-inline:max(var(--gut),88px)}}
 

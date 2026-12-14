@@ -17,7 +17,11 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
  /* the menu photos load only when the menu is about to open, and only where they show */
  let picsLoaded=false;const loadPics=()=>{if(picsLoaded||!picBox||getComputedStyle(picBox).display==='none')return;picsLoaded=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src;p.removeAttribute('data-src')}})};
  mb.addEventListener('pointerenter',loadPics);mb.addEventListener('focus',loadPics);
- const set=(o,skipFocus)=>{if(o)loadPics();root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
+ /* the menu's stacked logo starts on the nav logo (phones and tablets, owner 2026-12-14): measure both untransformed
+    and put the difference in --mdx/--mdy/--ms, which the closed state uses; opening transitions it to none */
+ const mark=menu.querySelector('.menu-mark-word'),navLogo=d.querySelector('.nav-logo img');
+ const fly=()=>{if(!mark||!navLogo||!mark.offsetWidth)return;const tr=mark.style.transition;mark.style.transition='none';mark.style.transform='none';const a=mark.getBoundingClientRect(),b=navLogo.getBoundingClientRect();mark.style.setProperty('--mdx',(b.left-a.left).toFixed(1)+'px');mark.style.setProperty('--mdy',(b.top-a.top).toFixed(1)+'px');mark.style.setProperty('--ms',(b.width/a.width).toFixed(4));mark.style.transform='';void mark.offsetWidth;mark.style.transition=tr};
+ const set=(o,skipFocus)=>{if(o){loadPics();fly()}root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
  if(sp.get('openMenu')==='1')set(true,true);
  mb.addEventListener('click',()=>set(!isOpen()));
  /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover
