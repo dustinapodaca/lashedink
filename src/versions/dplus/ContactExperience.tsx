@@ -4,16 +4,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import { submitContact } from '@/lib/contactSubmit';
 import InstagramIcon from '@/components/InstagramIcon';
-import BrandDot from '@/components/BrandDot';
 
 export const CONTACT_OPTIONS = ['studio-split', 'editorial-sheet', 'concierge', 'two-path', 'current'] as const;
 export type ContactOpt = (typeof CONTACT_OPTIONS)[number];
-// The header above the form (2026-12-13), for the owner to compare at /contact?head=classic|compact|dot|current:
+// The header above the form (2026-12-13), for the owner to compare at /contact?head=classic|compact|centred|current:
 // three centred versions after v3's centred header, and the left-aligned one live before this round.
 // `current` is the default until the owner picks (owner, 2026-12-13).
-export const CONTACT_HEAD_OPTIONS = ['classic', 'compact', 'dot', 'current'] as const;
+// `centred` was `dot` with the rose brand dot after the title; the owner asked for it without (2026-12-13)
+export const CONTACT_HEAD_OPTIONS = ['classic', 'compact', 'centred', 'current'] as const;
 export type ContactHeadOpt = (typeof CONTACT_HEAD_OPTIONS)[number];
-const HEAD_LABELS: Record<ContactHeadOpt, string> = { classic: 'Classic', compact: 'Compact', dot: 'Dot', current: 'Left' };
+const HEAD_LABELS: Record<ContactHeadOpt, string> = { classic: 'Classic', compact: 'Compact', centred: 'Centred', current: 'Left' };
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
 const DIRECTIONS_URL =
@@ -445,7 +445,6 @@ export default function ContactExperience() {
             <div>
               <h1 className="h1">
                 Contact me
-                {head === 'dot' && <BrandDot />}
               </h1>
               <p className="lead">
                 Questions about a service, or ready for a permanent makeup consultation?{' '}

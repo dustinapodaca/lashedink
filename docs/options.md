@@ -8,7 +8,7 @@ directions, which are in the panel beside the form; phones keep them under the l
 
 | Parameter | Values | Default | Links |
 | --- | --- | --- | --- |
-| `head` | `classic` \| `compact` \| `dot` \| `current` | `current` | `classic` v3's centred header with a short rule (`http://localhost:3000/contact?head=classic`), `compact` smaller title, two-line lead, form starts higher (`http://localhost:3000/contact?head=compact`), `dot` title ends in the rose brand dot (`http://localhost:3000/contact?head=dot`), `current` left-aligned (`http://localhost:3000/contact?head=current`). `?compare=1` shows the switcher. |
+| `head` | `classic` \| `compact` \| `centred` \| `current` | `current` | `classic` v3's centred header with a short rule (`http://localhost:3000/contact?head=classic`), `compact` smaller title, two-line lead, form starts higher (`http://localhost:3000/contact?head=compact`), `centred` full-size title, two-line lead (`http://localhost:3000/contact?head=centred`; it was `dot`, with the rose brand dot, until the owner asked for it without), `current` left-aligned (`http://localhost:3000/contact?head=current`). `?compare=1` shows the switcher. |
 
 ## Scrollytelling Round 2 — Hero Evolutions & Brand-New Services (2026-12-12, branch `antigravity-design-test`)
 
