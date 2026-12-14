@@ -67,6 +67,9 @@ ul{margin:0;padding:0;list-style:none}
   }
 }
 
+/* a section an in-page link moved focus to (useSectionLinks) shows no focus ring: it is not a control (2026-12-13) */
+[tabindex="-1"]:focus{outline:none}
+
 /* hairline that draws (decoration only, never hides content) */
 .rule{height:1px;background:var(--line-ink);transform-origin:0 50%}
 .js .rule.draw{transform:scaleX(0);transition:transform .9s var(--ease)}

@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 // /info shows the first-person wording; structured data and /llms.txt use FAQ and POLICIES as they are (2026-12-13)
 import { FAQ_ON_PAGE as FAQ, POLICIES_ON_PAGE as POLICIES } from '@/seo/facts';
 import { responsive, SLOT } from '@/lib/responsive';
+import { useSectionLinks } from './useSectionLinks';
 
 export const INFO_HERO_OPTIONS = ['index', 'cocoa-guide', 'compact', 'current'] as const;
 export const INFO_PREP_OPTIONS = ['tabs', 'cards', 'split', 'current'] as const;
@@ -100,6 +101,8 @@ export default function InfoExperience() {
   const [prep, setPrep] = useState<InfoPrepOpt>('tabs');
   const [faq, setFaq] = useState<InfoFaqOpt>('grid');
   const [policies, setPolicies] = useState<InfoPoliciesOpt>('cocoa');
+  // #prep, #after, #faq and #policies land their heading the same distance under the top bar (2026-12-13)
+  useSectionLinks();
   const [showDock, setShowDock] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
 

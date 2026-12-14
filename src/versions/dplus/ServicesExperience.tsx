@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
+import { useSectionLinks } from './useSectionLinks';
 import {
   BEFORE_PREP,
   RECENT_RESULTS,
@@ -188,38 +189,23 @@ export default function ServicesExperience() {
     return () => window.clearTimeout(t);
   }, [hero, groups, results, before]);
 
-  // Deep-link hash support (#classic, #microblading, etc.)
-  useEffect(() => {
-    const applyHash = () => {
-      const hash = window.location.hash.slice(1);
-      if (!hash) return;
-      for (const grp of SERVICE_GROUPS) {
-        const match = grp.services.find((s) => s.id === hash);
-        if (match) {
-          setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: match.id }));
-          setFolioPairIdx((prev) => ({ ...prev, [grp.id]: 0 }));
-          setStageServiceByGroup((prev) => ({ ...prev, [grp.id]: match.id }));
-          setStagePhotoIdx((prev) => ({ ...prev, [grp.id]: 0 }));
-          setExpandedCards((prev) => ({ ...prev, [match.id]: true }));
-          setOpenCurrentByGroup((prev) => ({ ...prev, [grp.id]: match.id }));
-          window.requestAnimationFrame(() => {
-            const el = document.getElementById(match.id) ?? document.getElementById(grp.id);
-            if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          });
-          return;
-        }
+  // In-page links and deep links (#lashes, #before, #classic, #microblading...) land their heading the same
+  // distance under the top bar (2026-12-13). A service's hash opens that service first, then scrolls to it, or
+  // to its group when the layout has no row for it.
+  useSectionLinks((hash) => {
+    for (const grp of SERVICE_GROUPS) {
+      const match = grp.services.find((s) => s.id === hash);
+      if (match) {
+        setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: match.id }));
+        setFolioPairIdx((prev) => ({ ...prev, [grp.id]: 0 }));
+        setStageServiceByGroup((prev) => ({ ...prev, [grp.id]: match.id }));
+        setStagePhotoIdx((prev) => ({ ...prev, [grp.id]: 0 }));
+        setExpandedCards((prev) => ({ ...prev, [match.id]: true }));
+        setOpenCurrentByGroup((prev) => ({ ...prev, [grp.id]: match.id }));
+        return [match.id, grp.id];
       }
-      const el = document.getElementById(hash);
-      if (el) {
-        window.requestAnimationFrame(() => {
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      }
-    };
-    applyHash();
-    window.addEventListener('hashchange', applyHash);
-    return () => window.removeEventListener('hashchange', applyHash);
-  }, [groups]);
+    }
+  });
 
   // Authored scroll motion for diptych hero, cocoa-cinema hero, and lookbook-spread secondary frames
   useEffect(() => {
