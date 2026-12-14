@@ -102,8 +102,8 @@ export default function InfoExperience() {
   const [prep, setPrep] = useState<InfoPrepOpt>('tabs');
   const [faq, setFaq] = useState<InfoFaqOpt>('grid');
   const [policies, setPolicies] = useState<InfoPoliciesOpt>('cocoa');
-  // Finding the studio card (2026-12-13): `current` until the owner picks one of the four
-  const [find, setFind] = useState<InfoFindOpt>('current');
+  // Finding the studio card: `caption` is the default (owner picked it, 2026-12-13)
+  const [find, setFind] = useState<InfoFindOpt>('caption');
   // #prep, #after, #faq and #policies land their heading the same distance under the top bar (2026-12-13)
   useSectionLinks();
   const [showDock, setShowDock] = useState(false);
@@ -128,7 +128,7 @@ export default function InfoExperience() {
     setPrep(pick(sp.get('prep'), INFO_PREP_OPTIONS, 'tabs'));
     setFaq(pick(sp.get('faq'), INFO_FAQ_OPTIONS, 'grid'));
     setPolicies(pick(sp.get('policies'), INFO_POLICIES_OPTIONS, 'cocoa'));
-    setFind(pick(sp.get('find'), INFO_FIND_OPTIONS, 'current'));
+    setFind(pick(sp.get('find'), INFO_FIND_OPTIONS, 'caption'));
     if (sp.get('switch') !== 'off' && hasExplicit) {
       setShowDock(true);
     }

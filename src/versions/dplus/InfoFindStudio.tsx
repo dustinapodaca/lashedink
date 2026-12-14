@@ -3,7 +3,7 @@
 import { responsive, SLOT } from '@/lib/responsive';
 
 // "Finding the studio" on Info, beside Before your appointment (2026-12-13). The owner found the boxed card rough
-// and asked for options, at /info?find=plate|caption|cocoa|compact|current. Each shows the whole square photo (the
+// and asked for options, at /info?find=plate|caption|cocoa|compact|current; they picked `caption` (2026-12-13). Each shows the whole square photo (the
 // old card cropped it to 4:3 and drew a 480px file up to 650px wide), the address on two lines with state and zip
 // as on Contact, and directions that open in a new tab with an arrow, as Contact's Studio row does.
 export const INFO_FIND_OPTIONS = ['plate', 'caption', 'cocoa', 'compact', 'current'] as const;
