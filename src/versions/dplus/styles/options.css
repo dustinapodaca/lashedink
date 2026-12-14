@@ -72,8 +72,9 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 @media (max-width:680px){
   .hl-arch{min-height:560px}
   .hl-arch .hl-side{display:none}
-  /* the arch fills the screen below the words, leaving about 80px (owner, 2026-12-13; was a fixed 49svh, 156px gap at 390x844) */
-  .hl-arch .hl-center-slot{width:min(76vw,330px);height:clamp(320px,calc(100svh - 360px),560px)}
+  /* the arch fills the screen below the words, about 40px under them on every phone (owner, 2026-12-13; was a fixed
+     49svh, 156px gap at 390x844). The words grow with the width up to ~450px, so the arch's top follows 47vw, capped */
+  .hl-arch .hl-center-slot{width:min(76vw,330px);height:clamp(320px,calc(100svh - 132px - min(47vw,212px)),640px)}
   .hl-side-cap{padding:4px 10px;font-size:11px;bottom:10px}
   .hl-media img{object-position:56% 18%}
   .hl-say{bottom:6vh}
