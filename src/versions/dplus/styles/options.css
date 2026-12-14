@@ -323,7 +323,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .words-rail-card footer{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
 .words-rail-card footer strong{color:var(--ink);font-weight:500}
 .words-rail-foot{margin-top:16px;display:flex;align-items:center;gap:20px}
-@media (max-width:680px){.words-rail-card{flex-basis:84vw}}
+/* phones swipe the reviews, so the arrow buttons go and the stars and the Google link are the whole header (owner, 2026-12-13) */
+@media (max-width:680px){.words-rail-card{flex-basis:84vw}.words-rail-ctl{display:none}.words-rail-head{padding-bottom:16px}}
 /* the reviews rail runs into Instagram with about half the usual section gap, so the page doesn't look like it ends (owner, 2026-12-13) */
 #ig.ig{padding-top:clamp(56px,8vh,96px)}
 
