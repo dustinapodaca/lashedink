@@ -621,6 +621,12 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               riseEl.style.clipPath = `inset(${(from + (to - from) * up.p).toFixed(2)}px 0px 0px 0px)`;
             };
             if (tagSubs.length) gsap.set(tagSubs, { y: 14, opacity: 0 });
+            // phone versions with side arches (badges and the others, 680px and down): Tati's arch rises first and the
+            // small arches follow, one after the other (owner, 2026-12-13); elsewhere they rise together as before.
+            // Their hidden state is set here, before hl-in lifts the CSS one: a fromTo later in the timeline left them
+            // showing on reloads and return visits (the owner's Android, 2026-12-13)
+            const phoneLate = el.classList.contains('hl-ph') && window.matchMedia('(max-width: 680px)').matches;
+            if (phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})`, opacity: 0, y: 14 });
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
             if (wordEl) {
@@ -629,9 +635,6 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             if (tagSubs.length) {
               intro.fromTo(tagSubs, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.45');
             }
-            // phone versions with side arches (badges and the others, 680px and down): Tati's arch rises first and the
-            // small arches follow, one after the other (owner, 2026-12-13); elsewhere they rise together as before
-            const phoneLate = el.classList.contains('hl-ph') && window.matchMedia('(max-width: 680px)').matches;
             if (sideArches.length && !phoneLate) {
               intro.fromTo(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` }, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
             }
@@ -666,9 +669,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               }
             }
             if (sideArches.length && phoneLate) {
-              intro.fromTo(
+              intro.to(
                 sideArches,
-                { clipPath: `inset(100% 0% 0% 0% ${R})`, opacity: 0, y: 14 },
                 { clipPath: `inset(0% 0% 0% 0% ${R})`, opacity: 1, y: 0, duration: 0.8, stagger: 0.12 },
                 '<+0.42'
               );
