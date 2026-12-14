@@ -55,7 +55,15 @@ ul{margin:0;padding:0;list-style:none}
   body .close .acts:has(> :nth-child(2)){
     width:100%;
     justify-content:center;
-    gap:12px 20px;
+    flex-wrap:nowrap;
+    gap:clamp(10px,3vw,16px);
+  }
+  /* the footer pair stays on one line down to 320 wide: below 390 the side padding and type ease off only as much
+     as the widest pair ("Book on Square", "Send a message") needs (owner, 2026-12-13) */
+  body .close .acts:has(> :nth-child(2)) > .btn{
+    flex:0 0 auto;
+    padding-inline:clamp(14px,calc(14px + (100vw - 320px) * .2),28px);
+    font-size:clamp(14px,3.85vw,15px);
   }
 }
 
