@@ -60,26 +60,44 @@ function WaysList({ withDirections = false }: { withDirections?: boolean }) {
         </a>
       </li>
       <li>
-        <span className="row">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
-            <circle cx="12" cy="10" r="3" />
-          </svg>
-          <span className="t">
-            <small>Studio</small>
-            {/* street on one line, city on the next (owner, 2026-12-13) */}
+        {(() => {
+          const pin = (
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 10c0 4.99-5.53 10.19-7.4 11.8a1 1 0 0 1-1.2 0C9.53 20.19 4 14.99 4 10a8 8 0 0 1 16 0" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+          );
+          // street on one line, city on the next (owner, 2026-12-13)
+          const address = (
             <span className="v">
               3333 S Bannock St, Suite 425
               <br />
               Englewood, CO 80110
             </span>
-            {withDirections && (
-              <a className="ct-dir-link" href={DIRECTIONS_URL} target="_blank" rel="noopener">
-                Get directions
-              </a>
-            )}
-          </span>
-        </span>
+          );
+          // with directions the whole row is the link, like the phone, email and Instagram rows, instead of a
+          // small "Get directions" line under the address (owner, 2026-12-13)
+          return withDirections ? (
+            <a href={DIRECTIONS_URL} target="_blank" rel="noopener">
+              {pin}
+              <span className="t">
+                <small>Studio · Get directions</small>
+                {address}
+              </span>
+              <svg className="ways-go" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M8 7h9v9" />
+              </svg>
+            </a>
+          ) : (
+            <span className="row">
+              {pin}
+              <span className="t">
+                <small>Studio</small>
+                {address}
+              </span>
+            </span>
+          );
+        })()}
       </li>
       <li>
         <a href="https://www.instagram.com/lashed.ink/">

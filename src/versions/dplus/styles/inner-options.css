@@ -207,7 +207,6 @@
 .ct-split-who p{margin-top:4px;font-size:14px;color:var(--cream-2)}
 .ct-quick-row{display:none;flex-wrap:wrap;gap:8px}
 .ct-quick-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--r-pill);background:rgba(243,235,228,.12);color:var(--cream);text-decoration:none;font-size:14px;font-weight:500;border:1px solid var(--cream-line)}
-.ct-dir-link{display:inline-flex;align-items:center;min-height:36px;margin-top:4px;font-size:13px;color:var(--cream-2);text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:4px}
 .ct-split-form{padding:clamp(28px,4vw,52px)}
 
 @media (max-width:900px){
