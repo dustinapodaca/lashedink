@@ -67,7 +67,12 @@ function WaysList({ withDirections = false }: { withDirections?: boolean }) {
           </svg>
           <span className="t">
             <small>Studio</small>
-            <span className="v">3333 S Bannock St, Suite 425, Englewood, CO 80110</span>
+            {/* street on one line, city on the next (owner, 2026-12-13) */}
+            <span className="v">
+              3333 S Bannock St, Suite 425
+              <br />
+              Englewood, CO 80110
+            </span>
             {withDirections && (
               <a className="ct-dir-link" href={DIRECTIONS_URL} target="_blank" rel="noopener">
                 Get directions
