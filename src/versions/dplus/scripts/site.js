@@ -20,7 +20,11 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
  /* the menu's stacked logo starts on the nav logo (phones and tablets, owner 2026-12-14): measure both untransformed
     and put the difference in --mdx/--mdy/--ms, which the closed state uses; opening transitions it to none */
  const mark=menu.querySelector('.menu-mark-word'),navLogo=d.querySelector('.nav-logo img');
- const fly=()=>{if(!mark||!navLogo||!mark.offsetWidth)return;const tr=mark.style.transition;mark.style.transition='none';mark.style.transform='none';const a=mark.getBoundingClientRect(),b=navLogo.getBoundingClientRect();mark.style.setProperty('--mdx',(b.left-a.left).toFixed(1)+'px');mark.style.setProperty('--mdy',(b.top-a.top).toFixed(1)+'px');mark.style.setProperty('--ms',(b.width/a.width).toFixed(4));mark.style.transform='';void mark.offsetWidth;mark.style.transition=tr};
+ /* on Home at the very top the nav logo is hidden and the hero's wordmark is the one on screen, so it starts from
+    that instead (owner, 2026-12-14). wordmark-black.svg has a little space round its letters (letters at 0.55% /
+    3.51% in, 98.69% x 95.09% of the file); menu-word.svg is cut to the letters, so the letters map onto letters. */
+ const heroWord=()=>{if(!d.body.classList.contains('home')||d.getElementById('nav')?.classList.contains('logo-on'))return null;for(const w of d.querySelectorAll('#hero .hl-word,#hero .hero-word')){const r=w.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(w).visibility!=='hidden')return w}return null};
+ const fly=()=>{if(!mark||!navLogo||!mark.offsetWidth)return;const tr=mark.style.transition;mark.style.transition='none';mark.style.transform='none';const a=mark.getBoundingClientRect(),f=(heroWord()||navLogo).getBoundingClientRect(),b={left:f.left+f.width*.0055,top:f.top+f.height*.0351,width:f.width*.98694};mark.style.setProperty('--mdx',(b.left-a.left).toFixed(1)+'px');mark.style.setProperty('--mdy',(b.top-a.top).toFixed(1)+'px');mark.style.setProperty('--ms',(b.width/a.width).toFixed(4));mark.style.transform='';void mark.offsetWidth;mark.style.transition=tr};
  const set=(o,skipFocus)=>{if(o){loadPics();fly()}root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
  if(sp.get('openMenu')==='1')set(true,true);
  mb.addEventListener('click',()=>set(!isOpen()));
