@@ -9,7 +9,7 @@ export const CONTACT_OPTIONS = ['studio-split', 'editorial-sheet', 'concierge', 
 export type ContactOpt = (typeof CONTACT_OPTIONS)[number];
 // The header above the form (2026-12-13), for the owner to compare at /contact?head=classic|compact|centred|current:
 // three centred versions after v3's centred header, and the left-aligned one live before this round.
-// `current` is the default until the owner picks (owner, 2026-12-13).
+// `centred` is the default (owner picked it, 2026-12-13).
 // `centred` was `dot` with the rose brand dot after the title; the owner asked for it without (2026-12-13)
 export const CONTACT_HEAD_OPTIONS = ['classic', 'compact', 'centred', 'current'] as const;
 export type ContactHeadOpt = (typeof CONTACT_HEAD_OPTIONS)[number];
@@ -125,7 +125,7 @@ function WaysList({ withDirections = false }: { withDirections?: boolean }) {
 
 export default function ContactExperience() {
   const [layout, setLayout] = useState<ContactOpt>('editorial-sheet');
-  const [head, setHead] = useState<ContactHeadOpt>('current');
+  const [head, setHead] = useState<ContactHeadOpt>('centred');
   const [showDock, setShowDock] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
 
