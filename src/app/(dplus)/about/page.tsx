@@ -28,7 +28,7 @@ export default function DAboutPage() {
           <img className="c" src="/assets/d/wordmark-cream.svg" alt="Lashed.Ink" width={492} height={114} />
         </a>
         {" "}
-        <a className="btn btn-ink nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
+        <a className="btn btn-line nav-book" href="https://squareup.com/appointments/book/ZD47SF4KTBRZS" target="_blank" rel="noopener">Book now</a>
       </header>
       <SiteMenu current="/about" />
       <main id="main" data-bg="dark" style={{ paddingBottom: 'clamp(96px,14vh,160px)' }}>

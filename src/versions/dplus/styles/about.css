@@ -6,8 +6,8 @@ html:not(.menu-open) .dark .nav{background:var(--navbg,var(--photo-bg));color:va
 /* the cream wordmark on the dark nav: the two logos sit stacked and cross-fade (site.css), so swap by opacity */
 html:not(.menu-open) .dark .nav-logo .b{opacity:0}
 html:not(.menu-open) .dark .nav-logo .c{opacity:1}
-html:not(.menu-open) .dark .nav-book{background:var(--cream);color:var(--cocoa)}
-html:not(.menu-open) .dark .nav-book:hover{background:var(--cream-hover)}
+html:not(.menu-open) .dark .nav-book{background:none;color:var(--cream);border-color:var(--cream-55)}
+@media (hover:hover) and (pointer:fine){html:not(.menu-open) .dark .nav-book:hover{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}}
 .menu-open .dark .nav,.dark .menu{color:var(--ink)}
 .dark .btn-line{color:var(--cream);border-color:var(--cream-55)}.dark .btn-line:hover{background:var(--cream);color:var(--cocoa)}
 .dark .rule{background:var(--cream-16)}

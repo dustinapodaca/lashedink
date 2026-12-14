@@ -104,8 +104,10 @@ ul{margin:0;padding:0;list-style:none}
 html.on-dark:not(.menu-open) .nav{color:var(--cream);box-shadow:0 1px 0 rgba(243,235,228,.16)}
 html.on-dark:not(.menu-open) .nav-logo .b{opacity:0}
 html.on-dark:not(.menu-open) .nav-logo .c{opacity:1}
-html.on-dark:not(.menu-open) .nav-book{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}
-html.on-dark:not(.menu-open) .nav-book:hover{background:var(--cream-hover)}
+/* Book now in the nav is an outline button on every page and width, quieter than the solid one (owner, 2026-12-13);
+   over dark sections it turns cream, and fills cream on hover like the footer's outline buttons */
+html.on-dark:not(.menu-open) .nav-book{background:none;color:var(--cream);border-color:rgba(243,235,228,.55)}
+@media (hover:hover) and (pointer:fine){html.on-dark:not(.menu-open) .nav-book:hover{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}}
 html.on-dark:not(.menu-open) .nav :focus-visible{outline-color:var(--cream)}
 /* while the menu is open the nav is see-through over the sand sheet, as on v2's home */
 html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
