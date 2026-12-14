@@ -137,7 +137,7 @@
 /* Finding the studio, four versions (?find=, InfoFindStudio.tsx, owner 2026-12-13). All show the whole square
    photo and the address on two lines; directions open in a new tab, with an arrow. */
 .fs h3{font:400 24px/1.2 var(--display);color:var(--ink)}
-.fs-photo{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--sand-deep)}
+.fs-photo{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--photo-bg)}
 .fs-photo img{width:100%;height:100%;object-fit:cover}
 .fs-addr{margin-top:8px;font:400 17px/1.45 var(--text);color:var(--ink)}
 .fs-note{margin-top:6px;font-size:15px;color:var(--muted)}
@@ -157,6 +157,9 @@
    letters run 4.7% to 96.2%: the owner wanted the sign 1% nearer the right than the left (57.8% across gave equal
    gaps; 46% left the k about 2% from the edge) */
 .fs-caption .fs-photo img{transform:scale(1.12);transform-origin:54.2% 100%}
+/* hover: zoom in 1.5% more, as the About photos do, over the dark backing they use (the light backing made the
+   site's slight hover fade read as brightening, and the scale above cancelled the hover zoom; owner 2026-12-13) */
+@media (hover:hover) and (pointer:fine){.fs-caption .zoom:hover img{transform:scale(1.137)}}
 .fs-over{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:40px 20px 18px;background:linear-gradient(to top,rgba(20,14,11,.9) 0%,rgba(20,14,11,.78) 60%,rgba(20,14,11,0) 100%);pointer-events:none}
 .fs-caption h3{font:500 13px/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--cream-85)}
 .fs-caption .fs-addr{margin-top:6px;font-size:16px}
