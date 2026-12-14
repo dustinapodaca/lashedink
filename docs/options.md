@@ -1,5 +1,15 @@
 # Options that are live
 
+## Info, Finding the studio card (2026-12-13, branch `v4`)
+
+The owner found the boxed studio card rough and asked for options. All four show the whole square photo at a sharp
+size, the address on two lines with state and zip, and directions that open in a new tab with an arrow. `current`
+(the boxed card) stays the default until they pick. Only on the default prep layout (`prep=tabs`).
+
+| Parameter | Values | Default | Links |
+| --- | --- | --- | --- |
+| `find` | `plate` \| `caption` \| `cocoa` \| `compact` \| `current` | `current` | `plate` no box, photo then words and a directions row (`http://localhost:3000/info?find=plate#prep`), `caption` the address over the bottom of the photo with a round directions button (`http://localhost:3000/info?find=caption#prep`), `cocoa` dark panel like Contact's with a directions row and an hours row (`http://localhost:3000/info?find=cocoa#prep`), `compact` small photo beside the words between hairlines (`http://localhost:3000/info?find=compact#prep`), `current` (`http://localhost:3000/info#prep`). `?compare=1` shows the switcher. |
+
 ## Contact header above the form (2026-12-13, branch `v4`)
 
 The owner asked for the header above the Contact form centred again, after v3, in three versions, and picked `centred`

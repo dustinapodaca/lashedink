@@ -134,6 +134,54 @@
 .in-find-card p{font-size:15px;color:var(--ink-2)}
 @media (max-width:900px){.in-prep-grid{grid-template-columns:minmax(0,1fr)}}
 
+/* Finding the studio, four versions (?find=, InfoFindStudio.tsx, owner 2026-12-13). All show the whole square
+   photo and the address on two lines; directions open in a new tab, with an arrow. */
+.fs h3{font:400 24px/1.2 var(--display);color:var(--ink)}
+.fs-photo{position:relative;display:block;width:100%;aspect-ratio:1;border-radius:var(--r-md);overflow:hidden;background:var(--sand-deep)}
+.fs-photo img{width:100%;height:100%;object-fit:cover}
+.fs-addr{margin-top:8px;font:400 17px/1.45 var(--text);color:var(--ink)}
+.fs-note{margin-top:6px;font-size:15px;color:var(--muted)}
+.fs-dir{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:56px;border-block:1px solid var(--line-strong);color:var(--ink);text-decoration:none;font:500 15px/1 var(--text)}
+.fs-go{flex:none;color:var(--rose)}
+@media (hover:hover) and (pointer:fine){.fs-dir:hover span{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:5px}}
+@media (max-width:900px){.fs:not(.fs-compact){max-width:480px}}
+/* plate: no box, the photo then the words, and a directions row between hairlines */
+.fs-plate{display:grid;gap:20px}
+/* caption: the words over the bottom of the photo on a dark fade */
+.fs-caption{position:relative;border-radius:var(--r-md);overflow:hidden}
+.fs-caption .fs-photo{border-radius:0}
+.fs-caption .zm{top:10px;bottom:auto}
+.fs-over{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:40px 20px 18px;background:linear-gradient(to top,rgba(20,14,11,.9) 0%,rgba(20,14,11,.78) 60%,rgba(20,14,11,0) 100%);pointer-events:none}
+.fs-caption h3{font:500 13px/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--cream-85)}
+.fs-caption .fs-addr{margin-top:6px;font-size:16px}
+.fs-dir-round{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:var(--r-pill);background:var(--cream);color:var(--cocoa)}
+.fs-dir-round .fs-go{color:currentColor}
+@media (hover:hover) and (pointer:fine){.fs-dir-round:hover{background:var(--paper)}}
+/* the narrowest phones: the address takes the full width and the button sits in the corner beside its short second line */
+@media (max-width:360px){.fs-over{display:block;padding:40px 16px 16px}.fs-caption .fs-addr{font-size:15px}.fs-dir-round{position:absolute;right:16px;bottom:16px;width:40px;height:40px}}
+.fs-over a{pointer-events:auto}
+.fs-caption .fs-addr{color:var(--cream)}
+.fs-compact .fs-dir{justify-content:flex-start;min-height:44px;border:0;margin-top:6px}
+.fs-compact .fs-dir span{text-decoration:underline;text-decoration-color:var(--rose);text-decoration-thickness:1px;text-underline-offset:5px}
+/* cocoa: a dark panel like Contact's, the photo then icon rows */
+.fs-cocoa{display:grid;gap:20px;padding:24px;border-radius:var(--r-lg);background:var(--cocoa)}
+.fs-cocoa h3{color:var(--cream)}
+.fs-rows{margin:0;padding:0;list-style:none;border-top:1px solid var(--cream-line)}
+.fs-rows li{border-bottom:1px solid var(--cream-line)}
+.fs-rows a,.fs-rows .fs-row{display:flex;align-items:center;gap:16px;padding:16px 0;color:var(--cream);text-decoration:none}
+.fs-rows svg{flex:none;color:var(--rose)}
+.fs-rows .fs-go{margin-left:auto}
+.fs-rows small{display:block;margin-bottom:4px;font-size:14px;color:var(--cream-60)}
+.fs-rows .fs-addr,.fs-v{margin:0;font:400 17px/1.4 var(--text);color:var(--cream)}
+@media (hover:hover) and (pointer:fine){.fs-rows a:hover .fs-addr{text-decoration:underline;text-decoration-color:var(--rose);text-underline-offset:5px}}
+/* compact: a small photo beside the words, between hairlines */
+.fs-compact{display:grid;grid-template-columns:clamp(112px,34%,160px) minmax(0,1fr);gap:20px;align-items:start;padding-block:24px;border-block:1px solid var(--line-strong)}
+.fs-compact .fs-photo{border-radius:var(--r-sm)}
+.fs-compact h3{font-size:22px}
+.fs-compact .fs-addr{font-size:16px}
+.fs-compact .zm{right:6px;bottom:6px;width:30px;height:30px}
+.fs-compact .zm svg{width:14px;height:14px}
+
 .in-heal-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .in-heal-grid figure{margin:0}
 .in-heal-grid .zoom{aspect-ratio:1;background:var(--sand)}

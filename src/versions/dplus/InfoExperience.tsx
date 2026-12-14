@@ -5,6 +5,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { FAQ_ON_PAGE as FAQ, POLICIES_ON_PAGE as POLICIES } from '@/seo/facts';
 import { responsive, SLOT } from '@/lib/responsive';
 import { useSectionLinks } from './useSectionLinks';
+import InfoFindStudio, { FIND_LABELS, INFO_FIND_OPTIONS, type InfoFindOpt } from './InfoFindStudio';
 
 export const INFO_HERO_OPTIONS = ['index', 'cocoa-guide', 'compact', 'current'] as const;
 export const INFO_PREP_OPTIONS = ['tabs', 'cards', 'split', 'current'] as const;
@@ -101,6 +102,8 @@ export default function InfoExperience() {
   const [prep, setPrep] = useState<InfoPrepOpt>('tabs');
   const [faq, setFaq] = useState<InfoFaqOpt>('grid');
   const [policies, setPolicies] = useState<InfoPoliciesOpt>('cocoa');
+  // Finding the studio card (2026-12-13): `current` until the owner picks one of the four
+  const [find, setFind] = useState<InfoFindOpt>('current');
   // #prep, #after, #faq and #policies land their heading the same distance under the top bar (2026-12-13)
   useSectionLinks();
   const [showDock, setShowDock] = useState(false);
@@ -118,12 +121,14 @@ export default function InfoExperience() {
       sp.has('prep') ||
       sp.has('faq') ||
       sp.has('policies') ||
+      sp.has('find') ||
       sp.get('compare') === '1';
 
     setHero(pick(sp.get('hero'), INFO_HERO_OPTIONS, 'cocoa-guide'));
     setPrep(pick(sp.get('prep'), INFO_PREP_OPTIONS, 'tabs'));
     setFaq(pick(sp.get('faq'), INFO_FAQ_OPTIONS, 'grid'));
     setPolicies(pick(sp.get('policies'), INFO_POLICIES_OPTIONS, 'cocoa'));
+    setFind(pick(sp.get('find'), INFO_FIND_OPTIONS, 'current'));
     if (sp.get('switch') !== 'off' && hasExplicit) {
       setShowDock(true);
     }
@@ -134,6 +139,7 @@ export default function InfoExperience() {
     prep?: InfoPrepOpt;
     faq?: InfoFaqOpt;
     policies?: InfoPoliciesOpt;
+    find?: InfoFindOpt;
   }) => {
     const h = next.hero ?? hero;
     const p = next.prep ?? prep;
@@ -144,6 +150,7 @@ export default function InfoExperience() {
     sp.set('prep', p);
     sp.set('faq', f);
     sp.set('policies', pol);
+    sp.set('find', next.find ?? find);
     if (showDock) sp.set('compare', '1');
     window.history.replaceState(null, '', `${window.location.pathname}?${sp.toString()}${window.location.hash}`);
   };
@@ -154,7 +161,7 @@ export default function InfoExperience() {
       window.dispatchEvent(new Event('dplus:nav'));
     }, 30);
     return () => window.clearTimeout(t);
-  }, [hero, prep, faq, policies]);
+  }, [hero, prep, faq, policies, find]);
 
   // Active TOC observer for current baseline
   useEffect(() => {
@@ -334,25 +341,31 @@ export default function InfoExperience() {
                 </div>
               </div>
 
-              <div className="in-find-card in-zoom-wrap" data-lb-set>
-                <button
-                  type="button"
-                  className="zoom"
-                  data-lb
-                  data-cap="Finding the studio"
-                  aria-label="Enlarge: The Lashed.Ink studio entrance with the name on the wall"
-                >
-                  <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.small)} alt="The Lashed.Ink studio entrance with the name on the wall" loading="lazy" />
-                  <ZoomIcon />
-                </button>
-                <div>
-                  <h3>Finding the studio</h3>
-                  <p>3333 S Bannock St, Suite 425, Englewood. Private and by appointment only.</p>
+              {find === 'current' ? (
+                <div className="in-find-card in-zoom-wrap" data-lb-set>
+                  <button
+                    type="button"
+                    className="zoom"
+                    data-lb
+                    data-cap="Finding the studio"
+                    aria-label="Enlarge: The Lashed.Ink studio entrance with the name on the wall"
+                  >
+                    <img {...responsive('/images/instagram/studio/studio-01.jpg', SLOT.small)} alt="The Lashed.Ink studio entrance with the name on the wall" loading="lazy" />
+                    <ZoomIcon />
+                  </button>
+                  <div>
+                    <h3>Finding the studio</h3>
+                    <p>3333 S Bannock St, Suite 425, Englewood. Private and by appointment only.</p>
+                  </div>
+                  <a className="tl" href={DIRECTIONS_URL}>
+                    Get directions
+                  </a>
                 </div>
-                <a className="tl" href={DIRECTIONS_URL}>
-                  Get directions
-                </a>
-              </div>
+              ) : (
+                <div className="in-zoom-wrap">
+                  <InfoFindStudio variant={find} directionsUrl={DIRECTIONS_URL} />
+                </div>
+              )}
             </div>
           </section>
 
@@ -950,6 +963,27 @@ export default function InfoExperience() {
                   ))}
                 </div>
               </div>
+              {prep === 'tabs' && (
+                <div className="opt-group">
+                  <span>Studio card</span>
+                  <div className="opt-pills">
+                    {INFO_FIND_OPTIONS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="opt-pill"
+                        aria-pressed={find === v}
+                        onClick={() => {
+                          setFind(v);
+                          syncUrl({ find: v });
+                        }}
+                      >
+                        {FIND_LABELS[v]}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
             <div className="opt-dock-links">
               <a className="opt-dock-link" href="/compare?page=info">
