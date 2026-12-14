@@ -49,13 +49,10 @@ ul{margin:0;padding:0;list-style:none}
 .tl:active{transform:scale(.98)}
 
 .acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px}
-/* mobile: center any side-by-side button/action pairs across the viewport */
+/* phones: a pair of buttons follows the text above it (owner, 2026-12-13). Under left-aligned text they start at
+   the text's edge; only the footer, whose text is centred (the only pair on About), centres its pair */
 @media (max-width:680px){
-  body .acts:has(> :nth-child(2)),
-  body .bybs .more:has(> :nth-child(2)),
-  body .byb-arch-acts:has(> :nth-child(2)),
-  body .svc-sheet-acts:has(> :nth-child(2)),
-  body .sv-cinema-acts:has(> :nth-child(2)){
+  body .close .acts:has(> :nth-child(2)){
     width:100%;
     justify-content:center;
     gap:12px 20px;
