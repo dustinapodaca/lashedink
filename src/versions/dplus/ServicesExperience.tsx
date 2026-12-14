@@ -3,6 +3,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
+import InstagramIcon from '@/components/InstagramIcon';
 import { useSectionLinks } from './useSectionLinks';
 import {
   BEFORE_PREP,
@@ -1938,8 +1939,10 @@ export default function ServicesExperience() {
                   <ChevronRight />
                 </button>
               </div>
-              <a className="tl" href="https://www.instagram.com/lashed.ink/">
-                More on Instagram
+              {/* the Instagram logo in place of the "More on Instagram" link: beside the arrows on tablet and desktop,
+                  beside the heading on phones, where the arrows go (owner, 2026-12-13) */}
+              <a className="ib sv-ig-icon" href="https://www.instagram.com/lashed.ink/" aria-label="Lashed.Ink on Instagram">
+                <InstagramIcon size={20} className="" />
               </a>
             </div>
           </div>
@@ -1964,6 +1967,14 @@ export default function ServicesExperience() {
                   <figcaption>{item.cap}</figcaption>
                 </figure>
               ))}
+              {/* after the last photo, a card that carries on to Instagram (owner, 2026-12-13) */}
+              <figure className="sv-ig-end">
+                <a href="https://www.instagram.com/lashed.ink/">
+                  <InstagramIcon size={40} className="" />
+                  <span className="sv-ig-end-t">More on Instagram</span>
+                  <span className="sv-ig-end-h">@lashed.ink</span>
+                </a>
+              </figure>
             </div>
           </div>
         </section>

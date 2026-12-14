@@ -232,8 +232,20 @@
 .sv-filter-pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 /* phones: Recent before and afters scrolls by swipe, so no arrow buttons (as the Home reviews), and the four
    filters share the full width in equal pills, edge to edge with the heading and photos (owner, 2026-12-13) */
+/* Instagram: a round logo button beside the arrows, and after the last photo a card that carries on to Instagram
+   (owner, 2026-12-13). On phones the arrows go, the logo moves beside the heading (owner, 2026-12-13) */
+.sv-results-rail .results-acts{display:flex;align-items:center;gap:16px}
+.sv-ig-icon{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line-strong);border-radius:var(--r-pill);color:var(--ink);transition:background-color .18s ease,color .18s ease,border-color .18s ease}
+@media (hover:hover) and (pointer:fine){.sv-ig-icon:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}.sv-ig-end a:hover{background:var(--sand-deep)}}
+.sv-ig-end a{display:grid;place-content:center;justify-items:center;gap:14px;aspect-ratio:1;padding:20px;border-radius:var(--r-md);background:var(--sand);color:var(--ink);text-decoration:none;text-align:center;transition:background-color .18s ease}
+.sv-ig-end-t{font:400 clamp(24px,2vw,28px)/1.1 var(--display)}
+.sv-ig-end-h{font:400 14px/1 var(--text);color:var(--muted)}
 @media (max-width:680px){
   .sv-results-rail .sv-stage-arrows{display:none}
+  .sv-results-rail .results-acts{display:contents}
+  .sv-results-rail .sv-rail-head{position:relative}
+  .sv-results-rail .sv-rail-head .h2{padding-right:64px}
+  .sv-ig-icon{position:absolute;top:6px;right:var(--gut);width:48px;height:48px}
   .sv-results-rail .sv-rail-head > div:first-child{width:100%}
   .sv-results-rail .sv-filter-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
   .sv-results-rail .sv-filter-pill{padding-inline:0}
