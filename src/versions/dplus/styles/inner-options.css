@@ -153,9 +153,10 @@
 .fs-caption .zm{top:10px;bottom:auto}
 /* the sign on the wall sits a little above centre, clear of the address, with the same space either side of it
    (owner, 2026-12-13). Measured in the photo, its letters run 10% to 91.7% across and its middle is 47.7% down.
-   Drawn 12% larger from a point on the bottom edge 57.8% across, the middle rises to about 41% down and the
-   letters run 4.2% to 95.8%, equal gaps left and right (46% across left the k about 2% from the edge) */
-.fs-caption .fs-photo img{transform:scale(1.12);transform-origin:57.8% 100%}
+   Drawn 12% larger from a point on the bottom edge 54.2% across, the middle rises to about 41% down and the
+   letters run 4.7% to 96.2%: the owner wanted the sign 1% nearer the right than the left (57.8% across gave equal
+   gaps; 46% left the k about 2% from the edge) */
+.fs-caption .fs-photo img{transform:scale(1.12);transform-origin:54.2% 100%}
 .fs-over{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding:40px 20px 18px;background:linear-gradient(to top,rgba(20,14,11,.9) 0%,rgba(20,14,11,.78) 60%,rgba(20,14,11,0) 100%);pointer-events:none}
 .fs-caption h3{font:500 13px/1.2 var(--text);letter-spacing:.08em;text-transform:uppercase;color:var(--cream-85)}
 .fs-caption .fs-addr{margin-top:6px;font-size:16px}
