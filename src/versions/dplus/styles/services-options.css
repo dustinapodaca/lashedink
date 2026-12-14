@@ -230,6 +230,14 @@
 .sv-filter-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .sv-filter-pill{appearance:none;min-height:44px;padding:0 18px;border-radius:var(--r-pill);border:1px solid var(--line-strong);background:transparent;color:var(--ink);font:500 14px/1 var(--text);cursor:pointer;transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .sv-filter-pill[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+/* phones: Recent before and afters scrolls by swipe, so no arrow buttons (as the Home reviews), and the four
+   filters share the full width in equal pills, edge to edge with the heading and photos (owner, 2026-12-13) */
+@media (max-width:680px){
+  .sv-results-rail .sv-stage-arrows{display:none}
+  .sv-results-rail .sv-rail-head > div:first-child{width:100%}
+  .sv-results-rail .sv-filter-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .sv-results-rail .sv-filter-pill{padding-inline:0}
+}
 .sv-rail-track{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--gut);scroll-padding-inline:var(--gut);scroll-padding-left:var(--gut)}
 @media (min-width:1101px){.sv-rail-track{padding-inline:max(var(--gut),calc((100vw - var(--max))/2 + max(var(--gut),88px)));scroll-padding-inline:max(var(--gut),calc((100vw - var(--max))/2 + max(var(--gut),88px)))}}
 .sv-rail-track::-webkit-scrollbar{display:none}
