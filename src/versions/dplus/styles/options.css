@@ -180,7 +180,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .svc-cinema-bg img{width:100%;height:100%;object-fit:cover}
 .svc-cinema-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(95deg,rgba(20,14,11,.84) 0%,rgba(20,14,11,.56) 48%,rgba(20,14,11,.76) 100%),linear-gradient(180deg,rgba(20,14,11,.42) 0%,rgba(20,14,11,.15) 45%,rgba(20,14,11,.74) 100%)}
 
-.svc-cinema-inner{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px);align-items:center;padding:clamp(44px,7vh,88px) 0;min-height:calc(100svh - var(--nav))}
+/* full width with the page margin from .w (148px at 1440, 51px at 1024), not 0, which left the words 6px from the edge at 1024 (2026-12-13) */
+.svc-cinema-inner{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,7vh,88px);min-height:calc(100svh - var(--nav))}
 .svc-cinema-nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .svc-cinema-btn{appearance:none;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font:400 clamp(48px,6.4vw,96px)/1.04 var(--display);letter-spacing:-.025em;color:rgba(243,235,228,.38);transition:color .22s ease,transform .22s var(--ease-out);display:inline-flex;align-items:baseline;gap:0}
 .svc-cinema-btn:active{transform:scale(.98)}

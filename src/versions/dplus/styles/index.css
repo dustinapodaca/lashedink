@@ -92,7 +92,6 @@
 
 /* Tatiana: v2's section (owner, 2026-12-10), its sizes and layout; phones below in the 860px block */
 .tati{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px 6vw;align-items:center;padding-top:clamp(96px,14vh,160px);padding-bottom:clamp(40px,6vh,72px)}
-.tati.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .tati .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}
 .tati .btn{letter-spacing:0;padding:0 24px}
 .tati-t .role{font-size:15px;color:var(--muted);margin-top:16px}
@@ -183,7 +182,6 @@ html.on-dark:not(.menu-open) .home .nav.solid{box-shadow:0 1px 0 rgba(243,235,22
 html.menu-open .home .nav,html.menu-open .home .nav.solid{background:transparent;box-shadow:none}
 /* Before you book, home: v2's short version and its sizes (owner, 2026-12-10); the full list is on Services */
 .bybs{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px 6vw;padding-block:clamp(96px,14vh,160px)}
-.bybs.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .bybs .h2{font-size:clamp(42px,6vw,88px);line-height:1.02}
 .bybs dl{margin:0;display:grid;gap:28px}
 .bybs dt{font:400 26px/1.2 var(--display)}
@@ -212,12 +210,13 @@ dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
 @media (hover:hover) and (pointer:fine){.q-ctl .ib:hover{background:var(--ink-05)}.ig-acts .btn-line:hover{background:var(--ink);color:var(--paper)}.ig-row a:hover img{opacity:.9}}
 
 /* Tatiana down, design pass (owner, 2026-12-11, after the Impeccable critique and Emil's review):
-   - one gap between every section's content (180px at 1440, 120px on phones), and one left edge from Tati to the footer
+   - one gap between every section's content (180px at 1440, 120px on phones); one left edge for every Home section is now
+     the site margin, 148px at 1440 (owner, 2026-12-13; was 172px from Tati down, which no longer matched Results and the reviews)
    - three loud headings (Tatiana, the quote, Book an appointment); Instagram and Before you book step down
    - the reviews lead with the strongest quote, with the rating right under it and the opening mark in rose */
 :root{--gap:clamp(120px,12.5vw,184px);--tile:clamp(180px,20vw,280px)}
 .tati{padding-bottom:0}
-.words.w,.ig-head.w{max-width:1240px;padding-inline:max(5vw,20px)}
+.words.w{max-width:1240px;padding-inline:max(5vw,20px)}
 .words{padding-top:var(--gap)}
 /* the quote a step under Tatiana's name, on the full line, so the longest review is three lines at 1440, not four;
    each quote sits at the foot of the space, so quote, name, rating and arrows stay one block */
