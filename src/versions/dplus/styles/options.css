@@ -72,7 +72,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 @media (max-width:680px){
   .hl-arch{min-height:560px}
   .hl-arch .hl-side{display:none}
-  .hl-arch .hl-center-slot{width:min(76vw,300px);height:min(49svh,410px)}
+  /* the arch fills the screen below the words, leaving about 80px (owner, 2026-12-13; was a fixed 49svh, 156px gap at 390x844) */
+  .hl-arch .hl-center-slot{width:min(76vw,330px);height:clamp(320px,calc(100svh - 360px),560px)}
   .hl-side-cap{padding:4px 10px;font-size:11px;bottom:10px}
   .hl-media img{object-position:56% 18%}
   .hl-say{bottom:6vh}
