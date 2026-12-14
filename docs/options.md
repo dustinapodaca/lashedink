@@ -1,5 +1,16 @@
 # Options that are live
 
+## Home hero on phones (2026-12-13, branch `v4`)
+
+The owner felt the single phone arch puts only Tati's face up front, where desktop balances her with the brows and
+lashes arches. Four phone versions bring the work back. They are more values of the `hero` switch; from 681px up
+each one is the three-arch hero (`logo-arch`) exactly, so only phones (680px and down) differ. `logo-arch` (the
+single phone arch) stays the default until they pick. All open into the full-screen portrait on scroll as today.
+
+| Parameter | Values | Default | Links |
+| --- | --- | --- | --- |
+| `hero` | `arch-fan` \| `arch-badges` \| `arch-pair` \| `arch-cycle` (plus `logo-arch`, `logo-mono`, `logo-triptych`, `current`) | `logo-arch` | `arch-fan` three overlapping arches, brows and lashes lower behind Tati (`http://localhost:3000/?hero=arch-fan`), `arch-badges` Tati's arch with two small arches on its bottom corners (`http://localhost:3000/?hero=arch-badges`), `arch-pair` Tati and the lashes side by side (`http://localhost:3000/?hero=arch-pair`), `arch-cycle` one arch fading Tati, brows, lashes every 12s, Tati only with reduced motion (`http://localhost:3000/?hero=arch-cycle`), now (`http://localhost:3000/`). Open on a phone or at 390px wide. |
+
 ## Info, Finding the studio card (2026-12-13, branch `v4`)
 
 The owner found the boxed studio card rough and asked for options. All four show the whole square photo at a sharp

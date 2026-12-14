@@ -11,7 +11,11 @@ import InstagramIcon from '@/components/InstagramIcon';
 //   - Kept: logo-first hero simplicity (no nav logo at scroll 0), Results=marquee, Proof=rail
 //   - Focus: refined evolutions of current hero + 3 brand-new editorial Services experiences
 // Defaults (2026-12-12): hero=logo-arch, results=marquee, services=cinema, proof=rail.
-export const HERO_OPTIONS = ['logo-arch', 'logo-mono', 'logo-triptych', 'current'] as const;
+// Phone hero options (owner, 2026-12-13): the arch hero with the brows and lashes work back on phones, at
+// /?hero=arch-fan|arch-badges|arch-pair|arch-cycle. Each is logo-arch exactly from 681px up; logo-arch stays the default.
+export const HERO_OPTIONS = ['logo-arch', 'arch-fan', 'arch-badges', 'arch-pair', 'arch-cycle', 'logo-mono', 'logo-triptych', 'current'] as const;
+const ARCH_PHONE = ['arch-fan', 'arch-badges', 'arch-pair', 'arch-cycle'] as const;
+const isArchPhone = (h: string): h is (typeof ARCH_PHONE)[number] => (ARCH_PHONE as readonly string[]).includes(h);
 export const RESULTS_OPTIONS = ['marquee', 'depth', 'current'] as const;
 export const SERVICES_OPTIONS = ['cinema', 'sheets', 'gallery', 'current'] as const;
 export const PROOF_OPTIONS = ['rail', 'scale', 'current'] as const;
@@ -272,6 +276,10 @@ const REVIEWS = [
 
 const OPT_LABELS: Record<string, string> = {
   'logo-arch': 'Arch+',
+  'arch-fan': 'Phone: fan',
+  'arch-badges': 'Phone: badges',
+  'arch-pair': 'Phone: pair',
+  'arch-cycle': 'Phone: cycle',
   'logo-mono': 'Mono',
   'logo-triptych': 'Triptych',
   marquee: 'Marquee',
@@ -390,7 +398,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
 
     const ctx = gsap.context(() => {
       /* --- LOGO-FIRST HERO EVOLUTIONS (logo-arch | logo-mono | logo-triptych) --- */
-      if (hero === 'logo-arch' || hero === 'logo-mono' || hero === 'logo-triptych') {
+      const archBase = hero === 'logo-arch' || isArchPhone(hero);
+      const cycleArch = hero === 'arch-cycle';
+      if (archBase || hero === 'logo-mono' || hero === 'logo-triptych') {
         const el = document.getElementById('hero');
         const media = el?.querySelector<HTMLElement>('.hl-media');
         const img = media?.querySelector<HTMLElement>('img');
@@ -570,14 +580,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               if (leftSide) {
                 tl.to(
                   leftSide,
-                  { xPercent: -135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: 0.36 },
+                  { xPercent: cycleArch && isMobile ? 0 : -135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: cycleArch && isMobile ? 0.16 : 0.36 },
                   0
                 );
               }
               if (rightSide) {
                 tl.to(
                   rightSide,
-                  { xPercent: 135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: 0.36 },
+                  { xPercent: cycleArch && isMobile ? 0 : 135, y: isTriptych ? 40 : 0, opacity: 0, ease: 'power2.in', duration: cycleArch && isMobile ? 0.16 : 0.36 },
                   0
                 );
               }
@@ -593,7 +603,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             }
           );
 
-          if (hero === 'logo-arch' || hero === 'logo-mono') {
+          if (archBase || hero === 'logo-mono') {
             const riseEl = el.querySelector<HTMLElement>('.hl-rise');
             const sideArches = el.querySelectorAll<HTMLElement>('.hl-side .arch');
             const sideCaps = el.querySelectorAll<HTMLElement>('.hl-side-cap, .hl-mono-note');
@@ -961,8 +971,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       <main id="main" ref={mainRef}>
         {/* ================= HERO WRAPPER ================= */}
         <div key={`hero-wrap-${hero}`}>
-          {hero === 'logo-arch' && (
-            <section className="hl-arch" id="hero" data-bg="paper" aria-labelledby="h1">
+          {(hero === 'logo-arch' || isArchPhone(hero)) && (
+            <section className={`hl-arch${isArchPhone(hero) ? ` hl-ph hl-ph-${hero.slice(5)}` : ''}`} id="hero" data-bg="paper" aria-labelledby="h1">
               <div className="hl-top">
                 <h1 id="h1">
                   <img className="hl-word" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
