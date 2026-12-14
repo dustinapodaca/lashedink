@@ -626,7 +626,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             // Their hidden state is set here, before hl-in lifts the CSS one: a fromTo later in the timeline left them
             // showing on reloads and return visits (the owner's Android, 2026-12-13)
             const phoneLate = el.classList.contains('hl-ph') && window.matchMedia('(max-width: 680px)').matches;
-            if (phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})`, opacity: 0, y: 14 });
+            if (phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})`, opacity: 0 });
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
             if (wordEl) {
@@ -669,11 +669,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               }
             }
             if (sideArches.length && phoneLate) {
-              intro.to(
-                sideArches,
-                { clipPath: `inset(0% 0% 0% 0% ${R})`, opacity: 1, y: 0, duration: 0.8, stagger: 0.12 },
-                '<+0.42'
-              );
+              // both rise together, wiped up from the bottom like desktop's (owner, 2026-12-13: up, not one after the other)
+              intro.set(sideArches, { opacity: 1 }, '<+0.42');
+              intro.to(sideArches, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '<');
             }
             if (sideCaps.length) {
               intro.fromTo(sideCaps, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45 }, '-=0.5');
