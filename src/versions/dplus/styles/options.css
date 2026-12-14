@@ -323,6 +323,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .words-rail-card footer strong{color:var(--ink);font-weight:500}
 .words-rail-foot{margin-top:16px;display:flex;align-items:center;gap:20px}
 @media (max-width:680px){.words-rail-card{flex-basis:84vw}}
+/* the reviews rail runs into Instagram with about half the usual section gap, so the page doesn't look like it ends (owner, 2026-12-13) */
+#ig.ig{padding-top:clamp(56px,8vh,96px)}
 
 /* =========================================================
    PROOF: SCALE — Scroll-Reveal Pair + Architectural Rulebook
