@@ -12,7 +12,8 @@ import InstagramIcon from '@/components/InstagramIcon';
 //   - Focus: refined evolutions of current hero + 3 brand-new editorial Services experiences
 // Defaults (2026-12-12): hero=logo-arch, results=marquee, services=cinema, proof=rail.
 // Phone hero options (owner, 2026-12-13): the arch hero with the brows and lashes work back on phones, at
-// /?hero=arch-fan|arch-badges|arch-pair|arch-cycle. Each is logo-arch exactly from 681px up; logo-arch stays the default.
+// /?hero=arch-fan|arch-badges|arch-pair|arch-cycle. Each is logo-arch exactly from 681px up. arch-badges is the default
+// (owner, 2026-12-13); /?hero=logo-arch is the single phone arch from before.
 export const HERO_OPTIONS = ['logo-arch', 'arch-fan', 'arch-badges', 'arch-pair', 'arch-cycle', 'logo-mono', 'logo-triptych', 'current'] as const;
 const ARCH_PHONE = ['arch-fan', 'arch-badges', 'arch-pair', 'arch-cycle'] as const;
 const isArchPhone = (h: string): h is (typeof ARCH_PHONE)[number] => (ARCH_PHONE as readonly string[]).includes(h);
@@ -26,7 +27,7 @@ export type ServicesOpt = (typeof SERVICES_OPTIONS)[number];
 export type ProofOpt = (typeof PROOF_OPTIONS)[number];
 
 const DEFAULTS = {
-  hero: 'logo-arch' as HeroOpt,
+  hero: 'arch-badges' as HeroOpt, // owner picked badges for phones, 2026-12-13 (desktop is logo-arch exactly)
   results: 'marquee' as ResultsOpt,
   services: 'cinema' as ServicesOpt,
   proof: 'rail' as ProofOpt,
