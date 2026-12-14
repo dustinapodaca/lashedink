@@ -819,10 +819,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 774
   },
   "/images/instagram/brows/brow-72.jpg": {
-    "src": "/images/opt/instagram-brows-brow-72-774.7252ec79.webp",
-    "srcSet": "/images/opt/instagram-brows-brow-72-480.999d66a0.webp 480w, /images/opt/instagram-brows-brow-72-774.7252ec79.webp 774w",
+    "src": "/images/opt/instagram-brows-brow-72-774.1d75081c.webp",
+    "srcSet": "/images/opt/instagram-brows-brow-72-480.023faa9e.webp 480w, /images/opt/instagram-brows-brow-72-774.1d75081c.webp 774w",
     "width": 774,
-    "height": 437
+    "height": 434
   },
   "/images/instagram/brows/brow-74.jpg": {
     "src": "/images/opt/instagram-brows-brow-74-774.e2d70884.webp",
