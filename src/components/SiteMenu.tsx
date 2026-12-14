@@ -15,8 +15,9 @@ const MENU_LINKS: { href: SiteRoute; label: string }[] = [
 export default function SiteMenu({ current }: { current?: SiteRoute }) {
   return (
     <nav className="menu" id="menu" aria-label="Site" data-mnav="atelier">
-      {/* phones and tablets: the stacked logo above the links; the nav logo grows down into it, the line draws out
-          and the eye comes out from under the wordmark as the menu opens (owner, 2026-12-14). Hidden above 1100px. */}
+      {/* phones and tablets: the wordmark, a vertical line and the eye mark, side by side above the links; the nav logo
+          grows down into the wordmark, the line draws and the eye slides out to the right (owner, 2026-12-14).
+          Hidden above 1100px. */}
       <div className="menu-mark" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className="menu-mark-word" src="/assets/d/menu-word.svg" alt="Lashed.Ink" width={315} height={70} />
