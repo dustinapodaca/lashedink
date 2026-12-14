@@ -9,7 +9,10 @@ const reduce=window.site&&window.site.reduce;
 /* Before you book dialog: delegated click so every proof option opens it cleanly */
 const dlg=document.getElementById('byb');
 if(dlg){
-  document.addEventListener('click',e=>{const btn=e.target&&e.target.closest&&e.target.closest('[data-open-byb],#openByb');if(!btn)return;e.preventDefault();dlg.showModal()});
+  /* capture phase, so this runs before pt.js's page-transition click handler, which would otherwise take the
+     button's fallback link to /services#before and leave the page (broken since the delegated version; v3 had the
+     handler on the button itself, 2026-12-13) */
+  document.addEventListener('click',e=>{const btn=e.target&&e.target.closest&&e.target.closest('[data-open-byb],#openByb');if(!btn)return;e.preventDefault();dlg.showModal()},true);
   ['closeByb','okByb'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>dlg.close()});
   dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 }
