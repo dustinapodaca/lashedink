@@ -10,7 +10,7 @@ if(!reduce)root.classList.add('motion');
 
 /* menu: full-screen sheet with big links; the photo follows the link you point at */
 const mb=d.getElementById('menuBtn'),menu=d.getElementById('menu');
-const isOpen=()=>root.classList.contains('menu-open');
+const isOpen=()=>root.classList.contains('menu-on');
 if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.querySelector('.menu-pic');
  const sp=new URLSearchParams(location.search);
  const mnav=sp.get('mnav');if(mnav==='atelier'||mnav==='arch'||mnav==='editorial')menu.dataset.mnav=mnav;
@@ -50,7 +50,13 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
   flight={a,c};
   a.onfinish=()=>{if(open)mark.classList.add('on');else{showHero();root.classList.add('mark-snap');root.classList.remove('mark-fly');requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('mark-snap')))}c.remove();if(flight&&flight.a===a)flight=null};
  };
- const set=(o,skipFocus)=>{if(o)loadPics();if(o!==isOpen())flyMark(o);root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
+ /* menu-on: the sheet, links, X and the scroll lock, at once. menu-open: the nav dressed for the menu (solid sand,
+    ink), from the start of opening until the sheet has closed back into it (.2s), so nothing shows through it. */
+ let shut=0;
+ const lock=(o)=>{if(o){root.style.setProperty('--sbw',Math.max(0,innerWidth-root.clientWidth)+'px')}root.classList.toggle('menu-on',o);if(!o)root.style.removeProperty('--sbw')};
+ const set=(o,skipFocus)=>{if(o)loadPics();if(o!==isOpen())flyMark(o);clearTimeout(shut);lock(o);if(o)root.classList.add('menu-open');else shut=setTimeout(()=>root.classList.remove('menu-open'),still.matches?0:220);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
+ /* iOS before 16 scrolls the page under overflow:hidden on a drag: stop drags outside a menu that can scroll */
+ d.addEventListener('touchmove',e=>{if(!isOpen())return;const m=e.target.closest?e.target.closest('#menu'):null;if(m&&m.scrollHeight>m.clientHeight)return;e.preventDefault()},{passive:false});
  if(sp.get('openMenu')==='1')set(true,true);
  mb.addEventListener('click',()=>set(!isOpen()));
  /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover

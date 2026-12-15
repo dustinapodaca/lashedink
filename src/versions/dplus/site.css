@@ -82,7 +82,7 @@ ul{margin:0;padding:0;list-style:none}
 .menu-btn{justify-self:start;display:inline-flex;align-items:center;gap:12px;background:none;border:0;color:inherit;font:500 15px var(--text);min-height:44px;padding:0;cursor:pointer;transition:transform .14s var(--ease-out)}
 .menu-btn:active{transform:scale(.97)}
 .menu-btn i{display:grid;gap:4px;width:22px}.menu-btn i::before,.menu-btn i::after{content:"";height:1.5px;background:currentColor;transition:transform .22s var(--ease)}
-.menu-open .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-open .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
+.menu-on .menu-btn i::before{transform:translateY(2.75px) rotate(45deg)}.menu-on .menu-btn i::after{transform:translateY(-2.75px) rotate(-45deg)}
 .nav-logo{display:grid;align-items:center;min-height:44px}
 /* the two wordmarks sit on top of each other and cross-fade with the nav's colour (owner, 2026-12-11) */
 .nav-logo img{grid-area:1/1;transition:opacity .28s ease}
@@ -94,8 +94,14 @@ ul{margin:0;padding:0;list-style:none}
 .home .nav.logo-on .nav-logo,.menu-open .home .nav .nav-logo{opacity:1;transform:none}
 .menu{position:fixed;inset:0;z-index:49;background:var(--sand);color:var(--ink);display:grid;grid-template-columns:minmax(0,1fr);gap:5vw;padding:calc(var(--nav) + 6vh) max(5vw,20px) 5vh;overflow:auto;clip-path:inset(0 0 100% 0);visibility:hidden;transition:clip-path .2s ease-out,visibility 0s .2s}
 /* Emil motion timing: opens in 280ms ease-out, closes in 200ms */
-.menu-open .menu{clip-path:inset(0);visibility:visible;transition:clip-path .28s var(--ease-out)}
-/* no scroll lock while the menu is open, as on v2 (2026-12-10): locking the body broke the sticky nav and sent the page back to the top on close */
+/* the sheet, its links and the X follow menu-on, which changes at once; menu-open dresses the nav for the open menu
+   and stays until the sheet has closed back into it (site.js), so the nav never turns see-through over the page
+   (owner, 2026-12-14: scrolled down on Services, the page flashed through the nav as it faded back in) */
+.menu-on .menu{clip-path:inset(0);visibility:visible;transition:clip-path .28s var(--ease-out)}
+/* no scrolling the page while the menu is open (owner, 2026-12-14); site.js pads for the scrollbar it removes */
+html.menu-on{overflow:hidden;padding-right:var(--sbw,0px)}
+.menu{overscroll-behavior:contain}
+/* scroll lock (owner, 2026-12-14): overflow:hidden on html (html.menu-on, below), not a fixed body: fixing the body broke the sticky nav and sent the page back to the top on close (2026-12-10). Checked: scroll position and the sticky nav hold */
 /* v2's faint line under the nav (2026-12-07): always on inner pages; on the home page only once you've scrolled half a screen; never with the menu open */
 .nav{box-shadow:0 1px 0 rgba(28,23,20,.14)}.home .nav{box-shadow:none}.home .nav.solid{box-shadow:0 1px 0 rgba(28,23,20,.14)}
 .menu-open .nav,.menu-open .home .nav.solid{box-shadow:none}
@@ -110,22 +116,22 @@ html.on-dark:not(.menu-open) .nav-book{background:none;color:var(--cream);border
 @media (hover:hover) and (pointer:fine){html.on-dark:not(.menu-open) .nav-book:hover{background:var(--cream);color:var(--cocoa);border-color:var(--cream)}}
 html.on-dark:not(.menu-open) .nav :focus-visible{outline-color:var(--cream)}
 /* while the menu is open the nav is see-through over the sand sheet, as on v2's home */
-html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
+html.menu-open .nav{background:var(--sand);box-shadow:none;color:var(--ink)}
 .menu ul{align-self:center}
 .menu li{overflow:hidden}
 .menu li a{display:block;white-space:nowrap;font:400 clamp(40px,6.4vw,88px)/1.1 var(--display);letter-spacing:-.015em;text-decoration:none;transform:translateY(105%);transition:none}
 .menu li a .menu-dot{opacity:0;transform:scale(.5);transform-origin:left bottom;transition:opacity .22s ease,transform .22s var(--ease-out)}
 .menu li a[aria-current=page] .menu-dot,.menu li a:hover .menu-dot,.menu li a:focus-visible .menu-dot{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){.menu ul:hover li a[aria-current=page]:not(:hover) .menu-dot{opacity:0;transform:scale(.5)}}
-.menu-open .menu li a{transform:none;transition:transform .28s var(--ease-out)}
-.menu-open .menu li:nth-child(2) a{transition-delay:.03s}.menu-open .menu li:nth-child(3) a{transition-delay:.06s}.menu-open .menu li:nth-child(4) a{transition-delay:.09s}.menu-open .menu li:nth-child(5) a{transition-delay:.12s}
+.menu-on .menu li a{transform:none;transition:transform .28s var(--ease-out)}
+.menu-on .menu li:nth-child(2) a{transition-delay:.03s}.menu-on .menu li:nth-child(3) a{transition-delay:.06s}.menu-on .menu li:nth-child(4) a{transition-delay:.09s}.menu-on .menu li:nth-child(5) a{transition-delay:.12s}
 .menu-pic{align-self:center;justify-self:center;width:clamp(300px,26vw,400px);aspect-ratio:3/4}
 .menu-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0s linear .2s}.menu-pic img.on{opacity:1;z-index:1;transition:opacity .2s ease}
 .menu-foot{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line-strong);padding-top:20px}
 .menu-foot-links{display:contents}
 .menu-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
 .menu-foot-ig{gap:7px}
-@media (prefers-reduced-motion:reduce){.menu,.menu-open .menu{transition:none}.menu li a,.menu-open .menu li a{transform:none;transition:none}.menu li a .menu-dot{transition:none}
+@media (prefers-reduced-motion:reduce){.menu,.menu-on .menu{transition:none}.menu li a,.menu-on .menu li a{transform:none;transition:none}.menu li a .menu-dot{transition:none}
   .nav,.menu-open .nav{transition:opacity .2s ease,background-color .26s ease-out}
   .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
 }
@@ -184,8 +190,8 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
   .menu-mark-line{display:block;flex:none;width:1px;height:calc(var(--mw) * .3);margin:0 calc(var(--mw) * .07);background:var(--ink);transform:scaleY(0);transition:transform .14s ease}
   .menu-mark-eye{display:block;flex:none;width:calc(var(--mw) * .36);overflow:hidden}
   .menu-mark-eye img{display:block;width:100%;height:auto;transform:translateX(-100%);opacity:0;transition:transform .14s ease,opacity .14s ease}
-  .menu-open .menu-mark-line{transform:none;transition:transform .45s cubic-bezier(.23,1,.32,1) .22s}
-  .menu-open .menu-mark-eye img{transform:none;opacity:1;transition:transform .5s cubic-bezier(.23,1,.32,1) .3s,opacity .3s ease .3s}
+  .menu-on .menu-mark-line{transform:none;transition:transform .45s cubic-bezier(.23,1,.32,1) .22s}
+  .menu-on .menu-mark-eye img{transform:none;opacity:1;transition:transform .5s cubic-bezier(.23,1,.32,1) .3s,opacity .3s ease .3s}
   /* the nav logo hands over to the flying copy and back with no crossfade: two logos half on top of each other
      read as a blur (owner, 2026-12-14). Hidden from the frame the copy appears on it, back the frame it lands. */
   html.mark-fly .home .nav .nav-logo,html.mark-fly .nav .nav-logo{opacity:0!important;transition:none!important}
