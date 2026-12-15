@@ -179,15 +179,17 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
 @media (max-width:1100px){
   .menu{row-gap:0}
   .menu-mark{--mw:min(58vw,250px,32svh);display:flex;align-items:center;justify-self:center;margin-bottom:clamp(20px,4svh,40px);pointer-events:none}
-  .menu-mark-word{display:block;flex:none;width:var(--mw);height:auto;transform-origin:0 0;transform:translate(var(--mdx,0px),var(--mdy,0px)) scale(var(--ms,1));transition:transform .22s var(--ease-out)}
+  /* the wordmark itself only shows once a flying copy has landed on it (site.js, owner 2026-12-14) */
+  .menu-mark-word{display:block;flex:none;width:var(--mw);height:auto;opacity:0}.menu-mark-word.on{opacity:1}
   .menu-mark-line{display:block;flex:none;width:1px;height:calc(var(--mw) * .3);margin:0 calc(var(--mw) * .07);background:var(--ink);transform:scaleY(0);transition:transform .14s ease}
   .menu-mark-eye{display:block;flex:none;width:calc(var(--mw) * .36);overflow:hidden}
   .menu-mark-eye img{display:block;width:100%;height:auto;transform:translateX(-100%);opacity:0;transition:transform .14s ease,opacity .14s ease}
-  .menu-open .menu-mark-word{transform:none;transition:transform .55s cubic-bezier(.23,1,.32,1)}
   .menu-open .menu-mark-line{transform:none;transition:transform .45s cubic-bezier(.23,1,.32,1) .22s}
   .menu-open .menu-mark-eye img{transform:none;opacity:1;transition:transform .5s cubic-bezier(.23,1,.32,1) .3s,opacity .3s ease .3s}
-  /* the nav logo hands over to the menu's while it is open */
-  html.menu-open .home .nav .nav-logo,html.menu-open .nav .nav-logo{opacity:0;transition:opacity .12s ease}
+  /* the nav logo hands over to the flying copy and back with no crossfade: two logos half on top of each other
+     read as a blur (owner, 2026-12-14). Hidden from the frame the copy appears on it, back the frame it lands. */
+  html.mark-fly .home .nav .nav-logo,html.mark-fly .nav .nav-logo{opacity:0!important;transition:none!important}
+  html.mark-snap .nav .nav-logo{transition:none!important}
 }
 @media (max-width:680px){
   .menu{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) auto}
@@ -204,7 +206,7 @@ html.menu-open .nav{background:transparent;box-shadow:none;color:var(--ink)}
   .menu{grid-template-rows:minmax(0,1fr) auto auto minmax(0,1fr) auto}
   .menu-mark{grid-row:2;grid-column:2/4}.menu ul,.menu-pic{grid-row:3}.menu-foot{grid-row:5}
 }
-@media (prefers-reduced-motion:reduce){.menu-mark-word,.menu-mark-line,.menu-mark-eye img{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.menu-mark-line,.menu-mark-eye img{transition:none!important}}
 
 /* wider page margin above 1100px (it once made room for the side thread, removed 2026-12-07; kept so the layout doesn't move) */
 @media (min-width:1101px){.w{padding-inline:max(var(--gut),88px)}}

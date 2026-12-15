@@ -17,15 +17,40 @@ if(mb&&menu){const pics=[...menu.querySelectorAll('.menu-pic img')],picBox=menu.
  /* the menu photos load only when the menu is about to open, and only where they show */
  let picsLoaded=false;const loadPics=()=>{if(picsLoaded||!picBox||getComputedStyle(picBox).display==='none')return;picsLoaded=true;pics.forEach(p=>{if(p.dataset.src){if(p.dataset.sizes)p.sizes=p.dataset.sizes;if(p.dataset.srcset)p.srcset=p.dataset.srcset;p.src=p.dataset.src;p.removeAttribute('data-src')}})};
  mb.addEventListener('pointerenter',loadPics);mb.addEventListener('focus',loadPics);
- /* the menu's stacked logo starts on the nav logo (phones and tablets, owner 2026-12-14): measure both untransformed
-    and put the difference in --mdx/--mdy/--ms, which the closed state uses; opening transitions it to none */
+ /* the menu's wordmark flies between the nav logo and its place above Home (phones and tablets, owner 2026-12-14).
+    A copy of it, fixed above the nav and the menu, does the flying; the nav logo and the menu's wordmark are each
+    hidden from the frame the copy covers them and shown the frame it lands, so the two never overlap (the blurred
+    double the owner saw closing the menu on Services, 2026-12-14). */
  const mark=menu.querySelector('.menu-mark-word'),navLogo=d.querySelector('.nav-logo img');
  /* on Home at the very top the nav logo is hidden and the hero's wordmark is the one on screen, so it starts from
     that instead (owner, 2026-12-14). wordmark-black.svg has a little space round its letters (letters at 0.55% /
     3.51% in, 98.69% x 95.09% of the file); menu-word.svg is cut to the letters, so the letters map onto letters. */
- const heroWord=()=>{if(!d.body.classList.contains('home')||d.getElementById('nav')?.classList.contains('logo-on'))return null;for(const w of d.querySelectorAll('#hero .hl-word,#hero .hero-word')){const r=w.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&getComputedStyle(w).visibility!=='hidden')return w}return null};
- const fly=()=>{if(!mark||!navLogo||!mark.offsetWidth)return;const tr=mark.style.transition;mark.style.transition='none';mark.style.transform='none';const a=mark.getBoundingClientRect(),f=(heroWord()||navLogo).getBoundingClientRect(),b={left:f.left+f.width*.0055,top:f.top+f.height*.0351,width:f.width*.98694};mark.style.setProperty('--mdx',(b.left-a.left).toFixed(1)+'px');mark.style.setProperty('--mdy',(b.top-a.top).toFixed(1)+'px');mark.style.setProperty('--ms',(b.width/a.width).toFixed(4));mark.style.transform='';void mark.offsetWidth;mark.style.transition=tr};
- const set=(o,skipFocus)=>{if(o){loadPics();fly()}root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
+ /* the hero's wordmark, when that is where the copy leaves from or lands, is hidden while the copy is near it */
+ let hidHero=null;const showHero=()=>{if(hidHero){hidHero.style.visibility='';hidHero=null}};
+ const heroWord=()=>{if(!d.body.classList.contains('home')||d.getElementById('nav')?.classList.contains('logo-on'))return null;for(const w of d.querySelectorAll('#hero .hl-word,#hero .hero-word')){const r=w.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight&&(w===hidHero||getComputedStyle(w).visibility!=='hidden'))return w}return null};
+ const letters=()=>{const f=(heroWord()||navLogo).getBoundingClientRect();return{left:f.left+f.width*.0055,top:f.top+f.height*.0351,width:f.width*.98694}};
+ const still=matchMedia('(prefers-reduced-motion: reduce)');
+ let flight=null;
+ const flyMark=(open)=>{
+  if(!mark||!navLogo||!mark.offsetWidth)return;
+  let from=null;
+  if(flight){from=flight.c.getBoundingClientRect();flight.a.cancel();flight.c.remove();flight=null}
+  mark.classList.remove('on');
+  if(open)root.classList.add('mark-fly');
+  if(still.matches){if(open)mark.classList.add('on');else{root.classList.remove('mark-fly');showHero()}return}
+  const hw=heroWord();
+  if(!from)from=open?letters():mark.getBoundingClientRect();
+  const to=open?mark.getBoundingClientRect():letters();
+  if(hw){hw.style.visibility='hidden';hidHero=hw}else showHero();
+  const c=mark.cloneNode();c.removeAttribute('class');c.setAttribute('aria-hidden','true');
+  Object.assign(c.style,{position:'fixed',left:from.left+'px',top:from.top+'px',width:from.width+'px',height:'auto',margin:'0',zIndex:'250',pointerEvents:'none',transformOrigin:'0 0'});
+  d.body.append(c);
+  const k=to.width/from.width;
+  const a=c.animate([{transform:'translate(0px,0px) scale(1)'},{transform:`translate(${to.left-from.left}px,${to.top-from.top}px) scale(${k})`}],{duration:open?550:260,easing:'cubic-bezier(.23,1,.32,1)',fill:'forwards'});
+  flight={a,c};
+  a.onfinish=()=>{if(open)mark.classList.add('on');else{showHero();root.classList.add('mark-snap');root.classList.remove('mark-fly');requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('mark-snap')))}c.remove();if(flight&&flight.a===a)flight=null};
+ };
+ const set=(o,skipFocus)=>{if(o)loadPics();if(o!==isOpen())flyMark(o);root.classList.toggle('menu-open',o);mb.setAttribute('aria-expanded',o);mb.querySelector('span').textContent=o?'Close':'Menu';if(o&&!skipFocus){menu.querySelector('a').focus({preventScroll:true})}};
  if(sp.get('openMenu')==='1')set(true,true);
  mb.addEventListener('click',()=>set(!isOpen()));
  /* close on a menu link only when the page cover isn't taking over (outside links, reduced motion): the cover
