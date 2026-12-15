@@ -674,7 +674,12 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 }
               });
             }
+            // the pills stay centred in their arches at any width (owner, 2026-12-14): GSAP keeps the CSS translateX(-50%)
+            // as half the pill's width (xPercent), not as pixels measured once, which went wrong when the font loaded
+            // after the intro started or the window changed size
             if (sideCaps.length) gsap.set(sideCaps, { opacity: 0, y: 8 });
+            const pills = el.querySelectorAll<HTMLElement>('.hl-side-cap');
+            if (pills.length) gsap.set(pills, { xPercent: -50, x: 0 });
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
             if (wordEl) {
