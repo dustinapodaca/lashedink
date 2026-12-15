@@ -674,9 +674,10 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 }
               });
             }
-            // the pills stay centred in their arches at any width (owner, 2026-12-14): GSAP keeps the CSS translateX(-50%)
-            // as half the pill's width (xPercent), not as pixels measured once, which went wrong when the font loaded
-            // after the intro started or the window changed size
+            // the pills stay centred in their arches at any width (owner, 2026-12-14). GSAP reads an element's transform
+            // the first time it sets one; here that is while the pre-intro CSS (translateY(8px), no translateX(-50%)) is
+            // still on, so on the built site it took x as 0 and every pill sat half its width to the right. The centring
+            // is now set as xPercent -50: half the pill's own width, whatever the font or the window does.
             if (sideCaps.length) gsap.set(sideCaps, { opacity: 0, y: 8 });
             const pills = el.querySelectorAll<HTMLElement>('.hl-side-cap');
             if (pills.length) gsap.set(pills, { xPercent: -50, x: 0 });
