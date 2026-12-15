@@ -21,7 +21,7 @@ export const RESULTS_OPTIONS = ['marquee', 'depth', 'current'] as const;
 export const SERVICES_OPTIONS = ['cinema', 'sheets', 'gallery', 'current'] as const;
 export const PROOF_OPTIONS = ['rail', 'scale', 'current'] as const;
 // How the brows and lashes arches come in after Tati (owner, 2026-12-14), at /?sides=fan|peek|bloom|unfold|current.
-// current (the flat rise inside each arch, like Tati's photo) is the default until the owner picks.
+// peek is the default (owner picked it, 2026-12-14); current is the flat rise inside each arch, like Tati's photo.
 export const SIDES_OPTIONS = ['fan', 'peek', 'bloom', 'unfold', 'current'] as const;
 
 export type HeroOpt = (typeof HERO_OPTIONS)[number];
@@ -35,7 +35,7 @@ const DEFAULTS = {
   results: 'marquee' as ResultsOpt,
   services: 'cinema' as ServicesOpt,
   proof: 'rail' as ProofOpt,
-  sides: 'current' as SidesOpt, // the flat rise (owner, 2026-12-14); four others to compare
+  sides: 'peek' as SidesOpt, // owner picked peek, 2026-12-14
 };
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
