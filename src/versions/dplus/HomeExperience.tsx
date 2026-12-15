@@ -732,7 +732,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 if (phoneLate) intro.to(sideArches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out', onComplete: () => gsap.set(sideArches, { clipPath: 'none' }) }, '<');
               } else if (sides === 'peek') {
                 // out with a little overshoot, the way the menu's eye comes out from behind its line
-                intro.to(sideArches, phoneLate ? { yPercent: 0, duration: 0.8, ease: 'back.out(1.6)' } : { x: 0, duration: 0.95, ease: 'back.out(1.4)' }, '<');
+                // phones: straight up and settle, no overshoot past their place (owner, 2026-12-14)
+                intro.to(sideArches, phoneLate ? { yPercent: 0, duration: 0.8, ease: 'expo.out' } : { x: 0, duration: 0.95, ease: 'back.out(1.4)' }, '<');
               } else if (sides === 'bloom') {
                 const k = { v: 0.2 };
                 intro.to(k, {

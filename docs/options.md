@@ -9,7 +9,7 @@ brows and lashes arches and the phone badges. All start 0.42s after Tati's photo
 | --- | --- |
 | `current` | A flat edge rises inside each arch, the way Tati's photo does |
 | `fan` | Swung in toward Tati round a hub below her, they fan out to their places. Desktop: from behind her |
-| `peek` (default, owner picked it 2026-12-14) | Desktop: tucked behind Tati, they pop out to the sides with a small overshoot, like the menu's eye from its line. Phones: they pop up from the bottom edge |
+| `peek` (default, owner picked it 2026-12-14) | Desktop: tucked behind Tati, they pop out to the sides with a small overshoot, like the menu's eye from its line. Phones: they come straight up from the bottom edge and settle, no overshoot (owner, 2026-12-14) |
 | `bloom` | The arch frame grows up from its baseline over a photo that stays still, with a small overshoot |
 | `unfold` | Edge-on, hinged on the side next to Tati, they swing open like doors |
 
