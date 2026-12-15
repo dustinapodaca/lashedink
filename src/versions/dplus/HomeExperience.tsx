@@ -627,6 +627,10 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             // showing on reloads and return visits (the owner's Android, 2026-12-13)
             const phoneLate = el.classList.contains('hl-ph') && window.matchMedia('(max-width: 680px)').matches;
             if (phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 });
+            // the same on desktop (owner, 2026-12-14): on the built site a fromTo's start wasn't applied until the
+            // tween began, so the side arches showed for ~0.7s on reloads and return visits, then vanished and rose
+            if (!phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` });
+            if (sideCaps.length) gsap.set(sideCaps, { opacity: 0, y: 8 });
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
             if (wordEl) {
@@ -636,7 +640,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               intro.fromTo(tagSubs, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.45');
             }
             if (sideArches.length && !phoneLate) {
-              intro.fromTo(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` }, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
+              intro.to(sideArches, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
             }
             if (riseEl) {
               if (phoneLate) intro.addLabel('rise', '-=0.64');
@@ -676,7 +680,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               intro.to(sideArches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, onComplete: () => gsap.set(sideArches, { clipPath: 'none' }) }, '<');
             }
             if (sideCaps.length) {
-              intro.fromTo(sideCaps, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.45 }, '-=0.5');
+              intro.to(sideCaps, { opacity: 1, y: 0, duration: 0.45 }, '-=0.5');
             }
           }
         }
