@@ -1,5 +1,21 @@
 # Options that are live
 
+## Home hero: how the side arches come in (2026-12-14, branch `v4`)
+
+`/?sides=` in `HomeExperience.tsx` (`SIDES_OPTIONS`), with a "Side arches" group in the dock. Every size: desktop's
+brows and lashes arches and the phone badges. All start 0.42s after Tati's photo starts rising.
+
+| Key | What it does |
+| --- | --- |
+| `current` (default) | A flat edge rises inside each arch, the way Tati's photo does |
+| `fan` | Swung in toward Tati round a hub below her, they fan out to their places. Desktop: from behind her |
+| `peek` | Desktop: tucked behind Tati, they pop out to the sides with a small overshoot, like the menu's eye from its line. Phones: they pop up from the bottom edge |
+| `bloom` | The arch frame grows up from its baseline over a photo that stays still, with a small overshoot |
+| `unfold` | Edge-on, hinged on the side next to Tati, they swing open like doors |
+
+Links: http://localhost:3000/?sides=fan, `?sides=peek`, `?sides=bloom`, `?sides=unfold`, `?sides=current`.
+On phones the badges overlap Tati's corners in front of her, so fan and peek play in front there.
+
 ## Home hero on phones (2026-12-13, branch `v4`)
 
 The owner felt the single phone arch puts only Tati's face up front, where desktop balances her with the brows and

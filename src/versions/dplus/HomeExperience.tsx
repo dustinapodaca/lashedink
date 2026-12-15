@@ -20,17 +20,22 @@ const isArchPhone = (h: string): h is (typeof ARCH_PHONE)[number] => (ARCH_PHONE
 export const RESULTS_OPTIONS = ['marquee', 'depth', 'current'] as const;
 export const SERVICES_OPTIONS = ['cinema', 'sheets', 'gallery', 'current'] as const;
 export const PROOF_OPTIONS = ['rail', 'scale', 'current'] as const;
+// How the brows and lashes arches come in after Tati (owner, 2026-12-14), at /?sides=fan|peek|bloom|unfold|current.
+// current (the flat rise inside each arch, like Tati's photo) is the default until the owner picks.
+export const SIDES_OPTIONS = ['fan', 'peek', 'bloom', 'unfold', 'current'] as const;
 
 export type HeroOpt = (typeof HERO_OPTIONS)[number];
 export type ResultsOpt = (typeof RESULTS_OPTIONS)[number];
 export type ServicesOpt = (typeof SERVICES_OPTIONS)[number];
 export type ProofOpt = (typeof PROOF_OPTIONS)[number];
+export type SidesOpt = (typeof SIDES_OPTIONS)[number];
 
 const DEFAULTS = {
   hero: 'arch-badges' as HeroOpt, // owner picked badges for phones, 2026-12-13 (desktop is logo-arch exactly)
   results: 'marquee' as ResultsOpt,
   services: 'cinema' as ServicesOpt,
   proof: 'rail' as ProofOpt,
+  sides: 'current' as SidesOpt, // the flat rise (owner, 2026-12-14); four others to compare
 };
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
@@ -291,6 +296,10 @@ const OPT_LABELS: Record<string, string> = {
   rail: 'Rail',
   scale: 'Scale',
   current: 'Curr',
+  fan: 'Fan',
+  peek: 'Peek',
+  bloom: 'Bloom',
+  unfold: 'Unfold',
 };
 
 function pickOpt<T extends readonly string[]>(value: string | null, allowed: T, fallback: T[number]): T[number] {
@@ -342,6 +351,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [results, setResults] = useState<ResultsOpt>(DEFAULTS.results);
   const [services, setServices] = useState<ServicesOpt>(DEFAULTS.services);
   const [proof, setProof] = useState<ProofOpt>(DEFAULTS.proof);
+  const [sides, setSides] = useState<SidesOpt>(DEFAULTS.sides);
   const [showDock, setShowDock] = useState(false);
 
   // Scrollytelling & interactive states
@@ -376,7 +386,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setResults(r);
       setServices(s);
       setProof(p);
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof');
+      setSides(pickOpt(sp.get('sides'), SIDES_OPTIONS, DEFAULTS.sides));
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides');
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -627,7 +638,42 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             // desktop too (owner, 2026-12-14): the side arches come up after Tati with the same flat rise, and their
             // hidden state is set here as well (on the built site a fromTo's start wasn't applied until the tween
             // began, so they showed for ~0.7s on reloads and return visits, then vanished and rose)
-            if (sideArches.length) gsap.set(sideArches, { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 });
+            // ?sides= (owner, 2026-12-14): how the side arches come in. Measured before anything moves: each arch's
+            // box and its offset from Tati's centre line (s is -1 for the left arch, 1 for the right).
+            const trio = el.querySelector<HTMLElement>('.hl-trio');
+            const sc = slot.getBoundingClientRect();
+            const geo = Array.from(sideArches).map((a) => {
+              const r = a.getBoundingClientRect();
+              const dx = sc.left + sc.width / 2 - (r.left + r.width / 2);
+              return { a, r, dx, s: dx > 0 ? -1 : 1, img: a.querySelector<HTMLElement>('img') };
+            });
+            // fan and peek come out from behind Tati: on desktop the arches sit a layer below her photo (cut to her
+            // arch) until they're out. On phones the badges overlap her corners in front, so they stay in front and
+            // start no further in than her edge.
+            const behind = !phoneLate && (sides === 'fan' || sides === 'peek');
+            if (sideArches.length) {
+              gsap.set(sideArches, sides === 'current' ? { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 } : { clipPath: 'none', opacity: 0 });
+              if (behind && trio) gsap.set(trio, { zIndex: 1 });
+              geo.forEach(({ a, r, dx, s, img: im }) => {
+                if (sides === 'fan') {
+                  // swung in toward Tati round a hub below her centre line, like a closed hand of cards
+                  const K = r.height * 1.2;
+                  const th = (Math.atan(Math.abs(dx) / (K + r.height / 2)) * 180) / Math.PI;
+                  gsap.set(a, { transformOrigin: `${r.width / 2 + dx}px ${r.height + K}px`, rotation: -s * th * (phoneLate ? 0.55 : 1) });
+                  if (phoneLate) gsap.set(a, { clipPath: 'inset(100% 0% 0% 0%)' });
+                } else if (sides === 'peek') {
+                  // desktop: tucked behind Tati, centred on her; phones: just under the hero's bottom edge
+                  gsap.set(a, phoneLate ? { yPercent: 104 } : { x: dx });
+                } else if (sides === 'bloom') {
+                  // the frame grows up from its baseline over a photo that stays still (counter-scaled)
+                  gsap.set(a, { transformOrigin: '50% 100%', scale: 0.2 });
+                  if (im) gsap.set(im, { transformOrigin: '50% 100%', scale: 5 });
+                } else if (sides === 'unfold') {
+                  // edge-on, hinged on the side next to Tati, opening out like a door
+                  gsap.set(a, { transformOrigin: s < 0 ? '100% 50%' : '0% 50%', transformPerspective: 900, rotationY: s < 0 ? -88 : 88 });
+                }
+              });
+            }
             if (sideCaps.length) gsap.set(sideCaps, { opacity: 0, y: 8 });
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
@@ -673,7 +719,31 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               // border-radius), not a rounded clip that reshapes as it grows and reads as closing in from the sides
               // (owner, 2026-12-14)
               intro.set(sideArches, { opacity: 1 }, '<+0.42');
-              intro.to(sideArches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, onComplete: () => gsap.set(sideArches, { clipPath: 'none' }) }, '<');
+              if (sides === 'current') {
+                intro.to(sideArches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.0, onComplete: () => gsap.set(sideArches, { clipPath: 'none' }) }, '<');
+              } else if (sides === 'fan') {
+                intro.to(sideArches, { rotation: 0, duration: 1.15, ease: 'expo.out' }, '<');
+                if (phoneLate) intro.to(sideArches, { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.5, ease: 'power3.out', onComplete: () => gsap.set(sideArches, { clipPath: 'none' }) }, '<');
+              } else if (sides === 'peek') {
+                // out with a little overshoot, the way the menu's eye comes out from behind its line
+                intro.to(sideArches, phoneLate ? { yPercent: 0, duration: 0.8, ease: 'back.out(1.6)' } : { x: 0, duration: 0.95, ease: 'back.out(1.4)' }, '<');
+              } else if (sides === 'bloom') {
+                const k = { v: 0.2 };
+                intro.to(k, {
+                  v: 1,
+                  duration: 0.95,
+                  ease: 'back.out(1.3)',
+                  onUpdate: () => {
+                    geo.forEach(({ a, img: im }) => {
+                      gsap.set(a, { scale: k.v });
+                      if (im) gsap.set(im, { scale: 1 / k.v });
+                    });
+                  },
+                }, '<');
+              } else if (sides === 'unfold') {
+                intro.to(sideArches, { rotationY: 0, duration: 1.2, ease: 'expo.out' }, '<');
+              }
+              if (behind && trio) intro.call(() => gsap.set(trio, { clearProps: 'zIndex' }));
             }
             if (sideCaps.length) {
               intro.to(sideCaps, { opacity: 1, y: 0, duration: 0.45 }, '-=0.5');
@@ -926,7 +996,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       cinemaStRef.current = null;
       ctx.revert();
     };
-  }, [hero, results, services, proof]);
+  }, [hero, results, services, proof, sides]);
 
   // Track active group in Services Gallery sticky aside
   useEffect(() => {
@@ -948,7 +1018,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     return () => io.disconnect();
   }, [services]);
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -957,6 +1027,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'results') setResults(val as ResultsOpt);
     if (key === 'services') setServices(val as ServicesOpt);
     if (key === 'proof') setProof(val as ProofOpt);
+    if (key === 'sides') setSides(val as SidesOpt);
     setShowDock(true);
   };
 
@@ -2111,6 +2182,22 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                       className="opt-pill"
                       aria-pressed={hero === v}
                       onClick={() => updateParam('hero', v)}
+                    >
+                      {OPT_LABELS[v] ?? v}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <div className="opt-group">
+                <span>Side arches</span>
+                <div className="opt-pills">
+                  {SIDES_OPTIONS.map((v) => (
+                    <button
+                      key={v}
+                      type="button"
+                      className="opt-pill"
+                      aria-pressed={sides === v}
+                      onClick={() => updateParam('sides', v)}
                     >
                       {OPT_LABELS[v] ?? v}
                     </button>
