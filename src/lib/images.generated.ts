@@ -291,10 +291,10 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 2048
   },
   "/images/picks/tati-black.jpg": {
-    "src": "/images/opt/picks-tati-black-900.826a903d.webp",
-    "srcSet": "/images/opt/picks-tati-black-480.1874eea5.webp 480w, /images/opt/picks-tati-black-800.92e2f93a.webp 800w, /images/opt/picks-tati-black-900.826a903d.webp 900w",
+    "src": "/images/opt/picks-tati-black-900.e9c734ad.webp",
+    "srcSet": "/images/opt/picks-tati-black-480.04f6831f.webp 480w, /images/opt/picks-tati-black-800.8d9986be.webp 800w, /images/opt/picks-tati-black-900.e9c734ad.webp 900w",
     "width": 900,
-    "height": 1125
+    "height": 1325
   },
   "/images/picks/tati-work.jpg": {
     "src": "/images/opt/picks-tati-work-1200.45fde2da.webp",
