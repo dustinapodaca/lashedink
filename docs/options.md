@@ -1,5 +1,21 @@
 # Options that are live
 
+## Home services: the photo behind each service (2026-12-14, branch `v4`)
+
+The owner asked for four photo options per service for the desktop cinema section (901px and up; phones show
+cards). The photos and their notes are in `src/versions/dplus/cinemaPhotos.ts`, one switch per service, with
+"Lashes photo", "Brows photo" and "Lips photo" groups in the Home dock. `current` stays the default until the owner
+picks; 1 is my pick for each. The brows and lips options are the "after" half of stacked before-and-after photos
+(`assets/images-src/picks/cin-*.jpg`), so no seam crosses the screen.
+
+| Parameter | Values | Default | Photos |
+| --- | --- | --- | --- |
+| `lashbg` | `current` \| `1` \| `2` \| `3` \| `4` | `current` | 1 `lash-24` volume fan, 2 `classic-3` (sharpest, mask at the edge), 3 `hybrid-cover`, 4 `volume-1` (mask strap) |
+| `browbg` | `current` \| `1` \| `2` \| `3` \| `4` | `current` | 1 `powder-3` after, 2 `brow-28` after, 3 `b2` after, 4 `powder-4` after |
+| `lipbg` | `current` \| `1` \| `2` \| `3` \| `4` | `current` | 1 `lip-05` after (deep red), 2 `lip-04` after, 3 `lip-03` after (coral), 4 `lip-08` after |
+
+Side by side: http://localhost:3000/compare/photos. On the page: `http://localhost:3000/?lashbg=1&browbg=1&lipbg=1#services`.
+
 ## Home hero: how the side arches come in (2026-12-14, branch `v4`)
 
 `/?sides=` in `HomeExperience.tsx` (`SIDES_OPTIONS`), with a "Side arches" group in the dock. Every size: desktop's

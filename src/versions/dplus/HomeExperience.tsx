@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
+import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
 
 // Home scrollytelling round 2 (2026-12-12), tailored to owner direction:
 //   - Kept: logo-first hero simplicity (no nav logo at scroll 0), Results=marquee, Proof=rail
@@ -58,9 +59,6 @@ const SERVICE_GROUPS: {
   label: string;
   note: string;
   tone: 'sand' | 'linen' | 'cocoa';
-  coverImg: string;
-  coverAlt: string;
-  coverPos: string;
   ctaLabel: string;
   ctaHref: string;
   ctaExternal: boolean;
@@ -70,9 +68,6 @@ const SERVICE_GROUPS: {
     label: 'Lashes',
     note: 'Fills within 4 weeks. Come with clean lashes. Book directly online.',
     tone: 'sand',
-    coverImg: '/images/tati/lash-cinema.jpg',
-    coverAlt: 'Lash extensions close-up, eyes open and closed',
-    coverPos: '50% 60%',
     ctaLabel: 'Book lashes on Square',
     ctaHref: BOOKING_URL,
     ctaExternal: true,
@@ -82,9 +77,6 @@ const SERVICE_GROUPS: {
     label: 'Brows',
     note: 'Permanent makeup starts with a free consultation. First session 2 to 3 hours, touch-up 6 weeks later.',
     tone: 'linen',
-    coverImg: '/images/tati/brows-cinema.jpg',
-    coverAlt: 'Microblading brow before and after close-up',
-    coverPos: '50% 40%',
     ctaLabel: 'Request free brow consult',
     ctaHref: '/contact',
     ctaExternal: false,
@@ -94,9 +86,6 @@ const SERVICE_GROUPS: {
     label: 'Lips',
     note: 'Permanent makeup for tone and definition. Every lip service begins with a free consultation.',
     tone: 'cocoa',
-    coverImg: '/images/tati/lips-cinema.jpg',
-    coverAlt: 'Lip blush before and after, glossy red',
-    coverPos: '50% 50%',
     ctaLabel: 'Request free lip consult',
     ctaHref: '/contact',
     ctaExternal: false,
@@ -352,6 +341,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [services, setServices] = useState<ServicesOpt>(DEFAULTS.services);
   const [proof, setProof] = useState<ProofOpt>(DEFAULTS.proof);
   const [sides, setSides] = useState<SidesOpt>(DEFAULTS.sides);
+  // which photo sits behind each service in the cinema section (cinemaPhotos.ts, owner 2026-12-14)
+  const [cinemaPhoto, setCinemaPhoto] = useState<Record<CinemaService, CinemaPhotoKey>>({ lashes: 'current', brows: 'current', lips: 'current' });
   const [showDock, setShowDock] = useState(false);
 
   // Scrollytelling & interactive states
@@ -387,7 +378,13 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setServices(s);
       setProof(p);
       setSides(pickOpt(sp.get('sides'), SIDES_OPTIONS, DEFAULTS.sides));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides');
+      setCinemaPhoto({
+        lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
+        brows: pickCinemaKey(sp.get(CINEMA_PARAM.brows)),
+        lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
+      });
+      const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1025,6 +1022,15 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     return () => io.disconnect();
   }, [services]);
 
+  const updatePhoto = (svc: CinemaService, val: CinemaPhotoKey) => {
+    const url = new URL(window.location.href);
+    url.searchParams.set(CINEMA_PARAM[svc], val);
+    url.searchParams.set('compare', '1');
+    window.history.replaceState({}, '', url.toString());
+    setCinemaPhoto((prev) => ({ ...prev, [svc]: val }));
+    setShowDock(true);
+  };
+
   const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
@@ -1503,16 +1509,20 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   Lashes, brows and lips
                 </h2>
                 <div className="svc-cinema-bgs" aria-hidden="true">
-                  {SERVICE_GROUPS.map((grp, idx) => (
-                    <div className={`svc-cinema-bg${cinemaIdx === idx ? ' on' : ''}`} key={grp.id}>
-                      <img
-                        {...responsive(grp.coverImg, SLOT.band)}
-                        alt={grp.coverAlt}
-                        style={{ objectPosition: grp.coverPos }}
-                        loading="lazy"
-                      />
-                    </div>
-                  ))}
+                  {SERVICE_GROUPS.map((grp, idx) => {
+                    const photo = CINEMA_PHOTOS[grp.id][cinemaPhoto[grp.id]];
+                    return (
+                      <div className={`svc-cinema-bg${cinemaIdx === idx ? ' on' : ''}`} key={grp.id}>
+                        <img
+                          key={photo.img}
+                          {...responsive(photo.img, SLOT.band)}
+                          alt={photo.alt}
+                          style={{ objectPosition: photo.pos }}
+                          loading="lazy"
+                        />
+                      </div>
+                    );
+                  })}
                 </div>
                 <div className="svc-cinema-scrim" aria-hidden="true" />
                 <div className="w svc-cinema-inner">
@@ -1881,8 +1891,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             <div className="arch" id="tatiFrame">
               <img
                 id="tatiImg"
-                {...responsive('/images/picks/tati-work.jpg', SLOT.portraitV2)}
-                alt="Tati applying lash extensions in her studio"
+                {...responsive('/images/picks/tati-black.jpg', SLOT.portraitV2)}
+                alt="Tatiana Herran in a black top, smiling"
                 loading="lazy"
               />
             </div>
@@ -2227,6 +2237,25 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   ))}
                 </div>
               </div>
+              {services === 'cinema' &&
+                (['lashes', 'brows', 'lips'] as const).map((svc) => (
+                  <div className="opt-group" key={svc}>
+                    <span>{svc === 'lashes' ? 'Lashes photo' : svc === 'brows' ? 'Brows photo' : 'Lips photo'}</span>
+                    <div className="opt-pills">
+                      {CINEMA_PHOTO_KEYS.map((v) => (
+                        <button
+                          key={v}
+                          type="button"
+                          className="opt-pill"
+                          aria-pressed={cinemaPhoto[svc] === v}
+                          onClick={() => updatePhoto(svc, v)}
+                        >
+                          {v === 'current' ? 'Curr' : v}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                ))}
               <div className="opt-group">
                 <span>Results</span>
                 <div className="opt-pills">
@@ -2263,6 +2292,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             <div className="opt-dock-links">
               <a className="opt-dock-link" href="/compare">
                 Side-by-side compare
+              </a>
+              <a className="opt-dock-link" href="/compare/photos">
+                Services photos side by side
               </a>
               <button
                 type="button"

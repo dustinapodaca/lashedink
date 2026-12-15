@@ -224,6 +224,54 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1440,
     "height": 1440
   },
+  "/images/picks/cin-brows-b2.jpg": {
+    "src": "/images/opt/picks-cin-brows-b2-1200.ebdf247a.webp",
+    "srcSet": "/images/opt/picks-cin-brows-b2-480.c7cf0724.webp 480w, /images/opt/picks-cin-brows-b2-800.98ba4de0.webp 800w, /images/opt/picks-cin-brows-b2-1200.ebdf247a.webp 1200w, /images/opt/picks-cin-brows-b2-1600.5c86c021.webp 1600w, /images/opt/picks-cin-brows-b2-2000.d26bc1a9.webp 2000w, /images/opt/picks-cin-brows-b2-2048.75947733.webp 2048w",
+    "width": 2048,
+    "height": 1016
+  },
+  "/images/picks/cin-brows-brow28.jpg": {
+    "src": "/images/opt/picks-cin-brows-brow28-1200.21de2b25.webp",
+    "srcSet": "/images/opt/picks-cin-brows-brow28-480.c49ace24.webp 480w, /images/opt/picks-cin-brows-brow28-800.c96549c7.webp 800w, /images/opt/picks-cin-brows-brow28-1200.21de2b25.webp 1200w, /images/opt/picks-cin-brows-brow28-1600.3a940396.webp 1600w, /images/opt/picks-cin-brows-brow28-2000.7d97e2de.webp 2000w, /images/opt/picks-cin-brows-brow28-2048.42dc48c9.webp 2048w",
+    "width": 2048,
+    "height": 1241
+  },
+  "/images/picks/cin-brows-powder3.jpg": {
+    "src": "/images/opt/picks-cin-brows-powder3-1200.df1ca439.webp",
+    "srcSet": "/images/opt/picks-cin-brows-powder3-480.7ef345d2.webp 480w, /images/opt/picks-cin-brows-powder3-800.f3b01629.webp 800w, /images/opt/picks-cin-brows-powder3-1200.df1ca439.webp 1200w, /images/opt/picks-cin-brows-powder3-1600.5710f5fd.webp 1600w, /images/opt/picks-cin-brows-powder3-2000.e4cdced7.webp 2000w, /images/opt/picks-cin-brows-powder3-2017.05d77318.webp 2017w",
+    "width": 2017,
+    "height": 1129
+  },
+  "/images/picks/cin-brows-powder4.jpg": {
+    "src": "/images/opt/picks-cin-brows-powder4-1200.b3ca6b88.webp",
+    "srcSet": "/images/opt/picks-cin-brows-powder4-480.adc019ca.webp 480w, /images/opt/picks-cin-brows-powder4-800.7d96f917.webp 800w, /images/opt/picks-cin-brows-powder4-1200.b3ca6b88.webp 1200w, /images/opt/picks-cin-brows-powder4-1600.9616f24f.webp 1600w, /images/opt/picks-cin-brows-powder4-2000.7b3a9f80.webp 2000w, /images/opt/picks-cin-brows-powder4-2048.cd213e80.webp 2048w",
+    "width": 2048,
+    "height": 1016
+  },
+  "/images/picks/cin-lips-lip03.jpg": {
+    "src": "/images/opt/picks-cin-lips-lip03-1200.f2220173.webp",
+    "srcSet": "/images/opt/picks-cin-lips-lip03-480.3a7de66b.webp 480w, /images/opt/picks-cin-lips-lip03-800.4ecea0b7.webp 800w, /images/opt/picks-cin-lips-lip03-1200.f2220173.webp 1200w, /images/opt/picks-cin-lips-lip03-1600.731d14de.webp 1600w, /images/opt/picks-cin-lips-lip03-1877.c2a6ece6.webp 1877w",
+    "width": 1877,
+    "height": 897
+  },
+  "/images/picks/cin-lips-lip04.jpg": {
+    "src": "/images/opt/picks-cin-lips-lip04-1200.9bcc9a21.webp",
+    "srcSet": "/images/opt/picks-cin-lips-lip04-480.897b0edf.webp 480w, /images/opt/picks-cin-lips-lip04-800.185f06b4.webp 800w, /images/opt/picks-cin-lips-lip04-1200.9bcc9a21.webp 1200w, /images/opt/picks-cin-lips-lip04-1600.98ca4c0c.webp 1600w, /images/opt/picks-cin-lips-lip04-2000.f121b1af.webp 2000w, /images/opt/picks-cin-lips-lip04-2048.78523856.webp 2048w",
+    "width": 2048,
+    "height": 1016
+  },
+  "/images/picks/cin-lips-lip05.jpg": {
+    "src": "/images/opt/picks-cin-lips-lip05-1200.f3f7f048.webp",
+    "srcSet": "/images/opt/picks-cin-lips-lip05-480.b8bd89f4.webp 480w, /images/opt/picks-cin-lips-lip05-800.88eb2705.webp 800w, /images/opt/picks-cin-lips-lip05-1200.f3f7f048.webp 1200w, /images/opt/picks-cin-lips-lip05-1600.bd63dff9.webp 1600w, /images/opt/picks-cin-lips-lip05-2000.bbd8c261.webp 2000w, /images/opt/picks-cin-lips-lip05-2048.bd2bac94.webp 2048w",
+    "width": 2048,
+    "height": 1016
+  },
+  "/images/picks/cin-lips-lip08.jpg": {
+    "src": "/images/opt/picks-cin-lips-lip08-1200.f6e3325d.webp",
+    "srcSet": "/images/opt/picks-cin-lips-lip08-480.b2578377.webp 480w, /images/opt/picks-cin-lips-lip08-800.3aad75b4.webp 800w, /images/opt/picks-cin-lips-lip08-1200.f6e3325d.webp 1200w, /images/opt/picks-cin-lips-lip08-1440.c534cd2f.webp 1440w",
+    "width": 1440,
+    "height": 714
+  },
   "/images/picks/hero-brows.jpg": {
     "src": "/images/opt/picks-hero-brows-520.f2cdb0b0.webp",
     "srcSet": "/images/opt/picks-hero-brows-480.361c22c6.webp 480w, /images/opt/picks-hero-brows-520.f2cdb0b0.webp 520w",
@@ -242,6 +290,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2048,
     "height": 2048
   },
+  "/images/picks/tati-black.jpg": {
+    "src": "/images/opt/picks-tati-black-900.826a903d.webp",
+    "srcSet": "/images/opt/picks-tati-black-480.1874eea5.webp 480w, /images/opt/picks-tati-black-800.92e2f93a.webp 800w, /images/opt/picks-tati-black-900.826a903d.webp 900w",
+    "width": 900,
+    "height": 1125
+  },
   "/images/picks/tati-work.jpg": {
     "src": "/images/opt/picks-tati-work-1200.45fde2da.webp",
     "srcSet": "/images/opt/picks-tati-work-480.a85e1685.webp 480w, /images/opt/picks-tati-work-800.60c21e5c.webp 800w, /images/opt/picks-tati-work-1200.45fde2da.webp 1200w, /images/opt/picks-tati-work-1600.0b137d52.webp 1600w, /images/opt/picks-tati-work-2000.51c08f50.webp 2000w, /images/opt/picks-tati-work-2400.5792f694.webp 2400w, /images/opt/picks-tati-work-2861.bce7944d.webp 2861w",
@@ -249,8 +303,8 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 3576
   },
   "/images/tati/brows-cinema.jpg": {
-    "src": "/images/opt/tati-brows-cinema-1024.d0adbb2e.webp",
-    "srcSet": "/images/opt/tati-brows-cinema-480.806d032e.webp 480w, /images/opt/tati-brows-cinema-800.fb033b4d.webp 800w, /images/opt/tati-brows-cinema-1024.d0adbb2e.webp 1024w",
+    "src": "/images/opt/tati-brows-cinema-1024.79151c8e.webp",
+    "srcSet": "/images/opt/tati-brows-cinema-480.f823261c.webp 480w, /images/opt/tati-brows-cinema-800.88796c1e.webp 800w, /images/opt/tati-brows-cinema-1024.79151c8e.webp 1024w",
     "width": 1024,
     "height": 1024
   },
@@ -351,8 +405,8 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 1440
   },
   "/images/tati/lips-cinema.jpg": {
-    "src": "/images/opt/tati-lips-cinema-1024.35c22092.webp",
-    "srcSet": "/images/opt/tati-lips-cinema-480.309c43d2.webp 480w, /images/opt/tati-lips-cinema-800.e0638dd9.webp 800w, /images/opt/tati-lips-cinema-1024.35c22092.webp 1024w",
+    "src": "/images/opt/tati-lips-cinema-1024.3299f4c5.webp",
+    "srcSet": "/images/opt/tati-lips-cinema-480.65fa8926.webp 480w, /images/opt/tati-lips-cinema-800.15af73a4.webp 800w, /images/opt/tati-lips-cinema-1024.3299f4c5.webp 1024w",
     "width": 1024,
     "height": 944
   },
@@ -1221,8 +1275,8 @@ export const IMAGES: Record<string, ImageEntry> = {
     "height": 437
   },
   "/images/instagram/studio/studio-01.jpg": {
-    "src": "/images/opt/instagram-studio-studio-01-1022.72617e86.webp",
-    "srcSet": "/images/opt/instagram-studio-studio-01-480.383cb91f.webp 480w, /images/opt/instagram-studio-studio-01-800.d8804052.webp 800w, /images/opt/instagram-studio-studio-01-1022.72617e86.webp 1022w",
+    "src": "/images/opt/instagram-studio-studio-01-1022.2b54bba2.webp",
+    "srcSet": "/images/opt/instagram-studio-studio-01-480.4f3b241e.webp 480w, /images/opt/instagram-studio-studio-01-800.9940b58f.webp 800w, /images/opt/instagram-studio-studio-01-1022.2b54bba2.webp 1022w",
     "width": 1022,
     "height": 1024
   },
