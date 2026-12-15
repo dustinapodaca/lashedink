@@ -611,7 +611,6 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             const sideCaps = el.querySelectorAll<HTMLElement>('.hl-side-cap, .hl-mono-note');
             const wordEl = el.querySelector<HTMLElement>('.hl-word');
             const tagSubs = el.querySelectorAll<HTMLElement>('.hl-tag, .hl-sub');
-            const R = 'round 999px 999px 0px 0px';
             const up = { p: 0 };
             const riseTo = () => {
               if (!riseEl) return;
@@ -621,15 +620,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               riseEl.style.clipPath = `inset(${(from + (to - from) * up.p).toFixed(2)}px 0px 0px 0px)`;
             };
             if (tagSubs.length) gsap.set(tagSubs, { y: 14, opacity: 0 });
-            // phone versions with side arches (badges and the others, 680px and down): Tati's arch rises first and the
-            // small arches follow, one after the other (owner, 2026-12-13); elsewhere they rise together as before.
+            // Tati's arch rises first and the side arches follow together (phones 2026-12-13, desktop 2026-12-14).
             // Their hidden state is set here, before hl-in lifts the CSS one: a fromTo later in the timeline left them
             // showing on reloads and return visits (the owner's Android, 2026-12-13)
             const phoneLate = el.classList.contains('hl-ph') && window.matchMedia('(max-width: 680px)').matches;
-            if (phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 });
-            // the same on desktop (owner, 2026-12-14): on the built site a fromTo's start wasn't applied until the
-            // tween began, so the side arches showed for ~0.7s on reloads and return visits, then vanished and rose
-            if (!phoneLate && sideArches.length) gsap.set(sideArches, { clipPath: `inset(100% 0% 0% 0% ${R})` });
+            // desktop too (owner, 2026-12-14): the side arches come up after Tati with the same flat rise, and their
+            // hidden state is set here as well (on the built site a fromTo's start wasn't applied until the tween
+            // began, so they showed for ~0.7s on reloads and return visits, then vanished and rose)
+            if (sideArches.length) gsap.set(sideArches, { clipPath: 'inset(100% 0% 0% 0%)', opacity: 0 });
             if (sideCaps.length) gsap.set(sideCaps, { opacity: 0, y: 8 });
             el.classList.add('hl-in');
             const intro = gsap.timeline({ defaults: { ease: 'expo.out' } });
@@ -639,11 +637,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             if (tagSubs.length) {
               intro.fromTo(tagSubs, { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.7, stagger: 0.06 }, '-=0.45');
             }
-            if (sideArches.length && !phoneLate) {
-              intro.to(sideArches, { clipPath: `inset(0% 0% 0% 0% ${R})`, duration: 1.0 }, '-=0.7');
-            }
             if (riseEl) {
-              if (phoneLate) intro.addLabel('rise', '-=0.64');
+              // same moment Tati rose at before, when the side arches led her by 0.06s
+              intro.addLabel('rise', '-=0.64');
               intro.fromTo(
                 up,
                 { p: 0 },
@@ -656,7 +652,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                     riseEl.style.clipPath = 'none';
                   },
                 },
-                phoneLate ? 'rise' : '<+0.06'
+                'rise'
               );
               // on phones Tati's arch waits for her photo (at most 2.5s), so it never rises empty and the small
               // arches, whose photos are lighter and arrive first, never come in ahead of her
@@ -672,7 +668,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 });
               }
             }
-            if (sideArches.length && phoneLate) {
+            if (sideArches.length) {
               // both rise together the way Tati's photo does: a flat edge moving up inside the badge's own arch (its
               // border-radius), not a rounded clip that reshapes as it grows and reads as closing in from the sides
               // (owner, 2026-12-14)
