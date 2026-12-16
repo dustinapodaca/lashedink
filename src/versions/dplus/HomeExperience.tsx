@@ -399,6 +399,45 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     return () => window.removeEventListener('popstate', syncFromUrl);
   }, []);
 
+  // Phones: the address bar hides on the first scroll and the screen gets 50 to 90px taller, but the pinned hero and
+  // services reel were sized to the screen with the bar showing (100svh), so they sat short with the next section
+  // showing under them. When scrolling stops in or above the hero, the screen height goes into --vhp (the Home
+  // sections' height, styles/*.css) and ScrollTrigger measures again; the same when the bar comes back at the top.
+  // Further down it waits, since measuring there would shift the page under the visitor (owner, 2026-12-16).
+  useEffect(() => {
+    if (!window.matchMedia('(pointer: coarse)').matches) return;
+    const root = document.documentElement;
+    let w = window.innerWidth;
+    let applied = window.innerHeight;
+    let t = 0;
+    const settle = () => {
+      if (window.innerWidth !== w) {
+        // Turned sideways: back to svh, and ScrollTrigger measures again by itself.
+        w = window.innerWidth;
+        applied = window.innerHeight;
+        root.style.removeProperty('--vhp');
+        return;
+      }
+      window.clearTimeout(t);
+      t = window.setTimeout(() => {
+        const h = window.innerHeight;
+        if (Math.abs(h - applied) < 24) return;
+        if (window.scrollY > (window.__heroEnd ?? h)) return;
+        applied = h;
+        root.style.setProperty('--vhp', `${h}px`);
+        ScrollTrigger.refresh();
+      }, 220);
+    };
+    window.addEventListener('resize', settle);
+    window.addEventListener('scroll', settle, { passive: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('resize', settle);
+      window.removeEventListener('scroll', settle);
+      root.style.removeProperty('--vhp');
+    };
+  }, []);
+
   // GSAP ScrollTrigger timelines cleanly managed inside gsap.context()
   useEffect(() => {
     document.body.dataset.hero = hero;

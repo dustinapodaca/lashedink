@@ -18,7 +18,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    - clean unmasked lash photo + whisper captions instead of dark pills
    - Tatiana's face centered in closed arch, clean dark scrim below face on mobile
    ========================================================= */
-.hl-arch{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
+.hl-arch{position:relative;z-index:45;height:calc(var(--vhp,100svh) - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
 .hl-top{position:absolute;left:0;right:0;top:2.5vh;text-align:center;padding:0 16px;z-index:4;will-change:transform,opacity}
 .hl-mono .hl-top,.hl-trip .hl-top{position:relative;top:auto;padding:clamp(12px,2.4vh,30px) var(--gut) 0}
 .hl-word{width:min(1040px,86vw);height:auto;margin:0 auto;display:block}
@@ -74,7 +74,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
   .hl-arch .hl-side{display:none}
   /* the arch fills the screen below the words, about 40px under them on every phone (owner, 2026-12-13; was a fixed
      49svh, 156px gap at 390x844). The words grow with the width up to ~450px, so the arch's top follows 47vw, capped */
-  .hl-arch .hl-center-slot{width:min(76vw,330px);height:clamp(320px,calc(100svh - 132px - min(47vw,212px)),640px)}
+  .hl-arch .hl-center-slot{width:min(76vw,330px);height:clamp(320px,calc(var(--vhp,100svh) - 132px - min(47vw,212px)),640px)}
   .hl-side-cap{padding:4px 10px;font-size:11px;bottom:10px}
   .hl-media img{object-position:56% 18%}
   .hl-say{bottom:6vh}
@@ -86,7 +86,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    brows and lashes work back on phones, so the first screen is not only Tati's face. Phones only (680px and down);
    from 681px up each is the three-arch hero unchanged. --hA is the single phone arch's height (above). */
 @media (max-width:680px){
-  .hl-ph{--hA:clamp(320px,calc(100svh - 132px - min(47vw,212px)),640px)}
+  .hl-ph{--hA:clamp(320px,calc(var(--vhp,100svh) - 132px - min(47vw,212px)),640px)}
   .hl-ph .hl-side{display:flex}
   /* hidden by opacity as well as the clip until the intro runs, so no browser shows them before Tati (owner saw them
      flash in first on a phone, 2026-12-13) */
@@ -134,7 +134,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    Same pure logo-first simplicity + no nav logo on load, with ONE wide
    architectural arch that never squeezes into slivers on phones.
    ========================================================= */
-.hl-mono{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:600px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.hl-mono{position:relative;z-index:45;height:calc(var(--vhp,100svh) - var(--nav));min-height:600px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
 .hl-mono-stage{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;padding:0 var(--gut);flex:1;min-height:0}
 .hl-mono-note{padding-bottom:clamp(22px,4vh,44px);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);will-change:transform,opacity}
 .hl-mono-note.r{text-align:right}
@@ -151,7 +151,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    Logo-first simplicity + no nav logo on load; wide editorial frames
    with quiet bottom caption rail and dramatic outward counter-glide.
    ========================================================= */
-.hl-trip{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:600px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.hl-trip{position:relative;z-index:45;height:calc(var(--vhp,100svh) - var(--nav));min-height:600px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
 .hl-trip-trio{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(10px,1.6vw,22px);align-items:end;padding:0 clamp(12px,2.5vw,32px);flex:1;min-height:0}
 .hl-trip-side{margin:0;height:clamp(220px,40svh,410px);position:relative;overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0;background:var(--sand);will-change:transform,opacity}
 .hl-trip-side img{width:100%;height:100%;object-fit:cover}
@@ -222,7 +222,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    Giant editorial serif categories on left over full-bleed macro photography;
    scroll or click smoothly shifts Lashes -> Brows -> Lips with crisp service drawer on right.
    ========================================================= */
-.svc-cinema{position:relative;z-index:45;min-height:calc(100svh - var(--nav));background:var(--photo-bg);color:var(--cream);overflow:hidden;display:grid;align-items:stretch}
+.svc-cinema{position:relative;z-index:45;min-height:calc(var(--vhp,100svh) - var(--nav));background:var(--photo-bg);color:var(--cream);overflow:hidden;display:grid;align-items:stretch}
 .svc-cinema-bgs{position:absolute;inset:0;z-index:1;overflow:hidden}
 .svc-cinema-bg{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .45s ease,transform .7s var(--ease-out)}
 .svc-cinema-bg.on{opacity:1;transform:scale(1)}
@@ -230,7 +230,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .svc-cinema-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(95deg,rgba(20,14,11,.84) 0%,rgba(20,14,11,.56) 48%,rgba(20,14,11,.76) 100%),linear-gradient(180deg,rgba(20,14,11,.42) 0%,rgba(20,14,11,.15) 45%,rgba(20,14,11,.74) 100%)}
 
 /* full width with the page margin from .w (148px at 1440, 51px at 1024), not 0, which left the words 6px from the edge at 1024 (2026-12-13) */
-.svc-cinema-inner{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,7vh,88px);min-height:calc(100svh - var(--nav))}
+.svc-cinema-inner{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,7vh,88px);min-height:calc(var(--vhp,100svh) - var(--nav))}
 .svc-cinema-nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .svc-cinema-btn{appearance:none;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font:400 clamp(48px,6.4vw,96px)/1.04 var(--display);letter-spacing:-.025em;color:rgba(243,235,228,.38);transition:color .22s ease,transform .22s var(--ease-out);display:inline-flex;align-items:baseline;gap:0}
 .svc-cinema-btn:active{transform:scale(.98)}
