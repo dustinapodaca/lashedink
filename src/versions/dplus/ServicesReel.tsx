@@ -14,7 +14,8 @@ import { responsive } from '@/lib/responsive';
 //                the words at the bottom left slide up out of a mask.
 //   arch-frames  1 and 3 together: Variant 1's arch, line and words (beside it, swapping sides), with Variant 3's
 //                photo of the next service as a larger rounded rectangle beside the arch, like the Services page on
-//                desktop, on the side away from the words (owner, 2026-12-16; it was a small arch at first).
+//                desktop, on the side away from the words (owner, 2026-12-16; it was a small arch at first). Lips,
+//                the last, gets a second lips photo there.
 //                Phones and upright tablets: just the one arch, laid out as in arch (owner, 2026-12-16).
 // Without motion (reduced motion or no JS) the three services stand one after another, no pin.
 
@@ -55,6 +56,13 @@ const FRAME_SIZES = '(max-width: 900px) 78vw, 430px';
 const THUMB_SIZES = '(max-width: 900px) 24vw, 130px';
 // arch-frames' rectangle: 66% of the frame's width on desktop (up to 284px); not shown up to 900px.
 const SIDE_SIZES = '290px';
+// arch-frames' rectangle for each service: the next service for lashes and brows, and for lips (nothing after it) a
+// second lips photo, a soft coral beside the deep red in the arch (owner, 2026-12-16).
+const SIDE_PHOTOS = [
+  { img: STEPS[1].img, pos: STEPS[1].pos, cap: `Next: ${STEPS[1].name}` },
+  { img: STEPS[2].img, pos: STEPS[2].pos, cap: `Next: ${STEPS[2].name}` },
+  { img: '/images/picks/cin-lips-lip03.jpg', pos: '50% 50%', cap: '' },
+];
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
 // from the bottom left, up, over the top and down the right.
@@ -96,10 +104,10 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
         gsap.set(imgs.slice(1), { yPercent: 8 });
         if (slide) gsap.set(texts.slice(1), { yPercent: 110, autoAlpha: 0 });
         else gsap.set(texts.slice(1), { y: 24, autoAlpha: 0 });
-        gsap.set(thumbEls.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
-        gsap.set(caps.slice(1), { yPercent: 110 });
-        gsap.set(sidePics.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
-        gsap.set(sideCaps.slice(1), { autoAlpha: 0 });
+        if (thumbEls.length > 1) gsap.set(thumbEls.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+        if (caps.length > 1) gsap.set(caps.slice(1), { yPercent: 110 });
+        if (sidePics.length > 1) gsap.set(sidePics.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+        if (sideCaps.length > 1) gsap.set(sideCaps.slice(1), { autoAlpha: 0 });
 
         // The first photo settles as the section comes up the screen.
         gsap.fromTo(
@@ -153,7 +161,7 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
             tl.to(sideCaps[i - 1], { autoAlpha: 0, duration: 0.25 }, at);
             if (sidePics[i]) {
               tl.to(sidePics[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out' }, at + 0.3);
-              tl.to(sideCaps[i], { autoAlpha: 1, duration: 0.3 }, at + 0.6);
+              if (sideCaps[i]) tl.to(sideCaps[i], { autoAlpha: 1, duration: 0.3 }, at + 0.6);
             }
           }
           if (slide) {
@@ -253,12 +261,12 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
             </div>
           ))}
           {sides &&
-            STEPS.slice(1).map((s, i) => (
-              <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.id}>
+            SIDE_PHOTOS.map((s, i) => (
+              <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.img}>
                 <div className="rl-side-photo">
                   <img {...responsive(s.img, SIDE_SIZES)} alt="" style={{ objectPosition: s.pos }} loading="lazy" />
                 </div>
-                <p className="rl-side-cap">Next: {s.name}</p>
+                {s.cap && <p className="rl-side-cap">{s.cap}</p>}
               </div>
             ))}
           {thumbs && (
