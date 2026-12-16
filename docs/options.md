@@ -31,7 +31,7 @@ reads at each use (measured: stem thickness against x-height): text, buttons and
 
 | Key | Face | Text / buttons, links / small labels |
 | --- | --- | --- |
-| `satoshi` (default, my pick, 2026-12-16) | Satoshi, 96.2% | 460 / 650 / 800 |
+| `satoshi` (default, my pick, 2026-12-16) | Satoshi, 102% (one size step larger than Jost-length lines, owner, 2026-12-16; was 96.2%) | 460 / 650 / 800 |
 | `general` | General Sans, 93.8% | 470 / 560 / 630 |
 | `switzer` | Switzer, 93.3% | 430 / 590 / 690 |
 | `current` | Jost, as before | 400 / 500 / 600 |

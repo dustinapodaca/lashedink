@@ -45,7 +45,8 @@ const satoshi = localFont({
   weight: '300 900',
   style: 'normal',
   display: 'swap',
-  declarations: [{ prop: 'size-adjust', value: '96.2%' }],
+  // 102%: one step larger than Jost-length lines (96.2%), about 17px to 18px for body text (owner, 2026-12-16).
+  declarations: [{ prop: 'size-adjust', value: '102%' }],
   variable: '--f-satoshi',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });
