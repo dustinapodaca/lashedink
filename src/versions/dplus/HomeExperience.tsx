@@ -21,7 +21,7 @@ const ARCH_PHONE = ['arch-fan', 'arch-badges', 'arch-pair', 'arch-cycle'] as con
 const isArchPhone = (h: string): h is (typeof ARCH_PHONE)[number] => (ARCH_PHONE as readonly string[]).includes(h);
 export const RESULTS_OPTIONS = ['marquee', 'depth', 'current'] as const;
 // Pinned reels after the owner's screen recording (2026-12-16): arch (its Variant 1), frames (Variant 3), arch-frames
-// (the two together), in ServicesReel.tsx. cinema stays the default until the owner picks.
+// (the two together), in ServicesReel.tsx. arch-frames is the default (owner picked it, 2026-12-16); cinema was before.
 export const SERVICES_OPTIONS = ['cinema', 'arch', 'frames', 'arch-frames', 'sheets', 'gallery', 'current'] as const;
 export const PROOF_OPTIONS = ['rail', 'scale', 'current'] as const;
 // How the brows and lashes arches come in after Tati (owner, 2026-12-14), at /?sides=fan|peek|bloom|unfold|current.
@@ -37,7 +37,7 @@ export type SidesOpt = (typeof SIDES_OPTIONS)[number];
 const DEFAULTS = {
   hero: 'arch-badges' as HeroOpt, // owner picked badges for phones, 2026-12-13 (desktop is logo-arch exactly)
   results: 'marquee' as ResultsOpt,
-  services: 'cinema' as ServicesOpt,
+  services: 'arch-frames' as ServicesOpt, // owner picked arch-frames, 2026-12-16 (was cinema)
   proof: 'rail' as ProofOpt,
   sides: 'peek' as SidesOpt, // owner picked peek, 2026-12-14
 };

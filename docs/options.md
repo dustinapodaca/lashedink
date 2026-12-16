@@ -5,16 +5,16 @@
 After a screen recording the owner sent of three variants of one scroll section, three more values of the
 `services` switch (`ServicesReel.tsx`, `styles/services-reel.css`). Each pins on the cocoa background and steps
 through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cover`, `d/s-powder`,
-`picks/cin-lips-lip05`. `cinema` stays the default until the owner picks. With reduced motion, the three services
+`picks/cin-lips-lip05`. `arch-frames` is the default (owner picked it, 2026-12-16); `cinema` was before and stays an option. With reduced motion, the three services
 stand side by side, stacked on phones.
 
 | Key | What it does |
 | --- | --- |
 | `arch` | Their Variant 1. One arch in the middle; the next photo wipes up inside it, a fine line with a dot traces round the arch as you go, the words sit beside it and swap sides. Phones and upright tablets: words under the arch |
 | `frames` | Their Variant 3. A tall photo with a small one of the next service at its foot; both wipe up together, the words at the bottom left slide up out of a mask |
-| `arch-frames` (my pick) | The two together. Variant 1's arch, tracing line and words beside it swapping sides, with the next service in a larger rounded rectangle beside the arch on the side away from the words, like the Services page on desktop (owner, 2026-12-16; it was a small arch at the foot with the words at the bottom left). Phones and upright tablets: just the one arch, as in `arch` (owner, 2026-12-16) |
+| `arch-frames` (default, owner picked it 2026-12-16) | The two together. Variant 1's arch, tracing line and words beside it swapping sides, with the next service in a larger rounded rectangle beside the arch on the side away from the words, like the Services page on desktop (owner, 2026-12-16; it was a small arch at the foot with the words at the bottom left). Phones and upright tablets: just the one arch, as in `arch` (owner, 2026-12-16) |
 
-Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`.
+Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`, the old default `?services=cinema#services`.
 
 ## Text font, every page (2026-12-16, branch `v4`)
 
@@ -40,7 +40,7 @@ and the `?font` lines in HeadScript, and keep the `--w-*` weights. Tag before: `
 
 ## Home services: the photo behind each service (2026-12-14, branch `v4`)
 
-The owner asked for four photo options per service for the desktop cinema section (901px and up; phones show
+Only on `?services=cinema`, which is no longer the default (2026-12-16). The owner asked for four photo options per service for the desktop cinema section (901px and up; phones show
 cards). The photos and their notes are in `src/versions/dplus/cinemaPhotos.ts`, one switch per service, with
 "Lashes photo", "Brows photo" and "Lips photo" groups in the Home dock. `current` stays the default until the owner
 picks; 1 is my pick for each. The brows and lips options are the "after" half of stacked before-and-after photos
