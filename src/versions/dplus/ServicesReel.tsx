@@ -15,6 +15,7 @@ import { responsive } from '@/lib/responsive';
 //   arch-frames  1 and 3 together: Variant 1's arch, line and words (beside it, swapping sides), with Variant 3's
 //                photo of the next service as a larger rounded rectangle beside the arch, like the Services page on
 //                desktop, on the side away from the words (owner, 2026-12-16; it was a small arch at first).
+//                Phones and upright tablets: just the one arch, laid out as in arch (owner, 2026-12-16).
 // Without motion (reduced motion or no JS) the three services stand one after another, no pin.
 
 export type ReelVariant = 'arch' | 'frames' | 'arch-frames';
@@ -52,8 +53,8 @@ const STEPS = [
 // Drawn widths (measured 2026-12-16): the big frame is at most 430px wide on desktop and 78vw up to 900px; the small one about a third of it.
 const FRAME_SIZES = '(max-width: 900px) 78vw, 430px';
 const THUMB_SIZES = '(max-width: 900px) 24vw, 130px';
-// arch-frames' rectangle: 66% of the frame's width on desktop (up to 284px), about a third of it up to 900px.
-const SIDE_SIZES = '(max-width: 900px) 28vw, 290px';
+// arch-frames' rectangle: 66% of the frame's width on desktop (up to 284px); not shown up to 900px.
+const SIDE_SIZES = '290px';
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
 // from the bottom left, up, over the top and down the right.
