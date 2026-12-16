@@ -27,6 +27,8 @@ const jost = localFont({
   style: 'normal',
   display: 'swap',
   preload: false,
+  // 106%: one size step larger, so its lines run as long as Satoshi's at 102% (owner, 2026-12-16).
+  declarations: [{ prop: 'size-adjust', value: '106%' }],
   variable: '--f-jost',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });
