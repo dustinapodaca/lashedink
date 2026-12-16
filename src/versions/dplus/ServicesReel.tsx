@@ -12,7 +12,9 @@ import { responsive } from '@/lib/responsive';
 //                beside the arch, swapping sides (under it on phones).
 //   frames       Variant 3: a tall photo with a small one of the next service at its foot. Both wipe up together;
 //                the words at the bottom left slide up out of a mask.
-//   arch-frames  1 and 3 together: Variant 3's layout and moves, in arches, with Variant 1's tracing line.
+//   arch-frames  1 and 3 together: Variant 1's arch, line and words (beside it, swapping sides), with Variant 3's
+//                photo of the next service as a larger rounded rectangle beside the arch, like the Services page on
+//                desktop, on the side away from the words (owner, 2026-12-16; it was a small arch at first).
 // Without motion (reduced motion or no JS) the three services stand one after another, no pin.
 
 export type ReelVariant = 'arch' | 'frames' | 'arch-frames';
@@ -50,6 +52,8 @@ const STEPS = [
 // Drawn widths (measured 2026-12-16): the big frame is at most 430px wide on desktop and 78vw up to 900px; the small one about a third of it.
 const FRAME_SIZES = '(max-width: 900px) 78vw, 430px';
 const THUMB_SIZES = '(max-width: 900px) 24vw, 130px';
+// arch-frames' rectangle: 66% of the frame's width on desktop (up to 284px), about a third of it up to 900px.
+const SIDE_SIZES = '(max-width: 900px) 28vw, 290px';
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
 // from the bottom left, up, over the top and down the right.
@@ -58,7 +62,10 @@ const LINE = 'M -5 300 V 100 A 105 105 0 0 1 205 100 V 300';
 export default function ServicesReel({ variant }: { variant: ReelVariant }) {
   const ref = useRef<HTMLElement>(null);
   const arch = variant !== 'frames';
-  const thumbs = variant !== 'arch';
+  const thumbs = variant === 'frames';
+  const sides = variant === 'arch-frames';
+  // Which side the words take for each service: Variant 1's swap in arch and arch-frames, always left in frames.
+  const textSide = (i: number) => (variant !== 'frames' && i === 1 ? 'r' : 'l');
 
   useEffect(() => {
     const sec = ref.current;
@@ -79,7 +86,9 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
         const caps = gsap.utils.toArray<HTMLElement>('.rl-thumb-cap span', sec);
         const line = sec.querySelector<SVGPathElement>('.rl-line-on');
         const dot = sec.querySelector<SVGCircleElement>('.rl-dot');
-        const slide = variant !== 'arch';
+        const sidePics = gsap.utils.toArray<HTMLElement>('.rl-side-photo', sec);
+        const sideCaps = gsap.utils.toArray<HTMLElement>('.rl-side-cap', sec);
+        const slide = variant === 'frames';
 
         // Starting states: the first service shown, the others waiting below their masks.
         gsap.set(photos.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
@@ -88,6 +97,8 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
         else gsap.set(texts.slice(1), { y: 24, autoAlpha: 0 });
         gsap.set(thumbEls.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
         gsap.set(caps.slice(1), { yPercent: 110 });
+        gsap.set(sidePics.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
+        gsap.set(sideCaps.slice(1), { autoAlpha: 0 });
 
         // The first photo settles as the section comes up the screen.
         gsap.fromTo(
@@ -134,6 +145,16 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
           );
           tl.to(imgs[i], { yPercent: 0, duration: 0.8, ease: 'power1.inOut' }, at);
           tl.to(imgs[i - 1], { yPercent: -8, duration: 0.8, ease: 'power1.inOut' }, at);
+          if (sidePics.length) {
+            // arch-frames: the rectangle beside the arch leaves downward (its top edge falls), clear of the words
+            // coming in on that side, and the next one, on the other side, wipes up.
+            tl.to(sidePics[i - 1], { clipPath: 'inset(100% 0% 0% 0%)', duration: 0.45, ease: 'power2.in' }, at);
+            tl.to(sideCaps[i - 1], { autoAlpha: 0, duration: 0.25 }, at);
+            if (sidePics[i]) {
+              tl.to(sidePics[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.6, ease: 'power2.out' }, at + 0.3);
+              tl.to(sideCaps[i], { autoAlpha: 1, duration: 0.3 }, at + 0.6);
+            }
+          }
           if (slide) {
             tl.to(
               texts[i - 1],
@@ -148,7 +169,7 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
             tl.to(texts[i], { yPercent: 0, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, at + 0.35);
           } else {
             tl.to(texts[i - 1], { y: -24, autoAlpha: 0, duration: 0.35, ease: 'power2.in' }, at);
-            tl.to(texts[i], { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, at + 0.35);
+            tl.to(texts[i], { y: 0, autoAlpha: 1, duration: 0.45, ease: 'power2.out' }, at + 0.4);
           }
           if (thumbBox) {
             // The small frame shows the service after the one in the big frame; after the last one it wipes away.
@@ -220,7 +241,7 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
             </svg>
           )}
           {STEPS.map((s, i) => (
-            <div className="rl-text" data-i={i} data-side={variant === 'arch' && i === 1 ? 'r' : 'l'} key={s.id}>
+            <div className="rl-text" data-i={i} data-side={textSide(i)} key={s.id}>
               <div className="rl-text-in">
                 <h3>{s.name}</h3>
                 <p>{s.text}</p>
@@ -230,6 +251,15 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
               </div>
             </div>
           ))}
+          {sides &&
+            STEPS.slice(1).map((s, i) => (
+              <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.id}>
+                <div className="rl-side-photo">
+                  <img {...responsive(s.img, SIDE_SIZES)} alt="" style={{ objectPosition: s.pos }} loading="lazy" />
+                </div>
+                <p className="rl-side-cap">Next: {s.name}</p>
+              </div>
+            ))}
           {thumbs && (
             <div className="rl-thumb-wrap" aria-hidden="true">
               <div className={`rl-thumb${arch ? ' rl-arch' : ''}`}>

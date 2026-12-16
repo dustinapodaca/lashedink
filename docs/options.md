@@ -12,7 +12,7 @@ stand side by side, stacked on phones.
 | --- | --- |
 | `arch` | Their Variant 1. One arch in the middle; the next photo wipes up inside it, a fine line with a dot traces round the arch as you go, the words sit beside it and swap sides. Phones and upright tablets: words under the arch |
 | `frames` | Their Variant 3. A tall photo with a small one of the next service at its foot; both wipe up together, the words at the bottom left slide up out of a mask |
-| `arch-frames` (my pick) | The two together: Variant 3's layout and moves in arches, with Variant 1's tracing line |
+| `arch-frames` (my pick) | The two together. Variant 1's arch, tracing line and words beside it swapping sides, with the next service in a larger rounded rectangle beside the arch on the side away from the words, like the Services page on desktop (owner, 2026-12-16; it was a small arch at the foot with the words at the bottom left). Phones: the rectangle to the right of the arch, the words under it |
 
 Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`.
 
