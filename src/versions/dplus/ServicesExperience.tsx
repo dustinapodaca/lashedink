@@ -276,7 +276,10 @@ export default function ServicesExperience() {
               y: -20,
               ease: 'none',
               scrollTrigger: {
-                trigger: frame.closest('.sv-lbk-row, .sv-hyb-panel') ?? frame,
+                // Measured on the photo pair, not the whole row: "See all photos" opens a drawer below
+                // the photos that makes the row taller, and the refresh after it made this photo jump
+                // (owner, 2026-12-16). The pair keeps its size and place, so the drift stays put.
+                trigger: frame.closest('.sv-lbk-media') ?? frame,
                 start: 'top bottom',
                 end: 'bottom top',
                 scrub: true,
