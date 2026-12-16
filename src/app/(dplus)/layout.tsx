@@ -16,11 +16,11 @@ const fragmentSerif = localFont({
   variable: '--f-display',
   fallback: ['Iowan Old Style', 'Georgia', 'serif'],
 });
-// Text face comparison (2026-12-16): Jost and three Fontshare variable fonts (General Sans, Satoshi, Switzer, shipped
-// WOFF2 files unmodified, as their licence requires). site.css picks one through html[data-font] and sets the weights
-// for each; the choice is switched by ?font= and FontToggle. size-adjust makes a line of each as long as the same line
-// in Jost, so buttons, nav and line lengths keep their fit (measured 2026-12-16 against Jost at 400).
-// Only the default preloads.
+// Text face: Satoshi (default) or Jost, switched by ?font= and FontToggle (owner, 2026-12-16; General Sans and Switzer
+// were dropped the same day, tag fonts-general-switzer-option). site.css picks one through html[data-font] and sets
+// its weights. Each face is loaded twice from the same file with a different size-adjust: one step larger on desktop
+// (owner, 2026-12-16), and the earlier size on phones and tablets up to 900px (owner, 2026-12-16). Both Satoshi faces
+// preload, so they share one URL and the file downloads once; Jost doesn't preload.
 const jost = localFont({
   src: '../fonts/Jost-Variable.woff2',
   weight: '100 900',
@@ -30,16 +30,6 @@ const jost = localFont({
   // 106%: one size step larger, so its lines run as long as Satoshi's at 102% (owner, 2026-12-16).
   declarations: [{ prop: 'size-adjust', value: '106%' }],
   variable: '--f-jost',
-  fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
-});
-const generalSans = localFont({
-  src: '../fonts/GeneralSans-Variable.woff2',
-  weight: '200 700',
-  style: 'normal',
-  display: 'swap',
-  preload: false,
-  declarations: [{ prop: 'size-adjust', value: '93.8%' }],
-  variable: '--f-general',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });
 const satoshi = localFont({
@@ -52,14 +42,24 @@ const satoshi = localFont({
   variable: '--f-satoshi',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });
-const switzer = localFont({
-  src: '../fonts/Switzer-Variable.woff2',
+// The sizes they had before the step up, for screens up to 900px: Satoshi 96.2% (a line as long as Jost's), Jost 100%.
+const satoshiMobile = localFont({
+  src: '../fonts/Satoshi-Variable.woff2',
+  weight: '300 900',
+  style: 'normal',
+  display: 'swap',
+  // Preloaded like the desktop face, so both point at the same file URL and it downloads once.
+  declarations: [{ prop: 'size-adjust', value: '96.2%' }],
+  variable: '--f-satoshi-m',
+  fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
+});
+const jostMobile = localFont({
+  src: '../fonts/Jost-Variable.woff2',
   weight: '100 900',
   style: 'normal',
   display: 'swap',
   preload: false,
-  declarations: [{ prop: 'size-adjust', value: '93.3%' }],
-  variable: '--f-switzer',
+  variable: '--f-jost-m',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });
 
@@ -76,7 +76,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fragmentSerif.variable} ${jost.variable} ${generalSans.variable} ${satoshi.variable} ${switzer.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fragmentSerif.variable} ${jost.variable} ${jostMobile.variable} ${satoshi.variable} ${satoshiMobile.variable}`} suppressHydrationWarning>
       <head>
         <HeadScript />
       </head>

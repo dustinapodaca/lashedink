@@ -2,14 +2,12 @@
 
 import { useEffect, useState } from 'react';
 
-// Text face comparison (2026-12-16), for the owner to compare on every page with ?font=satoshi|general|switzer|current.
-// Satoshi is the default (my pick, 2026-12-16, until the owner picks); `current` is Jost, as before. HeadScript sets
+// Text face (2026-12-16), for the owner to compare on every page with ?font=satoshi|current.
+// Satoshi is the default (owner, 2026-12-16); `current` is Jost, kept in case the owner switches back. HeadScript sets
 // html[data-font] before first paint from ?font= or the last choice (localStorage), and site.css maps it to a face
 // and its weights. Each button's name is set in its own face. Hiding the bar lasts for the tab; any ?font= brings it back.
 const FACES = [
   { key: 'satoshi', name: 'Satoshi', css: 'var(--f-satoshi)' },
-  { key: 'general', name: 'General Sans', css: 'var(--f-general)' },
-  { key: 'switzer', name: 'Switzer', css: 'var(--f-switzer)' },
   { key: 'current', name: 'Jost', css: 'var(--f-jost)' },
 ] as const;
 type FaceKey = (typeof FACES)[number]['key'];

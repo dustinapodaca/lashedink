@@ -11,14 +11,14 @@
 ::selection{background:rgba(207,149,162,.28);color:var(--ink)}
 .on-cocoa ::selection,.dark ::selection{background:rgba(207,149,162,.36);color:var(--cream)}
 input,textarea{caret-color:var(--ink)}
-/* Text face comparison (2026-12-16), switched by ?font= and FontToggle (docs/options.md). Satoshi is the default
-   (my pick, 2026-12-16, until the owner picks); `current` is Jost, as before. Each face gets its own weights, matched
-   to how dark Jost reads at 400 (text), 500 (buttons, links, labels) and 600 (small capitals labels): stem thickness
-   against x-height, measured 2026-12-16. Fragment Serif headings don't change. */
+/* Text face (owner, 2026-12-16): Satoshi is the default, Jost (`current`) stays switchable by ?font= and FontToggle
+   (docs/options.md); General Sans and Switzer were dropped the same day (tag fonts-general-switzer-option). Weights
+   are matched to how dark Jost reads at 400 (text), 500 (buttons, links, labels) and 600 (small capitals labels).
+   Up to 900px each face uses its earlier, one step smaller size (the -m faces in layout.tsx, owner, 2026-12-16).
+   Fragment Serif headings don't change. */
 html{--f-text:var(--f-satoshi);--w-text:460;--w-ui:650;--w-label:800}
-html[data-font="general"]{--f-text:var(--f-general);--w-text:470;--w-ui:560;--w-label:630}
-html[data-font="switzer"]{--f-text:var(--f-switzer);--w-text:430;--w-ui:590;--w-label:690}
 html[data-font="current"]{--f-text:var(--f-jost);--w-text:400;--w-ui:500;--w-label:600}
+@media (max-width:900px){html{--f-text:var(--f-satoshi-m)}html[data-font="current"]{--f-text:var(--f-jost-m)}}
 html{overflow-x:clip;-webkit-text-size-adjust:100%;scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 /* phones: no blue flash or text selection when tapping the menu, a dropdown or a button (owner, 2026-12-11); keyboard focus rings stay */
 button,summary,.btn,.menu-btn,label.chip,.chips label{-webkit-user-select:none;user-select:none}

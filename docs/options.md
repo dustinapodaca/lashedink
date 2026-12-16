@@ -20,25 +20,23 @@ Links: http://localhost:3000/?services=arch#services, `?services=frames#services
 
 ## Text font, every page (2026-12-16, branch `v4`)
 
-The owner asked to replace Jost with General Sans, Satoshi or Switzer (Fontshare variable WOFF2s, in `src/app/fonts/`
-as shipped; the licence forbids subsetting or converting them) and to compare them. Headings stay Fragment Serif.
-`?font=` on any page, or the "Text font" switcher on the right edge of every page; the choice is kept in
-localStorage so it follows from page to page, and applied before first paint (`HeadScript`). The faces and their
-weights are in `site.css` (`html[data-font]`), the switcher is `src/components/FontToggle.tsx`.
+Satoshi (Fontshare variable WOFF2, in `src/app/fonts/` as shipped) is the default (owner, 2026-12-16); Jost stays
+switchable in case the owner goes back to it. General Sans and Switzer were compared and dropped the same day (tag
+`fonts-general-switzer-option`). Headings stay Fragment Serif. `?font=` on any page, or the "Text font" switcher on
+the right edge of every page; the choice is kept in localStorage and applied before first paint (`HeadScript`). The
+faces and weights are in `site.css` (`html[data-font]`), the switcher is `src/components/FontToggle.tsx`.
 
-Each face is sized so a line is as long as it was in Jost (size-adjust), and its weights are matched to how dark Jost
-reads at each use (measured: stem thickness against x-height): text, buttons and links, small capitals labels.
+Weights are matched to how dark Jost reads at each use (measured: stem thickness against x-height). Sizes: one step
+larger above 900px, the earlier size up to 900px (owner, 2026-12-16), through size-adjust on two faces of each file.
 
-| Key | Face | Text / buttons, links / small labels |
-| --- | --- | --- |
-| `satoshi` (default, my pick, 2026-12-16) | Satoshi, 102% (one size step larger than Jost-length lines, owner, 2026-12-16; was 96.2%) | 460 / 650 / 800 |
-| `general` | General Sans, 93.8% | 470 / 560 / 630 |
-| `switzer` | Switzer, 93.3% | 430 / 590 / 690 |
-| `current` | Jost, 106% (one size step larger to match Satoshi's line length, owner, 2026-12-16) | 400 / 500 / 600 |
+| Key | Face | Size above 900px / up to 900px | Text / buttons, links / small labels |
+| --- | --- | --- | --- |
+| `satoshi` (default, owner, 2026-12-16) | Satoshi | 102% / 96.2% | 460 / 650 / 800 |
+| `current` | Jost | 106% / 100% | 400 / 500 / 600 |
 
-Links: http://localhost:3000/?font=satoshi, `?font=general`, `?font=switzer`, `?font=current`. When the owner picks:
-make it the default in `site.css`, delete the other faces from `layout.tsx` and `src/app/fonts/`, remove FontToggle
-and the `?font` lines in HeadScript, and keep the `--w-*` weights. Tag before: `safe-2026-12-16-before-fonts`.
+Links: http://localhost:3000/?font=satoshi, http://localhost:3000/?font=current. When the owner settles: keep the
+pick as the default in `site.css`, delete the other face from `layout.tsx` and `src/app/fonts/`, remove FontToggle and
+the `?font` lines in HeadScript, and keep the `--w-*` weights. Tag before: `safe-2026-12-16-before-fonts`.
 
 ## Home services: the photo behind each service (2026-12-14, branch `v4`)
 
