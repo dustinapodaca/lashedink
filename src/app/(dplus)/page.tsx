@@ -1,6 +1,7 @@
 import '@/versions/dplus/site.css';
 import '@/versions/dplus/styles/index.css';
 import '@/versions/dplus/styles/options.css';
+import '@/versions/dplus/styles/services-reel.css';
 import type { Metadata } from 'next';
 import { pageMeta } from '@/seo/meta';
 import JsonLd from '@/components/JsonLd';

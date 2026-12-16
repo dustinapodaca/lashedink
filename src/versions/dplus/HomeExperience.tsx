@@ -6,6 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
+import ServicesReel from './ServicesReel';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
 
 // Home scrollytelling round 2 (2026-12-12), tailored to owner direction:
@@ -19,7 +20,9 @@ export const HERO_OPTIONS = ['logo-arch', 'arch-fan', 'arch-badges', 'arch-pair'
 const ARCH_PHONE = ['arch-fan', 'arch-badges', 'arch-pair', 'arch-cycle'] as const;
 const isArchPhone = (h: string): h is (typeof ARCH_PHONE)[number] => (ARCH_PHONE as readonly string[]).includes(h);
 export const RESULTS_OPTIONS = ['marquee', 'depth', 'current'] as const;
-export const SERVICES_OPTIONS = ['cinema', 'sheets', 'gallery', 'current'] as const;
+// Pinned reels after the owner's screen recording (2026-12-16): arch (its Variant 1), frames (Variant 3), arch-frames
+// (the two together), in ServicesReel.tsx. cinema stays the default until the owner picks.
+export const SERVICES_OPTIONS = ['cinema', 'arch', 'frames', 'arch-frames', 'sheets', 'gallery', 'current'] as const;
 export const PROOF_OPTIONS = ['rail', 'scale', 'current'] as const;
 // How the brows and lashes arches come in after Tati (owner, 2026-12-14), at /?sides=fan|peek|bloom|unfold|current.
 // peek is the default (owner picked it, 2026-12-14); current is the flat rise inside each arch, like Tati's photo.
@@ -282,6 +285,9 @@ const OPT_LABELS: Record<string, string> = {
   cinema: 'Cinema',
   sheets: 'Sheets',
   gallery: 'Gallery',
+  arch: 'Arch reel',
+  frames: 'Frames reel',
+  'arch-frames': 'Arch + frames',
   rail: 'Rail',
   scale: 'Scale',
   current: 'Curr',
@@ -1611,6 +1617,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               </section>
             </>
           )}
+
+          {(services === 'arch' || services === 'frames' || services === 'arch-frames') && <ServicesReel variant={services} />}
 
           {services === 'sheets' && (
             <section className="svc-sheets" data-bg="paper" aria-labelledby="menu-h">

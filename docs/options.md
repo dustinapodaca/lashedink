@@ -1,5 +1,21 @@
 # Options that are live
 
+## Home services as a pinned reel (2026-12-16, branch `v4`)
+
+After a screen recording the owner sent of three variants of one scroll section, three more values of the
+`services` switch (`ServicesReel.tsx`, `styles/services-reel.css`). Each pins on the cocoa background and steps
+through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cover`, `d/s-powder`,
+`picks/cin-lips-lip05`. `cinema` stays the default until the owner picks. With reduced motion, the three services
+stand side by side, stacked on phones.
+
+| Key | What it does |
+| --- | --- |
+| `arch` | Their Variant 1. One arch in the middle; the next photo wipes up inside it, a fine line with a dot traces round the arch as you go, the words sit beside it and swap sides. Phones and upright tablets: words under the arch |
+| `frames` | Their Variant 3. A tall photo with a small one of the next service at its foot; both wipe up together, the words at the bottom left slide up out of a mask |
+| `arch-frames` (my pick) | The two together: Variant 3's layout and moves in arches, with Variant 1's tracing line |
+
+Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`.
+
 ## Text font, every page (2026-12-16, branch `v4`)
 
 The owner asked to replace Jost with General Sans, Satoshi or Switzer (Fontshare variable WOFF2s, in `src/app/fonts/`
