@@ -1,5 +1,27 @@
 # Options that are live
 
+## Text font, every page (2026-12-16, branch `v4`)
+
+The owner asked to replace Jost with General Sans, Satoshi or Switzer (Fontshare variable WOFF2s, in `src/app/fonts/`
+as shipped; the licence forbids subsetting or converting them) and to compare them. Headings stay Fragment Serif.
+`?font=` on any page, or the "Text font" switcher on the right edge of every page; the choice is kept in
+localStorage so it follows from page to page, and applied before first paint (`HeadScript`). The faces and their
+weights are in `site.css` (`html[data-font]`), the switcher is `src/components/FontToggle.tsx`.
+
+Each face is sized so a line is as long as it was in Jost (size-adjust), and its weights are matched to how dark Jost
+reads at each use (measured: stem thickness against x-height): text, buttons and links, small capitals labels.
+
+| Key | Face | Text / buttons, links / small labels |
+| --- | --- | --- |
+| `satoshi` (default, my pick, 2026-12-16) | Satoshi, 96.2% | 460 / 650 / 800 |
+| `general` | General Sans, 93.8% | 470 / 560 / 630 |
+| `switzer` | Switzer, 93.3% | 430 / 590 / 690 |
+| `current` | Jost, as before | 400 / 500 / 600 |
+
+Links: http://localhost:3000/?font=satoshi, `?font=general`, `?font=switzer`, `?font=current`. When the owner picks:
+make it the default in `site.css`, delete the other faces from `layout.tsx` and `src/app/fonts/`, remove FontToggle
+and the `?font` lines in HeadScript, and keep the `--w-*` weights. Tag before: `safe-2026-12-16-before-fonts`.
+
 ## Home services: the photo behind each service (2026-12-14, branch `v4`)
 
 The owner asked for four photo options per service for the desktop cinema section (901px and up; phones show

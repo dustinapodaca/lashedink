@@ -22,7 +22,7 @@
 .qa p{padding:0 40px 24px 0;color:var(--ink-2);max-width:62ch}
 .pol li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:8px 32px;padding:20px 0;border-top:1px solid var(--line);color:var(--ink-2)}
 .pol li:last-child{border-bottom:1px solid var(--line)}
-.pol b{font-weight:500;color:var(--ink)}
+.pol b{font-weight:var(--w-ui);color:var(--ink)}
 /* Finding the studio (end of Before your appointment) and the healing photos (After your appointment), 2026-12-07 */
 .find{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px var(--col);align-items:end;margin-top:48px}
 .find .ph{aspect-ratio:1}.find img{width:100%;height:100%;object-fit:cover}

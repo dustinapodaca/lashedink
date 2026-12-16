@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import HeadScript from '@/components/HeadScript';
 import PageCover from '@/components/PageCover';
+import FontToggle from '@/components/FontToggle';
 import { SITE_URL } from '@/lib/site';
 import { ICONS } from '@/lib/icons';
 import localFont from 'next/font/local';
@@ -15,12 +16,47 @@ const fragmentSerif = localFont({
   variable: '--f-display',
   fallback: ['Iowan Old Style', 'Georgia', 'serif'],
 });
+// Text face comparison (2026-12-16): Jost and three Fontshare variable fonts (General Sans, Satoshi, Switzer, shipped
+// WOFF2 files unmodified, as their licence requires). site.css picks one through html[data-font] and sets the weights
+// for each; the choice is switched by ?font= and FontToggle. size-adjust makes a line of each as long as the same line
+// in Jost, so buttons, nav and line lengths keep their fit (measured 2026-12-16 against Jost at 400).
+// Only the default preloads.
 const jost = localFont({
   src: '../fonts/Jost-Variable.woff2',
   weight: '100 900',
   style: 'normal',
   display: 'swap',
-  variable: '--f-text',
+  preload: false,
+  variable: '--f-jost',
+  fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
+});
+const generalSans = localFont({
+  src: '../fonts/GeneralSans-Variable.woff2',
+  weight: '200 700',
+  style: 'normal',
+  display: 'swap',
+  preload: false,
+  declarations: [{ prop: 'size-adjust', value: '93.8%' }],
+  variable: '--f-general',
+  fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
+});
+const satoshi = localFont({
+  src: '../fonts/Satoshi-Variable.woff2',
+  weight: '300 900',
+  style: 'normal',
+  display: 'swap',
+  declarations: [{ prop: 'size-adjust', value: '96.2%' }],
+  variable: '--f-satoshi',
+  fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
+});
+const switzer = localFont({
+  src: '../fonts/Switzer-Variable.woff2',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  preload: false,
+  declarations: [{ prop: 'size-adjust', value: '93.3%' }],
+  variable: '--f-switzer',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });
 
@@ -37,13 +73,14 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fragmentSerif.variable} ${jost.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fragmentSerif.variable} ${jost.variable} ${generalSans.variable} ${satoshi.variable} ${switzer.variable}`} suppressHydrationWarning>
       <head>
         <HeadScript />
       </head>
       <body suppressHydrationWarning>
         <PageCover wordmark="/assets/d/logo-stacked-black.svg" />
         {children}
+        <FontToggle />
       </body>
     </html>
   );
