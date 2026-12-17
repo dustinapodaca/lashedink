@@ -71,7 +71,9 @@ const SIDE_SIZES = '300px';
 const SIDE_PHOTOS = [
   // lash-30 (owner, 2026-12-16; was lash-24). Square at 656px, so the frame shows its middle, eye a little right.
   { img: '/images/instagram/lashes/lash-30.jpg', pos: '56% 50%', cap: '', alt: 'Lash extensions on a blue eye, close-up' },
-  { img: '/images/picks/cin-brows-powder3.jpg', pos: '50% 50%', cap: '', alt: 'Powder brow arched above a brown eye' },
+  // brow-12 (owner, 2026-12-16; was picks/cin-brows-powder3): one brow in three stages, square, so like the lips photo
+  // it fills the frame's height and pans sideways across the edges the frame trims.
+  { img: '/images/instagram/brows/brow-12.jpg', pos: '30% 50%', cap: '', alt: 'One brow in three stages, stacked', full: true },
   // tati/lips-cinema (owner, 2026-12-16; was picks/cin-lips-lip03): before above, after below.
   // Zoomed out as far as the frame allows (owner, 2026-12-16): it fills the frame's height exactly, with no room
   // left for the drift, so it pans sideways instead. Nearly square, so its sides are trimmed.
@@ -211,11 +213,15 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         drift(tl, thumbImgs[0], 5, -5, 0, AT[1] + 0.8);
         drift(tl, thumbImgs[1], 5, -5, AT[1], AT[2] + 0.8);
         drift(tl, sideImgs[0], 3, -5, 0, AT[1] + 0.45);
-        drift(tl, sideImgs[1], 5, -5, AT[1] + 0.3, AT[2] + 0.45);
-        // lips-cinema fills its frame's height, so it pans sideways instead, across the edges the frame trims.
-        if ('full' in SIDE_PHOTOS[2]) {
-          if (sideImgs[2]) tl.fromTo(sideImgs[2], { objectPosition: '30% 50%' }, { objectPosition: '70% 50%', duration: END - AT[2] - 0.3, ease: 'none', immediateRender: false }, AT[2] + 0.3);
-        } else drift(tl, sideImgs[2], 5, -3, AT[2] + 0.3, END);
+        // A photo that fills its frame's height (brow-12, lips-cinema) pans sideways instead, across the edges the
+        // frame trims.
+        const pan = (i: number, start: number, end: number) => {
+          if (sideImgs[i]) tl.fromTo(sideImgs[i], { objectPosition: '30% 50%' }, { objectPosition: '70% 50%', duration: end - start, ease: 'none', immediateRender: false }, start);
+        };
+        if ('full' in SIDE_PHOTOS[1]) pan(1, AT[1] + 0.3, AT[2] + 0.45);
+        else drift(tl, sideImgs[1], 5, -5, AT[1] + 0.3, AT[2] + 0.45);
+        if ('full' in SIDE_PHOTOS[2]) pan(2, AT[2] + 0.3, END);
+        else drift(tl, sideImgs[2], 5, -3, AT[2] + 0.3, END);
         [1, 2].forEach((i) => {
           const at = AT[i];
           tl.to(photos[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power1.inOut' }, at);
