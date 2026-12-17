@@ -71,10 +71,13 @@ Links: http://localhost:3000/?footbg=f1 through `?footbg=f10`, and `?footbg=curr
 
 ## Text font, every page (2026-12-16, branch `v4`)
 
-Satoshi (Fontshare variable WOFF2, in `src/app/fonts/` as shipped) is the default (owner, 2026-12-16); Jost stays
-switchable in case the owner goes back to it. General Sans and Switzer were compared and dropped the same day (tag
+Jost is the default again, for now (owner, 2026-12-16; Satoshi was the default earlier that day and may come back when
+the owner shows Tati). Satoshi (Fontshare variable WOFF2, in `src/app/fonts/` as shipped) stays switchable, and the
+switcher stays for trying other faces later, but it no longer shows on load: only with `?font=` in the address, or while
+a face other than the default is picked (owner, 2026-12-16). Picks are kept under a new key (`lashedink-font-2`), so
+choices of Satoshi made before the change don't stick. General Sans and Switzer were compared and dropped the same day (tag
 `fonts-general-switzer-option`). Headings stay Fragment Serif. `?font=` on any page, or the "Text font" switcher on
-the right edge of every page; the choice is kept in localStorage and applied before first paint (`HeadScript`). The
+the right edge of every page when it shows; the choice is kept in localStorage and applied before first paint (`HeadScript`). The
 faces and weights are in `site.css` (`html[data-font]`), the switcher is `src/components/FontToggle.tsx`.
 
 Weights are matched to how dark Jost reads at each use (measured: stem thickness against x-height). Sizes: one step
@@ -82,8 +85,8 @@ larger above 900px, the earlier size up to 900px (owner, 2026-12-16), through si
 
 | Key | Face | Size above 900px / up to 900px | Text / buttons, links / small labels |
 | --- | --- | --- | --- |
-| `satoshi` (default, owner, 2026-12-16) | Satoshi | 102% / 96.2% | 460 / 650 / 800 |
-| `current` | Jost | 106% / 100% | 400 / 500 / 600 |
+| `satoshi` | Satoshi | 102% / 96.2% | 460 / 650 / 800 |
+| `current` (default, owner, 2026-12-16) | Jost | 106% / 100% | 400 / 500 / 600 |
 
 Links: http://localhost:3000/?font=satoshi, http://localhost:3000/?font=current. When the owner settles: keep the
 pick as the default in `site.css`, delete the other face from `layout.tsx` and `src/app/fonts/`, remove FontToggle and

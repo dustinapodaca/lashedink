@@ -16,17 +16,16 @@ const fragmentSerif = localFont({
   variable: '--f-display',
   fallback: ['Iowan Old Style', 'Georgia', 'serif'],
 });
-// Text face: Satoshi (default) or Jost, switched by ?font= and FontToggle (owner, 2026-12-16; General Sans and Switzer
+// Text face: Jost (default again, owner 2026-12-16) or Satoshi, switched by ?font= and FontToggle (owner, 2026-12-16; General Sans and Switzer
 // were dropped the same day, tag fonts-general-switzer-option). site.css picks one through html[data-font] and sets
 // its weights. Each face is loaded twice from the same file with a different size-adjust: one step larger on desktop
-// (owner, 2026-12-16), and the earlier size on phones and tablets up to 900px (owner, 2026-12-16). Both Satoshi faces
-// preload, so they share one URL and the file downloads once; Jost doesn't preload.
+// (owner, 2026-12-16), and the earlier size on phones and tablets up to 900px (owner, 2026-12-16). Both Jost faces
+// preload, so they share one URL and the file downloads once; Satoshi doesn't preload.
 const jost = localFont({
   src: '../fonts/Jost-Variable.woff2',
   weight: '100 900',
   style: 'normal',
   display: 'swap',
-  preload: false,
   // 106%: one size step larger, so its lines run as long as Satoshi's at 102% (owner, 2026-12-16).
   declarations: [{ prop: 'size-adjust', value: '106%' }],
   variable: '--f-jost',
@@ -37,6 +36,7 @@ const satoshi = localFont({
   weight: '300 900',
   style: 'normal',
   display: 'swap',
+  preload: false,
   // 102%: one step larger than Jost-length lines (96.2%), about 17px to 18px for body text (owner, 2026-12-16).
   declarations: [{ prop: 'size-adjust', value: '102%' }],
   variable: '--f-satoshi',
@@ -48,7 +48,7 @@ const satoshiMobile = localFont({
   weight: '300 900',
   style: 'normal',
   display: 'swap',
-  // Preloaded like the desktop face, so both point at the same file URL and it downloads once.
+  preload: false,
   declarations: [{ prop: 'size-adjust', value: '96.2%' }],
   variable: '--f-satoshi-m',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
@@ -58,7 +58,6 @@ const jostMobile = localFont({
   weight: '100 900',
   style: 'normal',
   display: 'swap',
-  preload: false,
   variable: '--f-jost-m',
   fallback: ['Avenir Next', 'system-ui', 'sans-serif'],
 });

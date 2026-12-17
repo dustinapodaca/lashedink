@@ -3,7 +3,9 @@
 import { useEffect, useState } from 'react';
 
 // Text face (2026-12-16), for the owner to compare on every page with ?font=satoshi|current.
-// Satoshi is the default (owner, 2026-12-16); `current` is Jost, kept in case the owner switches back. HeadScript sets
+// Jost (`current`) is the default again, for now (owner, 2026-12-16); Satoshi stays, and the switcher stays for trying
+// other faces later. The bar no longer shows on load: only when ?font= is in the address or a face other than the
+// default has been picked (so there's a way back), and hiding it lasts for the tab (owner, 2026-12-16). HeadScript sets
 // html[data-font] before first paint from ?font= or the last choice (localStorage), and site.css maps it to a face
 // and its weights. Each button's name is set in its own face. Hiding the bar lasts for the tab; any ?font= brings it back.
 const FACES = [
@@ -11,7 +13,7 @@ const FACES = [
   { key: 'current', name: 'Jost', css: 'var(--f-jost)' },
 ] as const;
 type FaceKey = (typeof FACES)[number]['key'];
-const DEFAULT: FaceKey = 'satoshi';
+const DEFAULT: FaceKey = 'current';
 const isFace = (k: string | null): k is FaceKey => !!k && FACES.some((f) => f.key === k);
 
 export default function FontToggle() {
@@ -21,9 +23,10 @@ export default function FontToggle() {
   useEffect(() => {
     const k = document.documentElement.getAttribute('data-font');
     setFace(isFace(k) ? k : DEFAULT);
-    let off = false;
+    let off = true;
     try {
-      off = sessionStorage.getItem('lashedink-font-bar') === 'off' && !new URLSearchParams(location.search).has('font');
+      const asked = new URLSearchParams(location.search).has('font');
+      off = !(asked || (isFace(k) && k !== DEFAULT)) || (sessionStorage.getItem('lashedink-font-bar') === 'off' && !asked);
     } catch {}
     setHidden(off);
   }, []);
@@ -32,7 +35,7 @@ export default function FontToggle() {
     setFace(k);
     document.documentElement.setAttribute('data-font', k);
     try {
-      localStorage.setItem('lashedink-font', k);
+      localStorage.setItem('lashedink-font-2', k);
     } catch {}
     const url = new URL(location.href);
     url.searchParams.set('font', k);
