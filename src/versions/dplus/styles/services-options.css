@@ -433,6 +433,8 @@
 .sv-bg-cocoa .sv-hyb-tab[aria-selected="true"]{color:var(--cream);border-bottom-color:var(--cream)}
 .sv-hyb-dot{opacity:0;transform:scale(.5);transform-origin:left bottom;transition:opacity .22s ease,transform .22s var(--ease-out)}
 @media (min-width:1025px){.sv-hyb-tabs{overflow:visible;flex-wrap:wrap}.sv-hyb-dot,.sv-folio-dot{margin-left:.18em}}
+/* no brand dot after the picked service on desktop (owner, 2026-12-17); phones and tablets keep it in the pill */
+@media (min-width:1025px){.sv-hyb-tab .sv-hyb-dot{display:none}}
 .sv-hyb-tab[aria-selected="true"] .sv-hyb-dot{opacity:1;transform:none}
 @media (hover:hover) and (pointer:fine){
   .sv-hyb-tab:not([aria-selected="true"]):hover{color:var(--ink)}
