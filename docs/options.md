@@ -78,10 +78,10 @@ On the default card (c5). Black read too intense; the owner wants it elegant and
 
 | Key | What it is |
 | --- | --- |
-| `current` (default until the owner picks) | Black (`--ink`), full size (150px at 1440) |
+| `current` | Black (`--ink`), full size (150px at 1440) |
 | `q1` | Taupe (`--line-strong`), full size |
 | `q2` | Black, about half the size (80px at 1440) |
-| `q3` | Taupe, half the size (Claude's pick) |
+| `q3` (default, owner picked it 2026-12-17) | Taupe, half the size |
 | `q4` | Thin taupe outline, half the size |
 
 Links: http://localhost:3000/?quotemark=q3#words (change the value for the others)

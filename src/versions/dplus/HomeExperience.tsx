@@ -81,7 +81,7 @@ export type ReviewCard = keyof typeof REVIEW_CARD;
 export const REVIEW_CARD_OPTIONS = Object.keys(REVIEW_CARD) as ReviewCard[];
 // The big quote mark on the default card (2026-12-17), for the owner to compare at /?quotemark=q1 ... q4|current:
 // black (current) read too intense; he wants it elegant and minimal, keeping the tan initials. Styles in
-// styles/options.css (.words-rail[data-quotemark]). current stays the default until he picks.
+// styles/options.css (.words-rail[data-quotemark]). q3, Small taupe, is the default (owner picked it, 2026-12-17).
 export const QUOTE_MARK = {
   q1: 'Taupe', // same size, the site's taupe (--line-strong)
   q2: 'Small', // black, about half the size
@@ -91,7 +91,7 @@ export const QUOTE_MARK = {
 } as const;
 export type QuoteMark = keyof typeof QUOTE_MARK;
 export const QUOTE_MARK_OPTIONS = Object.keys(QUOTE_MARK) as QuoteMark[];
-const QUOTE_MARK_DEFAULT: QuoteMark = 'current';
+const QUOTE_MARK_DEFAULT: QuoteMark = 'q3'; // owner picked Small taupe, 2026-12-17 (was current, black)
 const REVIEW_CARD_DEFAULT: ReviewCard = 'c5'; // owner picked c5, Tan outline, 2026-12-17 (was current)
 // how long a quote is, so the short ones can be set larger (every style but c3 and current)
 const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
