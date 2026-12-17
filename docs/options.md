@@ -7,7 +7,7 @@ After a screen recording the owner sent of three variants of one scroll section,
 through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cover`, `d/s-powder`,
 `picks/cin-lips-lip05`. `arch-frames` is the default (owner picked it, 2026-12-16); `cinema` was before and stays an option. With reduced motion, the three services
 stand side by side, stacked on phones. All three move as in the recording (owner, 2026-12-16): the arch (or frame) comes in as it rises into place (on
-desktop it glides up from lower down at full size, no zoom; on phones it grows from about 60%, owner, 2026-12-16); as it leaves, on desktop it glides on up at full size (owner, 2026-12-16; it shrank to 75% before), on phones it shrinks to about 75%, every photo keeps drifting up in its frame while it shows, and the words
+every screen it glides up from lower down at full size, no zoom, owner, 2026-12-16); as it leaves it glides on up at full size, the way in reversed (owner, 2026-12-16; phones grew from 60% and everything shrank to 75% before), every photo keeps drifting up in its frame while it shows, and the words
 come in line by line (title, text, link) from masks and leave upward. On desktop the arch in `arch` and `arch-frames` is a longer
 window, 3:5 (420 by 700 at 1440); its Lashes photo is the after half of old-site `lash3` (`picks/reel-lash3-after`, owner, 2026-12-16), set a little low in the arch, its Brows photo the top of `instagram/brows/brow-32` turned upright (`picks/reel-brow32-top`), and its Lips photo the after half of `tati/lips-1` (`picks/reel-lips1-after`, owner, 2026-12-16), taller than the site's other arches (owner, 2026-12-16: first 4:7, then slightly
 wider); phones keep 2:3.

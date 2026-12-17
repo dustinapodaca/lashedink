@@ -122,7 +122,6 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
     // Built a tick after Home's own triggers (the hero pin above this one), then sorted, so each pin measures
     // with the ones above it in place.
     let ctx: gsap.Context | undefined;
-    const mm = gsap.matchMedia();
     let onRefresh: (() => void) | undefined;
     const t = window.setTimeout(() => {
       ctx = gsap.context(() => {
@@ -247,22 +246,14 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
           onUpdate: (self) => draw(self.progress),
         });
 
-        // The arch (with its line and the photo beside it) comes in as the section rises into place: on desktop it
-        // glides up from lower down and settles, at full size (owner, 2026-12-16); on phones it grows from about 60%.
-        // As it scrolls away, on desktop it glides on up at full size, the way in reversed (owner, 2026-12-16; it
-        // shrank to 75% before); on phones it still shrinks to about 75%. The words keep their size.
+        // The arch (with its line and the photo beside it) comes in as the section rises into place: it glides up
+        // from lower down and settles, at full size, and as it scrolls away it glides on up, the way in reversed. On
+        // every screen (owner, 2026-12-16; it grew from 60% and shrank to 75% before). The words keep their place.
         if (art) {
           const enter = { trigger: sec, start: 'top bottom', end: () => `top top+=${navH()}`, scrub: 0.3 };
           const leave = { trigger: sec, start: () => pin.end, end: () => pin.end + sec.offsetHeight + navH(), scrub: 0.3 };
-          mm.add({ desk: '(min-width: 901px)', phone: '(max-width: 900px)' }, (c) => {
-            if (c.conditions?.desk) {
-              gsap.fromTo(art, { yPercent: 28 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
-              gsap.fromTo(art, { yPercent: 0 }, { yPercent: -28, ease: 'none', immediateRender: false, scrollTrigger: leave });
-            } else {
-              gsap.fromTo(art, { scale: 0.6 }, { scale: 1, ease: 'none', scrollTrigger: enter });
-              gsap.fromTo(art, { scale: 1 }, { scale: 0.75, ease: 'none', immediateRender: false, scrollTrigger: leave });
-            }
-          });
+          gsap.fromTo(art, { yPercent: 28 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
+          gsap.fromTo(art, { yPercent: 0 }, { yPercent: -28, ease: 'none', immediateRender: false, scrollTrigger: leave });
         }
       }, sec);
       ScrollTrigger.sort();
@@ -272,7 +263,6 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
     return () => {
       window.clearTimeout(t);
       if (onRefresh) ScrollTrigger.removeEventListener('refresh', onRefresh);
-      mm.revert();
       ctx?.revert();
     };
   }, [variant]);
