@@ -79,6 +79,19 @@ export const REVIEW_CARD = {
 } as const;
 export type ReviewCard = keyof typeof REVIEW_CARD;
 export const REVIEW_CARD_OPTIONS = Object.keys(REVIEW_CARD) as ReviewCard[];
+// The big quote mark on the default card (2026-12-17), for the owner to compare at /?quotemark=q1 ... q4|current:
+// black (current) read too intense; he wants it elegant and minimal, keeping the tan initials. Styles in
+// styles/options.css (.words-rail[data-quotemark]). current stays the default until he picks.
+export const QUOTE_MARK = {
+  q1: 'Taupe', // same size, the site's taupe (--line-strong)
+  q2: 'Small', // black, about half the size
+  q3: 'Small taupe', // half the size, taupe
+  q4: 'Outline', // half the size, a thin taupe outline
+  current: 'Black',
+} as const;
+export type QuoteMark = keyof typeof QUOTE_MARK;
+export const QUOTE_MARK_OPTIONS = Object.keys(QUOTE_MARK) as QuoteMark[];
+const QUOTE_MARK_DEFAULT: QuoteMark = 'current';
 const REVIEW_CARD_DEFAULT: ReviewCard = 'c5'; // owner picked c5, Tan outline, 2026-12-17 (was current)
 // how long a quote is, so the short ones can be set larger (every style but c3 and current)
 const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
@@ -417,6 +430,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [reviewBg, setReviewBg] = useState<ReviewBg>(REVIEW_BG_DEFAULT);
   // ?reviewcard= (2026-12-17): the review cards' look; the options are REVIEW_CARD above.
   const [reviewCard, setReviewCard] = useState<ReviewCard>(REVIEW_CARD_DEFAULT);
+  // ?quotemark= (2026-12-17): the big quote mark's look on the default card; the options are QUOTE_MARK above.
+  const [quoteMark, setQuoteMark] = useState<QuoteMark>(QUOTE_MARK_DEFAULT);
   // ?rowsedge= (2026-12-17): where each photo meets the tan in ?services=rows; the options are in ServicesRows.tsx.
   const [rowsEdge, setRowsEdge] = useState<RowsEdge>(ROWS_EDGE_DEFAULT);
   // ?footbg= (2026-12-16): the footer's background, on every page; HeadScript sets it before paint, the dock here changes it.
@@ -462,6 +477,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setReviewBg(pickOpt(sp.get('reviewbg'), REVIEW_BG_OPTIONS, REVIEW_BG_DEFAULT));
       setReviewCard(pickOpt(sp.get('reviewcard'), REVIEW_CARD_OPTIONS, REVIEW_CARD_DEFAULT));
       setRowsEdge(pickOpt(sp.get('rowsedge'), ROWS_EDGE_OPTIONS, ROWS_EDGE_DEFAULT));
+      setQuoteMark(pickOpt(sp.get('quotemark'), QUOTE_MARK_OPTIONS, QUOTE_MARK_DEFAULT));
       setFootBg(pickOpt(document.documentElement.getAttribute('data-footbg'), FOOT_BG_OPTIONS, FOOT_BG_DEFAULT));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
@@ -469,7 +485,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
       });
       const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('rowsedge') || sp.has('footbg') || hasPhotoParam;
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('rowsedge') || sp.has('quotemark') || sp.has('footbg') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1176,7 +1192,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setShowDock(true);
   };
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'rowsedge' | 'footbg', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'rowsedge' | 'quotemark' | 'footbg', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -1190,6 +1206,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'reviewbg') setReviewBg(val as ReviewBg);
     if (key === 'reviewcard') setReviewCard(val as ReviewCard);
     if (key === 'rowsedge') setRowsEdge(val as RowsEdge);
+    if (key === 'quotemark') setQuoteMark(val as QuoteMark);
     if (key === 'footbg') {
       setFootBg(val as FootBg);
       try { localStorage.setItem(FOOT_BG_KEY, val); } catch {}
@@ -2061,7 +2078,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         {/* ================= REVIEWS WRAPPER (Default: Rail) ================= */}
         <div key={`proof-reviews-${proof}`}>
           {proof === 'rail' && (
-            <section className="w words-rail" id="words" data-bg="paper" data-reviewbg={reviewBg} data-reviewcard={reviewCard} aria-labelledby="words-h">
+            <section className="w words-rail" id="words" data-bg="paper" data-reviewbg={reviewBg} data-reviewcard={reviewCard} data-quotemark={quoteMark} aria-labelledby="words-h">
               <h2 className="sr" id="words-h">
                 What clients say
               </h2>
@@ -2431,6 +2448,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 { label: 'Proof', value: proof, def: DEFAULTS.proof, options: PROOF_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('proof', v) },
                 ...(proof === 'rail'
                   ? [
+                      ...(reviewCard === 'c5'
+                        ? [{ label: 'Quote mark', value: quoteMark, def: QUOTE_MARK_DEFAULT, options: QUOTE_MARK_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Black' : `${v.slice(1)} ${QUOTE_MARK[v]}` })), onPick: (v: string) => updateParam('quotemark', v) }]
+                        : []),
                       { label: 'Card style', value: reviewCard, def: REVIEW_CARD_DEFAULT, options: REVIEW_CARD_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_CARD[v]}`, title: REVIEW_CARD[v] })), onPick: (v: string) => updateParam('reviewcard', v) },
                       { label: 'Background', value: reviewBg, def: REVIEW_BG_DEFAULT, options: REVIEW_BG_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_BG[v]}`, title: REVIEW_BG[v] })), onPick: (v: string) => updateParam('reviewbg', v) },
                     ]

@@ -404,6 +404,10 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .rv-oq{display:block;height:.4em;margin:0 0 .1em -.05em;font:400 clamp(104px,9.6vw,150px)/1 var(--display);font-style:normal;color:var(--sand-deep);letter-spacing:0}
 /* c5, the default: the big quote mark in the site's black instead of tan (owner, 2026-12-17) */
 .words-rail[data-reviewcard="c5"] .rv-oq{color:var(--ink)}
+/* ?quotemark= (2026-12-17, QUOTE_MARK in HomeExperience): quieter marks on c5, for the owner to compare with black */
+.words-rail[data-reviewcard="c5"]:is([data-quotemark="q1"],[data-quotemark="q3"]) .rv-oq{color:var(--line-strong)}
+.words-rail[data-reviewcard="c5"]:is([data-quotemark="q2"],[data-quotemark="q3"],[data-quotemark="q4"]) .rv-oq{font-size:clamp(60px,5.2vw,80px);margin-bottom:.22em}
+.words-rail[data-reviewcard="c5"][data-quotemark="q4"] .rv-oq{color:transparent;-webkit-text-stroke:1px var(--line-strong)}
 .words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .words-rail-card[data-len="s"] p{font-size:clamp(33px,3.1vw,42px);line-height:1.16}
 .words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .words-rail-card[data-len="m"] p{font-size:clamp(26px,2.4vw,33px);line-height:1.2}
 /* tan: filled with the site's nude tan, no outline */

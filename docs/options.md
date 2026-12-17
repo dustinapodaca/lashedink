@@ -71,6 +71,21 @@ asked for six (2026-12-16), over the usual four a round.
 
 Links: http://localhost:3000/?reviewbg=g1#words ... `?reviewbg=g6#words`, `?reviewbg=current#words`.
 
+## Home review quote mark: `?quotemark=` (2026-12-17)
+
+On the default card (c5). Black read too intense; the owner wants it elegant and minimal, keeping the tan initials.
+`QUOTE_MARK` in `HomeExperience.tsx`, `.words-rail[data-quotemark]` in `styles/options.css`; in the bar under Reviews.
+
+| Key | What it is |
+| --- | --- |
+| `current` (default until the owner picks) | Black (`--ink`), full size (150px at 1440) |
+| `q1` | Taupe (`--line-strong`), full size |
+| `q2` | Black, about half the size (80px at 1440) |
+| `q3` | Taupe, half the size (Claude's pick) |
+| `q4` | Thin taupe outline, half the size |
+
+Links: http://localhost:3000/?quotemark=q3#words (change the value for the others)
+
 ## Home review card style (2026-12-17, branch `v4`)
 
 `?reviewcard=` on Home, with the default review rail (`proof=rail`); also in the options panel ("Review card style").
