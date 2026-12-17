@@ -44,6 +44,31 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 
 Links: http://localhost:3000/?reelbg=g1 through `?reelbg=g10`, and `?reelbg=current`.
 
+## Footer background (`?footbg=`, every page)
+
+Ten backgrounds for the footer to compare with its solid cocoa (2026-12-16). `?footbg=f1` through `?footbg=f10` on any page,
+`?footbg=current` to go back; the pick is kept in localStorage (like `?font=`), so it follows from page to page. Also a
+"Footer background" group in the Home option dock. The list is `src/lib/footBg.ts`, the looks are in `site.css`
+(`html[data-footbg]`), set before paint by `HeadScript`. Each starts from the footer's own top colour (cocoa; About's is the
+darkest brown), so the brown round the page card as the footer rises meets it without a seam. Default: `current`, the solid
+cocoa, until the owner picks. Undo tag: `safe-2026-12-16-before-footbg`. Ideas from Mobbin: Daylight, Luma, Antimetal.
+
+| Key | Name | What it is |
+| --- | --- | --- |
+| `current` (default) | Solid cocoa | As it is |
+| `f1` | Sink | Cocoa for the top quarter, darkening to near black under the wordmark |
+| `f2` | Ember floor | A warm glow rising from the foot, behind the wordmark (Daylight) |
+| `f3` | Spotlight | A warm light behind the heading and buttons, darkening downwards (pairs with the reel's Spotlight) |
+| `f4` | Vignette | Cocoa in the middle, darkening gently to the edges |
+| `f5` | Corner glows | Warm glows in both bottom corners, dark between (Daylight) |
+| `f6` | Wine | Cocoa at the top left to a deep wine brown at the bottom right (Luma) |
+| `f7` | Dusk | Cocoa, warming through the middle, darkest at the foot |
+| `f8` | Rose hint | Darkening downwards, a faint glow of the site's rose behind the wordmark |
+| `f9` | Two lights | Darkest brown with soft warm light behind the heading and behind the wordmark |
+| `f10` | Horizon | Darkening downwards, with a thin warm line of light across the wordmark (Antimetal) |
+
+Links: http://localhost:3000/?footbg=f1 through `?footbg=f10`, and `?footbg=current`.
+
 ## Text font, every page (2026-12-16, branch `v4`)
 
 Satoshi (Fontshare variable WOFF2, in `src/app/fonts/` as shipped) is the default (owner, 2026-12-16); Jost stays

@@ -372,6 +372,24 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 main[data-foot-card]{background:var(--paper);display:flow-root}
 .close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) + 1px);background:#231B17}
 
+/* Footer backgrounds to compare (2026-12-16, src/lib/footBg.ts): ?footbg=f1..f10 on any page, kept from page to page.
+   Each starts from --ft, the footer's own top colour (cocoa; About's is the darkest brown), with --cap fading in from
+   it, so the brown round the page card above (::before) always meets the footer without a seam. Ideas from Mobbin:
+   Daylight (warm glow from the foot and corners), Luma (deep wine on a diagonal), Antimetal (darkening to the wordmark). */
+.close{--ft:#231B17;--fd:#140F0C;--fw:#3A2A22;--cap:linear-gradient(var(--ft),rgba(35,27,23,0) 12%)}
+.dark .close{--ft:var(--photo-bg);--cap:linear-gradient(var(--ft),rgba(20,15,12,0) 12%)}
+.close::before{background:var(--ft)}
+html[data-footbg="f1"] .close{background:linear-gradient(180deg,var(--ft) 0%,var(--ft) 25%,#0E0A08 100%)}
+html[data-footbg="f2"] .close{background:radial-gradient(ellipse 75% 38% at 50% 100%,#4A3226 0%,rgba(58,42,34,.55) 45%,rgba(35,27,23,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 70%,var(--fd) 100%)}
+html[data-footbg="f3"] .close{background:var(--cap),radial-gradient(ellipse 50% 32% at 50% 24%,#3D2C23 0%,rgba(35,27,23,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 100%)}
+html[data-footbg="f4"] .close{background:var(--cap),radial-gradient(ellipse 100% 80% at 50% 45%,var(--ft) 0%,var(--ft) 40%,var(--fd) 100%)}
+html[data-footbg="f5"] .close{background:radial-gradient(ellipse 45% 40% at 0% 100%,#55361F 0%,rgba(85,54,31,0) 100%),radial-gradient(ellipse 45% 40% at 100% 100%,#55361F 0%,rgba(85,54,31,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 60%)}
+html[data-footbg="f6"] .close{background:var(--cap),linear-gradient(160deg,var(--ft) 0%,var(--ft) 30%,#2E171B 75%,#22101A 100%)}
+html[data-footbg="f7"] .close{background:linear-gradient(180deg,var(--ft) 0%,var(--fw) 45%,#2A1F1A 70%,var(--fd) 100%)}
+html[data-footbg="f8"] .close{background:radial-gradient(ellipse 70% 32% at 50% 92%,rgba(207,149,162,.16) 0%,rgba(207,149,162,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 65%)}
+html[data-footbg="f9"] .close{background:var(--cap),radial-gradient(ellipse 50% 28% at 50% 22%,#3A2A21 0%,rgba(35,27,23,0) 100%),radial-gradient(ellipse 70% 30% at 50% 95%,#3F2D24 0%,rgba(35,27,23,0) 100%),var(--fd)}
+html[data-footbg="f10"] .close{background:linear-gradient(180deg,var(--ft) 0%,var(--fd) 50%,#2E2119 78%,#4A3226 79.5%,#1A1310 84%,#0E0A08 100%)}
+
 
 /* Text font switcher (2026-12-16, FontToggle): a small stack on the right edge, under the open menu. Comes out when the owner picks. */
 .font-toggle{position:fixed;right:12px;top:50%;transform:translateY(-50%);z-index:48;display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:8px;border-radius:14px;background:rgba(35,27,23,.94);backdrop-filter:blur(10px);border:1px solid rgba(243,235,228,.16);box-shadow:0 12px 32px rgba(20,14,11,.28);color:var(--cream)}
