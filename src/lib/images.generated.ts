@@ -296,6 +296,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2048,
     "height": 2048
   },
+  "/images/picks/reel-brow28-bottom.jpg": {
+    "src": "/images/opt/picks-reel-brow28-bottom-1200.45cd95af.webp",
+    "srcSet": "/images/opt/picks-reel-brow28-bottom-480.94e2f758.webp 480w, /images/opt/picks-reel-brow28-bottom-800.57130a6b.webp 800w, /images/opt/picks-reel-brow28-bottom-1200.45cd95af.webp 1200w, /images/opt/picks-reel-brow28-bottom-1246.2da7782c.webp 1246w",
+    "width": 1246,
+    "height": 2048
+  },
   "/images/picks/reel-brow32-top.jpg": {
     "src": "/images/opt/picks-reel-brow32-top-380.eaa94571.webp",
     "srcSet": "/images/opt/picks-reel-brow32-top-380.eaa94571.webp 380w",

@@ -43,10 +43,11 @@ const STEPS = [
     name: 'Brows',
     text: 'Microblading, powder and combo brows, corrections, tint and lamination. Permanent makeup starts with a free consultation.',
     link: 'Brow services',
-    // The top photo of instagram/brows/brow-32 (above the seam to the next one), turned upright with the brow at the
-    // bottom (owner, 2026-12-16; was d/s-powder). 380 by 774, so a little soft in the desktop arch.
-    img: '/images/picks/reel-brow32-top.jpg',
-    alt: 'Microbladed brow above a closed eye',
+    // The bottom photo of instagram/brows/brow-28 (below the seam at 802px), turned upright, clockwise, so the brow
+    // runs down the arch beside the eye (owner, 2026-12-16; was picks/reel-brow32-top, before that d/s-powder).
+    // 1246 by 2048, about the desktop arch's 3:5.
+    img: '/images/picks/reel-brow28-bottom.jpg',
+    alt: 'Shaped brow beside an eye with lash extensions',
     pos: '50% 50%',
   },
   {
@@ -71,9 +72,9 @@ const SIDE_SIZES = '300px';
 const SIDE_PHOTOS = [
   // lash-30 (owner, 2026-12-16; was lash-24). Square at 656px, so the frame shows its middle, eye a little right.
   { img: '/images/instagram/lashes/lash-30.jpg', pos: '56% 50%', cap: '', alt: 'Lash extensions on a blue eye, close-up' },
-  // brow-12 (owner, 2026-12-16; was picks/cin-brows-powder3): one brow in three stages, square, so like the lips photo
-  // it fills the frame's height and pans sideways across the edges the frame trims.
-  { img: '/images/instagram/brows/brow-12.jpg', pos: '30% 50%', cap: '', alt: 'One brow in three stages, stacked', full: true },
+  // d/b1 (owner, 2026-12-16; was brow-12, before that picks/cin-brows-powder3): combo brows on a client lying back.
+  // Square, so the frame shows its middle: her face, both brows, with the drift.
+  { img: '/images/d/b1.jpg', pos: '52% 50%', cap: '', alt: 'Combo brows on a client with eyes closed' },
   // tati/lips-cinema (owner, 2026-12-16; was picks/cin-lips-lip03): before above, after below.
   // Zoomed out as far as the frame allows (owner, 2026-12-16): it fills the frame's height exactly, with no room
   // left for the drift, so it pans sideways instead. Nearly square, so its sides are trimmed.
