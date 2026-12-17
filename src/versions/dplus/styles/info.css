@@ -34,7 +34,7 @@
 .heal .ph{aspect-ratio:1}.heal img{width:100%;height:100%;object-fit:cover}
 .heal figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
 @media (max-width:600px){.find{grid-template-columns:minmax(0,1fr)}.find figure{width:72%}
-  .heal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--gut));padding-right:var(--gut);padding-bottom:8px}
+  .heal{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;margin-right:calc(-1*var(--gut));padding-right:var(--gut);padding-bottom:8px;overscroll-behavior-x:contain}
   .heal figure{flex:0 0 78vw;scroll-snap-align:start}}
 @media (max-width:860px){.info{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;flex-wrap:wrap;gap:4px 20px}.toc .ask{display:none}.prep,.pol li{grid-template-columns:minmax(0,1fr)}.qa p{padding-right:0}}
 /* before the script runs (and without it) the open one shows a minus; reduced motion: the icon changes at once */

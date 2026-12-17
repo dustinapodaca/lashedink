@@ -149,7 +149,7 @@
   .svc-body{grid-template-columns:minmax(0,1fr)}
   .svc-pic{display:none}
   .svc-body{display:none}
-  .svc-cards{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(-1*var(--gut));padding:0 var(--gut) 8px;scrollbar-width:none}
+  .svc-cards{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(-1*var(--gut));padding:0 var(--gut) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
   .svc-cards::-webkit-scrollbar{display:none}
   .svc-card{flex:0 0 min(78vw,360px);scroll-snap-align:start}
   .svc-card .card-grp{font-size:14px;color:var(--muted);margin-bottom:8px}
