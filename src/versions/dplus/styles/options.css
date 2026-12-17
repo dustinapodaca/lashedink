@@ -24,6 +24,10 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .hl-word{width:min(1040px,86vw);height:auto;margin:0 auto;display:block}
 .hl-tag{font:400 clamp(24px,2.8vw,40px)/1.2 var(--display);color:var(--ink);margin-top:clamp(16px,2.5vh,26px);letter-spacing:-.01em}
 .hl-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--muted);margin-top:.6vh}
+/* on phones the place always starts the second line, whole (owner, 2026-12-16) */
+@media (max-width:680px){.hl-sub .sub-place,.hero-sub .sub-place{display:block;white-space:nowrap}}
+/* and the first part fits one line on the narrowest phones (5px over at 320 at 17px) */
+@media (max-width:359px){.hl-sub,.hero-sub{font-size:16px}}
 
 .hl-trio{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px)}
 .hl-side{margin:0;width:clamp(96px,21vw,290px);display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
