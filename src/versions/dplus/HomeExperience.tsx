@@ -67,6 +67,7 @@ export const REVIEW_CARD = {
   c2: 'Cocoa',
   c3: 'Header',
   c4: 'Mixed',
+  c5: 'Tan outline', // c1 as an outline, no pink in the card (owner, 2026-12-17)
   // hybrids (2026-12-17): the big quote mark and the initial-and-stars row on paper, no solid tan or cocoa (owner)
   h1: 'Outline',
   h2: 'Lifted',

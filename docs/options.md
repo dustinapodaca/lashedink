@@ -54,13 +54,14 @@ on desktop. In every style the big quote mark is the deeper tan (`--sand-deep`, 
 | `c2` | Cocoa | The footer's cocoa with cream words; same quote mark and sizing |
 | `c3` | Header | The outlined paper card with a top row: the reviewer's initial in a tan circle, the name, five rose stars and "Google"; the quote under it, what they had done at the foot (left off when it only said "Google review") |
 | `c4` | Mixed | Paper (outlined), tan and cocoa in turn along the rail; same quote mark and sizing as c1 |
+| `c5` | Tan outline | c1 as an outline (owner, 2026-12-17: clean and minimal, no pink in the card since the stars above the rail carry it): the paper card with a tan hairline (`--sand-deep`), the big tan quote mark, short quotes larger, the name and service at the foot |
 | `h1` | Outline | Hybrid (2026-12-17, after the owner found the solid tan and cocoa abrupt): the outlined paper card, the reviewer row (initial, name, stars, Google) on top with the big tan quote mark hanging in the top right corner, short quotes larger, what they had done at the foot |
 | `h2` | Lifted | h1 with no outline, lifted off the page on a soft shadow (Superpower on Mobbin) |
 | `h3` | Signed | The outlined paper card; big quote mark above the quote, the reviewer row signed at the foot under a hairline (Craft, Fresha) |
 | `h4` | Bubble | The outline goes round the quote only, as a speech bubble with a tail pointing down to the reviewer row under it (Sprout Social) |
 | `current` (default until the owner picks) | Plain | The outlined paper card as it was |
 
-Links: http://localhost:3000/?reviewcard=c1#words ... `?reviewcard=c4#words`, the hybrids `?reviewcard=h1#words` ... `?reviewcard=h4#words`, `?reviewcard=current#words`.
+Links: http://localhost:3000/?reviewcard=c1#words ... `?reviewcard=c5#words`, the hybrids `?reviewcard=h1#words` ... `?reviewcard=h4#words`, `?reviewcard=current#words`.
 
 ## Home services reel background (2026-12-16, branch `v4`)
 
