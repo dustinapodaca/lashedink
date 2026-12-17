@@ -110,8 +110,12 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
   const T=t.getBoundingClientRect(),s=Math.max(T.width/cw0,T.height/ch0),cw=T.width/s,ch=T.height/s;
   const pos=getComputedStyle(t).objectPosition.split(' ').map(v=>parseFloat(v)/100);const px=isNaN(pos[0])?.5:pos[0],py=isNaN(pos[1])?.5:pos[1];
   const l=ox+(cw0-cw)*px,tp=oy+(ch0-ch)*py,r=B.width-cw-l,bt=B.height-ch-tp;
-  const rad=parseFloat(getComputedStyle(t.closest('.zoom,.arch')||t).borderTopLeftRadius)||12;
-  return{x:T.left-(B.left+l*s),y:T.top-(B.top+tp*s),scale:s,clipPath:`inset(${tp}px ${r}px ${bt}px ${l}px round ${rad/s}px)`}}
+  /* a thumbnail drawn larger than its frame (Info's Finding the studio photo is scaled up inside it) is cropped to the
+     frame too, and takes its corners from the first box around it that is rounded (owner, 2026-12-16) */
+  const fr=t.closest('.zoom,.arch')||t,F=fr.getBoundingClientRect();
+  const fl=Math.max(0,F.left-T.left)/s,ft=Math.max(0,F.top-T.top)/s,fri=Math.max(0,T.right-F.right)/s,fb=Math.max(0,T.bottom-F.bottom)/s;
+  let rad=0;for(let e=fr,n=0;e&&n<3&&!rad;e=e.parentElement,n++)rad=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;rad=rad||12;
+  return{x:T.left-(B.left+l*s),y:T.top-(B.top+tp*s),scale:s,clipPath:`inset(${tp+ft}px ${r+fri}px ${bt+fb}px ${l+fl}px round ${rad/s}px)`}}
  const rest=()=>`inset(0px 0px 0px 0px round ${parseFloat(getComputedStyle(img).borderTopLeftRadius)||0}px)`;
  const chrome=()=>[lb.querySelector('.lb-top'),lb.querySelector('.lb-nav')];
  function openLb(){
