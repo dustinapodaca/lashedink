@@ -249,23 +249,20 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
 
         // The arch (with its line and the photo beside it) comes in as the section rises into place: on desktop it
         // glides up from lower down and settles, at full size (owner, 2026-12-16); on phones it grows from about 60%.
-        // It shrinks to about 75% as it scrolls away. The words keep their size.
+        // As it scrolls away, on desktop it glides on up at full size, the way in reversed (owner, 2026-12-16; it
+        // shrank to 75% before); on phones it still shrinks to about 75%. The words keep their size.
         if (art) {
           const enter = { trigger: sec, start: 'top bottom', end: () => `top top+=${navH()}`, scrub: 0.3 };
+          const leave = { trigger: sec, start: () => pin.end, end: () => pin.end + sec.offsetHeight + navH(), scrub: 0.3 };
           mm.add({ desk: '(min-width: 901px)', phone: '(max-width: 900px)' }, (c) => {
-            if (c.conditions?.desk) gsap.fromTo(art, { yPercent: 28 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
-            else gsap.fromTo(art, { scale: 0.6 }, { scale: 1, ease: 'none', scrollTrigger: enter });
+            if (c.conditions?.desk) {
+              gsap.fromTo(art, { yPercent: 28 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
+              gsap.fromTo(art, { yPercent: 0 }, { yPercent: -28, ease: 'none', immediateRender: false, scrollTrigger: leave });
+            } else {
+              gsap.fromTo(art, { scale: 0.6 }, { scale: 1, ease: 'none', scrollTrigger: enter });
+              gsap.fromTo(art, { scale: 1 }, { scale: 0.75, ease: 'none', immediateRender: false, scrollTrigger: leave });
+            }
           });
-          gsap.fromTo(
-            art,
-            { scale: 1 },
-            {
-              scale: 0.75,
-              ease: 'none',
-              immediateRender: false,
-              scrollTrigger: { trigger: sec, start: () => pin.end, end: () => pin.end + sec.offsetHeight + navH(), scrub: 0.3 },
-            },
-          );
         }
       }, sec);
       ScrollTrigger.sort();
