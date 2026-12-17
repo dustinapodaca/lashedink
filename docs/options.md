@@ -113,7 +113,7 @@ Links: http://localhost:3000/?reviewcard=c1#words ... `?reviewcard=c5#words`, th
 ## Home services reel background (2026-12-16, branch `v4`)
 
 `?reelbg=` on Home, with any of the reels (`?services=arch-frames`, the default, `arch`, `frames`); also in the option
-dock as "Services background". Ten gradients between the About page's darkest brown (`--photo-bg`, #140F0C) and the
+dock as "Services background". Twenty backgrounds (ten from 2026-12-16, ten more 2026-12-17) between the About page's darkest brown (`--photo-bg`, #140F0C) and the
 cocoa the reel is now (#231B17), with a warmer cocoa (#33261F) for light, after dark sections on Mobbin. The nav
 takes each one's top colour (`data-bg`), so it meets the reel without a band. Options and default: `REEL_BG` in
 `ServicesReel.tsx`; the gradients: `styles/services-reel.css`. Undo tag: `safe-2026-12-16-before-reelbg`.
@@ -131,8 +131,19 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 | `g8` (the default before g3, 2026-12-16) | Vignette | Cocoa in the middle, darkening gently to every edge |
 | `g9` | Horizon | Darkest brown for the top half, rising to a warm cocoa at the foot (Ghost) |
 | `g10` | Two lights | Darkest brown with two soft warm lights, low left and high right |
+| `g11` | Dawn | Dark above, a warm light rising from the floor behind the photo (Antimetal) (added 2026-12-17, with g12 to g20) |
+| `g12` | Taupe | Lighter and softer all over, a warm taupe-brown easing to cocoa at the edges |
+| `g13` | Grain | Spotlight with a fine film grain (In Common With, Ghost) |
+| `g14` | Margins | Spotlight with two hairlines down the page margins (Grok) |
+| `g15` | Echo | Spotlight with five arch outlines round the photo's arch, fading out and down (made for the site) |
+| `g16` | Blush | Cocoa with a rose-brown light low left and a warm one high right (Fey) |
+| `g17` | Mesh | Three wide, soft lights blended: tan-brown, rose-brown, deep brown (Fuser) |
+| `g18` | Lamplight | An amber light from the top left corner (In Common With, Daylight) |
+| `g19` | Dots | Spotlight with a fine, faint grid of dots (Cloudstudio) |
+| `g20` | Beam | A column of light falling from above onto the photo (Telepathic Instruments) |
 
-Links: http://localhost:3000/?reelbg=g1 through `?reelbg=g10`, and `?reelbg=current`.
+Links: http://localhost:3000/?reelbg=g1 through `?reelbg=g20`, and `?reelbg=current`. g11 to g20 are all cocoa along
+their top and bottom, like Spotlight. Undo tag for g11 to g20: `safe-2026-12-17-before-reelbg2`.
 
 ## Footer background (`?footbg=`, every page)
 

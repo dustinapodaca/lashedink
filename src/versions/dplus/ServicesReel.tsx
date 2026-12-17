@@ -88,7 +88,7 @@ const SIDE_PHOTOS = [
 const lineFor = (h: number) => `M -5 ${h} V 100 A 105 105 0 0 1 205 100 V ${h}`;
 const LINE = lineFor(300);
 
-// The reel's background (2026-12-16), for the owner to compare at /?reelbg=g1 ... g10|current: gradients between the
+// The reel's background (2026-12-16), for the owner to compare at /?reelbg=g1 ... g20|current: gradients between the
 // About page's darkest brown (--photo-bg, #140F0C) and the cocoa it is now (#231B17), after dark sections on Mobbin
 // (Clay and Daylight's spotlights, Assembly Coffee's warm floor light, Fey's glow from above, Ghost's horizon).
 // g3, Spotlight, is the default (owner picked it, 2026-12-16; was g8, Vignette); `current` is the solid cocoa it was. `top` is the colour along each one's top
@@ -104,6 +104,17 @@ export const REEL_BG = {
   g8: { name: 'Vignette', top: 'dark' },
   g9: { name: 'Horizon', top: 'dark' },
   g10: { name: 'Two lights', top: 'dark' },
+  // Ten more (2026-12-17), after Mobbin; all cocoa along the top and bottom
+  g11: { name: 'Dawn', top: 'cocoa' },
+  g12: { name: 'Taupe', top: 'cocoa' },
+  g13: { name: 'Grain', top: 'cocoa' },
+  g14: { name: 'Margins', top: 'cocoa' },
+  g15: { name: 'Echo', top: 'cocoa' },
+  g16: { name: 'Blush', top: 'cocoa' },
+  g17: { name: 'Mesh', top: 'cocoa' },
+  g18: { name: 'Lamplight', top: 'cocoa' },
+  g19: { name: 'Dots', top: 'cocoa' },
+  g20: { name: 'Beam', top: 'cocoa' },
   current: { name: 'Solid cocoa', top: 'cocoa' },
 } as const;
 export type ReelBg = keyof typeof REEL_BG;
