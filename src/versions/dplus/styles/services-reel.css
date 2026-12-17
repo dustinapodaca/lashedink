@@ -14,6 +14,13 @@
 .rl[data-reelbg="g8"]{background:var(--top),radial-gradient(ellipse 110% 90% at 50% 48%,var(--c) 0%,var(--c) 38%,var(--d) 100%)}
 .rl[data-reelbg="g9"]{background:linear-gradient(180deg,var(--d) 0%,var(--d) 46%,var(--c) 78%,#3A2A26 100%)}
 .rl[data-reelbg="g10"]{background:var(--top),radial-gradient(ellipse 45% 55% at 18% 70%,rgba(51,38,31,.95) 0%,rgba(51,38,31,0) 100%),radial-gradient(ellipse 45% 55% at 84% 28%,rgba(43,32,27,.95) 0%,rgba(43,32,27,0) 100%),var(--d)}
+/* A quick scroll can reach past the pin point a frame before the section is fixed: for that frame the section rides up
+   and the space it leaves in its pin spacer showed the page's light colour along the bottom (owner, 2026-12-16; seen at
+   390). The spacer takes the colour of the section's own bottom edge, so that frame reads as the section. */
+.pin-spacer:has(> .rl){background:var(--photo-bg)}
+.pin-spacer:has(> .rl[data-reelbg="current"]),.pin-spacer:has(> .rl[data-reelbg="g1"]),.pin-spacer:has(> .rl[data-reelbg="g4"]){background:var(--cocoa)}
+.pin-spacer:has(> .rl[data-reelbg="g5"]){background:#1B1411}
+.pin-spacer:has(> .rl[data-reelbg="g9"]){background:#3A2A26}
 .rl-stage{height:100%;display:grid;place-items:center;padding:var(--pad) var(--gut)}
 .rl-frame{position:relative;width:min(430px,32vw,calc((var(--vhp,100svh) - var(--nav) - 2 * var(--pad)) * 2 / 3));aspect-ratio:2/3}
 /* Desktop: the arch is a longer window, 3:5, taller than the site's other arches (owner, 2026-12-16: first 4:7,
