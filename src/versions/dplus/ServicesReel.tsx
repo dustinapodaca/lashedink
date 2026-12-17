@@ -43,11 +43,11 @@ const STEPS = [
     name: 'Brows',
     text: 'Microblading, powder and combo brows, corrections, tint and lamination. Permanent makeup starts with a free consultation.',
     link: 'Brow services',
-    // The bottom photo of instagram/brows/brow-28 (below the seam at 802px), turned upright, clockwise, so the brow
-    // runs down the arch beside the eye (owner, 2026-12-16; was picks/reel-brow32-top, before that d/s-powder).
-    // 1246 by 2048, about the desktop arch's 3:5.
+    // The bottom photo of instagram/brows/brow-28 (below the seam at 802px), turned upright counter-clockwise, so
+    // the brow arches over the eye as a face is usually seen (owner, 2026-12-16: clockwise read as upside down; was
+    // picks/reel-brow32-top, before that d/s-powder). 1246 by 2048, about the desktop arch's 3:5.
     img: '/images/picks/reel-brow28-bottom.jpg',
-    alt: 'Shaped brow beside an eye with lash extensions',
+    alt: 'Shaped brow arched over an eye with lash extensions',
     pos: '50% 50%',
   },
   {
