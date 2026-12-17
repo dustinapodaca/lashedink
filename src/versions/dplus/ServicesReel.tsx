@@ -43,17 +43,20 @@ const STEPS = [
     name: 'Brows',
     text: 'Microblading, powder and combo brows, corrections, tint and lamination. Permanent makeup starts with a free consultation.',
     link: 'Brow services',
-    img: '/images/d/s-powder.jpg',
-    alt: 'Powder brows on a client with her eyes closed',
-    pos: '40% 50%',
+    // The top photo of instagram/brows/brow-32 (above the seam to the next one), turned upright with the brow at the
+    // bottom (owner, 2026-12-16; was d/s-powder). 380 by 774, so a little soft in the desktop arch.
+    img: '/images/picks/reel-brow32-top.jpg',
+    alt: 'Microbladed brow above a closed eye',
+    pos: '50% 50%',
   },
   {
     id: 'lips',
     name: 'Lips',
     text: 'Lip blush and lip neutralization. Every lip service begins with a free consultation.',
     link: 'Lip services',
-    img: '/images/picks/cin-lips-lip05.jpg',
-    alt: 'Lip blush in a deep red, close-up',
+    // The after half of tati/lips-1, a before and after (owner, 2026-12-16; was picks/cin-lips-lip05). 1024 by 2048.
+    img: '/images/picks/reel-lips1-after.jpg',
+    alt: 'Lip blush in a glossy red, close-up',
     pos: '50% 50%',
   },
 ] as const;
@@ -69,7 +72,8 @@ const SIDE_PHOTOS = [
   // lash-30 (owner, 2026-12-16; was lash-24). Square at 656px, so the frame shows its middle, eye a little right.
   { img: '/images/instagram/lashes/lash-30.jpg', pos: '56% 50%', cap: '', alt: 'Lash extensions on a blue eye, close-up' },
   { img: '/images/picks/cin-brows-powder3.jpg', pos: '50% 50%', cap: '', alt: 'Powder brow arched above a brown eye' },
-  { img: '/images/picks/cin-lips-lip03.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush in soft coral, close-up' },
+  // tati/lips-cinema (owner, 2026-12-16; was picks/cin-lips-lip03): before above, after below.
+  { img: '/images/tati/lips-cinema.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush before and after, glossy red' },
 ];
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,

@@ -58,10 +58,12 @@ const HEAL_SHOTS = [
     stage: '5 weeks + second session',
   },
   {
-    src: '/images/instagram/brows/brow-03.jpg',
-    alt: 'Brows from before to healed, in three steps',
-    cap: 'From before to healed',
-    stage: 'Three-step heal',
+    // old-site gallery img11 (owner, 2026-12-16; brow-03 was one photo three times). Its three stages cut to
+    // strips and stacked square, labels kept, so it fits the square cards like the other two.
+    src: '/images/picks/heal-brows-img11.jpg',
+    alt: 'Faded brows redone with microblading, then shading',
+    cap: 'Before, microblading, microblading and shading',
+    stage: 'Faded work redone',
   },
 ];
 

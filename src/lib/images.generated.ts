@@ -272,6 +272,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1440,
     "height": 714
   },
+  "/images/picks/heal-brows-img11.jpg": {
+    "src": "/images/opt/picks-heal-brows-img11-610.145c9b02.webp",
+    "srcSet": "/images/opt/picks-heal-brows-img11-480.1fed11cd.webp 480w, /images/opt/picks-heal-brows-img11-610.145c9b02.webp 610w",
+    "width": 610,
+    "height": 610
+  },
   "/images/picks/hero-brows.jpg": {
     "src": "/images/opt/picks-hero-brows-520.f2cdb0b0.webp",
     "srcSet": "/images/opt/picks-hero-brows-480.361c22c6.webp 480w, /images/opt/picks-hero-brows-520.f2cdb0b0.webp 520w",
@@ -290,11 +296,23 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2048,
     "height": 2048
   },
+  "/images/picks/reel-brow32-top.jpg": {
+    "src": "/images/opt/picks-reel-brow32-top-380.eaa94571.webp",
+    "srcSet": "/images/opt/picks-reel-brow32-top-380.eaa94571.webp 380w",
+    "width": 380,
+    "height": 774
+  },
   "/images/picks/reel-lash3-after.jpg": {
     "src": "/images/opt/picks-reel-lash3-after-720.7b67336a.webp",
     "srcSet": "/images/opt/picks-reel-lash3-after-480.5acd3f37.webp 480w, /images/opt/picks-reel-lash3-after-720.7b67336a.webp 720w",
     "width": 720,
     "height": 1440
+  },
+  "/images/picks/reel-lips1-after.jpg": {
+    "src": "/images/opt/picks-reel-lips1-after-1024.0efdc6a7.webp",
+    "srcSet": "/images/opt/picks-reel-lips1-after-480.0ae4e2c7.webp 480w, /images/opt/picks-reel-lips1-after-800.32ad03f7.webp 800w, /images/opt/picks-reel-lips1-after-1024.0efdc6a7.webp 1024w",
+    "width": 1024,
+    "height": 2048
   },
   "/images/picks/tati-black.jpg": {
     "src": "/images/opt/picks-tati-black-900.1dfdd956.webp",
@@ -533,12 +551,6 @@ export const IMAGES: Record<string, ImageEntry> = {
   "/images/instagram/brows/brow-02.jpg": {
     "src": "/images/opt/instagram-brows-brow-02-656.9c0e620e.webp",
     "srcSet": "/images/opt/instagram-brows-brow-02-480.28d4dfc6.webp 480w, /images/opt/instagram-brows-brow-02-656.9c0e620e.webp 656w",
-    "width": 656,
-    "height": 655
-  },
-  "/images/instagram/brows/brow-03.jpg": {
-    "src": "/images/opt/instagram-brows-brow-03-656.246151b6.webp",
-    "srcSet": "/images/opt/instagram-brows-brow-03-480.fffe42d9.webp 480w, /images/opt/instagram-brows-brow-03-656.246151b6.webp 656w",
     "width": 656,
     "height": 655
   },
