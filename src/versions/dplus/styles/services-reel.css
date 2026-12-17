@@ -39,7 +39,11 @@
 .rl-text{position:absolute;top:0;bottom:0;display:flex;align-items:center;width:min(300px,24vw)}
 .rl-text[data-side="l"]{right:calc(100% + var(--gap));justify-content:flex-end;text-align:right}
 .rl-text[data-side="r"]{left:calc(100% + var(--gap))}
-.rl-text-in{padding-bottom:2px}
+/* The three services' words sit in one place, one shown at a time. The boxes round them don't take taps, only the
+   words shown do: Lips' empty box, on top, was catching taps meant for Lash services (and Brow services on phones)
+   (owner, 2026-12-16). Hidden words are visibility:hidden, so they never take them. */
+.rl-text{pointer-events:none}
+.rl-text-in{padding-bottom:2px;pointer-events:auto}
 /* Each line of the words in its own mask; the line slides up into it. */
 .rl-m{overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
 .rl-l{display:block}
