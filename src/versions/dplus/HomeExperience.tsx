@@ -67,7 +67,7 @@ export const REVIEW_CARD = {
   c2: 'Cocoa',
   c3: 'Header',
   c4: 'Mixed',
-  c5: 'Tan outline', // c1 as an outline, no pink in the card (owner, 2026-12-17)
+  c5: 'Tan outline', // c1 as an outline, no pink in the card, the reviewer's initial at the foot (owner, 2026-12-17)
   // hybrids (2026-12-17): the big quote mark and the initial-and-stars row on paper, no solid tan or cocoa (owner)
   h1: 'Outline',
   h2: 'Lifted',
@@ -359,7 +359,8 @@ function StaticStars() {
 }
 
 // the reviewer's initial in a tan circle, the name, five stars and "Google" (review card styles c3 and h1 to h4)
-function ReviewerMark({ author, context }: { author: string; context?: string }) {
+// c5 leaves the stars and "Google" out (stars={false}), so no pink is in the card (owner, 2026-12-17)
+function ReviewerMark({ author, context, stars = true }: { author: string; context?: string; stars?: boolean }) {
   return (
     <>
       <span className="rv-init" aria-hidden="true">
@@ -367,10 +368,12 @@ function ReviewerMark({ author, context }: { author: string; context?: string })
       </span>
       <span className="rv-who">
         <strong>{author}</strong>
-        <span className="rv-src">
-          <StaticStars />
-          <span>Google</span>
-        </span>
+        {stars && (
+          <span className="rv-src">
+            <StaticStars />
+            <span>Google</span>
+          </span>
+        )}
         {context && <span className="rv-ctx">{context}</span>}
       </span>
     </>
@@ -2108,7 +2111,11 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                           {rev.quote}”
                         </p>
                       )}
-                      {reviewCard === 'h3' || reviewCard === 'h4' ? (
+                      {reviewCard === 'c5' ? (
+                        <footer className="rv-sig">
+                          <ReviewerMark author={rev.author} context={rev.context} stars={false} />
+                        </footer>
+                      ) : reviewCard === 'h3' || reviewCard === 'h4' ? (
                         <footer className="rv-sig">
                           <ReviewerMark author={rev.author} context={rev.context === 'Google review' ? undefined : rev.context} />
                         </footer>

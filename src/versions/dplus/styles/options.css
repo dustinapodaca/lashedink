@@ -424,7 +424,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .rv-src .stars svg{width:13px;height:13px}
 .words-rail[data-reviewcard="c3"] .words-rail-card footer{padding-top:14px}
 /* c5 Tan outline (2026-12-17): c1 as an outline, clean, with no pink in the card (the stars above the rail carry it):
-   the paper card with a tan hairline, the big tan quote mark, short quotes larger, the name and service at the foot */
+   the paper card with a tan hairline, the big tan quote mark, short quotes larger, and at the foot the reviewer's initial
+   in a tan circle beside the name and service (no stars) */
 .words-rail[data-reviewcard="c5"] .words-rail-card{background:var(--paper);border-color:var(--sand-deep)}
 .words-rail[data-reviewcard="c5"] .words-rail-card footer{border-top-color:var(--sand-deep)}
 /* Hybrids h1 to h4 (2026-12-17): the big tan quote mark and the reviewer row (ReviewerMark) on the paper card, no
