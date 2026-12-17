@@ -23,7 +23,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .hl-mono .hl-top,.hl-trip .hl-top{position:relative;top:auto;padding:clamp(12px,2.4vh,30px) var(--gut) 0}
 .hl-word{width:min(1040px,86vw);height:auto;margin:0 auto;display:block}
 .hl-tag{font:400 clamp(24px,2.8vw,40px)/1.2 var(--display);color:var(--ink);margin-top:clamp(16px,2.5vh,26px);letter-spacing:-.01em}
-.hl-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--muted);margin-top:.6vh}
+/* 6px more under Cosmetic Artistry (owner, 2026-12-16; was about 5px) */
+.hl-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--muted);margin-top:calc(.6vh + 6px)}
 /* on phones the place ("in Denver, Colorado", owner, 2026-12-16) always starts the second line, whole (owner, 2026-12-16) */
 @media (max-width:680px){.hl-sub .sub-place,.hero-sub .sub-place{display:block;white-space:nowrap}}
 /* and the first part fits one line on the narrowest phones (5px over at 320 at 17px) */
