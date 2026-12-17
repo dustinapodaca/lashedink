@@ -169,7 +169,11 @@ export function drawerGapReset(root: HTMLElement | null) {
 /* ---------- Recent before and afters filter ---------- */
 
 /** The filled pill slides to the chosen filter: a dark pill moves under a copy of the labels drawn in the
- *  light colour, and that copy is clipped to the pill, so each letter changes colour exactly as the fill passes it. */
+ *  light colour, and that copy is clipped to the pill, so each letter changes colour exactly as the fill passes it.
+ *  Both are drawn from the same four numbers each frame, so the light labels can never lag the dark pill (owner,
+ *  2026-12-16: tweening the clip as text sometimes left it behind, an empty dark pill until it snapped across). */
+type PillBox = { x: number; y: number; w: number; h: number };
+const pillAt = new WeakMap<HTMLElement, PillBox>();
 export function placePill(wrap: HTMLElement | null, target: HTMLElement | null, animate: boolean) {
   const on = wrap?.querySelector<HTMLElement>('.sv-filter-on');
   const thumb = wrap?.querySelector<HTMLElement>('.sv-filter-thumb');
@@ -179,16 +183,24 @@ export function placePill(wrap: HTMLElement | null, target: HTMLElement | null, 
   const pill = on.children[i] as HTMLElement | undefined;
   if (!pill) return;
   const o = on.getBoundingClientRect(), r = pill.getBoundingClientRect();
-  const x = r.left - o.left, y = r.top - o.top;
-  const f = (v: number) => `${v.toFixed(2)}px`;
-  const clip = `inset(${f(y)} ${f(o.right - r.right)} ${f(o.bottom - r.bottom)} ${f(x)} round 999px)`;
-  const box = { x, y, width: r.width, height: r.height };
+  const to: PillBox = { x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height };
+  const W = o.width, H = o.height;
+  const draw = (b: PillBox) => {
+    thumb.style.transform = `translate(${b.x.toFixed(2)}px, ${b.y.toFixed(2)}px)`;
+    thumb.style.width = `${b.w.toFixed(2)}px`;
+    thumb.style.height = `${b.h.toFixed(2)}px`;
+    on.style.clipPath = `inset(${b.y.toFixed(2)}px ${(W - b.x - b.w).toFixed(2)}px ${(H - b.y - b.h).toFixed(2)}px ${b.x.toFixed(2)}px round 999px)`;
+  };
+  let box = pillAt.get(wrap);
+  if (!box) {
+    box = { ...to };
+    pillAt.set(wrap, box);
+  }
   if (animate && motionOK()) {
-    gsap.to(thumb, { ...box, duration: 0.5, ease: EASE, overwrite: true });
-    gsap.to(on, { clipPath: clip, duration: 0.5, ease: EASE, overwrite: true });
-  } else if (!gsap.isTweening(thumb)) {
-    gsap.set(thumb, box);
-    gsap.set(on, { clipPath: clip });
+    gsap.to(box, { ...to, duration: 0.5, ease: EASE, overwrite: true, onUpdate: () => draw(box as PillBox) });
+  } else if (!gsap.isTweening(box)) {
+    Object.assign(box, to);
+    draw(box);
   }
   wrap.classList.add('has-clip');
 }
