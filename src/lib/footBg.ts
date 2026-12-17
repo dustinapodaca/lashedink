@@ -2,7 +2,7 @@
 // The pick is kept in localStorage, like ?font=, so it follows from page to page; HeadScript puts it on <html> as
 // data-footbg before the first paint. The looks are in site.css (html[data-footbg]). Every one starts from the
 // footer's own top colour, so the brown round the page card as the footer rises still matches it.
-// `current`, the solid cocoa, is the default (the footer as it was; the owner hasn't picked yet).
+// f4, Vignette, is the default (owner picked it, 2026-12-16); `current` is the solid cocoa it was.
 export const FOOT_BG = {
   current: 'Solid cocoa',
   f1: 'Sink',
@@ -19,5 +19,5 @@ export const FOOT_BG = {
 
 export type FootBg = keyof typeof FOOT_BG;
 export const FOOT_BG_OPTIONS = Object.keys(FOOT_BG) as FootBg[];
-export const FOOT_BG_DEFAULT: FootBg = 'current';
+export const FOOT_BG_DEFAULT: FootBg = 'f4'; // owner, 2026-12-16 (was current)
 export const FOOT_BG_KEY = 'lashedink-footbg';

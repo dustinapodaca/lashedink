@@ -382,7 +382,7 @@ main[data-foot-card]{background:var(--paper);display:flow-root}
 html[data-footbg="f1"] .close{background:linear-gradient(180deg,var(--ft) 0%,var(--ft) 25%,#0E0A08 100%)}
 html[data-footbg="f2"] .close{background:radial-gradient(ellipse 75% 38% at 50% 100%,#4A3226 0%,rgba(58,42,34,.55) 45%,rgba(35,27,23,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 70%,var(--fd) 100%)}
 html[data-footbg="f3"] .close{background:var(--cap),radial-gradient(ellipse 50% 32% at 50% 24%,#3D2C23 0%,rgba(35,27,23,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 100%)}
-html[data-footbg="f4"] .close{background:var(--cap),radial-gradient(ellipse 100% 80% at 50% 45%,var(--ft) 0%,var(--ft) 40%,var(--fd) 100%)}
+html:not([data-footbg]) .close,html[data-footbg="f4"] .close{background:var(--cap),radial-gradient(ellipse 100% 80% at 50% 45%,var(--ft) 0%,var(--ft) 40%,var(--fd) 100%)}
 html[data-footbg="f5"] .close{background:radial-gradient(ellipse 45% 40% at 0% 100%,#55361F 0%,rgba(85,54,31,0) 100%),radial-gradient(ellipse 45% 40% at 100% 100%,#55361F 0%,rgba(85,54,31,0) 100%),linear-gradient(180deg,var(--ft) 0%,var(--fd) 60%)}
 html[data-footbg="f6"] .close{background:var(--cap),linear-gradient(160deg,var(--ft) 0%,var(--ft) 30%,#2E171B 75%,#22101A 100%)}
 html[data-footbg="f7"] .close{background:linear-gradient(180deg,var(--ft) 0%,var(--fw) 45%,#2A1F1A 70%,var(--fd) 100%)}
