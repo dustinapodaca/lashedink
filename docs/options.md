@@ -123,7 +123,7 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 | `current` | Solid cocoa | As it was before |
 | `g1` | Fall | Darkest brown at the top, cocoa at the bottom |
 | `g2` | Rise | Cocoa at the top, darkest brown at the bottom |
-| `g3` (default, owner picked it 2026-12-16) | Spotlight | A wide warm light round the arch, falling off to a dark brown at the edges; lighter overall than first made, cocoa along the top and bottom (owner, 2026-12-16) (Clay, Daylight) |
+| `g3` (the default before g14, 2026-12-16) | Spotlight | A wide warm light round the arch, falling off to a dark brown at the edges; lighter overall than first made, cocoa along the top and bottom (owner, 2026-12-16) (Clay, Daylight) |
 | `g4` | Halo | Cocoa, with a small warm glow behind the arch |
 | `g5` | Floor light | Darkest brown, a warm pool of light at the foot (Assembly Coffee) |
 | `g6` | Glow above | A warm light from above the arch, falling off to the darkest brown (Fey) |
@@ -134,7 +134,7 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 | `g11` | Dawn | Dark above, a warm light rising from the floor behind the photo (Antimetal) (added 2026-12-17, with g12 to g20) |
 | `g12` | Taupe | Lighter and softer all over, a warm taupe-brown easing to cocoa at the edges |
 | `g13` | Grain | Spotlight with a fine film grain (In Common With, Ghost) |
-| `g14` | Margins | Spotlight with two hairlines down the page margins (Grok) |
+| `g14` (default, owner picked it 2026-12-17) | Margins | Spotlight with two hairlines down the page margins (Grok) |
 | `g15` | Echo | Spotlight with five arch outlines round the photo's arch, fading out and down (made for the site) |
 | `g16` | Blush | Cocoa with a rose-brown light low left and a warm one high right (Fey) |
 | `g17` | Mesh | Three wide, soft lights blended: tan-brown, rose-brown, deep brown (Fuser) |

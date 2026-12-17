@@ -91,7 +91,7 @@ const LINE = lineFor(300);
 // The reel's background (2026-12-16), for the owner to compare at /?reelbg=g1 ... g20|current: gradients between the
 // About page's darkest brown (--photo-bg, #140F0C) and the cocoa it is now (#231B17), after dark sections on Mobbin
 // (Clay and Daylight's spotlights, Assembly Coffee's warm floor light, Fey's glow from above, Ghost's horizon).
-// g3, Spotlight, is the default (owner picked it, 2026-12-16; was g8, Vignette); `current` is the solid cocoa it was. `top` is the colour along each one's top
+// g14, Margins, is the default (owner picked it, 2026-12-17; was g3, Spotlight, and before that g8, Vignette); `current` is the solid cocoa it was. `top` is the colour along each one's top
 // edge, which the nav takes over the reel (data-bg, site.js), so there's no band under the nav.
 export const REEL_BG = {
   g1: { name: 'Fall', top: 'dark' },
@@ -119,7 +119,7 @@ export const REEL_BG = {
 } as const;
 export type ReelBg = keyof typeof REEL_BG;
 export const REEL_BG_OPTIONS = Object.keys(REEL_BG) as ReelBg[];
-export const REEL_BG_DEFAULT: ReelBg = 'g3'; // owner, 2026-12-16 (was g8, before that current)
+export const REEL_BG_DEFAULT: ReelBg = 'g14'; // owner, 2026-12-17 (was g3, before that g8, before that current)
 
 export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { variant: ReelVariant; bg?: ReelBg }) {
   const ref = useRef<HTMLElement>(null);
