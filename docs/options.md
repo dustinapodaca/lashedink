@@ -4,7 +4,7 @@
 
 After a screen recording the owner sent of three variants of one scroll section, three more values of the
 `services` switch (`ServicesReel.tsx`, `styles/services-reel.css`). Each pins on the cocoa background and steps
-through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cover`, `d/s-powder`,
+through lashes, brows and lips as you scroll, at every size; each service holds for about half a step after its words are in, before the next photo wipes in, and the photos drift about half as fast inside their frames (owner, 2026-12-16; the pin is 3.1 screens, was 2.4). Photos: `d/lash-cover`, `d/s-powder`,
 `picks/cin-lips-lip05`. `arch-frames` is the default (owner picked it, 2026-12-16); `cinema` was before and stays an option. With reduced motion, the three services
 stand side by side, stacked on phones. All three move as in the recording (owner, 2026-12-16): the arch (or frame) comes in as it rises into place (on
 every screen it glides up from lower down at full size, no zoom, owner, 2026-12-16); as it leaves it glides on up at full size, the way in reversed (owner, 2026-12-16; phones grew from 60% and everything shrank to 75% before), every photo keeps drifting up in its frame while it shows, and the words

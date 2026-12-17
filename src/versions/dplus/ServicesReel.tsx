@@ -197,19 +197,25 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
 
         const tl = gsap.timeline({ defaults: { ease: 'none' } });
         wordsIn(tl, 0, 0.05);
-        // Each change takes 0.8 of a step, with a hold before and after; the timeline is 3 steps long.
-        const AT = [0, 0.6, 1.6];
-        drift(tl, imgs[0], 2, -8, 0, 1.4);
-        drift(tl, imgs[1], 8, -8, 0.6, 2.4);
-        drift(tl, imgs[2], 8, -3, 1.6, 3);
-        drift(tl, thumbImgs[0], 6, -6, 0, 1.4);
-        drift(tl, thumbImgs[1], 6, -6, 0.6, 2.4);
-        drift(tl, sideImgs[0], 4, -6, 0, 1.05);
-        drift(tl, sideImgs[1], 6, -6, 0.9, 2.05);
+        // Each change takes 0.8 of a step. Every service holds on screen for about half a step after its words are in,
+        // before the next photo wipes in (owner, 2026-12-16; the words used to finish arriving just as the next change
+        // began). The timeline is 3.9 steps long, the pin as long again in proportion, so a change scrolls at the same
+        // pace as before and only the holds are longer.
+        const AT = [0, 1.1, 2.6];
+        const END = 3.9;
+        // The photos drift more slowly inside their frames (owner, 2026-12-16): over the longer time each is on
+        // screen, and a shorter way, about half the speed they had.
+        drift(tl, imgs[0], 2, -6, 0, AT[1] + 0.8);
+        drift(tl, imgs[1], 6, -6, AT[1], AT[2] + 0.8);
+        drift(tl, imgs[2], 6, -2, AT[2], END);
+        drift(tl, thumbImgs[0], 5, -5, 0, AT[1] + 0.8);
+        drift(tl, thumbImgs[1], 5, -5, AT[1], AT[2] + 0.8);
+        drift(tl, sideImgs[0], 3, -5, 0, AT[1] + 0.45);
+        drift(tl, sideImgs[1], 5, -5, AT[1] + 0.3, AT[2] + 0.45);
         // lips-cinema fills its frame's height, so it pans sideways instead, across the edges the frame trims.
         if ('full' in SIDE_PHOTOS[2]) {
-          if (sideImgs[2]) tl.fromTo(sideImgs[2], { objectPosition: '25% 50%' }, { objectPosition: '75% 50%', duration: 1.1, ease: 'none', immediateRender: false }, 1.9);
-        } else drift(tl, sideImgs[2], 6, -4, 1.9, 3);
+          if (sideImgs[2]) tl.fromTo(sideImgs[2], { objectPosition: '30% 50%' }, { objectPosition: '70% 50%', duration: END - AT[2] - 0.3, ease: 'none', immediateRender: false }, AT[2] + 0.3);
+        } else drift(tl, sideImgs[2], 5, -3, AT[2] + 0.3, END);
         [1, 2].forEach((i) => {
           const at = AT[i];
           tl.to(photos[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power1.inOut' }, at);
@@ -233,7 +239,7 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
             if (caps[i]) tl.to(caps[i], { yPercent: 0, duration: 0.4, ease: 'power2.out' }, at + 0.35);
           }
         });
-        tl.set({}, {}, 3);
+        tl.set({}, {}, END);
 
         // On phones the pin's length is measured once per screen width: the address bar changes the height
         // as the visitor scrolls, and a length measured from it would jump the reel to another service when the reel
@@ -241,13 +247,15 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         let lenW = 0;
         let lenH = 0;
         const coarse = window.matchMedia('(pointer: coarse)').matches;
+        // 0.8 of a screen per step, as when the timeline was 3 steps over 2.4 screens
+        const PER = (2.4 / 3) * END;
         const pinLen = () => {
-          if (!coarse) return window.innerHeight * 2.4;
+          if (!coarse) return window.innerHeight * PER;
           if (window.innerWidth !== lenW || !lenH) {
             lenW = window.innerWidth;
             lenH = window.innerHeight;
           }
-          return lenH * 2.4;
+          return lenH * PER;
         };
         const pin = ScrollTrigger.create({
           trigger: sec,
