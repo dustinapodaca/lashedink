@@ -67,12 +67,17 @@ export const REVIEW_CARD = {
   c2: 'Cocoa',
   c3: 'Header',
   c4: 'Mixed',
-  current: 'Outline',
+  // hybrids (2026-12-17): the big quote mark and the initial-and-stars row on paper, no solid tan or cocoa (owner)
+  h1: 'Outline',
+  h2: 'Lifted',
+  h3: 'Signed',
+  h4: 'Bubble',
+  current: 'Plain',
 } as const;
 export type ReviewCard = keyof typeof REVIEW_CARD;
 export const REVIEW_CARD_OPTIONS = Object.keys(REVIEW_CARD) as ReviewCard[];
 const REVIEW_CARD_DEFAULT: ReviewCard = 'current';
-// how long a quote is, so the short ones can be set larger in c1, c2 and c4
+// how long a quote is, so the short ones can be set larger (every style but c3 and current)
 const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
@@ -349,6 +354,25 @@ function StaticStars() {
         </svg>
       ))}
     </span>
+  );
+}
+
+// the reviewer's initial in a tan circle, the name, five stars and "Google" (review card styles c3 and h1 to h4)
+function ReviewerMark({ author, context }: { author: string; context?: string }) {
+  return (
+    <>
+      <span className="rv-init" aria-hidden="true">
+        {author.charAt(0)}
+      </span>
+      <span className="rv-who">
+        <strong>{author}</strong>
+        <span className="rv-src">
+          <StaticStars />
+          <span>Google</span>
+        </span>
+        {context && <span className="rv-ctx">{context}</span>}
+      </span>
+    </>
   );
 }
 
@@ -2065,25 +2089,29 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 <div className="words-rail-track">
                   {REVIEWS.map((rev) => (
                     <blockquote className="words-rail-card" key={rev.author} data-len={quoteLen(rev.quote)}>
-                      {reviewCard === 'c3' && (
+                      {(reviewCard === 'c3' || reviewCard === 'h1' || reviewCard === 'h2') && (
                         <div className="rv-head">
-                          <span className="rv-init" aria-hidden="true">
-                            {rev.author.charAt(0)}
-                          </span>
-                          <span className="rv-who">
-                            <strong>{rev.author}</strong>
-                            <span className="rv-src">
-                              <StaticStars />
-                              <span>Google</span>
-                            </span>
-                          </span>
+                          <ReviewerMark author={rev.author} />
                         </div>
                       )}
-                      <p>
-                        <span className="rv-oq">“</span>
-                        {rev.quote}”
-                      </p>
-                      {reviewCard === 'c3' ? (
+                      {reviewCard === 'h4' ? (
+                        <div className="rv-bubble">
+                          <p>
+                            <span className="rv-oq">“</span>
+                            {rev.quote}”
+                          </p>
+                        </div>
+                      ) : (
+                        <p>
+                          <span className="rv-oq">“</span>
+                          {rev.quote}”
+                        </p>
+                      )}
+                      {reviewCard === 'h3' || reviewCard === 'h4' ? (
+                        <footer className="rv-sig">
+                          <ReviewerMark author={rev.author} context={rev.context === 'Google review' ? undefined : rev.context} />
+                        </footer>
+                      ) : reviewCard === 'c3' || reviewCard === 'h1' || reviewCard === 'h2' ? (
                         rev.context !== 'Google review' && (
                           <footer>
                             <span>{rev.context}</span>

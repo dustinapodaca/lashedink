@@ -398,10 +398,10 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    by length) so they fill the card instead of leaving a gap above the name. c3 adds an initial, stars and "Google"
    along the top. */
 .words-rail[data-reviewcard="c1"] .words-rail-card,.words-rail[data-reviewcard="c2"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card{justify-content:flex-start}
-.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .words-rail-card footer{margin-top:auto}
-.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .rv-oq{display:block;height:.4em;margin:0 0 .1em -.05em;font:400 clamp(104px,9.6vw,150px)/1 var(--display);font-style:normal;color:var(--rose);letter-spacing:0}
-.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .words-rail-card[data-len="s"] p{font-size:clamp(33px,3.1vw,42px);line-height:1.16}
-.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .words-rail-card[data-len="m"] p{font-size:clamp(26px,2.4vw,33px);line-height:1.2}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard^="h"]) .words-rail-card footer{margin-top:auto}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard^="h"]) .rv-oq{display:block;height:.4em;margin:0 0 .1em -.05em;font:400 clamp(104px,9.6vw,150px)/1 var(--display);font-style:normal;color:var(--rose);letter-spacing:0}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard^="h"]) .words-rail-card[data-len="s"] p{font-size:clamp(33px,3.1vw,42px);line-height:1.16}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard^="h"]) .words-rail-card[data-len="m"] p{font-size:clamp(26px,2.4vw,33px);line-height:1.2}
 /* tan: filled with the site's nude tan, no outline */
 .words-rail[data-reviewcard="c1"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+2){background:var(--sand);border-color:var(--sand)}
 .words-rail[data-reviewcard="c1"] .words-rail-card footer,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+2) footer{border-top-color:var(--sand-deep)}
@@ -423,6 +423,26 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .rv-src .stars{margin-top:0}
 .rv-src .stars svg{width:13px;height:13px}
 .words-rail[data-reviewcard="c3"] .words-rail-card footer{padding-top:14px}
+/* Hybrids h1 to h4 (2026-12-17): the big rose quote mark and the reviewer row (ReviewerMark) on the paper card, no
+   solid tan or cocoa (owner found those abrupt). Ideas from Mobbin: Superpower (lifted), Craft and Fresha (signed at
+   the foot), Sprout Social (speech bubble). */
+.words-rail[data-reviewcard^="h"] .words-rail-card{background:var(--paper);gap:22px;position:relative}
+.words-rail[data-reviewcard^="h"] .words-rail-card footer{margin-top:auto}
+/* h1 Outline and h2 Lifted: the reviewer row on top, the quote mark hanging in the top right corner beside it */
+.words-rail:is([data-reviewcard="h1"],[data-reviewcard="h2"]) .rv-head{padding-right:64px}
+.words-rail:is([data-reviewcard="h1"],[data-reviewcard="h2"]) .rv-oq{position:absolute;top:clamp(18px,2.2vw,26px);right:clamp(22px,2.8vw,32px);height:auto;margin:0;line-height:1;font-size:clamp(96px,8.4vw,128px);pointer-events:none}
+.words-rail:is([data-reviewcard="h1"],[data-reviewcard="h2"]) .words-rail-card footer{padding-top:14px}
+/* h2 Lifted: no outline, a soft shadow; the rail gets room round the cards so the shadow isn't cut off */
+.words-rail[data-reviewcard="h2"] .words-rail-card{border-color:transparent;box-shadow:0 1px 2px rgba(36,27,23,.05),0 16px 36px -16px rgba(36,27,23,.2)}
+.words-rail[data-reviewcard="h2"] .words-rail-scroll{padding:28px 2px 44px 24px;margin:0 0 -32px -24px;scroll-padding-left:24px}
+/* h3 Signed and h4 Bubble: the quote mark above the quote, the reviewer signed at the foot */
+.words-rail-card footer.rv-sig{flex-direction:row;align-items:center;gap:14px}
+.rv-ctx{font-size:13px;color:var(--muted)}
+/* h4 Bubble: the outline goes round the quote only, with a tail pointing down to the reviewer under it */
+.words-rail[data-reviewcard="h4"] .words-rail-card{border:0;padding:0;background:none;gap:20px}
+.rv-bubble{position:relative;flex:1;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);padding:clamp(24px,3vw,34px)}
+.rv-bubble::after{content:"";position:absolute;left:34px;bottom:-8px;width:14px;height:14px;background:var(--paper);border:solid var(--line);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.words-rail[data-reviewcard="h4"] .words-rail-card footer{border-top:0;padding:0 0 0 18px}
 /* phones swipe the reviews, so the arrow buttons go and the stars and the Google link are the whole header (owner, 2026-12-13) */
 @media (max-width:680px){.words-rail-card{flex-basis:84vw}.words-rail-ctl{display:none}.words-rail-head{padding-bottom:16px}}
 /* the reviews rail runs into Instagram with about half the usual section gap, so the page doesn't look like it ends (owner, 2026-12-13) */
