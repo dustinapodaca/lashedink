@@ -301,7 +301,7 @@ export default function AboutExperience() {
       {story === 'manifesto' && (
         <>
           <section className="ab-ed-say-band" aria-label="My story">
-            <p className="ab-ed-say">One artist, private studio, by appointment in Denver.</p>
+            <p className="ab-ed-say">One artist, private studio, by appointment in Denver, Colorado.</p>
             <div className="ab-ed-story">
               <p>
                 I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
