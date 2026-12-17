@@ -372,11 +372,14 @@ figcaption{font-size:14px;color:var(--muted);margin-top:8px}
 .close .foot-nav a+a::before{content:"\00b7";padding:0 clamp(4px,1.4vw,16px) 0 0;color:var(--cream-55);letter-spacing:0;font-weight:700}
 .close-info{text-align:center;margin-top:clamp(40px,6vh,64px)}
 /* footer reveal (site.js): the card above the footer sits over it; the brown round its sides is this ::before, as tall
-   as the card, overlapping the footer by 1px so their fractional-pixel seam doesn't show */
+   as the card, overlapping the footer by 1px so their fractional-pixel seam doesn't show. Its top stops 3px short of
+   the card's top (owner, 2026-12-17): at full height it could poke up to a pixel above the card, since --card-h is the
+   card's height rounded, and showed as a dark line along the top of Home's Instagram photos. The card's top is off the
+   screen by the time it draws in, so the gap is never seen. */
 [data-foot-card]{position:relative;z-index:46;transform-origin:50% 0}
 /* flow-root keeps the last child's bottom margin inside the card (Contact's panel had 126px poking out, which the footer's brown filled above its words) */
 main[data-foot-card]{background:var(--paper);display:flow-root}
-.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) + 1px);background:#231B17}
+.close::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:calc(var(--card-h,0px) - 2px);background:#231B17}
 
 /* Footer backgrounds to compare (2026-12-16, src/lib/footBg.ts): ?footbg=f1..f10 on any page, kept from page to page.
    Each starts from --ft, the footer's own top colour (cocoa; About's is the darkest brown), with --cap fading in from
