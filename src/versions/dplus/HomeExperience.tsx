@@ -60,8 +60,8 @@ export const REVIEW_BG_OPTIONS = Object.keys(REVIEW_BG) as ReviewBg[];
 const REVIEW_BG_DEFAULT: ReviewBg = 'current';
 
 // The review cards themselves (2026-12-17), for the owner to compare at /?reviewcard=c1 ... c4|current, after he
-// found the gradients above still flat. While one is set it takes over from ?reviewbg. `current` (the outlined paper
-// card) stays the default until the owner picks. The looks are in styles/options.css (.words-rail[data-reviewcard]).
+// found the gradients above still flat. While one is set it takes over from ?reviewbg. c5, Tan outline, is the default
+// (owner picked it, 2026-12-17); `current` is the plain outlined card from before. The looks are in styles/options.css (.words-rail[data-reviewcard]).
 export const REVIEW_CARD = {
   c1: 'Tan',
   c2: 'Cocoa',
@@ -77,7 +77,7 @@ export const REVIEW_CARD = {
 } as const;
 export type ReviewCard = keyof typeof REVIEW_CARD;
 export const REVIEW_CARD_OPTIONS = Object.keys(REVIEW_CARD) as ReviewCard[];
-const REVIEW_CARD_DEFAULT: ReviewCard = 'current';
+const REVIEW_CARD_DEFAULT: ReviewCard = 'c5'; // owner picked c5, Tan outline, 2026-12-17 (was current)
 // how long a quote is, so the short ones can be set larger (every style but c3 and current)
 const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
 
