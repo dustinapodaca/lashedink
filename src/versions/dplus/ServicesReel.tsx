@@ -43,11 +43,13 @@ const STEPS = [
     name: 'Brows',
     text: 'Microblading, powder and combo brows, corrections, tint and lamination. Permanent makeup starts with a free consultation.',
     link: 'Brow services',
-    // The bottom photo of instagram/brows/brow-28 (below the seam at 802px), turned upright counter-clockwise, so
-    // the brow arches over the eye as a face is usually seen (owner, 2026-12-16: clockwise read as upside down; was
-    // picks/reel-brow32-top, before that d/s-powder). 1246 by 2048, about the desktop arch's 3:5.
-    img: '/images/picks/reel-brow28-bottom.jpg',
-    alt: 'Shaped brow arched over an eye with lash extensions',
+    // The old site's powderCover (powder brows on a client lying back), turned 30° counter-clockwise, cropped to the
+    // near brow with the far one at the top and her nose out of frame, then mirrored so she faces the small photo
+    // beside the arch (owner, 2026-12-16; was brow-28's bottom photo turned upright, before that the top of brow-32
+    // and d/s-powder). 405 by 810, from a 1000px photo, so a little soft in the desktop arch. Made by hand from
+    // assets/images-unused/old-site/powderCover.jpg: rotate -30°, extract left 321 top 239 width 405 height 810, flop.
+    img: '/images/picks/reel-brow-powder30.jpg',
+    alt: 'Powder brows on a client with her eyes closed',
     pos: '50% 50%',
   },
   {
@@ -75,10 +77,10 @@ const SIDE_PHOTOS = [
   // d/b1 (owner, 2026-12-16; was brow-12, before that picks/cin-brows-powder3): combo brows on a client lying back.
   // Square, so the frame shows its middle: her face, both brows, with the drift.
   { img: '/images/d/b1.jpg', pos: '52% 50%', cap: '', alt: 'Combo brows on a client with eyes closed' },
-  // tati/lips-cinema (owner, 2026-12-16; was picks/cin-lips-lip03): before above, after below.
-  // Zoomed out as far as the frame allows (owner, 2026-12-16): it fills the frame's height exactly, with no room
-  // left for the drift, so it pans sideways instead. Nearly square, so its sides are trimmed.
-  { img: '/images/tati/lips-cinema.jpg', pos: '25% 50%', cap: '', alt: 'Lip blush before and after, glossy red', full: true },
+  // tati/lips-cinema (owner, 2026-12-16; was picks/cin-lips-lip03): before above, after below. Drawn only 8% taller
+  // than its frame (`short`), just enough to drift up and down, instead of panning sideways at its frame's height
+  // (owner, 2026-12-16). Nearly square, so its sides are trimmed.
+  { img: '/images/tati/lips-cinema.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush before and after, glossy red', short: true },
 ];
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
@@ -214,14 +216,10 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         drift(tl, thumbImgs[0], 5, -5, 0, AT[1] + 0.8);
         drift(tl, thumbImgs[1], 5, -5, AT[1], AT[2] + 0.8);
         drift(tl, sideImgs[0], 3, -5, 0, AT[1] + 0.45);
-        // A photo that fills its frame's height (brow-12, lips-cinema) pans sideways instead, across the edges the
-        // frame trims.
-        const pan = (i: number, start: number, end: number) => {
-          if (sideImgs[i]) tl.fromTo(sideImgs[i], { objectPosition: '30% 50%' }, { objectPosition: '70% 50%', duration: end - start, ease: 'none', immediateRender: false }, start);
-        };
-        if ('full' in SIDE_PHOTOS[1]) pan(1, AT[1] + 0.3, AT[2] + 0.45);
-        else drift(tl, sideImgs[1], 5, -5, AT[1] + 0.3, AT[2] + 0.45);
-        if ('full' in SIDE_PHOTOS[2]) pan(2, AT[2] + 0.3, END);
+        drift(tl, sideImgs[1], 5, -5, AT[1] + 0.3, AT[2] + 0.45);
+        // lips-cinema is drawn only 8% taller than its frame (top -4%), so it drifts within that: 3.5% of its height
+        // each way, about 15px on desktop (owner, 2026-12-16; it used to pan sideways).
+        if ('short' in SIDE_PHOTOS[2]) drift(tl, sideImgs[2], 3.5, -3.5, AT[2] + 0.3, END);
         else drift(tl, sideImgs[2], 5, -3, AT[2] + 0.3, END);
         [1, 2].forEach((i) => {
           const at = AT[i];
@@ -320,7 +318,7 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
             {sides &&
               SIDE_PHOTOS.map((s, i) => (
                 <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.img}>
-                  <div className={'full' in s ? 'rl-side-photo rl-side-photo--full' : 'rl-side-photo'}>
+                  <div className={'short' in s ? 'rl-side-photo rl-side-photo--short' : 'rl-side-photo'}>
                     <img {...responsive(s.img, SIDE_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
                   </div>
                   {s.cap && <p className="rl-side-cap">{s.cap}</p>}

@@ -296,11 +296,11 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2048,
     "height": 2048
   },
-  "/images/picks/reel-brow28-bottom.jpg": {
-    "src": "/images/opt/picks-reel-brow28-bottom-1200.0b570c8e.webp",
-    "srcSet": "/images/opt/picks-reel-brow28-bottom-480.8c649886.webp 480w, /images/opt/picks-reel-brow28-bottom-800.649b2ea7.webp 800w, /images/opt/picks-reel-brow28-bottom-1200.0b570c8e.webp 1200w, /images/opt/picks-reel-brow28-bottom-1246.69f18495.webp 1246w",
-    "width": 1246,
-    "height": 2048
+  "/images/picks/reel-brow-powder30.jpg": {
+    "src": "/images/opt/picks-reel-brow-powder30-405.05feba37.webp",
+    "srcSet": "/images/opt/picks-reel-brow-powder30-405.05feba37.webp 405w",
+    "width": 405,
+    "height": 810
   },
   "/images/picks/reel-lash3-after.jpg": {
     "src": "/images/opt/picks-reel-lash3-after-720.7b67336a.webp",
