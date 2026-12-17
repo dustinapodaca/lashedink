@@ -1171,7 +1171,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   <img className="hl-word" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
                 </h1>
                 <p className="hl-tag">Cosmetic Artistry</p>
-                <p className="hl-sub">Lash extensions and permanent makeup <span className="sub-place">in Englewood, Colorado</span></p>
+                <p className="hl-sub">Lash extensions and permanent makeup <span className="sub-place">in Denver, Colorado</span></p>
               </div>
               <div className="hl-trio" aria-hidden="true">
                 <figure className="hl-side" data-side="l">
@@ -1241,7 +1241,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   <img className="hl-word" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
                 </h1>
                 <p className="hl-tag">Cosmetic Artistry</p>
-                <p className="hl-sub">Lash extensions and permanent makeup <span className="sub-place">in Englewood, Colorado</span></p>
+                <p className="hl-sub">Lash extensions and permanent makeup <span className="sub-place">in Denver, Colorado</span></p>
               </div>
               <div className="hl-mono-stage" aria-hidden="true">
                 <p className="hl-mono-note" data-side="l">
@@ -1274,7 +1274,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                       <span className="say-l hl-stack-end">Shaped to you.</span>
                     </h2>
                     <p className="say-l">
-                      I’m Tatiana Herran, a licensed esthetician. Private studio, by appointment only in Englewood, CO.
+                      I’m Tatiana Herran, a licensed esthetician. Private studio, by appointment only in Denver, CO.
                     </p>
                     <div className="acts say-l">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1297,7 +1297,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   <img className="hl-word" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
                 </h1>
                 <p className="hl-tag">Cosmetic Artistry</p>
-                <p className="hl-sub">Lash extensions and permanent makeup <span className="sub-place">in Englewood, Colorado</span></p>
+                <p className="hl-sub">Lash extensions and permanent makeup <span className="sub-place">in Denver, Colorado</span></p>
               </div>
               <div className="hl-trip-trio" aria-hidden="true">
                 <figure className="hl-trip-side" data-side="l">
@@ -1364,7 +1364,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                     <img className="hero-word" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width={492} height={114} />
                   </h1>
                   <p className="hero-tag">Cosmetic Artistry</p>
-                  <p className="hero-sub">Lash extensions and permanent makeup <span className="sub-place">in Englewood, Colorado</span></p>
+                  <p className="hero-sub">Lash extensions and permanent makeup <span className="sub-place">in Denver, Colorado</span></p>
                 </div>
                 <div className="arches" id="arches">
                   <figure className="arch l" style={{ '--op': '35% 50%' } as React.CSSProperties}>
@@ -1393,7 +1393,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                     <div className="in">
                       <h2 className="say-l">Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
                       <p className="say-l">
-                        I’m Tatiana Herran, a licensed esthetician specializing in lashes, brows and lips. Precise work and natural results, by appointment in Englewood, CO.
+                        I’m Tatiana Herran, a licensed esthetician specializing in lashes, brows and lips. Precise work and natural results, by appointment in Denver, CO.
                       </p>
                       <div className="acts say-l">
                         <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1413,7 +1413,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   <div className="in">
                     <h2>Where skilled hands and an eye for detail create beauty that enhances your individuality.</h2>
                     <p>
-                      I’m Tatiana Herran, a licensed esthetician specializing in lashes, brows and lips. Precise work and natural results, by appointment in Englewood, CO.
+                      I’m Tatiana Herran, a licensed esthetician specializing in lashes, brows and lips. Precise work and natural results, by appointment in Denver, CO.
                     </p>
                     <div className="acts">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
@@ -1954,7 +1954,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             <div className="txt">
               <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Englewood, serving south Denver. Every appointment is one-on-one in a private studio.
+                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one in a private studio.
               </p>
               <p>
                 Whether you want a soft classic set or full-density brows and lip blush, I map every service to your natural features and skin type so the healed work holds up cleanly.

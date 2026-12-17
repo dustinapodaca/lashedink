@@ -35,7 +35,7 @@ const AT_WORK = [
 const STUDIO_PILLARS = [
   {
     title: 'Private one-on-one',
-    text: 'Every appointment is one-on-one in a quiet Englewood suite, with time to get the shape and healed color right.',
+    text: 'Every appointment is one-on-one in a quiet Denver suite, with time to get the shape and healed color right.',
   },
   {
     title: 'Mapped to your natural lashes',
@@ -256,7 +256,7 @@ export default function AboutExperience() {
                   <img id="tatiImg" {...responsive('/images/d/tati-smile.jpg', SLOT.portraitV2)} alt="Tatiana Herran in her studio" />
                 </div>
               </figure>
-              <span className="ab-center-note r">Englewood, CO</span>
+              <span className="ab-center-note r">Denver, CO</span>
             </div>
           </section>
           <section className="ab-cin-hero ab-hero-mobile" aria-labelledby="h1-m">
@@ -301,10 +301,10 @@ export default function AboutExperience() {
       {story === 'manifesto' && (
         <>
           <section className="ab-ed-say-band" aria-label="My story">
-            <p className="ab-ed-say">One artist, private studio, by appointment in Englewood.</p>
+            <p className="ab-ed-say">One artist, private studio, by appointment in Denver.</p>
             <div className="ab-ed-story">
               <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Englewood, serving south Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
+                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
               </p>
               <p>
                 Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.
@@ -313,11 +313,11 @@ export default function AboutExperience() {
           </section>
           <section className="ab-ed-studio" data-lb-set aria-label="The studio">
             <figure className="a in-zoom-wrap">
-              <button type="button" className="zoom ph" data-lb data-cap="The studio in Englewood" aria-label="Enlarge: Tati getting ready for a lash appointment in the studio">
+              <button type="button" className="zoom ph" data-lb data-cap="The studio in Denver" aria-label="Enlarge: Tati getting ready for a lash appointment in the studio">
                 <img {...responsive('/images/d/tati-gloves.jpg', SLOT.studioV2)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
                 <ZoomIcon />
               </button>
-              <figcaption>The studio in Englewood</figcaption>
+              <figcaption>The studio in Denver</figcaption>
             </figure>
             <figure className="b in-zoom-wrap">
               <button type="button" className="zoom ph" data-lb data-cap="The studio" aria-label="Enlarge: Pink neon sign in the studio reading This is where the magic happens">
@@ -333,8 +333,8 @@ export default function AboutExperience() {
       {story === 'sticky' && (
         <section className="ab-sticky-band" aria-label="My story and studio">
           <div className="ab-sticky-left">
-            <p className="say">One artist, private studio, by appointment in Englewood.</p>
-            <p className="ab-sticky-note">Licensed esthetician serving Englewood and south Denver.</p>
+            <p className="say">One artist, private studio, by appointment in Denver.</p>
+            <p className="ab-sticky-note">Licensed esthetician in Denver.</p>
             <div className="acts" style={{ marginTop: '24px' }}>
               <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
                 Book with me
@@ -347,7 +347,7 @@ export default function AboutExperience() {
           <div className="ab-sticky-right">
             <div className="ab-sticky-prose">
               <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Englewood, serving south Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
+                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
               </p>
               <p>
                 Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.
@@ -355,11 +355,11 @@ export default function AboutExperience() {
             </div>
             <div className="ab-sticky-photos" data-lb-set>
               <figure className="in-zoom-wrap">
-                <button type="button" className="zoom ph" data-lb data-cap="The studio in Englewood" aria-label="Enlarge: Tati getting ready for a lash appointment in the studio">
+                <button type="button" className="zoom ph" data-lb data-cap="The studio in Denver" aria-label="Enlarge: Tati getting ready for a lash appointment in the studio">
                   <img {...responsive('/images/d/tati-gloves.jpg', SLOT.studioV2)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
                   <ZoomIcon />
                 </button>
-                <figcaption>The studio in Englewood</figcaption>
+                <figcaption>The studio in Denver</figcaption>
               </figure>
               <figure className="in-zoom-wrap">
                 <button type="button" className="zoom ph" data-lb data-cap="The studio" aria-label="Enlarge: Pink neon sign in the studio reading This is where the magic happens">
@@ -385,11 +385,11 @@ export default function AboutExperience() {
           </div>
           <div className="ab-ed-studio" data-lb-set aria-label="The studio">
             <figure className="a in-zoom-wrap">
-              <button type="button" className="zoom ph" data-lb data-cap="The studio in Englewood" aria-label="Enlarge: Tati getting ready for a lash appointment in the studio">
+              <button type="button" className="zoom ph" data-lb data-cap="The studio in Denver" aria-label="Enlarge: Tati getting ready for a lash appointment in the studio">
                 <img {...responsive('/images/d/tati-gloves.jpg', SLOT.studioV2)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
                 <ZoomIcon />
               </button>
-              <figcaption>The studio in Englewood</figcaption>
+              <figcaption>The studio in Denver</figcaption>
             </figure>
             <figure className="b in-zoom-wrap">
               <button type="button" className="zoom ph" data-lb data-cap="The studio" aria-label="Enlarge: Pink neon sign in the studio reading This is where the magic happens">
@@ -405,10 +405,10 @@ export default function AboutExperience() {
       {story === 'current' && (
         <>
           <section className="story" aria-label="My story">
-            <p className="say">One artist, private studio, by appointment in Englewood.</p>
+            <p className="say">One artist, private studio, by appointment in Denver.</p>
             <div className="txt">
               <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Englewood, serving south Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
+                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
               </p>
               <p>
                 Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.
@@ -428,7 +428,7 @@ export default function AboutExperience() {
               <div className="ph">
                 <img {...responsive('/images/d/tati-gloves.jpg', SLOT.studioV2)} alt="Tati getting ready for a lash appointment in the studio" loading="lazy" />
               </div>
-              <figcaption>The studio in Englewood</figcaption>
+              <figcaption>The studio in Denver</figcaption>
             </figure>
             <figure className="b rise">
               <div className="ph">
