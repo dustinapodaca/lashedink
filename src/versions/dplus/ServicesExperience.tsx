@@ -1,10 +1,24 @@
 'use client';
 
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { responsive, SLOT } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
+import { flushSync } from 'react-dom';
 import { useSectionLinks } from './useSectionLinks';
+import {
+  counterIn,
+  drawerGapReset,
+  drawerIn,
+  drawerOut,
+  panelIn,
+  panelOut,
+  panelReset,
+  placeInk,
+  placePill,
+  railIn,
+  railOut,
+} from './servicesMotion';
 import {
   BEFORE_PREP,
   RECENT_RESULTS,
@@ -12,6 +26,13 @@ import {
   type ServiceGroupData,
   type ServiceItemData,
 } from './servicesData';
+
+const RESULT_FILTERS = [
+  { id: 'all', label: 'All' },
+  { id: 'lashes', label: 'Lashes' },
+  { id: 'brows', label: 'Brows' },
+  { id: 'lips', label: 'Lips' },
+] as const;
 
 export const SVC_HERO_OPTIONS = ['diptych', 'split-arch', 'cocoa-cinema', 'ledger', 'current'] as const;
 export const SVC_GROUPS_OPTIONS = [
@@ -137,6 +158,117 @@ export default function ServicesExperience() {
   const baRowRef = useRef<HTMLDivElement>(null);
   const baHeadRef = useRef<HTMLHeadingElement>(null);
   const baPausedRef = useRef(false);
+
+  // Motion for the three toggles (owner, 2026-12-16); the moves themselves are in servicesMotion.ts.
+  // A tab or filter click lets the old content leave first, then switches; the layout effects below bring
+  // the new content in once React has drawn it.
+  const tabMove = useRef<{ grp: string; dir: number; from: string; to: string } | null>(null);
+  const tabOut = useRef<Record<string, string>>({});
+  const drawerMove = useRef<string | null>(null);
+  const drawerClosing = useRef<Record<string, boolean>>({});
+  const railMove = useRef(false);
+  const railPending = useRef<'all' | 'lashes' | 'brows' | 'lips' | null>(null);
+  const filterWrapRef = useRef<HTMLDivElement>(null);
+
+  const switchTab = (grp: ServiceGroupData, svcId: string, btn: HTMLElement) => {
+    const ids = grp.services.map((s) => s.id);
+    const shownId = tabsActiveByGroup[grp.id] ?? ids[0];
+    const target = tabOut.current[grp.id] ?? shownId;
+    if (svcId === target) return;
+    const dir = ids.indexOf(svcId) > ids.indexOf(target) ? 1 : -1;
+    placeInk(btn.closest<HTMLElement>('.sv-hyb-tabs'), btn, true);
+    const leaving = tabOut.current[grp.id] !== undefined;
+    tabOut.current[grp.id] = svcId;
+    if (leaving) return; // already on its way out: the switch below picks up the latest choice
+    panelOut(document.getElementById(shownId), dir, () => {
+      const to = tabOut.current[grp.id];
+      delete tabOut.current[grp.id];
+      tabMove.current = { grp: grp.id, dir: ids.indexOf(to) > ids.indexOf(shownId) ? 1 : -1, from: shownId, to };
+      // drawn at once, so the new panel starts arriving the moment the old one has gone
+      flushSync(() => setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: to })));
+    });
+  };
+
+  const toggleDrawer = (svcId: string, open: boolean, panel: HTMLElement | null) => {
+    if (open) {
+      const drawer = panel?.querySelector<HTMLElement>('.sv-lbk-drawer') ?? null;
+      if (drawerClosing.current[svcId]) {
+        // pressed again while it folds away: it opens back up from where it is
+        delete drawerClosing.current[svcId];
+        drawerIn(drawer);
+        return;
+      }
+      drawerClosing.current[svcId] = true;
+      drawerOut(drawer, () => {
+        if (!drawerClosing.current[svcId]) return;
+        delete drawerClosing.current[svcId];
+        setExpandedLookbookStrip((prev) => ({ ...prev, [svcId]: false }));
+      });
+      return;
+    }
+    drawerMove.current = svcId;
+    setExpandedLookbookStrip((prev) => ({ ...prev, [svcId]: true }));
+  };
+
+  const switchFilter = (id: 'all' | 'lashes' | 'brows' | 'lips', btn: HTMLElement) => {
+    const target = railPending.current ?? resultFilter;
+    if (id === target) return;
+    placePill(filterWrapRef.current, btn, true);
+    const leaving = railPending.current !== null;
+    railPending.current = id;
+    if (leaving) return;
+    railOut(railRef.current, () => {
+      const to = railPending.current ?? id;
+      railPending.current = null;
+      railMove.current = true;
+      flushSync(() => setResultFilter(to));
+    });
+  };
+
+  // a new tab: the panel left keeps nothing from its exit, the new one comes in, the count rolls
+  useLayoutEffect(() => {
+    const m = tabMove.current;
+    if (!m) return;
+    tabMove.current = null;
+    panelReset(document.getElementById(m.from));
+    panelIn(document.getElementById(m.to), m.dir);
+    counterIn(document.getElementById(m.grp)?.querySelector('.sv-hyb-counter'), m.dir);
+  }, [tabsActiveByGroup]);
+
+  // the tab underline and the filter fill sit on the current choice, and follow it when the layout changes
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const place = () => {
+      root.querySelectorAll<HTMLElement>('.sv-hyb-tabs').forEach((tabs) => {
+        if (tabs.querySelector('.sv-hyb-ink') && !Object.keys(tabOut.current).length)
+          placeInk(tabs, tabs.querySelector<HTMLElement>('[aria-selected="true"]'), false);
+      });
+      const wrap = filterWrapRef.current;
+      if (wrap && railPending.current === null) placePill(wrap, wrap.querySelector<HTMLElement>('[aria-pressed="true"]'), false);
+    };
+    place();
+    const ro = new ResizeObserver(place);
+    root.querySelectorAll('.sv-hyb-tabs, .sv-filter-wrap').forEach((el) => ro.observe(el));
+    return () => ro.disconnect();
+  }, [groups, results, tabsActiveByGroup, resultFilter]);
+
+  // See all photos: the drawer just drawn opens; a panel whose drawer just closed gets its gap back
+  useLayoutEffect(() => {
+    drawerGapReset(rootRef.current);
+    const id = drawerMove.current;
+    if (!id) return;
+    drawerMove.current = null;
+    drawerIn(document.getElementById(id)?.querySelector<HTMLElement>('.sv-lbk-drawer') ?? null);
+  }, [expandedLookbookStrip]);
+
+  // a new filter: the rail starts at its first photo and the new set comes in
+  useLayoutEffect(() => {
+    if (!railMove.current) return;
+    railMove.current = false;
+    if (railRef.current) railRef.current.scrollLeft = 0;
+    railIn(railRef.current);
+  }, [resultFilter]);
 
   useEffect(() => {
     baPausedRef.current = baPaused;
@@ -839,6 +971,7 @@ export default function ServicesExperience() {
                 {groups === 'lookbook-tabs' ? (
                   <div className="sv-hyb-bar">
                     <div className="sv-hyb-tabs" role="tablist" aria-label={`${grp.name} options`}>
+                      <span className="sv-hyb-ink" aria-hidden="true" />
                       {grp.services.map((svc) => {
                         const isSelected = svc.id === activeId;
                         return (
@@ -848,9 +981,7 @@ export default function ServicesExperience() {
                             role="tab"
                             aria-selected={isSelected}
                             className="sv-hyb-tab"
-                            onClick={() =>
-                              setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: svc.id }))
-                            }
+                            onClick={(e) => switchTab(grp, svc.id, e.currentTarget)}
                           >
                             <span>{svc.name}</span>
                             <BrandDot className="sv-hyb-dot" />
@@ -874,9 +1005,7 @@ export default function ServicesExperience() {
                           role="tab"
                           aria-selected={isSelected}
                           className="sv-deck-card"
-                          onClick={() =>
-                            setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: svc.id }))
-                          }
+                          onClick={(e) => switchTab(grp, svc.id, e.currentTarget)}
                         >
                           <span className="sv-deck-thumb" aria-hidden="true">
                             <img {...responsive(thumb.src, SLOT.strip)} alt="" loading="lazy" />
@@ -927,12 +1056,7 @@ export default function ServicesExperience() {
                               type="button"
                               className="btn btn-line sv-gallery-btn"
                               aria-expanded={stripOpen}
-                              onClick={() =>
-                                setExpandedLookbookStrip((prev) => ({
-                                  ...prev,
-                                  [svc.id]: !stripOpen,
-                                }))
-                              }
+                              onClick={(e) => toggleDrawer(svc.id, stripOpen, e.currentTarget.closest('article'))}
                             >
                               {stripOpen ? 'Hide photos' : `See all ${photoCountLabel(svc.photos.length)}`}
                             </button>
@@ -1899,28 +2023,30 @@ export default function ServicesExperience() {
               <h2 className="h2" id="r-h">
                 Recent before and afters
               </h2>
-              <div className="sv-filter-row" role="group" aria-label="Filter recent results">
-                {(
-                  [
-                    { id: 'all', label: 'All' },
-                    { id: 'lashes', label: 'Lashes' },
-                    { id: 'brows', label: 'Brows' },
-                    { id: 'lips', label: 'Lips' },
-                  ] as const
-                ).map((f) => (
-                  <button
-                    key={f.id}
-                    type="button"
-                    className="sv-filter-pill"
-                    aria-pressed={resultFilter === f.id}
-                    onClick={() => {
-                      setResultFilter(f.id);
-                      railRef.current?.scrollTo({ left: 0, behavior: 'smooth' });
-                    }}
-                  >
-                    {f.label}
-                  </button>
-                ))}
+              {/* the fill slides to the chosen filter: a dark pill under a copy of the labels in the light colour,
+                  clipped to the pill (owner, 2026-12-16) */}
+              <div className="sv-filter-wrap" ref={filterWrapRef}>
+                <div className="sv-filter-row" role="group" aria-label="Filter recent results">
+                  {RESULT_FILTERS.map((f) => (
+                    <button
+                      key={f.id}
+                      type="button"
+                      className="sv-filter-pill"
+                      aria-pressed={resultFilter === f.id}
+                      onClick={(e) => switchFilter(f.id, e.currentTarget)}
+                    >
+                      {f.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="sv-filter-thumb" aria-hidden="true" />
+                <div className="sv-filter-row sv-filter-on" aria-hidden="true">
+                  {RESULT_FILTERS.map((f) => (
+                    <span key={f.id} className="sv-filter-pill">
+                      {f.label}
+                    </span>
+                  ))}
+                </div>
               </div>
             </div>
             <div className="results-acts">
