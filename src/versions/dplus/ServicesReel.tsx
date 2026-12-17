@@ -62,9 +62,10 @@ const SIDE_SIZES = '290px';
 // arch-frames' rectangle for each service: the next service for lashes and brows, and for lips (nothing after it) a
 // second lips photo, a soft coral beside the deep red in the arch (owner, 2026-12-16).
 const SIDE_PHOTOS = [
-  { img: STEPS[1].img, pos: STEPS[1].pos, cap: `Next: ${STEPS[1].name}` },
-  { img: STEPS[2].img, pos: STEPS[2].pos, cap: `Next: ${STEPS[2].name}` },
-  { img: '/images/picks/cin-lips-lip03.jpg', pos: '50% 50%', cap: '' },
+  { img: STEPS[1].img, pos: STEPS[1].pos, cap: `Next: ${STEPS[1].name}`, alt: STEPS[1].alt },
+  { img: STEPS[2].img, pos: STEPS[2].pos, cap: `Next: ${STEPS[2].name}`, alt: STEPS[2].alt },
+  // Every photo gets a true alt, as check:seo requires (2026-12-16).
+  { img: '/images/picks/cin-lips-lip03.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush in soft coral, close-up' },
 ];
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
@@ -246,7 +247,7 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
               SIDE_PHOTOS.map((s, i) => (
                 <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.img}>
                   <div className="rl-side-photo">
-                    <img {...responsive(s.img, SIDE_SIZES)} alt="" style={{ objectPosition: s.pos }} loading="lazy" />
+                    <img {...responsive(s.img, SIDE_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
                   </div>
                   {s.cap && <p className="rl-side-cap">{s.cap}</p>}
                 </div>
@@ -256,7 +257,7 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
                 <div className="rl-thumb">
                   {STEPS.slice(1).map((s) => (
                     <div className="rl-thumb-photo" key={s.id}>
-                      <img {...responsive(s.img, THUMB_SIZES)} alt="" style={{ objectPosition: s.pos }} loading="lazy" />
+                      <img {...responsive(s.img, THUMB_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
                     </div>
                   ))}
                 </div>
