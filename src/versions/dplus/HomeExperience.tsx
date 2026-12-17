@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
-import ServicesReel, { REEL_BG, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
+import ServicesReel, { REEL_BG, REEL_BG_DEFAULT, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
 
 // Home scrollytelling round 2 (2026-12-12), tailored to owner direction:
@@ -348,7 +348,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [proof, setProof] = useState<ProofOpt>(DEFAULTS.proof);
   const [sides, setSides] = useState<SidesOpt>(DEFAULTS.sides);
   // ?reelbg= (2026-12-16): the services reel's background; the options and default are in ServicesReel.tsx.
-  const [reelBg, setReelBg] = useState<ReelBg>('current');
+  const [reelBg, setReelBg] = useState<ReelBg>(REEL_BG_DEFAULT);
   // which photo sits behind each service in the cinema section (cinemaPhotos.ts, owner 2026-12-14)
   const [cinemaPhoto, setCinemaPhoto] = useState<Record<CinemaService, CinemaPhotoKey>>({ lashes: 'current', brows: 'current', lips: 'current' });
   const [showDock, setShowDock] = useState(false);
@@ -386,7 +386,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setServices(s);
       setProof(p);
       setSides(pickOpt(sp.get('sides'), SIDES_OPTIONS, DEFAULTS.sides));
-      setReelBg(pickOpt(sp.get('reelbg'), REEL_BG_OPTIONS, 'current'));
+      setReelBg(pickOpt(sp.get('reelbg'), REEL_BG_OPTIONS, REEL_BG_DEFAULT));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
         brows: pickCinemaKey(sp.get(CINEMA_PARAM.brows)),

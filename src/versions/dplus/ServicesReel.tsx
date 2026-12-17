@@ -30,9 +30,13 @@ const STEPS = [
     name: 'Lashes',
     text: 'Classic, hybrid and volume extensions. Fills within 4 weeks, booked online.',
     link: 'Lash services',
-    img: '/images/d/lash-cover.jpg',
-    alt: 'Lash extensions on a brown eye, close-up',
-    pos: '58% 50%',
+    // The after half of old-site lash3, a before and after (owner, 2026-12-16; was d/lash-cover). 720 by 1440.
+    img: '/images/picks/reel-lash3-after.jpg',
+    alt: 'Lash extensions on a client looking up',
+    pos: '50% 30%',
+    // Sits a little lower in the arch (owner, 2026-12-16): the photo's box starts 5% above the frame, not 12%; its
+    // drift (+2% to -8%) still never shows a gap at the top.
+    top: '-5%',
   },
   {
     id: 'brows',
@@ -76,7 +80,7 @@ const LINE = lineFor(300);
 // The reel's background (2026-12-16), for the owner to compare at /?reelbg=g1 ... g10|current: gradients between the
 // About page's darkest brown (--photo-bg, #140F0C) and the cocoa it is now (#231B17), after dark sections on Mobbin
 // (Clay and Daylight's spotlights, Assembly Coffee's warm floor light, Fey's glow from above, Ghost's horizon).
-// `current`, solid cocoa, is the default until the owner picks (2026-12-16). `top` is the colour along each one's top
+// g8, Vignette, is the default (owner picked it, 2026-12-16); `current` is the solid cocoa it was. `top` is the colour along each one's top
 // edge, which the nav takes over the reel (data-bg, site.js), so there's no band under the nav.
 export const REEL_BG = {
   g1: { name: 'Fall', top: 'dark' },
@@ -93,8 +97,9 @@ export const REEL_BG = {
 } as const;
 export type ReelBg = keyof typeof REEL_BG;
 export const REEL_BG_OPTIONS = Object.keys(REEL_BG) as ReelBg[];
+export const REEL_BG_DEFAULT: ReelBg = 'g8'; // owner, 2026-12-16 (was current)
 
-export default function ServicesReel({ variant, bg = 'current' }: { variant: ReelVariant; bg?: ReelBg }) {
+export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { variant: ReelVariant; bg?: ReelBg }) {
   const ref = useRef<HTMLElement>(null);
   const arch = variant !== 'frames';
   const thumbs = variant === 'frames';
@@ -277,7 +282,7 @@ export default function ServicesReel({ variant, bg = 'current' }: { variant: Ree
             <div className={`rl-photos${arch ? ' rl-arch' : ''}`}>
               {STEPS.map((s, i) => (
                 <div className="rl-photo" data-i={i} key={s.id}>
-                  <img {...responsive(s.img, FRAME_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading={i ? 'lazy' : undefined} />
+                  <img {...responsive(s.img, FRAME_SIZES)} alt={s.alt} style={{ objectPosition: s.pos, top: 'top' in s ? s.top : undefined }} loading={i ? 'lazy' : undefined} />
                 </div>
               ))}
             </div>

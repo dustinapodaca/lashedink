@@ -290,6 +290,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 2048,
     "height": 2048
   },
+  "/images/picks/reel-lash3-after.jpg": {
+    "src": "/images/opt/picks-reel-lash3-after-720.7b67336a.webp",
+    "srcSet": "/images/opt/picks-reel-lash3-after-480.5acd3f37.webp 480w, /images/opt/picks-reel-lash3-after-720.7b67336a.webp 720w",
+    "width": 720,
+    "height": 1440
+  },
   "/images/picks/tati-black.jpg": {
     "src": "/images/opt/picks-tati-black-900.1dfdd956.webp",
     "srcSet": "/images/opt/picks-tati-black-480.77b62f21.webp 480w, /images/opt/picks-tati-black-800.24907e16.webp 800w, /images/opt/picks-tati-black-900.1dfdd956.webp 900w",

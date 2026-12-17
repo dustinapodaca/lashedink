@@ -9,7 +9,7 @@ through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cov
 stand side by side, stacked on phones. All three move as in the recording (owner, 2026-12-16): the arch (or frame) comes in as it rises into place (on
 desktop it glides up from lower down at full size, no zoom; on phones it grows from about 60%, owner, 2026-12-16) and shrinks to about 75% as it leaves, every photo keeps drifting up in its frame while it shows, and the words
 come in line by line (title, text, link) from masks and leave upward. On desktop the arch in `arch` and `arch-frames` is a longer
-window, 3:5 (420 by 700 at 1440), taller than the site's other arches (owner, 2026-12-16: first 4:7, then slightly
+window, 3:5 (420 by 700 at 1440); its Lashes photo is the after half of old-site `lash3` (`picks/reel-lash3-after`, owner, 2026-12-16), set a little low in the arch, taller than the site's other arches (owner, 2026-12-16: first 4:7, then slightly
 wider); phones keep 2:3.
 
 | Key | What it does |
@@ -30,7 +30,7 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 
 | Key | Name | What it is |
 | --- | --- | --- |
-| `current` (default until the owner picks) | Solid cocoa | As it is now |
+| `current` | Solid cocoa | As it was before |
 | `g1` | Fall | Darkest brown at the top, cocoa at the bottom |
 | `g2` | Rise | Cocoa at the top, darkest brown at the bottom |
 | `g3` | Spotlight | A warm light behind the arch, darkest brown at the edges (Clay, Daylight) |
@@ -38,7 +38,7 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 | `g5` | Floor light | Darkest brown, a warm pool of light at the foot (Assembly Coffee) |
 | `g6` | Glow above | A warm light from above the arch, falling off to the darkest brown (Fey) |
 | `g7` | Diagonal | Darkest brown at the top left to warm cocoa at the bottom right |
-| `g8` | Vignette | Cocoa in the middle, darkening gently to every edge |
+| `g8` (default, owner picked it 2026-12-16) | Vignette | Cocoa in the middle, darkening gently to every edge |
 | `g9` | Horizon | Darkest brown for the top half, rising to a warm cocoa at the foot (Ghost) |
 | `g10` | Two lights | Darkest brown with two soft warm lights, low left and high right |
 
