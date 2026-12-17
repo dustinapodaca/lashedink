@@ -98,12 +98,11 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
   (img.decode?img.decode():Promise.resolve()).then(fade,fade)}
  /* opening and closing (owner, 2026-12-16): the photo grows out of the one you tapped, uncropping from its square to
     the whole picture, while the dark panel and its controls fade in round it; closing, it shrinks back into the photo
-    it now shows if that one is on screen, or sinks and fades if not, and the backdrop fades out. The photo tapped is
-    hidden while its copy is in flight, so it reads as the same photo lifting off the page. Reduced motion: fades. */
- const G=window.gsap,E='power4.out';let busy=null,hid=null;
+    it now shows if that one is on screen, or sinks and fades if not, and the backdrop fades out. About half as long as
+    first made, and the photo on the page stays where it is throughout (owner, 2026-12-16). Reduced motion: fades. */
+ const G=window.gsap,E='power4.out';let busy=null;
  const thumbOf=b=>b&&b.querySelector('img');
  const onScreen=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
- const showThumb=()=>{if(hid){hid.style.visibility='';hid=null}};
  /* the transform and clip that put the lightbox photo exactly over the thumbnail, cropped as the thumbnail crops it.
     The picture may sit inside a larger box (phones letterbox a tall photo), so the sums use the picture itself. */
  function over(t){const B=img.getBoundingClientRect(),nw=img.naturalWidth,nh=img.naturalHeight;if(!B.width||!B.height||!nw)return null;
@@ -116,38 +115,37 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
  const rest=()=>`inset(0px 0px 0px 0px round ${parseFloat(getComputedStyle(img).borderTopLeftRadius)||0}px)`;
  const chrome=()=>[lb.querySelector('.lb-top'),lb.querySelector('.lb-nav')];
  function openLb(){
-  if(busy){busy.kill();busy=null}showThumb();lb.classList.remove('is-closing');
+  if(busy){busy.kill();busy=null}lb.classList.remove('is-closing');
   lb.showModal();
   if(reduce||!G)return;
   const t=thumbOf(last),go=()=>{
    G.set(img,{transition:'none'});
    const v=t&&onScreen(t)?over(t):null;
-   const tl=G.timeline({onComplete:()=>{busy=null;showThumb();G.set([img,lb,...chrome()],{clearProps:'transform,transformOrigin,clipPath,opacity,backgroundColor,transition'})}});busy=tl;
-   tl.fromTo(lb,{backgroundColor:'rgba(35,27,23,0)'},{backgroundColor:'rgba(35,27,23,1)',duration:.45,ease:'power2.out'},0);
-   tl.fromTo(chrome(),{opacity:0,y:8},{opacity:1,y:0,duration:.5,ease:E,stagger:.05},.12);
-   if(v){hid=t;t.style.visibility='hidden';
-    tl.fromTo(img,{x:v.x,y:v.y,scale:v.scale,clipPath:v.clipPath,transformOrigin:'0 0'},{x:0,y:0,scale:1,clipPath:rest(),duration:.7,ease:E},0)}
-   else tl.fromTo(img,{opacity:0,scale:.94},{opacity:1,scale:1,duration:.5,ease:E},0)};
+   const tl=G.timeline({onComplete:()=>{busy=null;G.set([img,lb,...chrome()],{clearProps:'transform,transformOrigin,clipPath,opacity,backgroundColor,transition'})}});busy=tl;
+   tl.fromTo(lb,{backgroundColor:'rgba(35,27,23,0)'},{backgroundColor:'rgba(35,27,23,1)',duration:.28,ease:'power2.out'},0);
+   tl.fromTo(chrome(),{opacity:0,y:6},{opacity:1,y:0,duration:.32,ease:E,stagger:.04},.06);
+   if(v)tl.fromTo(img,{x:v.x,y:v.y,scale:v.scale,clipPath:v.clipPath,transformOrigin:'0 0'},{x:0,y:0,scale:1,clipPath:rest(),duration:.42,ease:E},0);
+   else tl.fromTo(img,{opacity:0,scale:.95},{opacity:1,scale:1,duration:.3,ease:E},0)};
   /* the photo's own size is needed to measure where it lands: wait for it if it hasn't arrived */
   if(img.complete&&img.naturalWidth)go();else{G.set(img,{opacity:0});img.addEventListener('load',()=>{G.set(img,{clearProps:'opacity'});go()},{once:true})}}
  function closeLb(){
   if(!lb.open||lb.classList.contains('is-closing'))return;
   if(reduce||!G){lb.close();return}
-  if(busy){busy.kill();busy=null}showThumb();
+  if(busy){busy.kill();busy=null}
   G.set(img,{transition:'none',clearProps:'transform,clipPath'});
   const t=thumbOf(set[k]),v=t&&onScreen(t)?over(t):null;
   lb.classList.add('is-closing');
-  const tl=G.timeline({onComplete:()=>{busy=null;lb.close();lb.classList.remove('is-closing');showThumb();G.set([img,lb,...chrome()],{clearProps:'transform,transformOrigin,clipPath,opacity,backgroundColor,transition'})}});busy=tl;
-  tl.to(chrome(),{opacity:0,duration:.16,ease:'power2.out'},0);
-  tl.to(lb,{backgroundColor:'rgba(35,27,23,0)',duration:.3,ease:'power2.out'},.05);
-  if(v){hid=t;t.style.visibility='hidden';tl.to(img,{x:v.x,y:v.y,scale:v.scale,clipPath:v.clipPath,transformOrigin:'0 0',duration:.42,ease:'power3.inOut'},0)}
-  else tl.to(img,{opacity:0,scale:.96,y:12,duration:.24,ease:'power2.out'},0)}
+  const tl=G.timeline({onComplete:()=>{busy=null;lb.close();lb.classList.remove('is-closing');G.set([img,lb,...chrome()],{clearProps:'transform,transformOrigin,clipPath,opacity,backgroundColor,transition'})}});busy=tl;
+  tl.to(chrome(),{opacity:0,duration:.12,ease:'power2.out'},0);
+  tl.to(lb,{backgroundColor:'rgba(35,27,23,0)',duration:.2,ease:'power2.out'},.03);
+  if(v)tl.to(img,{x:v.x,y:v.y,scale:v.scale,clipPath:v.clipPath,transformOrigin:'0 0',duration:.3,ease:'power3.inOut'},0);
+  else tl.to(img,{opacity:0,scale:.96,y:10,duration:.18,ease:'power2.out'},0)}
  d.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('[data-lb]');if(!b)return;const g=b.closest('[data-lb-set]');if(!g)return;const bs=[...g.querySelectorAll('[data-lb]')];const idx=bs.indexOf(b);if(idx<0)return;set=bs;last=b;show(idx);openLb()});
  lb.querySelector('#lbP').onclick=()=>show(k-1);lb.querySelector('#lbN').onclick=()=>show(k+1);lb.querySelector('#lbX').onclick=closeLb;
  lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
  lb.addEventListener('cancel',e=>{e.preventDefault();closeLb()});
  lb.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
- lb.addEventListener('close',()=>{if(busy){busy.kill();busy=null}showThumb();last&&last.focus()});}
+ lb.addEventListener('close',()=>{if(busy){busy.kill();busy=null}last&&last.focus()});}
 /* each section paints its own background (CSS); the nav takes the colour of the section under it.
    Queries sections live so dynamic option switches update the nav colour accurately. */
 if(nav&&window.ScrollTrigger){const ScrollTrigger=window.ScrollTrigger;window.gsap.registerPlugin(ScrollTrigger);

@@ -266,8 +266,8 @@ html.menu-open .nav{background:var(--sand);box-shadow:none;color:var(--ink)}
 .lb::backdrop{background:var(--scrim)}
 /* opening and closing are drawn by site.js (owner, 2026-12-16); without it, the old fade and settle */
 html:not(.motion) .lb[open]{animation:lb-fade .2s ease}
-.lb[open]::backdrop{animation:lb-fade .3s ease}
-.lb.is-closing::backdrop{animation:lb-out .3s ease .05s forwards}
+.lb[open]::backdrop{animation:lb-fade .22s ease}
+.lb.is-closing::backdrop{animation:lb-out .22s ease .03s forwards}
 @keyframes lb-out{to{opacity:0}}
 @keyframes lb-fade{from{opacity:0}}
 @media (prefers-reduced-motion:reduce){.lb[open]{animation-name:lb-fade}}
