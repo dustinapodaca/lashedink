@@ -116,10 +116,10 @@ export default function InfoExperience() {
   const [openFaq, setOpenFaq] = useState<string | null>(null);
   // the question folding shut stays drawn until it has (faqMotion.ts, owner 2026-12-16)
   const [faqClosing, setFaqClosing] = useState<string | null>(null);
-  const faqStep = useRef<{ open: string | null; close: string | null } | null>(null);
-  const toggleFaq = (q: string) => {
+  const faqStep = useRef<{ open: string | null; close: string | null; btn: HTMLElement } | null>(null);
+  const toggleFaq = (q: string, btn: HTMLElement) => {
     const next = openFaq === q ? null : q;
-    faqStep.current = { open: next, close: openFaq };
+    faqStep.current = { open: next, close: openFaq, btn };
     setFaqClosing(openFaq);
     setOpenFaq(next);
   };
@@ -129,7 +129,7 @@ export default function InfoExperience() {
     faqStep.current = null;
     const ans = (q: string | null) =>
       q ? document.querySelector<HTMLElement>(`.in-faq-row[data-q="${CSS.escape(q)}"] .in-faq-ans`) : null;
-    faqMove(ans(m.open), ans(m.close), () => setFaqClosing(null));
+    faqMove(ans(m.open), ans(m.close), m.btn, () => setFaqClosing(null));
   }, [openFaq, faqClosing]);
   const [faqTopic, setFaqTopic] = useState<FaqTopic>('all');
   const [activeToc, setActiveToc] = useState<string>('prep');
@@ -776,7 +776,7 @@ export default function InfoExperience() {
                           type="button"
                           className="in-faq-btn"
                           aria-expanded={isOpen}
-                          onClick={() => toggleFaq(q)}
+                          onClick={(e) => toggleFaq(q, e.currentTarget)}
                         >
                           <span>{q}</span>
                           <span className="in-faq-pm" aria-hidden="true"></span>
