@@ -199,8 +199,9 @@ html.menu-open:not(.menu-on) .home .nav:not(.solid){background:transparent;trans
 /* v2's Before you book dialog, copied (2026-12-10), on D+'s colours */
 dialog#byb{border:0;padding:0;width:min(620px,calc(100% - 32px));border-radius:var(--r-lg);background:var(--paper);color:var(--ink)}
 dialog#byb::backdrop{background:var(--scrim)}
-dialog#byb[open]{animation:pop .32s cubic-bezier(.23,1,.32,1)}
-@keyframes pop{from{opacity:0;transform:scale(.96) translateY(8px)}}
+/* opening and closing are drawn by page-index.js (owner, 2026-12-16); the backdrop fades in and out with them */
+dialog#byb[open]::backdrop{animation:dlgfade .35s ease}
+dialog#byb.is-closing::backdrop{animation:lb-out .26s ease forwards}
 #byb .dlg-h{display:flex;justify-content:space-between;align-items:center;padding:24px 28px 0}
 #byb .dlg-h h2{font-size:34px}
 #byb .dlg-x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;cursor:pointer;font:20px var(--text);color:inherit;transition:background-color .18s ease,transform .14s var(--ease-out)}

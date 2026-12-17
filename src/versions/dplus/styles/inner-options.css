@@ -213,6 +213,11 @@
 .in-faq-pm::before,.in-faq-pm::after{content:"";position:absolute;left:0;top:7.5px;width:16px;height:1px;background:currentColor;transition:transform 260ms var(--ease-out)}
 .in-faq-pm::after{transform:rotate(90deg)}
 .in-faq-btn[aria-expanded="true"] .in-faq-pm::after{transform:rotate(0)}
+/* the plus turns over into a minus, on the same long ease as the answer opening (owner, 2026-12-16) */
+.in-faq-pm{transition:transform .6s cubic-bezier(.22,1,.36,1)}
+.in-faq-pm::before,.in-faq-pm::after{transition-duration:.6s;transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.in-faq-btn[aria-expanded="true"] .in-faq-pm{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.in-faq-pm,.in-faq-pm::before,.in-faq-pm::after{transition:none}}
 .in-faq-ans{padding:0 36px 22px 0;color:var(--ink-2);max-width:62ch}
 @media (max-width:900px){.in-faq-split{grid-template-columns:minmax(0,1fr)}.in-faq-left{position:static}.in-faq-ans{padding-right:0}}
 

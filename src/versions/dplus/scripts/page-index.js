@@ -12,9 +12,30 @@ if(dlg){
   /* capture phase, so this runs before pt.js's page-transition click handler, which would otherwise take the
      button's fallback link to /services#before and leave the page (broken since the delegated version; v3 had the
      handler on the button itself, 2026-12-13) */
-  document.addEventListener('click',e=>{const btn=e.target&&e.target.closest&&e.target.closest('[data-open-byb],#openByb');if(!btn)return;e.preventDefault();dlg.showModal()},true);
-  ['closeByb','okByb'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=()=>dlg.close()});
-  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+  /* opening and closing (owner, 2026-12-16): the card rises and settles, then its heading, each list and the button
+     arrive one after another out of a light blur; closing, it sinks a little and fades, quicker, with the backdrop.
+     Reduced motion: a fade in, closing at once. */
+  const G=window.gsap,E='power4.out';let busy=null;
+  const parts=()=>[dlg.querySelector('.dlg-h'),...dlg.querySelectorAll('.dlg-b > *'),dlg.querySelector('.dlg-f')].filter(Boolean);
+  const done=()=>{busy=null;G&&G.set([dlg,...parts()],{clearProps:'transform,opacity,filter'})};
+  const open=()=>{
+    if(busy){busy.kill();done()}dlg.classList.remove('is-closing');dlg.showModal();
+    if(reduce||!G)return;
+    const tl=G.timeline({onComplete:done});busy=tl;
+    tl.fromTo(dlg,{opacity:0,y:40,scale:.96},{opacity:1,y:0,scale:1,duration:.6,ease:E},0);
+    tl.fromTo(parts(),{opacity:0,y:14,filter:'blur(4px)'},{opacity:1,y:0,filter:'blur(0px)',duration:.6,ease:E,stagger:.06},.1);
+  };
+  const close=()=>{
+    if(!dlg.open||dlg.classList.contains('is-closing'))return;
+    if(reduce||!G){dlg.close();return}
+    if(busy){busy.kill();done()}
+    dlg.classList.add('is-closing');
+    busy=G.to(dlg,{opacity:0,y:16,scale:.98,duration:.24,ease:'power2.out',onComplete:()=>{dlg.close();dlg.classList.remove('is-closing');done()}});
+  };
+  document.addEventListener('click',e=>{const btn=e.target&&e.target.closest&&e.target.closest('[data-open-byb],#openByb');if(!btn)return;e.preventDefault();open()},true);
+  ['closeByb','okByb'].forEach(id=>{const el=document.getElementById(id);if(el)el.onclick=close});
+  dlg.addEventListener('click',e=>{if(e.target===dlg)close()});
+  dlg.addEventListener('cancel',e=>{e.preventDefault();close()});
 }
 if(reduce||!window.gsap)return;
 /* instagram drifts left at its own slow pace; scrolling the page doesn't move it */

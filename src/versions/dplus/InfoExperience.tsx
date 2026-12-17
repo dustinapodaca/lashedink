@@ -1,10 +1,11 @@
 'use client';
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 // /info shows the first-person wording; structured data and /llms.txt use FAQ and POLICIES as they are (2026-12-13)
 import { FAQ_ON_PAGE as FAQ, POLICIES_ON_PAGE as POLICIES } from '@/seo/facts';
 import { responsive, SLOT } from '@/lib/responsive';
 import { useSectionLinks } from './useSectionLinks';
+import { faqMove } from './faqMotion';
 import InfoFindStudio, { FIND_LABELS, INFO_FIND_OPTIONS, type InfoFindOpt } from './InfoFindStudio';
 
 export const INFO_HERO_OPTIONS = ['index', 'cocoa-guide', 'compact', 'current'] as const;
@@ -113,6 +114,23 @@ export default function InfoExperience() {
 
   const [prepTab, setPrepTab] = useState<'lashes' | 'pmu'>('lashes');
   const [openFaq, setOpenFaq] = useState<string | null>(null);
+  // the question folding shut stays drawn until it has (faqMotion.ts, owner 2026-12-16)
+  const [faqClosing, setFaqClosing] = useState<string | null>(null);
+  const faqStep = useRef<{ open: string | null; close: string | null; anchor: HTMLElement } | null>(null);
+  const toggleFaq = (q: string, btn: HTMLElement) => {
+    const next = openFaq === q ? null : q;
+    faqStep.current = { open: next, close: openFaq, anchor: btn };
+    setFaqClosing(openFaq);
+    setOpenFaq(next);
+  };
+  useLayoutEffect(() => {
+    const m = faqStep.current;
+    if (!m) return;
+    faqStep.current = null;
+    const ans = (q: string | null) =>
+      q ? document.querySelector<HTMLElement>(`.in-faq-row[data-q="${CSS.escape(q)}"] .in-faq-ans`) : null;
+    faqMove(ans(m.open), ans(m.close), m.anchor, () => setFaqClosing(null));
+  }, [openFaq, faqClosing]);
   const [faqTopic, setFaqTopic] = useState<FaqTopic>('all');
   const [activeToc, setActiveToc] = useState<string>('prep');
 
@@ -753,18 +771,18 @@ export default function InfoExperience() {
                   {col.map(({ q, a }) => {
                     const isOpen = openFaq === q;
                     return (
-                      <div className="in-faq-row" key={q}>
+                      <div className="in-faq-row" key={q} data-q={q}>
                         <button
                           type="button"
                           className="in-faq-btn"
                           aria-expanded={isOpen}
-                          onClick={() => setOpenFaq(isOpen ? null : q)}
+                          onClick={(e) => toggleFaq(q, e.currentTarget)}
                         >
                           <span>{q}</span>
                           <span className="in-faq-pm" aria-hidden="true"></span>
                         </button>
-                        {isOpen && (
-                          <div className="in-faq-ans in-refocus">
+                        {(isOpen || faqClosing === q) && (
+                          <div className="in-faq-ans">
                             <p>{a}</p>
                           </div>
                         )}
