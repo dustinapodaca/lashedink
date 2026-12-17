@@ -39,7 +39,7 @@ export default function SiteMenu({ current }: { current?: SiteRoute }) {
       </ul>
       <div className="menu-pic arch" aria-hidden="true">
         <img className="on" {...deferred('/images/d/lash-cover.jpg', SLOT.menuPic)} alt="Classic lash extensions, close-up of brown eye" />
-        <img {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
+        <img className="menu-pic-services" {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
         <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
         <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
         <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />

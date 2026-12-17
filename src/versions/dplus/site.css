@@ -136,6 +136,8 @@ html.menu-open .nav{background:var(--sand);box-shadow:none;color:var(--ink)}
 .menu-on .menu li:nth-child(2) a{transition-delay:.03s}.menu-on .menu li:nth-child(3) a{transition-delay:.06s}.menu-on .menu li:nth-child(4) a{transition-delay:.09s}.menu-on .menu li:nth-child(5) a{transition-delay:.12s}
 .menu-pic{align-self:center;justify-self:center;width:clamp(300px,26vw,400px);aspect-ratio:3/4}
 .menu-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0s linear .2s}.menu-pic img.on{opacity:1;z-index:1;transition:opacity .2s ease}
+/* Services' photo is square in the 3:4 arch: show its right edge, so the lashes sit nearer the middle (owner, 2026-12-17; was centred) */
+.menu-pic img.menu-pic-services{object-position:100% 50%}
 .menu-foot{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line-strong);padding-top:20px}
 .menu-foot-links{display:contents}
 .menu-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
