@@ -13,6 +13,22 @@ import { responsive } from '@/lib/responsive';
 // the arches, the rows thicker, closer to Vooban's 320px at 1440); the name heads the text on the right (under the
 // bar on phones). Home's ?services=rows. Without motion (reduced motion or no JS) the bars stand at full width.
 
+// Where the photo meets the tan (2026-12-17), for the owner to compare at /?services=rows&rowsedge=<key>: he asked
+// what else could lose the hard line besides the gradient, then for all of them. current (the edge-colour gradient)
+// stays the default until he picks. The looks are in styles/services-rows.css (.svr[data-edge]).
+export const ROWS_EDGE = {
+  current: 'Gradient', // the photo's edge colours, fading into the tan
+  feather: 'Feather', // the photo itself fades into the tan over its last half, nothing in between
+  glow: 'Glow', // the photo mirrored and heavily blurred behind its edge, fading into the tan
+  capsule: 'Capsule', // both ends round, the photo a pill set inside the bar
+  gap: 'Gap', // a thin paper gap between the photo (the arch's head) and the tan
+  under: 'Under', // the photo the bar's whole length, a tan wash over it toward the text
+  tint: 'Tint', // a hard edge, but each bar tinted with its photo's own average colour
+} as const;
+export type RowsEdge = keyof typeof ROWS_EDGE;
+export const ROWS_EDGE_OPTIONS = Object.keys(ROWS_EDGE) as RowsEdge[];
+export const ROWS_EDGE_DEFAULT: RowsEdge = 'current'; // until the owner picks (2026-12-17)
+
 const ROWS = [
   {
     id: 'lashes',
@@ -23,6 +39,7 @@ const ROWS = [
     img: '/images/instagram/lashes/lash-30.jpg',
     alt: 'Lash extensions on a blue eye, close-up',
     pos: '56% 50%',
+    upos: '56% 52%', // ?rowsedge=under: a wide slice, through the eye
   },
   {
     id: 'brows',
@@ -33,6 +50,7 @@ const ROWS = [
     img: '/images/d/b1.jpg',
     alt: 'Combo brows on a client with eyes closed',
     pos: '52% 50%',
+    upos: '52% 42%', // through the brows and closed eyes
   },
   {
     id: 'lips',
@@ -44,11 +62,15 @@ const ROWS = [
     img: '/images/tati/lips-cinema.jpg',
     alt: 'Lip blush before and after, glossy red',
     pos: '50% 50%',
+    upos: '50% 100%', // the after lips only, clear of the seam
   },
 ] as const;
 
 // The photo panel is 30% of the row on desktop (at most 344px wide) and 58% of it up to 860px.
 const PHOTO_SIZES = '(max-width: 860px) 58vw, 360px';
+// feather's photo is 40% of the row (72% on phones); under's is 64% of the bar (80% on phones)
+const PHOTO_SIZES_FEATHER = '(max-width: 860px) 72vw, 480px';
+const PHOTO_SIZES_UNDER = '(max-width: 860px) 80vw, 760px';
 
 // The blend after each photo (owner, 2026-12-17: lose the hard line where the photo ends). Draw the photo into a small
 // canvas exactly as it is cropped on screen (object-fit: cover at its object-position), read the colours down its
@@ -57,7 +79,8 @@ const PHOTO_SIZES = '(max-width: 860px) 58vw, 360px';
 // photo's own last 64px into it, so the photo runs on into its own colours and they into the tan. The space it fills
 // widens as the bar slides out, so the fade gets longer the further out the bar is.
 const BANDS = 16;
-function edgeGradient(img: HTMLImageElement, box: HTMLElement): string | null {
+// It also returns the whole crop's average colour (?rowsedge=tint).
+function sampleEdge(img: HTMLImageElement, box: HTMLElement): { grad: string; avg: string } | null {
   const bw = box.clientWidth;
   const bh = box.clientHeight;
   if (!bw || !bh || !img.naturalWidth || !img.naturalHeight) return null;
@@ -78,11 +101,23 @@ function edgeGradient(img: HTMLImageElement, box: HTMLElement): string | null {
   g.drawImage(img, (cw - dw) * px, (ch - dh) * py, dw, dh);
   const cols = Math.max(2, Math.round(cw * 0.05));
   let data: Uint8ClampedArray;
+  let all: Uint8ClampedArray;
   try {
     data = g.getImageData(cw - cols, 0, cols, ch).data;
+    all = g.getImageData(0, 0, cw, ch).data;
   } catch {
     return null;
   }
+  let ar = 0;
+  let ag = 0;
+  let ab = 0;
+  for (let i = 0; i < all.length; i += 4) {
+    ar += all[i];
+    ag += all[i + 1];
+    ab += all[i + 2];
+  }
+  const np = all.length / 4;
+  const avg = `rgb(${Math.round(ar / np)} ${Math.round(ag / np)} ${Math.round(ab / np)})`;
   const stops: string[] = [];
   for (let b = 0; b < BANDS; b++) {
     const y0 = Math.floor((b * ch) / BANDS);
@@ -101,13 +136,14 @@ function edgeGradient(img: HTMLImageElement, box: HTMLElement): string | null {
       }
     stops.push(`rgb(${Math.round(r / n)} ${Math.round(gg / n)} ${Math.round(bl / n)}) ${(((b + 0.5) / BANDS) * 100).toFixed(1)}%`);
   }
-  return `linear-gradient(to bottom, ${stops.join(', ')})`;
+  return { grad: `linear-gradient(to bottom, ${stops.join(', ')})`, avg };
 }
 
-export default function ServicesRows() {
+export default function ServicesRows({ edge = ROWS_EDGE_DEFAULT }: { edge?: RowsEdge }) {
   const ref = useRef<HTMLElement>(null);
 
-  // the edge blends: once each photo has loaded, and again when its box changes size (the crop changes with it)
+  // the edge blends: once each photo has loaded, and again when its box changes size (the crop changes with it) or the
+  // edge option does (under changes the crop)
   useEffect(() => {
     const sec = ref.current;
     if (!sec) return;
@@ -117,8 +153,13 @@ export default function ServicesRows() {
       const img = box.querySelector('img');
       const row = box.closest<HTMLElement>('.svr-row');
       if (!img || !row || !img.complete) return;
-      const grad = edgeGradient(img, box);
-      if (grad) row.style.setProperty('--edge', grad);
+      const got = sampleEdge(img, box);
+      if (got) {
+        row.style.setProperty('--edge', got.grad);
+        row.style.setProperty('--tone', got.avg);
+      }
+      // ?rowsedge=glow paints the same, already loaded file, blurred
+      if (img.currentSrc) row.style.setProperty('--glow', `url("${img.currentSrc}")`);
     };
     sec.querySelectorAll<HTMLElement>('.svr-photo').forEach((box) => {
       const img = box.querySelector('img');
@@ -133,7 +174,7 @@ export default function ServicesRows() {
       ro.disconnect();
       offs.forEach((f) => f());
     };
-  }, []);
+  }, [edge]);
 
   useEffect(() => {
     const sec = ref.current;
@@ -162,7 +203,7 @@ export default function ServicesRows() {
   }, []);
 
   return (
-    <section ref={ref} className="svr" data-bg="paper" aria-labelledby="svr-h">
+    <section ref={ref} className="svr" data-bg="paper" data-edge={edge} aria-labelledby="svr-h">
       <div className="w">
         <div className="svr-head">
           <h2 className="h2" id="svr-h">
@@ -174,12 +215,20 @@ export default function ServicesRows() {
         </div>
         <ol className="svr-list">
           {ROWS.map((r) => (
-            <li className="svr-row" key={r.id}>
+            <li className="svr-row" key={r.id} data-row={r.id}>
               <div className="svr-band">
                 <span className="svr-bar" aria-hidden="true" />
-                <span className="svr-edge" aria-hidden="true" />
+                <span className="svr-edge" aria-hidden="true">
+                  <i />
+                </span>
                 <div className="svr-photo">
-                  <img {...responsive(r.img, PHOTO_SIZES)} alt={r.alt} style={{ objectPosition: r.pos }} loading="lazy" decoding="async" />
+                  <img
+                    {...responsive(r.img, edge === 'under' ? PHOTO_SIZES_UNDER : edge === 'feather' ? PHOTO_SIZES_FEATHER : PHOTO_SIZES)}
+                    alt={r.alt}
+                    style={{ objectPosition: edge === 'under' ? r.upos : r.pos }}
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </div>
               </div>
               <div className="svr-txt">

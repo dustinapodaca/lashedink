@@ -35,6 +35,23 @@ out the whole time it crosses, reaching full width as it leaves the top, so the 
 scroll. Phones move too, starting 24% in (Vooban's phones don't move). Reduced motion: full-width bars.
 Link: http://localhost:3000/?services=rows#services
 
+**Photo edge in `rows`: `?rowsedge=`** (2026-12-17, `ROWS_EDGE` in `ServicesRows.tsx`, `.svr[data-edge]` in
+`styles/services-rows.css`; dock group "Photo edge" when services is rows). The owner asked what else could lose the
+hard line where each photo ends, then for all of them to compare.
+
+| Key | What it is |
+| --- | --- |
+| `current` (default until the owner picks) | Gradient: the photo's edge colours, read from it, fading into the tan (above) |
+| `feather` | The photo, 40% of the row, fades straight into the tan over its last 60%; nothing in between |
+| `glow` | The same photo mirrored and blurred 64px behind its softened end, fading into the tan |
+| `capsule` | Both ends round: the photo is a pill set 10px inside the bar; crisp edge |
+| `gap` | The photo is the arch's head, then a 6px paper gap, then the tan bar; crisp edge |
+| `under` | The photo runs under the bar (64% of it) with a tan wash over it, solid before the text; lips zoomed from the bottom so the before/after seam (51% down) stays out |
+| `tint` | Crisp edge, but each bar is the tan mixed 24% with its photo's average colour |
+
+Links: http://localhost:3000/?services=rows&rowsedge=current#services, `feather`, `glow`, `capsule`, `gap`, `under`,
+`tint` (same URL, change the last value).
+
 ## Home review cards background (2026-12-16, branch `v4`)
 
 `?reviewbg=` on Home, with the default review rail (`proof=rail`); also in the options panel ("Review cards"). Each is

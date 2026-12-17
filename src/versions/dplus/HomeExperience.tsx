@@ -7,7 +7,7 @@ import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
 import ServicesReel, { REEL_BG, REEL_BG_DEFAULT, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
-import ServicesRows from './ServicesRows';
+import ServicesRows, { ROWS_EDGE, ROWS_EDGE_DEFAULT, ROWS_EDGE_OPTIONS, type RowsEdge } from './ServicesRows';
 import { FOOT_BG, FOOT_BG_DEFAULT, FOOT_BG_KEY, FOOT_BG_OPTIONS, type FootBg } from '@/lib/footBg';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
 
@@ -416,6 +416,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [reviewBg, setReviewBg] = useState<ReviewBg>(REVIEW_BG_DEFAULT);
   // ?reviewcard= (2026-12-17): the review cards' look; the options are REVIEW_CARD above.
   const [reviewCard, setReviewCard] = useState<ReviewCard>(REVIEW_CARD_DEFAULT);
+  // ?rowsedge= (2026-12-17): where each photo meets the tan in ?services=rows; the options are in ServicesRows.tsx.
+  const [rowsEdge, setRowsEdge] = useState<RowsEdge>(ROWS_EDGE_DEFAULT);
   // ?footbg= (2026-12-16): the footer's background, on every page; HeadScript sets it before paint, the dock here changes it.
   const [footBg, setFootBg] = useState<FootBg>(FOOT_BG_DEFAULT);
   // which photo sits behind each service in the cinema section (cinemaPhotos.ts, owner 2026-12-14)
@@ -458,6 +460,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setReelBg(pickOpt(sp.get('reelbg'), REEL_BG_OPTIONS, REEL_BG_DEFAULT));
       setReviewBg(pickOpt(sp.get('reviewbg'), REVIEW_BG_OPTIONS, REVIEW_BG_DEFAULT));
       setReviewCard(pickOpt(sp.get('reviewcard'), REVIEW_CARD_OPTIONS, REVIEW_CARD_DEFAULT));
+      setRowsEdge(pickOpt(sp.get('rowsedge'), ROWS_EDGE_OPTIONS, ROWS_EDGE_DEFAULT));
       setFootBg(pickOpt(document.documentElement.getAttribute('data-footbg'), FOOT_BG_OPTIONS, FOOT_BG_DEFAULT));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
@@ -465,7 +468,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
       });
       const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('footbg') || hasPhotoParam;
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('rowsedge') || sp.has('footbg') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1172,7 +1175,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setShowDock(true);
   };
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'footbg', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'rowsedge' | 'footbg', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -1185,6 +1188,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'reelbg') setReelBg(val as ReelBg);
     if (key === 'reviewbg') setReviewBg(val as ReviewBg);
     if (key === 'reviewcard') setReviewCard(val as ReviewCard);
+    if (key === 'rowsedge') setRowsEdge(val as RowsEdge);
     if (key === 'footbg') {
       setFootBg(val as FootBg);
       try { localStorage.setItem(FOOT_BG_KEY, val); } catch {}
@@ -1764,7 +1768,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
 
           {(services === 'arch' || services === 'frames' || services === 'arch-frames') && <ServicesReel variant={services} bg={reelBg} />}
           {/* rows (2026-12-17): sideways arches that slide out as they rise, after vooban.com; ServicesRows.tsx */}
-          {services === 'rows' && <ServicesRows />}
+          {services === 'rows' && <ServicesRows edge={rowsEdge} />}
 
           {services === 'sheets' && (
             <section className="svc-sheets" data-bg="paper" aria-labelledby="menu-h">
@@ -2438,6 +2442,25 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                         onClick={() => updateParam('reelbg', v)}
                       >
                         {v === 'current' ? 'Curr' : `${v.slice(1)} ${REEL_BG[v].name}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {services === 'rows' && (
+                <div className="opt-group">
+                  <span>Photo edge</span>
+                  <div className="opt-pills">
+                    {ROWS_EDGE_OPTIONS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="opt-pill"
+                        aria-pressed={rowsEdge === v}
+                        title={ROWS_EDGE[v]}
+                        onClick={() => updateParam('rowsedge', v)}
+                      >
+                        {ROWS_EDGE[v]}
                       </button>
                     ))}
                   </div>
