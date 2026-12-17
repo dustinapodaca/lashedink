@@ -1,5 +1,5 @@
 /* Home services as a pinned reel (2026-12-16): ?services=arch | frames | arch-frames, in ServicesReel.tsx. */
-.rl{position:relative;height:calc(var(--vhp,100svh) - var(--nav));background:var(--cocoa);color:var(--cream);overflow:hidden;--pad:clamp(28px,7svh,72px);--gap:clamp(32px,4.4vw,72px)}
+.rl{position:relative;height:calc(var(--vhr,100svh) - var(--nav));background:var(--cocoa);color:var(--cream);overflow:hidden;--pad:clamp(28px,7svh,72px);--gap:clamp(32px,4.4vw,72px)}
 /* ?reelbg= (2026-12-16): gradients from the About page's darkest brown (--d) to the cocoa it is now (--c), with a
    warmer cocoa (--w) for light. Where a gradient's top edge isn't one colour, a short fade to --d evens it, so the
    nav (which takes the top colour) meets it without a band. `current` is solid cocoa. */
@@ -22,10 +22,10 @@
 .pin-spacer:has(> .rl[data-reelbg="g5"]){background:#1B1411}
 .pin-spacer:has(> .rl[data-reelbg="g9"]){background:#3A2A26}
 .rl-stage{height:100%;display:grid;place-items:center;padding:var(--pad) var(--gut)}
-.rl-frame{position:relative;width:min(430px,32vw,calc((var(--vhp,100svh) - var(--nav) - 2 * var(--pad)) * 2 / 3));aspect-ratio:2/3}
+.rl-frame{position:relative;width:min(430px,32vw,calc((var(--vhr,100svh) - var(--nav) - 2 * var(--pad)) * 2 / 3));aspect-ratio:2/3}
 /* Desktop: the arch is a longer window, 3:5, taller than the site's other arches (owner, 2026-12-16: first 4:7,
    then slightly wider). 420 by 700 at 1440. */
-@media (min-width:901px){.rl--arch .rl-frame,.rl--arch-frames .rl-frame{width:min(420px,32vw,calc((var(--vhp,100svh) - var(--nav) - 2 * var(--pad)) * 3 / 5));aspect-ratio:3/5}}
+@media (min-width:901px){.rl--arch .rl-frame,.rl--arch-frames .rl-frame{width:min(420px,32vw,calc((var(--vhr,100svh) - var(--nav) - 2 * var(--pad)) * 3 / 5));aspect-ratio:3/5}}
 .rl-art{position:absolute;inset:0;transform-origin:50% 55%}
 .rl-photos{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:var(--photo-bg)}
 .rl-arch{border-radius:999px 999px 0 0}
@@ -79,9 +79,9 @@
 
 @media (max-width:900px){
   /* Phones and tablets held upright. The frame and the words under it (about 200px) centred together in the screen. */
-  .rl{--pad:20px;--fw:min(78vw,calc((var(--vhp,100svh) - var(--nav) - 260px) * 2 / 3))}
-  .rl--frames{--fw:min(62vw,calc((var(--vhp,100svh) - var(--nav) - 260px) * 2 / 3))}
-  .rl-stage{place-items:start center;padding-top:max(var(--pad),calc((var(--vhp,100svh) - var(--nav) - var(--fw) * 1.5 - 200px) / 2))}
+  .rl{--pad:20px;--fw:min(78vw,calc((var(--vhr,100svh) - var(--nav) - 260px) * 2 / 3))}
+  .rl--frames{--fw:min(62vw,calc((var(--vhr,100svh) - var(--nav) - 260px) * 2 / 3))}
+  .rl-stage{place-items:start center;padding-top:max(var(--pad),calc((var(--vhr,100svh) - var(--nav) - var(--fw) * 1.5 - 200px) / 2))}
   .rl-frame,.rl--frames .rl-frame{width:var(--fw)}
   .rl-text,.rl-text[data-side="l"],.rl-text[data-side="r"]{top:calc(100% + 18px);bottom:auto;left:50%;right:auto;width:calc(100vw - 2 * var(--gut));transform:translateX(-50%);justify-content:center;text-align:center}
   .rl-text[data-side="l"] p,.rl-text p{margin-inline:auto}

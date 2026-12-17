@@ -235,10 +235,24 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         });
         tl.set({}, {}, 3);
 
+        // On phones the pin's length is measured once per screen width: the address bar changes the height
+        // as the visitor scrolls, and a length measured from it would jump the reel to another service when the reel
+        // is measured again (HomeExperience, --vhr; owner, 2026-12-16).
+        let lenW = 0;
+        let lenH = 0;
+        const coarse = window.matchMedia('(pointer: coarse)').matches;
+        const pinLen = () => {
+          if (!coarse) return window.innerHeight * 2.4;
+          if (window.innerWidth !== lenW || !lenH) {
+            lenW = window.innerWidth;
+            lenH = window.innerHeight;
+          }
+          return lenH * 2.4;
+        };
         const pin = ScrollTrigger.create({
           trigger: sec,
           start: () => `top top+=${navH()}`,
-          end: () => `+=${Math.round(window.innerHeight * 2.4)}`,
+          end: () => `+=${Math.round(pinLen())}`,
           pin: true,
           scrub: 0.4,
           animation: tl,

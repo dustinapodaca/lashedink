@@ -1,6 +1,6 @@
 /* hero: three arches under the wordmark; the middle one is a window onto a full-screen photo that opens as you scroll.
    The statement screen uses v2's layout (owner's pick, 2026-12-07): words on the left over the photo, a light shade from the left. */
-.hero{position:relative;z-index:45;height:calc(var(--vhp,100svh) - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
+.hero{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
 .hero-top{position:absolute;left:0;right:0;top:2.5vh;text-align:center;padding:0 16px;z-index:3}
 .hero-word{width:min(1040px,86vw);height:auto;margin:0 auto}
 .hero-tag{font:400 clamp(24px,2.8vw,40px)/1.2 var(--display);margin-top:1.4vh}
