@@ -62,7 +62,8 @@ const SIDE_SIZES = '300px';
 // arch-frames' rectangle: a second photo of the same service, not the next one (owner, 2026-12-16). Every photo
 // gets a true alt, as check:seo requires.
 const SIDE_PHOTOS = [
-  { img: '/images/instagram/lashes/lash-24.jpg', pos: '50% 50%', cap: '', alt: 'Volume lash extensions on one eye, close-up' },
+  // lash-30 (owner, 2026-12-16; was lash-24). Square at 656px, so the frame shows its middle, eye a little right.
+  { img: '/images/instagram/lashes/lash-30.jpg', pos: '56% 50%', cap: '', alt: 'Lash extensions on a blue eye, close-up' },
   { img: '/images/picks/cin-brows-powder3.jpg', pos: '50% 50%', cap: '', alt: 'Powder brow arched above a brown eye' },
   { img: '/images/picks/cin-lips-lip03.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush in soft coral, close-up' },
 ];
