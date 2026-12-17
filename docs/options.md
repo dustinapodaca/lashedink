@@ -6,9 +6,10 @@ After a screen recording the owner sent of three variants of one scroll section,
 `services` switch (`ServicesReel.tsx`, `styles/services-reel.css`). Each pins on the cocoa background and steps
 through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cover`, `d/s-powder`,
 `picks/cin-lips-lip05`. `arch-frames` is the default (owner picked it, 2026-12-16); `cinema` was before and stays an option. With reduced motion, the three services
-stand side by side, stacked on phones. All three move as in the recording (owner, 2026-12-16): the arch (or frame) grows from about 60% as it rises into
-place and shrinks to about 75% as it leaves, every photo keeps drifting up in its frame while it shows, and the words
-come in line by line (title, text, link) from masks and leave upward.
+stand side by side, stacked on phones. All three move as in the recording (owner, 2026-12-16): the arch (or frame) comes in as it rises into place (on
+desktop it glides up from lower down at full size, no zoom; on phones it grows from about 60%, owner, 2026-12-16) and shrinks to about 75% as it leaves, every photo keeps drifting up in its frame while it shows, and the words
+come in line by line (title, text, link) from masks and leave upward. On desktop the arch in `arch` and `arch-frames` is a longer
+window, 4:7 (400 by 700 at 1440), taller than the site's other arches (owner, 2026-12-16); phones keep 2:3.
 
 | Key | What it does |
 | --- | --- |

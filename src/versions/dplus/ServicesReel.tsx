@@ -70,7 +70,8 @@ const SIDE_PHOTOS = [
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
 // from the bottom left, up, over the top and down the right.
-const LINE = 'M -5 300 V 100 A 105 105 0 0 1 205 100 V 300';
+const lineFor = (h: number) => `M -5 ${h} V 100 A 105 105 0 0 1 205 100 V ${h}`;
+const LINE = lineFor(300);
 
 export default function ServicesReel({ variant }: { variant: ReelVariant }) {
   const ref = useRef<HTMLElement>(null);
@@ -89,6 +90,8 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
     // Built a tick after Home's own triggers (the hero pin above this one), then sorted, so each pin measures
     // with the ones above it in place.
     let ctx: gsap.Context | undefined;
+    const mm = gsap.matchMedia();
+    let onRefresh: (() => void) | undefined;
     const t = window.setTimeout(() => {
       ctx = gsap.context(() => {
         const art = sec.querySelector<HTMLElement>('.rl-art');
@@ -116,8 +119,23 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
         if (sidePics.length > 1) gsap.set(sidePics.slice(1), { clipPath: 'inset(100% 0% 0% 0%)' });
         if (sideCaps.length > 1) gsap.set(sideCaps.slice(1), { autoAlpha: 0 });
 
-        const total = line ? line.getTotalLength() : 0;
+        // The line follows the frame's real shape: 2:3 on phones, a longer 4:7 arch on desktop (owner, 2026-12-16).
+        // Drawn in a box 200 wide; the arch's top is a half circle, so only the bottom of the path moves.
+        const frame = sec.querySelector<HTMLElement>('.rl-frame');
+        const svg = line?.ownerSVGElement;
+        let total = 0;
+        let lastP = 0;
+        const fitLine = () => {
+          if (!line || !svg || !frame || !frame.offsetWidth) return;
+          const h = Math.round((200 * frame.offsetHeight) / frame.offsetWidth);
+          svg.setAttribute('viewBox', `0 0 200 ${h}`);
+          line.setAttribute('d', lineFor(h));
+          total = line.getTotalLength();
+          line.style.strokeDasharray = String(total);
+        };
+        fitLine();
         const draw = (p: number) => {
+          lastP = p;
           if (!line || !dot) return;
           line.style.strokeDashoffset = String(total * (1 - p));
           const pt = line.getPointAtLength(total * p);
@@ -125,10 +143,12 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
           dot.setAttribute('cy', String(pt.y));
           dot.style.opacity = p > 0.002 ? '1' : '0';
         };
-        if (line) {
-          line.style.strokeDasharray = String(total);
-          draw(0);
-        }
+        if (line) draw(0);
+        onRefresh = () => {
+          fitLine();
+          draw(lastP);
+        };
+        ScrollTrigger.addEventListener('refresh', onRefresh);
 
         // The words, line by line (title, text, link), each sliding up out of its own mask; they leave upward.
         const wordsIn = (tl: gsap.core.Timeline, i: number, at: number) => {
@@ -192,14 +212,15 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
           onUpdate: (self) => draw(self.progress),
         });
 
-        // The arch (with its line and the photo beside it) grows from about 60% as the section rises into place,
-        // and shrinks to about 75% as it scrolls away. The words keep their size.
+        // The arch (with its line and the photo beside it) comes in as the section rises into place: on desktop it
+        // glides up from lower down and settles, at full size (owner, 2026-12-16); on phones it grows from about 60%.
+        // It shrinks to about 75% as it scrolls away. The words keep their size.
         if (art) {
-          gsap.fromTo(
-            art,
-            { scale: 0.6 },
-            { scale: 1, ease: 'none', scrollTrigger: { trigger: sec, start: 'top bottom', end: () => `top top+=${navH()}`, scrub: 0.3 } },
-          );
+          const enter = { trigger: sec, start: 'top bottom', end: () => `top top+=${navH()}`, scrub: 0.3 };
+          mm.add({ desk: '(min-width: 901px)', phone: '(max-width: 900px)' }, (c) => {
+            if (c.conditions?.desk) gsap.fromTo(art, { yPercent: 28 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
+            else gsap.fromTo(art, { scale: 0.6 }, { scale: 1, ease: 'none', scrollTrigger: enter });
+          });
           gsap.fromTo(
             art,
             { scale: 1 },
@@ -218,6 +239,8 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
 
     return () => {
       window.clearTimeout(t);
+      if (onRefresh) ScrollTrigger.removeEventListener('refresh', onRefresh);
+      mm.revert();
       ctx?.revert();
     };
   }, [variant]);

@@ -2,6 +2,8 @@
 .rl{position:relative;height:calc(var(--vhp,100svh) - var(--nav));background:var(--cocoa);color:var(--cream);overflow:hidden;--pad:clamp(28px,7svh,72px);--gap:clamp(32px,4.4vw,72px)}
 .rl-stage{height:100%;display:grid;place-items:center;padding:var(--pad) var(--gut)}
 .rl-frame{position:relative;width:min(430px,32vw,calc((var(--vhp,100svh) - var(--nav) - 2 * var(--pad)) * 2 / 3));aspect-ratio:2/3}
+/* Desktop: the arch is a longer window, 4:7, taller than the site's other arches (owner, 2026-12-16). */
+@media (min-width:901px){.rl--arch .rl-frame,.rl--arch-frames .rl-frame{width:min(400px,30vw,calc((var(--vhp,100svh) - var(--nav) - 2 * var(--pad)) * 4 / 7));aspect-ratio:4/7}}
 .rl-art{position:absolute;inset:0;transform-origin:50% 55%}
 .rl-photos{position:absolute;inset:0;overflow:hidden;isolation:isolate;background:var(--photo-bg)}
 .rl-arch{border-radius:999px 999px 0 0}
