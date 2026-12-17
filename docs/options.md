@@ -27,8 +27,8 @@ wide, like Vooban's number panels (lash-30, d/b1, tati/lips-cinema; the owner ch
 lips, 2026-12-17, over picks/reel-lips1-after). No hard line where a photo ends (owner, 2026-12-17): a canvas reads
 the colours down the photo's right edge as cropped on screen, in 16 bands, and lays them over the tan as a
 top-to-bottom gradient fading out to the right; the photo's last 64px fade into it, and the fade gets longer as
-the bar slides out. Desktop rows start 22% in (Vooban: a third), photos 30% wide, so tan always separates photo
-and text; the name, text and link sit in the bar's
+the bar slides out. Desktop rows start a third in, as on Vooban (owner, 2026-12-17; 22% for a while, which made the staircase
+too flat: about 80px between neighbouring rows at 1440, now about 120, Vooban's about 130), photos 30% wide; the name, text and link sit in the bar's
 right third (under the bar up to 860px). Rows 320px tall at 1440, like Vooban's (owner, 2026-12-17: photos inside
 the arches, thicker; the name was large inside the bar at first). Each bar starts a third of the way in when its top is 80% down the screen and slides
 out the whole time it crosses, reaching full width as it leaves the top, so the three stand as a staircase while you
@@ -42,7 +42,7 @@ hard line where each photo ends, then for all of them to compare.
 | Key | What it is |
 | --- | --- |
 | `current` (default until the owner picks) | Gradient: the photo's edge colours, read from it, fading into the tan (above) |
-| `feather` | The photo, 40% of the row, fades straight into the tan over its last 60%; nothing in between |
+| `feather` | The photo, 34% of the row, fades straight into the tan over its last 48%; nothing in between (owner, 2026-12-17: slightly less feather; was 40% wide fading over 60%) |
 | `glow` | The same photo mirrored and blurred 64px behind its softened end, fading into the tan |
 | `capsule` | Both ends round: the photo is a pill set 10px inside the bar; crisp edge |
 | `gap` | The photo is the arch's head, then a 6px paper gap, then the tan bar; crisp edge |

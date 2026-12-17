@@ -68,8 +68,8 @@ const ROWS = [
 
 // The photo panel is 30% of the row on desktop (at most 344px wide) and 58% of it up to 860px.
 const PHOTO_SIZES = '(max-width: 860px) 58vw, 360px';
-// feather's photo is 40% of the row (72% on phones); under's is 64% of the bar (80% on phones)
-const PHOTO_SIZES_FEATHER = '(max-width: 860px) 72vw, 480px';
+// feather's photo is 34% of the row (72% on phones); under's is 64% of the bar (80% on phones)
+const PHOTO_SIZES_FEATHER = '(max-width: 860px) 72vw, 420px';
 const PHOTO_SIZES_UNDER = '(max-width: 860px) 80vw, 760px';
 
 // The blend after each photo (owner, 2026-12-17: lose the hard line where the photo ends). Draw the photo into a small
@@ -184,9 +184,11 @@ export default function ServicesRows({ edge = ROWS_EDGE_DEFAULT }: { edge?: Rows
       // As on vooban.com (measured 2026-12-17): a row starts a third of the way in (in % of its width) when its top
       // is 80% down the screen, and slides out the whole time it crosses, reaching full width as its bottom leaves the
       // top, so the three always stand as a staircase. Phones start less far in (Vooban doesn't move on phones).
-      // Desktop starts 22% in, not Vooban's third, so there is always tan between the photo and the text (owner,
-      // 2026-12-17: the photos started too close to the text).
-      const start = () => (window.innerWidth < 861 ? 24 : 22);
+      // Desktop starts a third in, as on Vooban (owner, 2026-12-17: from 22%, where the bars moved only about 250px at
+      // 1440, so neighbouring rows stood about 80px apart and seemed to come out at once; Vooban's move 423px, about
+      // 130px apart). Measured on their live page the same day: linear, 0 at the row's top 80% down the screen, 1 as
+      // its bottom leaves the top, which is what this already did.
+      const start = () => (window.innerWidth < 861 ? 24 : 33.3);
       sec.querySelectorAll<HTMLElement>('.svr-row').forEach((row) => {
         gsap.fromTo(
           row,
