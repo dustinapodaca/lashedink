@@ -20,6 +20,14 @@ wider); phones keep 2:3.
 
 Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`, the old default `?services=cinema#services`.
 
+**`rows`** (2026-12-17, `ServicesRows.tsx`, `styles/services-rows.css`): after vooban.com's "IA générative" section
+(the owner's screen recording; timing and distances measured on their live page). Paper section; each service is a
+tan bar with the arch on its side (round end on the left), the name large inside, the text in its right third
+(under the bar up to 860px). Each bar starts a third of the way in when its top is 80% down the screen and slides
+out the whole time it crosses, reaching full width as it leaves the top, so the three stand as a staircase while you
+scroll. Phones move too, starting 24% in (Vooban's phones don't move). Reduced motion: full-width bars.
+Link: http://localhost:3000/?services=rows#services
+
 ## Home review cards background (2026-12-16, branch `v4`)
 
 `?reviewbg=` on Home, with the default review rail (`proof=rail`); also in the options panel ("Review cards"). Each is

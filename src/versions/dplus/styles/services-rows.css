@@ -1,0 +1,33 @@
+/* Home services as expanding rows (2026-12-17, ServicesRows.tsx, ?services=rows), after vooban.com's "IA générative"
+   section (measured on their live page, 2026-12-17): each row is a tan bar with the site's arch on its side (the
+   round end on the left), which slides out to the left the whole time the row crosses the screen (--in, set by GSAP:
+   how far in the bar's left end is, in % of the row's width). As on theirs, a row starts a third of the way in, the
+   name in a third-wide space beside the text, so the two never overlap, and the rows sit close together so the three
+   read as one stepped shape. Desktop: the name large in the bar, the text in its right third. Up to 860px: the name
+   in the bar, the text under it. */
+.svr{padding:clamp(88px,11vh,136px) 0 clamp(40px,5vh,64px);background:var(--paper)}
+.svr-head{max-width:640px}
+.svr-head .lead{margin-top:20px}
+.svr-list{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;gap:8px}
+.svr-row{--in:0;position:relative}
+.svr-band{position:relative}
+/* the arch on its side: the same corners as .arch, turned a quarter (round end left, small corners right) */
+.svr-bar{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1%);right:0;background:var(--sand);border-radius:999px var(--r-md) var(--r-md) 999px}
+.svr-name{position:relative;margin:0;font:400 clamp(56px,6.4vw,96px)/1 var(--display);letter-spacing:-.02em;color:var(--ink);white-space:nowrap;transform:translateX(calc(var(--in) * 1%))}
+.svr-txt p{margin:0;font-size:clamp(16px,1.2vw,17px);line-height:1.6;color:var(--ink-2)}
+.svr-txt .tl{display:inline-block;margin-top:14px}
+.svr-all{margin-top:clamp(32px,5vh,48px)}
+
+@media (min-width:861px){
+  .svr-row{display:flex;justify-content:flex-end;min-height:clamp(180px,15vw,220px)}
+  .svr-band{position:absolute;inset:0;display:flex;align-items:center}
+  /* the name's own box is the row's width, so its translate in % of itself matches the bar's left in % of the row */
+  .svr-name{width:100%;padding-left:clamp(52px,4.6vw,72px)}
+  .svr-txt{position:relative;width:33.4%;padding:clamp(24px,2.4vw,34px) clamp(28px,3vw,44px) clamp(24px,2.4vw,34px) 0;display:flex;flex-direction:column;justify-content:center}
+}
+@media (max-width:860px){
+  .svr-band{height:clamp(104px,24vw,150px);display:flex;align-items:center}
+  .svr-name{width:100%;padding-left:clamp(44px,9vw,64px);font-size:clamp(46px,11vw,72px)}
+  .svr-txt{padding:16px 0 24px}
+  .svr-list{gap:4px}
+}

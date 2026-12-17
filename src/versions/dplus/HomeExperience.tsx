@@ -7,6 +7,7 @@ import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
 import ServicesReel, { REEL_BG, REEL_BG_DEFAULT, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
+import ServicesRows from './ServicesRows';
 import { FOOT_BG, FOOT_BG_DEFAULT, FOOT_BG_KEY, FOOT_BG_OPTIONS, type FootBg } from '@/lib/footBg';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
 
@@ -23,7 +24,7 @@ const isArchPhone = (h: string): h is (typeof ARCH_PHONE)[number] => (ARCH_PHONE
 export const RESULTS_OPTIONS = ['marquee', 'depth', 'current'] as const;
 // Pinned reels after the owner's screen recording (2026-12-16): arch (its Variant 1), frames (Variant 3), arch-frames
 // (the two together), in ServicesReel.tsx. arch-frames is the default (owner picked it, 2026-12-16); cinema was before.
-export const SERVICES_OPTIONS = ['cinema', 'arch', 'frames', 'arch-frames', 'sheets', 'gallery', 'current'] as const;
+export const SERVICES_OPTIONS = ['cinema', 'arch', 'frames', 'arch-frames', 'rows', 'sheets', 'gallery', 'current'] as const;
 export const PROOF_OPTIONS = ['rail', 'scale', 'current'] as const;
 // How the brows and lashes arches come in after Tati (owner, 2026-12-14), at /?sides=fan|peek|bloom|unfold|current.
 // peek is the default (owner picked it, 2026-12-14); current is the flat rise inside each arch, like Tati's photo.
@@ -327,6 +328,7 @@ const OPT_LABELS: Record<string, string> = {
   arch: 'Arch reel',
   frames: 'Frames reel',
   'arch-frames': 'Arch + frames',
+  rows: 'Arch rows',
   rail: 'Rail',
   scale: 'Scale',
   current: 'Curr',
@@ -1761,6 +1763,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
           )}
 
           {(services === 'arch' || services === 'frames' || services === 'arch-frames') && <ServicesReel variant={services} bg={reelBg} />}
+          {/* rows (2026-12-17): sideways arches that slide out as they rise, after vooban.com; ServicesRows.tsx */}
+          {services === 'rows' && <ServicesRows />}
 
           {services === 'sheets' && (
             <section className="svc-sheets" data-bg="paper" aria-labelledby="menu-h">
