@@ -1,21 +1,26 @@
 /* Home services as expanding rows (2026-12-17, ServicesRows.tsx, ?services=rows), after vooban.com's "IA générative"
    section (measured on their live page, 2026-12-17): each row is a tan bar with the site's arch on its side (the
    round end on the left), which slides out to the left the whole time the row crosses the screen (--in, set by GSAP:
-   how far in the bar's left end is, in % of the row's width). As on theirs, a row starts a third of the way in, and
-   the rows sit close together so the three read as one stepped shape. The arch end is a photo of the service, a
-   third of the row wide like Vooban's number panels, with the tan running on behind the text (owner, 2026-12-17:
+   how far in the bar's left end is, in % of the row's width). A row starts 22% in on desktop (Vooban: a third; ours
+   less, so the photo never meets the text), and the rows sit close together so the three read as one stepped shape.
+   The arch end is a photo of the service, 30% of the row wide like Vooban's number panels, blending into the tan, with the tan running on behind the text (owner, 2026-12-17:
    photos inside the arches, rows thicker, closer to Vooban's 320px at 1440). Desktop: the name, text and link in the
    bar's right third. Up to 860px: the photo end in the bar, the words under it. */
 .svr{padding:clamp(88px,11vh,136px) 0 clamp(40px,5vh,64px);background:var(--paper)}
 .svr-head{max-width:640px}
 .svr-head .lead{margin-top:20px}
 .svr-list{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;gap:8px}
-.svr-row{--in:0;--ph:33.4%;position:relative}
+.svr-row{--in:0;--ph:30%;--blend:64px;--edge-end:calc(33.4% + 16px);position:relative}
 .svr-band{position:relative}
 /* the arch on its side: the same corners as .arch, turned a quarter (round end left, small corners right) */
 .svr-bar{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1%);right:0;background:var(--sand);border-radius:999px var(--r-md) var(--r-md) 999px}
-/* the arch end: a photo the bar's height and a third of the row wide, moving with the bar's left end */
-.svr-photo{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1%);width:var(--ph);overflow:hidden;background:var(--sand-deep);border-radius:999px 0 0 999px}
+/* the arch end: a photo the bar's height and 30% of the row wide, moving with the bar's left end. Its last 64px (--blend)
+   fade out over the edge blend below, so no line shows where the photo ends (owner, 2026-12-17) */
+.svr-photo{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1%);width:var(--ph);overflow:hidden;background:var(--sand-deep);border-radius:999px 0 0 999px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - var(--blend)),transparent);mask-image:linear-gradient(to right,#000 calc(100% - var(--blend)),transparent)}
+/* the edge blend (ServicesRows.tsx, edgeGradient): the colours down the photo's right edge, as a top-to-bottom gradient
+   (--edge), from under the photo's fading edge to just short of the text, fading out to the right with an ease, so it
+   is longer the further out the bar is. Without the measured colours (before the photo loads) it is nothing. */
+.svr-edge{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1% + var(--ph) - var(--blend));right:var(--edge-end);background:var(--edge,none);-webkit-mask-image:linear-gradient(to right,#000 var(--blend),rgba(0,0,0,.74) calc(var(--blend) + 18%),rgba(0,0,0,.42) calc(var(--blend) + 38%),rgba(0,0,0,.16) calc(var(--blend) + 60%),transparent);mask-image:linear-gradient(to right,#000 var(--blend),rgba(0,0,0,.74) calc(var(--blend) + 18%),rgba(0,0,0,.42) calc(var(--blend) + 38%),rgba(0,0,0,.16) calc(var(--blend) + 60%),transparent)}
 .svr-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .svr-name{margin:0 0 12px;font:400 clamp(32px,2.9vw,44px)/1.05 var(--display);letter-spacing:-.01em;color:var(--ink)}
 .svr-txt p{margin:0;font-size:clamp(16px,1.2vw,17px);line-height:1.6;color:var(--ink-2)}
@@ -28,7 +33,7 @@
   .svr-txt{position:relative;width:33.4%;padding:clamp(24px,2.4vw,34px) clamp(28px,3vw,44px) clamp(24px,2.4vw,34px) 0;display:flex;flex-direction:column;justify-content:center}
 }
 @media (max-width:860px){
-  .svr-row{--ph:58%}
+  .svr-row{--ph:58%;--blend:36px;--edge-end:10%}
   .svr-band{height:clamp(150px,40vw,240px)}
   .svr-txt{padding:18px 0 28px}
   .svr-list{gap:4px}

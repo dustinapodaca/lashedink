@@ -23,7 +23,12 @@ Links: http://localhost:3000/?services=arch#services, `?services=frames#services
 **`rows`** (2026-12-17, `ServicesRows.tsx`, `styles/services-rows.css`): after vooban.com's "IA générative" section
 (the owner's screen recording; timing and distances measured on their live page). Paper section; each service is a
 tan bar with the arch on its side (round end on the left). The arch end is a photo of the service, a third of the row
-wide, like Vooban's number panels (lash-30, d/b1, picks/reel-lips1-after); the name, text and link sit in the bar's
+wide, like Vooban's number panels (lash-30, d/b1, tati/lips-cinema; the owner chose the before and after for
+lips, 2026-12-17, over picks/reel-lips1-after). No hard line where a photo ends (owner, 2026-12-17): a canvas reads
+the colours down the photo's right edge as cropped on screen, in 16 bands, and lays them over the tan as a
+top-to-bottom gradient fading out to the right; the photo's last 64px fade into it, and the fade gets longer as
+the bar slides out. Desktop rows start 22% in (Vooban: a third), photos 30% wide, so tan always separates photo
+and text; the name, text and link sit in the bar's
 right third (under the bar up to 860px). Rows 320px tall at 1440, like Vooban's (owner, 2026-12-17: photos inside
 the arches, thicker; the name was large inside the bar at first). Each bar starts a third of the way in when its top is 80% down the screen and slides
 out the whole time it crosses, reaching full width as it leaves the top, so the three stand as a staircase while you
