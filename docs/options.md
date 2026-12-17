@@ -33,12 +33,12 @@ takes each one's top colour (`data-bg`), so it meets the reel without a band. Op
 | `current` | Solid cocoa | As it was before |
 | `g1` | Fall | Darkest brown at the top, cocoa at the bottom |
 | `g2` | Rise | Cocoa at the top, darkest brown at the bottom |
-| `g3` | Spotlight | A warm light behind the arch, darkest brown at the edges (Clay, Daylight) |
+| `g3` (default, owner picked it 2026-12-16) | Spotlight | A warm light behind the arch, darkest brown at the edges (Clay, Daylight) |
 | `g4` | Halo | Cocoa, with a small warm glow behind the arch |
 | `g5` | Floor light | Darkest brown, a warm pool of light at the foot (Assembly Coffee) |
 | `g6` | Glow above | A warm light from above the arch, falling off to the darkest brown (Fey) |
 | `g7` | Diagonal | Darkest brown at the top left to warm cocoa at the bottom right |
-| `g8` (default, owner picked it 2026-12-16) | Vignette | Cocoa in the middle, darkening gently to every edge |
+| `g8` (the default before g3, 2026-12-16) | Vignette | Cocoa in the middle, darkening gently to every edge |
 | `g9` | Horizon | Darkest brown for the top half, rising to a warm cocoa at the foot (Ghost) |
 | `g10` | Two lights | Darkest brown with two soft warm lights, low left and high right |
 
