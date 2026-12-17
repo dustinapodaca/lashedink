@@ -9,13 +9,14 @@ through lashes, brows and lips as you scroll, at every size. Photos: `d/lash-cov
 stand side by side, stacked on phones. All three move as in the recording (owner, 2026-12-16): the arch (or frame) comes in as it rises into place (on
 desktop it glides up from lower down at full size, no zoom; on phones it grows from about 60%, owner, 2026-12-16) and shrinks to about 75% as it leaves, every photo keeps drifting up in its frame while it shows, and the words
 come in line by line (title, text, link) from masks and leave upward. On desktop the arch in `arch` and `arch-frames` is a longer
-window, 4:7 (400 by 700 at 1440), taller than the site's other arches (owner, 2026-12-16); phones keep 2:3.
+window, 3:5 (420 by 700 at 1440), taller than the site's other arches (owner, 2026-12-16: first 4:7, then slightly
+wider); phones keep 2:3.
 
 | Key | What it does |
 | --- | --- |
 | `arch` | Their Variant 1. One arch in the middle; the next photo wipes up inside it, a fine line with a dot traces round the arch as you go, the words sit beside it and swap sides. Phones and upright tablets: words under the arch |
 | `frames` | Their Variant 3. A tall photo with a small one of the next service at its foot; both wipe up together, the words at the bottom left slide up out of a mask |
-| `arch-frames` (default, owner picked it 2026-12-16) | The two together. Variant 1's arch, tracing line and words beside it swapping sides, with the next service in a larger rounded rectangle beside the arch on the side away from the words, like the Services page on desktop; for lips, the last, a second lips photo there (`picks/cin-lips-lip03`, soft coral) (owner, 2026-12-16; it was a small arch at the foot with the words at the bottom left). Phones and upright tablets: just the one arch, as in `arch` (owner, 2026-12-16) |
+| `arch-frames` (default, owner picked it 2026-12-16) | The two together. Variant 1's arch, tracing line and words beside it swapping sides, with a second photo of the same service in a larger rounded rectangle (3:4) beside the arch on the side away from the words, like the Services page on desktop: `instagram/lashes/lash-24`, `picks/cin-brows-powder3`, `picks/cin-lips-lip03` (owner, 2026-12-16; at first it showed the next service, and before that it was a small arch at the foot with the words at the bottom left). Phones and upright tablets: just the one arch, as in `arch` (owner, 2026-12-16) |
 
 Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`, the old default `?services=cinema#services`.
 

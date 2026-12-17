@@ -57,14 +57,13 @@ const STEPS = [
 // Drawn widths (measured 2026-12-16): the big frame is at most 430px wide on desktop and 78vw up to 900px; the small one about a third of it.
 const FRAME_SIZES = '(max-width: 900px) 78vw, 430px';
 const THUMB_SIZES = '(max-width: 900px) 24vw, 130px';
-// arch-frames' rectangle: 66% of the frame's width on desktop (up to 284px); not shown up to 900px.
-const SIDE_SIZES = '290px';
-// arch-frames' rectangle for each service: the next service for lashes and brows, and for lips (nothing after it) a
-// second lips photo, a soft coral beside the deep red in the arch (owner, 2026-12-16).
+// arch-frames' rectangle: 68% of the frame's width on desktop (up to 286px), 3:4; not shown up to 900px.
+const SIDE_SIZES = '300px';
+// arch-frames' rectangle: a second photo of the same service, not the next one (owner, 2026-12-16). Every photo
+// gets a true alt, as check:seo requires.
 const SIDE_PHOTOS = [
-  { img: STEPS[1].img, pos: STEPS[1].pos, cap: `Next: ${STEPS[1].name}`, alt: STEPS[1].alt },
-  { img: STEPS[2].img, pos: STEPS[2].pos, cap: `Next: ${STEPS[2].name}`, alt: STEPS[2].alt },
-  // Every photo gets a true alt, as check:seo requires (2026-12-16).
+  { img: '/images/instagram/lashes/lash-24.jpg', pos: '50% 50%', cap: '', alt: 'Volume lash extensions on one eye, close-up' },
+  { img: '/images/picks/cin-brows-powder3.jpg', pos: '50% 50%', cap: '', alt: 'Powder brow arched above a brown eye' },
   { img: '/images/picks/cin-lips-lip03.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush in soft coral, close-up' },
 ];
 
