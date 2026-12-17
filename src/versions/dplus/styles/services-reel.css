@@ -1,5 +1,19 @@
 /* Home services as a pinned reel (2026-12-16): ?services=arch | frames | arch-frames, in ServicesReel.tsx. */
 .rl{position:relative;height:calc(var(--vhp,100svh) - var(--nav));background:var(--cocoa);color:var(--cream);overflow:hidden;--pad:clamp(28px,7svh,72px);--gap:clamp(32px,4.4vw,72px)}
+/* ?reelbg= (2026-12-16): gradients from the About page's darkest brown (--d) to the cocoa it is now (--c), with a
+   warmer cocoa (--w) for light. Where a gradient's top edge isn't one colour, a short fade to --d evens it, so the
+   nav (which takes the top colour) meets it without a band. `current` is solid cocoa. */
+.rl{--d:var(--photo-bg);--c:var(--cocoa);--w:#33261F;--top:linear-gradient(var(--d),rgba(20,15,12,0) 14%)}
+.rl[data-reelbg="g1"]{background:linear-gradient(180deg,var(--d) 0%,var(--d) 8%,var(--c) 100%)}
+.rl[data-reelbg="g2"]{background:linear-gradient(180deg,var(--c) 0%,var(--d) 100%)}
+.rl[data-reelbg="g3"]{background:var(--top),radial-gradient(ellipse 42% 58% at 50% 52%,var(--w) 0%,var(--c) 45%,var(--d) 100%)}
+.rl[data-reelbg="g4"]{background:radial-gradient(ellipse 30% 42% at 50% 50%,#3A2C24 0%,rgba(35,27,23,0) 100%),var(--c)}
+.rl[data-reelbg="g5"]{background:radial-gradient(ellipse 70% 42% at 50% 100%,#3C2C23 0%,rgba(35,27,23,.6) 45%,rgba(20,15,12,0) 100%),linear-gradient(180deg,var(--d) 0%,var(--d) 40%,#1B1411 100%)}
+.rl[data-reelbg="g6"]{background:var(--top),radial-gradient(ellipse 65% 70% at 50% 18%,var(--w) 0%,var(--c) 40%,var(--d) 85%)}
+.rl[data-reelbg="g7"]{background:var(--top),linear-gradient(125deg,var(--d) 0%,var(--d) 25%,var(--c) 70%,var(--w) 100%)}
+.rl[data-reelbg="g8"]{background:var(--top),radial-gradient(ellipse 110% 90% at 50% 48%,var(--c) 0%,var(--c) 38%,var(--d) 100%)}
+.rl[data-reelbg="g9"]{background:linear-gradient(180deg,var(--d) 0%,var(--d) 46%,var(--c) 78%,#3A2A26 100%)}
+.rl[data-reelbg="g10"]{background:var(--top),radial-gradient(ellipse 45% 55% at 18% 70%,rgba(51,38,31,.95) 0%,rgba(51,38,31,0) 100%),radial-gradient(ellipse 45% 55% at 84% 28%,rgba(43,32,27,.95) 0%,rgba(43,32,27,0) 100%),var(--d)}
 .rl-stage{height:100%;display:grid;place-items:center;padding:var(--pad) var(--gut)}
 .rl-frame{position:relative;width:min(430px,32vw,calc((var(--vhp,100svh) - var(--nav) - 2 * var(--pad)) * 2 / 3));aspect-ratio:2/3}
 /* Desktop: the arch is a longer window, 3:5, taller than the site's other arches (owner, 2026-12-16: first 4:7,

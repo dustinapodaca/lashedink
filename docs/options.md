@@ -20,6 +20,30 @@ wider); phones keep 2:3.
 
 Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`, the old default `?services=cinema#services`.
 
+## Home services reel background (2026-12-16, branch `v4`)
+
+`?reelbg=` on Home, with any of the reels (`?services=arch-frames`, the default, `arch`, `frames`); also in the option
+dock as "Services background". Ten gradients between the About page's darkest brown (`--photo-bg`, #140F0C) and the
+cocoa the reel is now (#231B17), with a warmer cocoa (#33261F) for light, after dark sections on Mobbin. The nav
+takes each one's top colour (`data-bg`), so it meets the reel without a band. Options and default: `REEL_BG` in
+`ServicesReel.tsx`; the gradients: `styles/services-reel.css`. Undo tag: `safe-2026-12-16-before-reelbg`.
+
+| Key | Name | What it is |
+| --- | --- | --- |
+| `current` (default until the owner picks) | Solid cocoa | As it is now |
+| `g1` | Fall | Darkest brown at the top, cocoa at the bottom |
+| `g2` | Rise | Cocoa at the top, darkest brown at the bottom |
+| `g3` | Spotlight | A warm light behind the arch, darkest brown at the edges (Clay, Daylight) |
+| `g4` | Halo | Cocoa, with a small warm glow behind the arch |
+| `g5` | Floor light | Darkest brown, a warm pool of light at the foot (Assembly Coffee) |
+| `g6` | Glow above | A warm light from above the arch, falling off to the darkest brown (Fey) |
+| `g7` | Diagonal | Darkest brown at the top left to warm cocoa at the bottom right |
+| `g8` | Vignette | Cocoa in the middle, darkening gently to every edge |
+| `g9` | Horizon | Darkest brown for the top half, rising to a warm cocoa at the foot (Ghost) |
+| `g10` | Two lights | Darkest brown with two soft warm lights, low left and high right |
+
+Links: http://localhost:3000/?reelbg=g1 through `?reelbg=g10`, and `?reelbg=current`.
+
 ## Text font, every page (2026-12-16, branch `v4`)
 
 Satoshi (Fontshare variable WOFF2, in `src/app/fonts/` as shipped) is the default (owner, 2026-12-16); Jost stays

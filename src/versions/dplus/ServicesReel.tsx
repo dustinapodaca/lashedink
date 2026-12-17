@@ -72,7 +72,28 @@ const SIDE_PHOTOS = [
 const lineFor = (h: number) => `M -5 ${h} V 100 A 105 105 0 0 1 205 100 V ${h}`;
 const LINE = lineFor(300);
 
-export default function ServicesReel({ variant }: { variant: ReelVariant }) {
+// The reel's background (2026-12-16), for the owner to compare at /?reelbg=g1 ... g10|current: gradients between the
+// About page's darkest brown (--photo-bg, #140F0C) and the cocoa it is now (#231B17), after dark sections on Mobbin
+// (Clay and Daylight's spotlights, Assembly Coffee's warm floor light, Fey's glow from above, Ghost's horizon).
+// `current`, solid cocoa, is the default until the owner picks (2026-12-16). `top` is the colour along each one's top
+// edge, which the nav takes over the reel (data-bg, site.js), so there's no band under the nav.
+export const REEL_BG = {
+  g1: { name: 'Fall', top: 'dark' },
+  g2: { name: 'Rise', top: 'cocoa' },
+  g3: { name: 'Spotlight', top: 'dark' },
+  g4: { name: 'Halo', top: 'cocoa' },
+  g5: { name: 'Floor light', top: 'dark' },
+  g6: { name: 'Glow above', top: 'dark' },
+  g7: { name: 'Diagonal', top: 'dark' },
+  g8: { name: 'Vignette', top: 'dark' },
+  g9: { name: 'Horizon', top: 'dark' },
+  g10: { name: 'Two lights', top: 'dark' },
+  current: { name: 'Solid cocoa', top: 'cocoa' },
+} as const;
+export type ReelBg = keyof typeof REEL_BG;
+export const REEL_BG_OPTIONS = Object.keys(REEL_BG) as ReelBg[];
+
+export default function ServicesReel({ variant, bg = 'current' }: { variant: ReelVariant; bg?: ReelBg }) {
   const ref = useRef<HTMLElement>(null);
   const arch = variant !== 'frames';
   const thumbs = variant === 'frames';
@@ -245,7 +266,7 @@ export default function ServicesReel({ variant }: { variant: ReelVariant }) {
   }, [variant]);
 
   return (
-    <section ref={ref} className={`rl rl--${variant} on-cocoa`} data-bg="cocoa" aria-labelledby="rl-h">
+    <section ref={ref} className={`rl rl--${variant} on-cocoa`} data-bg={REEL_BG[bg].top} data-reelbg={bg} aria-labelledby="rl-h">
       <h2 className="sr" id="rl-h">
         Lashes, brows and lips
       </h2>

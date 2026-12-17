@@ -6,7 +6,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
-import ServicesReel from './ServicesReel';
+import ServicesReel, { REEL_BG, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
 
 // Home scrollytelling round 2 (2026-12-12), tailored to owner direction:
@@ -347,6 +347,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [services, setServices] = useState<ServicesOpt>(DEFAULTS.services);
   const [proof, setProof] = useState<ProofOpt>(DEFAULTS.proof);
   const [sides, setSides] = useState<SidesOpt>(DEFAULTS.sides);
+  // ?reelbg= (2026-12-16): the services reel's background; the options and default are in ServicesReel.tsx.
+  const [reelBg, setReelBg] = useState<ReelBg>('current');
   // which photo sits behind each service in the cinema section (cinemaPhotos.ts, owner 2026-12-14)
   const [cinemaPhoto, setCinemaPhoto] = useState<Record<CinemaService, CinemaPhotoKey>>({ lashes: 'current', brows: 'current', lips: 'current' });
   const [showDock, setShowDock] = useState(false);
@@ -384,13 +386,14 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setServices(s);
       setProof(p);
       setSides(pickOpt(sp.get('sides'), SIDES_OPTIONS, DEFAULTS.sides));
+      setReelBg(pickOpt(sp.get('reelbg'), REEL_BG_OPTIONS, 'current'));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
         brows: pickCinemaKey(sp.get(CINEMA_PARAM.brows)),
         lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
       });
       const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || hasPhotoParam;
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1076,7 +1079,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setShowDock(true);
   };
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -1086,6 +1089,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'services') setServices(val as ServicesOpt);
     if (key === 'proof') setProof(val as ProofOpt);
     if (key === 'sides') setSides(val as SidesOpt);
+    if (key === 'reelbg') setReelBg(val as ReelBg);
     setShowDock(true);
   };
 
@@ -1657,7 +1661,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             </>
           )}
 
-          {(services === 'arch' || services === 'frames' || services === 'arch-frames') && <ServicesReel variant={services} />}
+          {(services === 'arch' || services === 'frames' || services === 'arch-frames') && <ServicesReel variant={services} bg={reelBg} />}
 
           {services === 'sheets' && (
             <section className="svc-sheets" data-bg="paper" aria-labelledby="menu-h">
@@ -2284,6 +2288,25 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   ))}
                 </div>
               </div>
+              {(services === 'arch' || services === 'frames' || services === 'arch-frames') && (
+                <div className="opt-group">
+                  <span>Services background</span>
+                  <div className="opt-pills">
+                    {REEL_BG_OPTIONS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="opt-pill"
+                        aria-pressed={reelBg === v}
+                        title={REEL_BG[v].name}
+                        onClick={() => updateParam('reelbg', v)}
+                      >
+                        {v === 'current' ? 'Curr' : `${v.slice(1)} ${REEL_BG[v].name}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               {services === 'cinema' &&
                 (['lashes', 'brows', 'lips'] as const).map((svc) => (
                   <div className="opt-group" key={svc}>
