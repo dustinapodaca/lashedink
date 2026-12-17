@@ -59,6 +59,22 @@ export type ReviewBg = keyof typeof REVIEW_BG;
 export const REVIEW_BG_OPTIONS = Object.keys(REVIEW_BG) as ReviewBg[];
 const REVIEW_BG_DEFAULT: ReviewBg = 'current';
 
+// The review cards themselves (2026-12-17), for the owner to compare at /?reviewcard=c1 ... c4|current, after he
+// found the gradients above still flat. While one is set it takes over from ?reviewbg. `current` (the outlined paper
+// card) stays the default until the owner picks. The looks are in styles/options.css (.words-rail[data-reviewcard]).
+export const REVIEW_CARD = {
+  c1: 'Tan',
+  c2: 'Cocoa',
+  c3: 'Header',
+  c4: 'Mixed',
+  current: 'Outline',
+} as const;
+export type ReviewCard = keyof typeof REVIEW_CARD;
+export const REVIEW_CARD_OPTIONS = Object.keys(REVIEW_CARD) as ReviewCard[];
+const REVIEW_CARD_DEFAULT: ReviewCard = 'current';
+// how long a quote is, so the short ones can be set larger in c1, c2 and c4
+const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
+
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
 const GOOGLE_REVIEWS_URL =
   'https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1';
@@ -368,6 +384,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [reelBg, setReelBg] = useState<ReelBg>(REEL_BG_DEFAULT);
   // ?reviewbg= (2026-12-16): the review cards' background; the options are REVIEW_BG above.
   const [reviewBg, setReviewBg] = useState<ReviewBg>(REVIEW_BG_DEFAULT);
+  // ?reviewcard= (2026-12-17): the review cards' look; the options are REVIEW_CARD above.
+  const [reviewCard, setReviewCard] = useState<ReviewCard>(REVIEW_CARD_DEFAULT);
   // ?footbg= (2026-12-16): the footer's background, on every page; HeadScript sets it before paint, the dock here changes it.
   const [footBg, setFootBg] = useState<FootBg>(FOOT_BG_DEFAULT);
   // which photo sits behind each service in the cinema section (cinemaPhotos.ts, owner 2026-12-14)
@@ -409,6 +427,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setSides(pickOpt(sp.get('sides'), SIDES_OPTIONS, DEFAULTS.sides));
       setReelBg(pickOpt(sp.get('reelbg'), REEL_BG_OPTIONS, REEL_BG_DEFAULT));
       setReviewBg(pickOpt(sp.get('reviewbg'), REVIEW_BG_OPTIONS, REVIEW_BG_DEFAULT));
+      setReviewCard(pickOpt(sp.get('reviewcard'), REVIEW_CARD_OPTIONS, REVIEW_CARD_DEFAULT));
       setFootBg(pickOpt(document.documentElement.getAttribute('data-footbg'), FOOT_BG_OPTIONS, FOOT_BG_DEFAULT));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
@@ -416,7 +435,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
       });
       const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('footbg') || hasPhotoParam;
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('footbg') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1123,7 +1142,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setShowDock(true);
   };
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'footbg', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'footbg', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -1135,6 +1154,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'sides') setSides(val as SidesOpt);
     if (key === 'reelbg') setReelBg(val as ReelBg);
     if (key === 'reviewbg') setReviewBg(val as ReviewBg);
+    if (key === 'reviewcard') setReviewCard(val as ReviewCard);
     if (key === 'footbg') {
       setFootBg(val as FootBg);
       try { localStorage.setItem(FOOT_BG_KEY, val); } catch {}
@@ -2004,7 +2024,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         {/* ================= REVIEWS WRAPPER (Default: Rail) ================= */}
         <div key={`proof-reviews-${proof}`}>
           {proof === 'rail' && (
-            <section className="w words-rail" id="words" data-bg="paper" data-reviewbg={reviewBg} aria-labelledby="words-h">
+            <section className="w words-rail" id="words" data-bg="paper" data-reviewbg={reviewBg} data-reviewcard={reviewCard} aria-labelledby="words-h">
               <h2 className="sr" id="words-h">
                 What clients say
               </h2>
@@ -2044,12 +2064,37 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               >
                 <div className="words-rail-track">
                   {REVIEWS.map((rev) => (
-                    <blockquote className="words-rail-card" key={rev.author}>
-                      <p>“{rev.quote}”</p>
-                      <footer>
-                        <strong>{rev.author}</strong>
-                        <span>{rev.context}</span>
-                      </footer>
+                    <blockquote className="words-rail-card" key={rev.author} data-len={quoteLen(rev.quote)}>
+                      {reviewCard === 'c3' && (
+                        <div className="rv-head">
+                          <span className="rv-init" aria-hidden="true">
+                            {rev.author.charAt(0)}
+                          </span>
+                          <span className="rv-who">
+                            <strong>{rev.author}</strong>
+                            <span className="rv-src">
+                              <StaticStars />
+                              <span>Google</span>
+                            </span>
+                          </span>
+                        </div>
+                      )}
+                      <p>
+                        <span className="rv-oq">“</span>
+                        {rev.quote}”
+                      </p>
+                      {reviewCard === 'c3' ? (
+                        rev.context !== 'Google review' && (
+                          <footer>
+                            <span>{rev.context}</span>
+                          </footer>
+                        )
+                      ) : (
+                        <footer>
+                          <strong>{rev.author}</strong>
+                          <span>{rev.context}</span>
+                        </footer>
+                      )}
                     </blockquote>
                   ))}
                 </div>
@@ -2372,6 +2417,25 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                         onClick={() => updateParam('reviewbg', v)}
                       >
                         {v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_BG[v]}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {proof === 'rail' && (
+                <div className="opt-group">
+                  <span>Review card style</span>
+                  <div className="opt-pills">
+                    {REVIEW_CARD_OPTIONS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="opt-pill"
+                        aria-pressed={reviewCard === v}
+                        title={REVIEW_CARD[v]}
+                        onClick={() => updateParam('reviewcard', v)}
+                      >
+                        {v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_CARD[v]}`}
                       </button>
                     ))}
                   </div>

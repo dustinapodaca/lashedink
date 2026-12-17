@@ -392,6 +392,37 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .words-rail[data-reviewbg="g5"] .words-rail-card{background:radial-gradient(110% 80% at 0% 0%,var(--rv-tan) 0%,var(--paper) 75%)}
 /* 6 Crown: tan along the top behind the opening of the quote, paper below */
 .words-rail[data-reviewbg="g6"] .words-rail-card{background:linear-gradient(180deg,var(--rv-tan) 0%,var(--paper) 70%)}
+/* The review cards themselves (2026-12-17), ?reviewcard= on Home: c1 to c4, with the outlined paper card (`current`)
+   the default until the owner picks. Each one takes over from ?reviewbg's gradient while it is set.
+   c1, c2 and c4 set the opening quote mark large in rose above the quote, and set the short quotes larger (data-len,
+   by length) so they fill the card instead of leaving a gap above the name. c3 adds an initial, stars and "Google"
+   along the top. */
+.words-rail[data-reviewcard="c1"] .words-rail-card,.words-rail[data-reviewcard="c2"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card{justify-content:flex-start}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .words-rail-card footer{margin-top:auto}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .rv-oq{display:block;height:.4em;margin:0 0 .1em -.05em;font:400 clamp(104px,9.6vw,150px)/1 var(--display);font-style:normal;color:var(--rose);letter-spacing:0}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .words-rail-card[data-len="s"] p{font-size:clamp(33px,3.1vw,42px);line-height:1.16}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"]) .words-rail-card[data-len="m"] p{font-size:clamp(26px,2.4vw,33px);line-height:1.2}
+/* tan: filled with the site's nude tan, no outline */
+.words-rail[data-reviewcard="c1"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+2){background:var(--sand);border-color:var(--sand)}
+.words-rail[data-reviewcard="c1"] .words-rail-card footer,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+2) footer{border-top-color:var(--sand-deep)}
+/* cocoa: the footer's brown, cream words */
+.words-rail[data-reviewcard="c2"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n){background:var(--cocoa);border-color:var(--cocoa)}
+.words-rail[data-reviewcard="c2"] .words-rail-card p,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n) p{color:var(--cream)}
+.words-rail[data-reviewcard="c2"] .words-rail-card footer,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n) footer{border-top-color:rgba(243,235,228,.16);color:rgba(243,235,228,.72)}
+.words-rail[data-reviewcard="c2"] .words-rail-card footer strong,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n) footer strong{color:var(--cream)}
+/* c4 mixed: paper (outlined), tan, cocoa in turn */
+.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+1){background:var(--paper)}
+/* c3 header: initial in a tan circle, the name, five stars and Google; the quote under it, what they had done at the foot */
+.words-rail[data-reviewcard="c3"] .words-rail-card{justify-content:flex-start;gap:22px;background:var(--paper)}
+.words-rail[data-reviewcard="c3"] .words-rail-card footer{margin-top:auto}
+.rv-head{display:flex;align-items:center;gap:14px}
+.rv-init{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sand);color:var(--ink);font:400 22px/1 var(--display)}
+.rv-who{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.rv-who strong{color:var(--ink);font-weight:var(--w-ui);font-size:15px}
+.rv-src{display:flex;align-items:center;gap:8px}
+.rv-src .stars{margin-top:0}
+.rv-src .stars svg{width:13px;height:13px}
+.words-rail[data-reviewcard="c3"] .words-rail-card footer{padding-top:14px}
 /* phones swipe the reviews, so the arrow buttons go and the stars and the Google link are the whole header (owner, 2026-12-13) */
 @media (max-width:680px){.words-rail-card{flex-basis:84vw}.words-rail-ctl{display:none}.words-rail-head{padding-bottom:16px}}
 /* the reviews rail runs into Instagram with about half the usual section gap, so the page doesn't look like it ends (owner, 2026-12-13) */
