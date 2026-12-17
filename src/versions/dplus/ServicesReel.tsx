@@ -74,8 +74,8 @@ const SIDE_PHOTOS = [
   { img: '/images/picks/cin-brows-powder3.jpg', pos: '50% 50%', cap: '', alt: 'Powder brow arched above a brown eye' },
   // tati/lips-cinema (owner, 2026-12-16; was picks/cin-lips-lip03): before above, after below.
   // Zoomed out as far as the frame allows (owner, 2026-12-16): it fills the frame's height exactly, with no room
-  // left for the drift, so it holds still. Nearly square, so its sides are still trimmed.
-  { img: '/images/tati/lips-cinema.jpg', pos: '50% 50%', cap: '', alt: 'Lip blush before and after, glossy red', full: true },
+  // left for the drift, so it pans sideways instead. Nearly square, so its sides are trimmed.
+  { img: '/images/tati/lips-cinema.jpg', pos: '15% 50%', cap: '', alt: 'Lip blush before and after, glossy red', full: true },
 ];
 
 // The line round the arch, in the frame's own units (the frame is 2:3, so 200 x 300), 5 units outside its edge,
@@ -207,7 +207,10 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         drift(tl, thumbImgs[1], 6, -6, 0.6, 2.4);
         drift(tl, sideImgs[0], 4, -6, 0, 1.05);
         drift(tl, sideImgs[1], 6, -6, 0.9, 2.05);
-        if (!('full' in SIDE_PHOTOS[2])) drift(tl, sideImgs[2], 6, -4, 1.9, 3);
+        // lips-cinema fills its frame's height, so it pans sideways instead, across the edges the frame trims.
+        if ('full' in SIDE_PHOTOS[2]) {
+          if (sideImgs[2]) tl.fromTo(sideImgs[2], { objectPosition: '15% 50%' }, { objectPosition: '85% 50%', duration: 1.1, ease: 'none', immediateRender: false }, 1.9);
+        } else drift(tl, sideImgs[2], 6, -4, 1.9, 3);
         [1, 2].forEach((i) => {
           const at = AT[i];
           tl.to(photos[i], { clipPath: 'inset(0% 0% 0% 0%)', duration: 0.8, ease: 'power1.inOut' }, at);
