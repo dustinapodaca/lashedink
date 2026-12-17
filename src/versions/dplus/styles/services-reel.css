@@ -10,7 +10,9 @@
    at 45%) falling off to a dark brown at the edges (#1D1613, 60% of the way from the darkest brown to cocoa), so it
    still reads as a light against darker edges. It starts at cocoa along the top, where the nav is cocoa over it.
    (Only lightening the edges, earlier the same day, left it flat: dark along the top, then cocoa.) */
-.rl[data-reelbg="g3"]{background:linear-gradient(var(--c),rgba(35,27,23,0) 14%),radial-gradient(ellipse 60% 75% at 50% 50%,#45332A 0%,#2F241E 45%,#1D1613 100%)}
+/* and it ends in cocoa along the bottom too (owner, 2026-12-16): on phones the screen can be taller than the reel
+   when the address bar hides, and the strip below is cocoa; the dark edge of the light used to meet it in a line */
+.rl[data-reelbg="g3"]{background:linear-gradient(var(--c),rgba(35,27,23,0) 14%),linear-gradient(to top,var(--c),rgba(35,27,23,0) 14%),radial-gradient(ellipse 60% 75% at 50% 50%,#45332A 0%,#2F241E 45%,#1D1613 100%)}
 .rl[data-reelbg="g4"]{background:radial-gradient(ellipse 30% 42% at 50% 50%,#3A2C24 0%,rgba(35,27,23,0) 100%),var(--c)}
 .rl[data-reelbg="g5"]{background:radial-gradient(ellipse 70% 42% at 50% 100%,#3C2C23 0%,rgba(35,27,23,.6) 45%,rgba(20,15,12,0) 100%),linear-gradient(180deg,var(--d) 0%,var(--d) 40%,#1B1411 100%)}
 .rl[data-reelbg="g6"]{background:var(--top),radial-gradient(ellipse 65% 70% at 50% 18%,var(--w) 0%,var(--c) 40%,var(--d) 85%)}
