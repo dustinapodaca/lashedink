@@ -376,6 +376,22 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .words-rail-card footer{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
 .words-rail-card footer strong{color:var(--ink);font-weight:var(--w-ui)}
 .words-rail-foot{margin-top:16px;display:flex;align-items:center;gap:20px}
+/* The review cards' background (2026-12-16), ?reviewbg= on Home: a very slight gradient from paper into the nude tan
+   (--sand, #F1E8E0), six ways. Flat paper (`current`) is the default until the owner picks. Each one only reaches
+   about two thirds of the way to the tan, so the card still reads as a light card on the paper section. */
+.words-rail{--rv-tan:color-mix(in srgb,var(--sand) 70%,var(--paper))}
+/* 1 Rise: paper at the top, tan along the bottom */
+.words-rail[data-reviewbg="g1"] .words-rail-card{background:linear-gradient(180deg,var(--paper) 0%,var(--rv-tan) 100%)}
+/* 2 Foot: paper through the quote, the tan only under the name */
+.words-rail[data-reviewbg="g2"] .words-rail-card{background:linear-gradient(180deg,var(--paper) 55%,var(--rv-tan) 100%)}
+/* 3 Corner: tan gathered in the bottom right corner */
+.words-rail[data-reviewbg="g3"] .words-rail-card{background:radial-gradient(120% 90% at 100% 100%,var(--rv-tan) 0%,var(--paper) 70%)}
+/* 4 Diagonal: paper top left to tan bottom right */
+.words-rail[data-reviewbg="g4"] .words-rail-card{background:linear-gradient(135deg,var(--paper) 20%,var(--rv-tan) 100%)}
+/* 5 Glow: a tan light from the top left, fading out */
+.words-rail[data-reviewbg="g5"] .words-rail-card{background:radial-gradient(110% 80% at 0% 0%,var(--rv-tan) 0%,var(--paper) 75%)}
+/* 6 Crown: tan along the top behind the opening of the quote, paper below */
+.words-rail[data-reviewbg="g6"] .words-rail-card{background:linear-gradient(180deg,var(--rv-tan) 0%,var(--paper) 70%)}
 /* phones swipe the reviews, so the arrow buttons go and the stars and the Google link are the whole header (owner, 2026-12-13) */
 @media (max-width:680px){.words-rail-card{flex-basis:84vw}.words-rail-ctl{display:none}.words-rail-head{padding-bottom:16px}}
 /* the reviews rail runs into Instagram with about half the usual section gap, so the page doesn't look like it ends (owner, 2026-12-13) */

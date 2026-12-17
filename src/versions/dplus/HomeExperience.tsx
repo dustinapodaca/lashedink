@@ -43,6 +43,22 @@ const DEFAULTS = {
   sides: 'peek' as SidesOpt, // owner picked peek, 2026-12-14
 };
 
+// The review cards' background (2026-12-16), for the owner to compare at /?reviewbg=g1 ... g6|current: a very slight
+// gradient from the paper the cards are now into the site's nude tan (--sand), in six ways. `current` (flat paper)
+// stays the default until the owner picks one. The gradients are in styles/options.css (.words-rail[data-reviewbg]).
+export const REVIEW_BG = {
+  g1: 'Rise',
+  g2: 'Foot',
+  g3: 'Corner',
+  g4: 'Diagonal',
+  g5: 'Glow',
+  g6: 'Crown',
+  current: 'Flat',
+} as const;
+export type ReviewBg = keyof typeof REVIEW_BG;
+export const REVIEW_BG_OPTIONS = Object.keys(REVIEW_BG) as ReviewBg[];
+const REVIEW_BG_DEFAULT: ReviewBg = 'current';
+
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
 const GOOGLE_REVIEWS_URL =
   'https://www.google.com/maps/place/Lashed+Ink/@39.6557629,-104.9904676,17z/data=!4m8!3m7!1s0x876c7d6b4d0b6541:0x7fdc41c1838006f1!8m2!3d39.6557629!4d-104.9904676!9m1!1b1';
@@ -350,6 +366,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [sides, setSides] = useState<SidesOpt>(DEFAULTS.sides);
   // ?reelbg= (2026-12-16): the services reel's background; the options and default are in ServicesReel.tsx.
   const [reelBg, setReelBg] = useState<ReelBg>(REEL_BG_DEFAULT);
+  // ?reviewbg= (2026-12-16): the review cards' background; the options are REVIEW_BG above.
+  const [reviewBg, setReviewBg] = useState<ReviewBg>(REVIEW_BG_DEFAULT);
   // ?footbg= (2026-12-16): the footer's background, on every page; HeadScript sets it before paint, the dock here changes it.
   const [footBg, setFootBg] = useState<FootBg>(FOOT_BG_DEFAULT);
   // which photo sits behind each service in the cinema section (cinemaPhotos.ts, owner 2026-12-14)
@@ -390,6 +408,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setProof(p);
       setSides(pickOpt(sp.get('sides'), SIDES_OPTIONS, DEFAULTS.sides));
       setReelBg(pickOpt(sp.get('reelbg'), REEL_BG_OPTIONS, REEL_BG_DEFAULT));
+      setReviewBg(pickOpt(sp.get('reviewbg'), REVIEW_BG_OPTIONS, REVIEW_BG_DEFAULT));
       setFootBg(pickOpt(document.documentElement.getAttribute('data-footbg'), FOOT_BG_OPTIONS, FOOT_BG_DEFAULT));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
@@ -397,7 +416,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
       });
       const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('footbg') || hasPhotoParam;
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('footbg') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1104,7 +1123,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setShowDock(true);
   };
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'footbg', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'footbg', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -1115,6 +1134,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'proof') setProof(val as ProofOpt);
     if (key === 'sides') setSides(val as SidesOpt);
     if (key === 'reelbg') setReelBg(val as ReelBg);
+    if (key === 'reviewbg') setReviewBg(val as ReviewBg);
     if (key === 'footbg') {
       setFootBg(val as FootBg);
       try { localStorage.setItem(FOOT_BG_KEY, val); } catch {}
@@ -1984,7 +2004,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         {/* ================= REVIEWS WRAPPER (Default: Rail) ================= */}
         <div key={`proof-reviews-${proof}`}>
           {proof === 'rail' && (
-            <section className="w words-rail" id="words" data-bg="paper" aria-labelledby="words-h">
+            <section className="w words-rail" id="words" data-bg="paper" data-reviewbg={reviewBg} aria-labelledby="words-h">
               <h2 className="sr" id="words-h">
                 What clients say
               </h2>
@@ -2333,6 +2353,25 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                         onClick={() => updateParam('reelbg', v)}
                       >
                         {v === 'current' ? 'Curr' : `${v.slice(1)} ${REEL_BG[v].name}`}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {proof === 'rail' && (
+                <div className="opt-group">
+                  <span>Review cards</span>
+                  <div className="opt-pills">
+                    {REVIEW_BG_OPTIONS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="opt-pill"
+                        aria-pressed={reviewBg === v}
+                        title={REVIEW_BG[v]}
+                        onClick={() => updateParam('reviewbg', v)}
+                      >
+                        {v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_BG[v]}`}
                       </button>
                     ))}
                   </div>

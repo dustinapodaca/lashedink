@@ -20,6 +20,25 @@ wider); phones keep 2:3.
 
 Links: http://localhost:3000/?services=arch#services, `?services=frames#services`, `?services=arch-frames#services`, the old default `?services=cinema#services`.
 
+## Home review cards background (2026-12-16, branch `v4`)
+
+`?reviewbg=` on Home, with the default review rail (`proof=rail`); also in the options panel ("Review cards"). Each is
+a very slight gradient from the paper the cards are now into the site's nude tan (`--sand`, #F1E8E0), mixed 70% of
+the way, so the card stays light on the paper section (`styles/options.css`, `.words-rail[data-reviewbg]`). The owner
+asked for six (2026-12-16), over the usual four a round.
+
+| Key | Name | What it does |
+| --- | --- | --- |
+| `g1` | Rise | Paper at the top to tan along the bottom |
+| `g2` | Foot | Paper through the quote, the tan only under the name |
+| `g3` | Corner | Tan gathered in the bottom right corner |
+| `g4` | Diagonal | Paper top left to tan bottom right |
+| `g5` | Glow | A tan light from the top left, fading out |
+| `g6` | Crown | Tan along the top behind the quote's opening, paper below |
+| `current` (default until the owner picks) | Flat | The paper card as it was |
+
+Links: http://localhost:3000/?reviewbg=g1#words ... `?reviewbg=g6#words`, `?reviewbg=current#words`.
+
 ## Home services reel background (2026-12-16, branch `v4`)
 
 `?reelbg=` on Home, with any of the reels (`?services=arch-frames`, the default, `arch`, `frames`); also in the option
