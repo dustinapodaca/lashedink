@@ -44,17 +44,17 @@ Links: http://localhost:3000/?reviewbg=g1#words ... `?reviewbg=g6#words`, `?revi
 `?reviewcard=` on Home, with the default review rail (`proof=rail`); also in the options panel ("Review card style").
 The owner found the cards flat even with the `?reviewbg` gradients, so this round changes the cards themselves
 (`REVIEW_CARD` in `HomeExperience.tsx`, looks in `styles/options.css`, `.words-rail[data-reviewcard]`). While one is
-set it takes over from `?reviewbg`. In c1, c2 and c4 the opening quote mark sits large in rose above the quote, and
+set it takes over from `?reviewbg`. In c1, c2 and c4 the opening quote mark sits large above the quote, and
 short quotes are set larger (`data-len`, by length), so the gap above the name drops from about 100px to about 40px
-on desktop.
+on desktop. In every style the big quote mark is the deeper tan (`--sand-deep`, #E4D6C9; owner, 2026-12-17, was rose).
 
 | Key | Name | What it does |
 | --- | --- | --- |
-| `c1` | Tan | Filled with the nude tan (`--sand`), no outline; large rose quote mark, short quotes larger |
+| `c1` | Tan | Filled with the nude tan (`--sand`), no outline; large tan quote mark, short quotes larger |
 | `c2` | Cocoa | The footer's cocoa with cream words; same quote mark and sizing |
 | `c3` | Header | The outlined paper card with a top row: the reviewer's initial in a tan circle, the name, five rose stars and "Google"; the quote under it, what they had done at the foot (left off when it only said "Google review") |
 | `c4` | Mixed | Paper (outlined), tan and cocoa in turn along the rail; same quote mark and sizing as c1 |
-| `h1` | Outline | Hybrid (2026-12-17, after the owner found the solid tan and cocoa abrupt): the outlined paper card, the reviewer row (initial, name, stars, Google) on top with the big rose quote mark hanging in the top right corner, short quotes larger, what they had done at the foot |
+| `h1` | Outline | Hybrid (2026-12-17, after the owner found the solid tan and cocoa abrupt): the outlined paper card, the reviewer row (initial, name, stars, Google) on top with the big tan quote mark hanging in the top right corner, short quotes larger, what they had done at the foot |
 | `h2` | Lifted | h1 with no outline, lifted off the page on a soft shadow (Superpower on Mobbin) |
 | `h3` | Signed | The outlined paper card; big quote mark above the quote, the reviewer row signed at the foot under a hairline (Craft, Fresha) |
 | `h4` | Bubble | The outline goes round the quote only, as a speech bubble with a tail pointing down to the reviewer row under it (Sprout Social) |
