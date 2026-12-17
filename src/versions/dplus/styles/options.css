@@ -366,8 +366,8 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .words-rail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
 .words-rail-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:15px;color:var(--ink-2)}
 .words-rail-trust strong{color:var(--ink);font-weight:var(--w-ui)}
-/* the five stars above the reviews are the deeper tan, like the cards' big quote mark (owner, 2026-12-17; were rose, then cocoa) */
-.words-rail-trust .stars .f{fill:var(--sand-deep);stroke:var(--sand-deep)}
+/* the five stars above the reviews are #45332A, the warm light in the services reel's Spotlight background (owner, 2026-12-17; were rose, then cocoa, then tan) */
+.words-rail-trust .stars .f{fill:#45332A;stroke:#45332A}
 .words-rail-ctl{display:flex;align-items:center;gap:10px}
 .words-rail-ctl .ib{border-color:var(--line-ink);color:var(--ink)}
 .words-rail-scroll{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:28px 2px 12px}
