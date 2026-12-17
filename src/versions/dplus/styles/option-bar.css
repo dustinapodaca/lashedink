@@ -1,0 +1,42 @@
+/* The option switcher as one bar across the bottom (2026-12-17, OptionBar.tsx), in the old dock's cocoa glass. */
+.ob{position:fixed;left:0;right:0;bottom:0;z-index:200;display:flex;align-items:center;gap:12px;height:52px;padding:0 12px 0 18px;background:rgba(35,27,23,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid rgba(243,235,228,.14);color:var(--cream);font:var(--w-ui) 13px/1 var(--text)}
+.ob-title{flex:none;color:var(--cream-2);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ob-sections{flex:1 1 auto;min-width:0;display:flex;align-items:center;gap:4px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+.ob-sections::-webkit-scrollbar{display:none}
+.ob-sec{flex:none;appearance:none;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 12px;border:1px solid transparent;border-radius:999px;background:none;color:var(--cream);font:inherit;cursor:pointer;white-space:nowrap;transition:background-color 140ms var(--ease-out,ease-out),border-color 140ms var(--ease-out,ease-out)}
+.ob-sec:hover{background:rgba(243,235,228,.07)}
+.ob-sec[aria-expanded="true"]{background:rgba(243,235,228,.1);border-color:rgba(243,235,228,.22)}
+.ob-pill:focus-visible,.ob-link:focus-visible,.ob-close:focus-visible{outline:2px solid var(--cream);outline-offset:2px}
+/* inside the button: the scrolling row would clip a ring outside it */
+.ob-sec:focus-visible{outline:2px solid var(--cream);outline-offset:-2px}
+.ob-sec-label{color:var(--cream-2);font-size:12px}
+.ob-sec-value{color:var(--cream)}
+.ob-sec-more{color:var(--cream-2);font-size:11px;padding:3px 6px;border-radius:999px;background:rgba(243,235,228,.08)}
+.ob-caret{color:var(--cream-2);transition:transform 160ms var(--ease-out,ease-out)}
+.ob-sec[aria-expanded="true"] .ob-caret{transform:rotate(180deg)}
+.ob-end{flex:none;display:flex;align-items:center;gap:6px}
+.ob-link{color:var(--cream);text-decoration:none;font-size:12px;border:1px solid rgba(243,235,228,.24);border-radius:999px;padding:8px 12px;white-space:nowrap}
+.ob-link:hover{border-color:rgba(243,235,228,.5)}
+.ob-close{appearance:none;background:none;border:0;color:var(--cream-2);cursor:pointer;width:36px;height:36px;border-radius:999px;font-size:20px;line-height:1}
+.ob-close:hover{background:rgba(243,235,228,.08);color:var(--cream)}
+
+.ob[data-dev]{padding-left:72px}
+
+/* a section's panel, above the bar */
+.ob-panel{position:fixed;bottom:60px;z-index:201;width:max-content;max-width:min(620px,calc(100vw - 16px));max-height:min(62vh,520px);overflow:auto;overscroll-behavior:contain;display:grid;gap:14px;padding:14px 16px 16px;background:rgba(35,27,23,.97);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(243,235,228,.16);border-radius:14px;box-shadow:0 16px 40px rgba(20,14,11,.32);color:var(--cream);font:var(--w-ui) 13px/1 var(--text);transform-origin:bottom left;animation:ob-in 160ms var(--ease-out,ease-out)}
+@keyframes ob-in{from{opacity:0;transform:translateY(6px) scale(.98)}}
+.ob-field{display:grid;gap:8px}
+.ob-field-label{color:var(--cream-2);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.ob-pills{display:flex;flex-wrap:wrap;gap:4px}
+.ob-pill{appearance:none;border:0;border-radius:999px;background:rgba(243,235,228,.07);color:var(--cream-2);font:inherit;font-size:12px;padding:8px 11px;cursor:pointer;white-space:nowrap;transition:background-color 120ms var(--ease-out,ease-out),color 120ms var(--ease-out,ease-out)}
+.ob-pill:hover{background:rgba(243,235,228,.14);color:var(--cream)}
+.ob-pill[aria-pressed="true"]{background:var(--cream);color:var(--cocoa)}
+.ob-def{opacity:.62}
+
+@media (max-width:720px){
+  .ob{padding:0 4px 0 10px;gap:6px}
+  .ob[data-dev]{padding-left:64px}
+  .ob-title,.ob-link{display:none}
+  .ob-sec{padding:0 10px}
+}
+@media (prefers-reduced-motion:reduce){.ob-panel{animation:none}.ob-caret{transition:none}}

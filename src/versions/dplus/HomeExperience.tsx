@@ -7,6 +7,7 @@ import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
 import ServicesReel, { REEL_BG, REEL_BG_DEFAULT, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
+import OptionBar from './OptionBar';
 import ServicesRows, { ROWS_EDGE, ROWS_EDGE_DEFAULT, ROWS_EDGE_OPTIONS, type RowsEdge } from './ServicesRows';
 import { FOOT_BG, FOOT_BG_DEFAULT, FOOT_BG_KEY, FOOT_BG_OPTIONS, type FootBg } from '@/lib/footBg';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
@@ -2377,220 +2378,74 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
 
       {/* Live option switcher dock (shown only when ?compare=1 or any option param is active) */}
       {showDock && (
-        <aside className="opt-dock" aria-label="Compare design options">
-          <div className="opt-dock-row">
-            <div className="opt-dock-groups">
-              <div className="opt-group">
-                <span>Hero</span>
-                <div className="opt-pills">
-                  {HERO_OPTIONS.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className="opt-pill"
-                      aria-pressed={hero === v}
-                      onClick={() => updateParam('hero', v)}
-                    >
-                      {OPT_LABELS[v] ?? v}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="opt-group">
-                <span>Side arches</span>
-                <div className="opt-pills">
-                  {SIDES_OPTIONS.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className="opt-pill"
-                      aria-pressed={sides === v}
-                      onClick={() => updateParam('sides', v)}
-                    >
-                      {OPT_LABELS[v] ?? v}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="opt-group">
-                <span>Services</span>
-                <div className="opt-pills">
-                  {SERVICES_OPTIONS.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className="opt-pill"
-                      aria-pressed={services === v}
-                      onClick={() => updateParam('services', v)}
-                    >
-                      {OPT_LABELS[v] ?? v}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {(services === 'arch' || services === 'frames' || services === 'arch-frames') && (
-                <div className="opt-group">
-                  <span>Services background</span>
-                  <div className="opt-pills">
-                    {REEL_BG_OPTIONS.map((v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        className="opt-pill"
-                        aria-pressed={reelBg === v}
-                        title={REEL_BG[v].name}
-                        onClick={() => updateParam('reelbg', v)}
-                      >
-                        {v === 'current' ? 'Curr' : `${v.slice(1)} ${REEL_BG[v].name}`}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {services === 'rows' && (
-                <div className="opt-group">
-                  <span>Photo edge</span>
-                  <div className="opt-pills">
-                    {ROWS_EDGE_OPTIONS.map((v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        className="opt-pill"
-                        aria-pressed={rowsEdge === v}
-                        title={ROWS_EDGE[v]}
-                        onClick={() => updateParam('rowsedge', v)}
-                      >
-                        {ROWS_EDGE[v]}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {proof === 'rail' && (
-                <div className="opt-group">
-                  <span>Review cards</span>
-                  <div className="opt-pills">
-                    {REVIEW_BG_OPTIONS.map((v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        className="opt-pill"
-                        aria-pressed={reviewBg === v}
-                        title={REVIEW_BG[v]}
-                        onClick={() => updateParam('reviewbg', v)}
-                      >
-                        {v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_BG[v]}`}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              {proof === 'rail' && (
-                <div className="opt-group">
-                  <span>Review card style</span>
-                  <div className="opt-pills">
-                    {REVIEW_CARD_OPTIONS.map((v) => (
-                      <button
-                        key={v}
-                        type="button"
-                        className="opt-pill"
-                        aria-pressed={reviewCard === v}
-                        title={REVIEW_CARD[v]}
-                        onClick={() => updateParam('reviewcard', v)}
-                      >
-                        {v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_CARD[v]}`}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-              <div className="opt-group">
-                <span>Footer background</span>
-                <div className="opt-pills">
-                  {FOOT_BG_OPTIONS.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className="opt-pill"
-                      aria-pressed={footBg === v}
-                      title={FOOT_BG[v]}
-                      onClick={() => updateParam('footbg', v)}
-                    >
-                      {v === 'current' ? 'Curr' : `${v.slice(1)} ${FOOT_BG[v]}`}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              {services === 'cinema' &&
-                (['lashes', 'brows', 'lips'] as const).map((svc) => (
-                  <div className="opt-group" key={svc}>
-                    <span>{svc === 'lashes' ? 'Lashes photo' : svc === 'brows' ? 'Brows photo' : 'Lips photo'}</span>
-                    <div className="opt-pills">
-                      {CINEMA_PHOTO_KEYS.map((v) => (
-                        <button
-                          key={v}
-                          type="button"
-                          className="opt-pill"
-                          aria-pressed={cinemaPhoto[svc] === v}
-                          onClick={() => updatePhoto(svc, v)}
-                        >
-                          {v === 'current' ? 'Curr' : v}
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                ))}
-              <div className="opt-group">
-                <span>Results</span>
-                <div className="opt-pills">
-                  {RESULTS_OPTIONS.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className="opt-pill"
-                      aria-pressed={results === v}
-                      onClick={() => updateParam('results', v)}
-                    >
-                      {OPT_LABELS[v] ?? v}
-                    </button>
-                  ))}
-                </div>
-              </div>
-              <div className="opt-group">
-                <span>Proof</span>
-                <div className="opt-pills">
-                  {PROOF_OPTIONS.map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      className="opt-pill"
-                      aria-pressed={proof === v}
-                      onClick={() => updateParam('proof', v)}
-                    >
-                      {OPT_LABELS[v] ?? v}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="opt-dock-links">
-              <a className="opt-dock-link" href="/compare">
-                Side-by-side compare
-              </a>
-              <a className="opt-dock-link" href="/compare/photos">
-                Services photos side by side
-              </a>
-              <button
-                type="button"
-                className="opt-dock-close"
-                aria-label="Hide option switcher"
-                onClick={() => setShowDock(false)}
-              >
-                ×
-              </button>
-            </div>
-          </div>
-        </aside>
+        // The options as one bar across the bottom, a dropdown per section (owner, 2026-12-17: the dock of pills had
+        // grown to nine rows); OptionBar.tsx. Same params, same labels as the dock it replaced.
+        <OptionBar
+          onClose={() => setShowDock(false)}
+          links={[
+            { href: '/compare', label: 'Side by side' },
+            { href: '/compare/photos', label: 'Services photos' },
+          ]}
+          sections={[
+            {
+              id: 'hero',
+              label: 'Hero',
+              fields: [
+                { label: 'Hero', value: hero, def: DEFAULTS.hero, options: HERO_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('hero', v) },
+                { label: 'Side arches', value: sides, def: DEFAULTS.sides, options: SIDES_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('sides', v) },
+              ],
+            },
+            {
+              id: 'results',
+              label: 'Results',
+              fields: [
+                { label: 'Results', value: results, def: DEFAULTS.results, options: RESULTS_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('results', v) },
+              ],
+            },
+            {
+              id: 'services',
+              label: 'Services',
+              fields: [
+                { label: 'Services', value: services, def: DEFAULTS.services, options: SERVICES_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('services', v) },
+                ...(services === 'arch' || services === 'frames' || services === 'arch-frames'
+                  ? [{ label: 'Background', value: reelBg, def: REEL_BG_DEFAULT, options: REEL_BG_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : `${v.slice(1)} ${REEL_BG[v].name}`, title: REEL_BG[v].name })), onPick: (v: string) => updateParam('reelbg', v) }]
+                  : []),
+                ...(services === 'rows'
+                  ? [{ label: 'Photo edge', value: rowsEdge, def: ROWS_EDGE_DEFAULT, options: ROWS_EDGE_OPTIONS.map((v) => ({ value: v, label: ROWS_EDGE[v] })), onPick: (v: string) => updateParam('rowsedge', v) }]
+                  : []),
+                ...(services === 'cinema'
+                  ? (['lashes', 'brows', 'lips'] as const).map((svc) => ({
+                      label: svc === 'lashes' ? 'Lashes photo' : svc === 'brows' ? 'Brows photo' : 'Lips photo',
+                      value: cinemaPhoto[svc],
+                      def: 'current',
+                      options: CINEMA_PHOTO_KEYS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : v })),
+                      onPick: (v: string) => updatePhoto(svc, v as CinemaPhotoKey),
+                    }))
+                  : []),
+              ],
+            },
+            {
+              id: 'reviews',
+              label: 'Reviews',
+              fields: [
+                { label: 'Proof', value: proof, def: DEFAULTS.proof, options: PROOF_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('proof', v) },
+                ...(proof === 'rail'
+                  ? [
+                      { label: 'Card style', value: reviewCard, def: REVIEW_CARD_DEFAULT, options: REVIEW_CARD_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_CARD[v]}`, title: REVIEW_CARD[v] })), onPick: (v: string) => updateParam('reviewcard', v) },
+                      { label: 'Background', value: reviewBg, def: REVIEW_BG_DEFAULT, options: REVIEW_BG_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : `${v.slice(1)} ${REVIEW_BG[v]}`, title: REVIEW_BG[v] })), onPick: (v: string) => updateParam('reviewbg', v) },
+                    ]
+                  : []),
+              ],
+            },
+            {
+              id: 'footer',
+              label: 'Footer',
+              fields: [
+                { label: 'Background', value: footBg, def: FOOT_BG_DEFAULT, options: FOOT_BG_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : `${v.slice(1)} ${FOOT_BG[v]}`, title: FOOT_BG[v] })), onPick: (v) => updateParam('footbg', v) },
+              ],
+            },
+          ]}
+        />
       )}
     </>
   );

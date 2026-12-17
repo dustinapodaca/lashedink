@@ -505,20 +505,4 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .motion .hero-current:not(.gsap-live) .hero-media,
 .motion .hero-current:not(.gsap-live) .hero-say{display:none}
 .motion .hero-current:not(.gsap-live)+.hero-current-static{display:flex}
-
-/* =========================================================
-   FLOATING OPTION BAR (shown only when ?compare=1 or option param is active)
-   ========================================================= */
-.opt-dock{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:200;width:min(1020px,calc(100vw - 24px));background:rgba(35,27,23,.95);backdrop-filter:blur(10px);color:var(--cream);border:1px solid rgba(243,235,228,.16);border-radius:16px;padding:10px 14px;box-shadow:0 12px 32px rgba(20,14,11,.28);font-size:13px}
-.opt-dock-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px}
-.opt-dock-groups{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
-.opt-group{display:inline-flex;align-items:center;gap:6px}
-.opt-group>span{color:var(--cream-2);font-size:12px;font-weight:var(--w-ui)}
-.opt-pills{display:inline-flex;background:rgba(243,235,228,.08);border-radius:999px;padding:2px}
-.opt-pill{appearance:none;border:0;background:none;color:var(--cream-2);font:var(--w-ui) 12px/1 var(--text);padding:7px 10px;border-radius:999px;cursor:pointer;min-height:32px;transition:background-color .15s ease,color .15s ease}
-.opt-pill[aria-pressed="true"]{background:var(--cream);color:var(--cocoa)}
-.opt-dock-links{display:inline-flex;align-items:center;gap:8px}
-.opt-dock-link{color:var(--cream);text-decoration:none;border:1px solid rgba(243,235,228,.3);border-radius:999px;padding:7px 12px;font-weight:var(--w-ui);font-size:12px;white-space:nowrap}
-.opt-dock-close{appearance:none;background:none;border:0;color:var(--cream-2);cursor:pointer;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-size:16px}
-@media (max-width:720px){.opt-dock{padding:10px 12px;bottom:10px}.opt-dock-row{gap:8px}}
 .words-rail-card p,.words-scale-item p,.q-stage p{font-weight:300;font-style:italic}
