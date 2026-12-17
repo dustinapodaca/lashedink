@@ -6,9 +6,9 @@
 .rl{--d:var(--photo-bg);--c:var(--cocoa);--w:#33261F;--top:linear-gradient(var(--d),rgba(20,15,12,0) 14%)}
 .rl[data-reelbg="g1"]{background:linear-gradient(180deg,var(--d) 0%,var(--d) 8%,var(--c) 100%)}
 .rl[data-reelbg="g2"]{background:linear-gradient(180deg,var(--c) 0%,var(--d) 100%)}
-/* Spotlight, 40% softer (owner, 2026-12-16): its dark edges are 40% of the way from the darkest brown to cocoa
-   (#1A1410, was var(--d)); the top still starts at the darkest brown, to meet the nav. */
-.rl[data-reelbg="g3"]{background:var(--top),radial-gradient(ellipse 42% 58% at 50% 52%,var(--w) 0%,var(--c) 45%,#1A1410 100%)}
+/* Spotlight, softer (owner, 2026-12-16): its dark edges are 60% of the way from the darkest brown to cocoa
+   (#1D1613; 40% before, and the darkest brown before that); the top still starts at the darkest brown, to meet the nav. */
+.rl[data-reelbg="g3"]{background:var(--top),radial-gradient(ellipse 42% 58% at 50% 52%,var(--w) 0%,var(--c) 45%,#1D1613 100%)}
 .rl[data-reelbg="g4"]{background:radial-gradient(ellipse 30% 42% at 50% 50%,#3A2C24 0%,rgba(35,27,23,0) 100%),var(--c)}
 .rl[data-reelbg="g5"]{background:radial-gradient(ellipse 70% 42% at 50% 100%,#3C2C23 0%,rgba(35,27,23,.6) 45%,rgba(20,15,12,0) 100%),linear-gradient(180deg,var(--d) 0%,var(--d) 40%,#1B1411 100%)}
 .rl[data-reelbg="g6"]{background:var(--top),radial-gradient(ellipse 65% 70% at 50% 18%,var(--w) 0%,var(--c) 40%,var(--d) 85%)}
@@ -23,7 +23,7 @@
 .pin-spacer:has(> .rl[data-reelbg="current"]),.pin-spacer:has(> .rl[data-reelbg="g1"]),.pin-spacer:has(> .rl[data-reelbg="g4"]){background:var(--cocoa)}
 .pin-spacer:has(> .rl[data-reelbg="g5"]){background:#1B1411}
 .pin-spacer:has(> .rl[data-reelbg="g9"]){background:#3A2A26}
-.pin-spacer:has(> .rl[data-reelbg="g3"]){background:#1A1410}
+.pin-spacer:has(> .rl[data-reelbg="g3"]){background:#1D1613}
 .rl-stage{height:100%;display:grid;place-items:center;padding:var(--pad) var(--gut)}
 .rl-frame{position:relative;width:min(430px,32vw,calc((var(--vhr,100svh) - var(--nav) - 2 * var(--pad)) * 2 / 3));aspect-ratio:2/3}
 /* Desktop: the arch is a longer window, 3:5, taller than the site's other arches (owner, 2026-12-16: first 4:7,
