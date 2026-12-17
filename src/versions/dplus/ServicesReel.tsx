@@ -91,7 +91,7 @@ const LINE = lineFor(300);
 export const REEL_BG = {
   g1: { name: 'Fall', top: 'dark' },
   g2: { name: 'Rise', top: 'cocoa' },
-  g3: { name: 'Spotlight', top: 'dark' },
+  g3: { name: 'Spotlight', top: 'cocoa' },
   g4: { name: 'Halo', top: 'cocoa' },
   g5: { name: 'Floor light', top: 'dark' },
   g6: { name: 'Glow above', top: 'dark' },
