@@ -11,40 +11,48 @@ export type AboutHeroOpt = (typeof ABOUT_HERO_OPTIONS)[number];
 export type AboutStoryOpt = (typeof ABOUT_STORY_OPTIONS)[number];
 export type AboutWorkOpt = (typeof ABOUT_WORK_OPTIONS)[number];
 
-// The story paragraphs under "One artist, private studio..." (2026-12-17), at /about?bio=current|tati. tati is the bio
-// Tati liked (her own text), rewritten plain: kept her five-plus years, her range from natural to bold and why she does
-// the work; left out "recognition as a top beauty specialist" and "proven track record" until there's something to point
-// to. Two paragraphs of about equal length, like current, so the two columns on desktop stay even; tati's second keeps
-// current's facts (lash mapping, free consultations). current stays the default.
+// The text under "One artist, private studio..." (2026-12-17), at /about?bio=. Home's Tatiana section now carries Tati's
+// bio (owner's pick), so About says what Home doesn't: how an appointment goes and where. The owner found detail (three
+// long parts) too much and asked for a happy medium, a few versions to pick from (2026-12-17). Facts only, from the site
+// (Info FAQ and policies), her Square booking page (free consultation "so that I can make sure you are a good
+// candidate", by phone if no previous permanent makeup) and the owner (seven-plus years). Nothing about her training or
+// background is public, so none of these invent it. current stays the default until the owner picks.
+type Part = { h: string; p: string };
 export const ABOUT_BIO = {
-  current: [
+  current: { kind: 'paras', text: [
     'I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.',
     'Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.',
-  ],
-  tati: [
-    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions. I’ve been doing this work for more than seven years, and the part I love most is the people: helping someone feel confident in their own face.',
-    'I can take you anywhere from soft and natural to bold and dramatic. Lash sets are mapped to your eye shape and natural lashes, and permanent makeup starts with a free consultation, where we look at your skin, tone and any older work together.',
-  ],
-} as const;
-// detail (2026-12-17): Home now carries Tati's bio, so About goes further than Home in three titled parts: who she is,
-// what goes into an appointment, and the studio. Facts only, from the site: her seven-plus years (owner), clients who
-// who have come back for years (the reviews; the longest mentioned is about four), the free consultation, brow mapping, numbing cream, 2 to 3 hours, the 6-week touch-up,
-// lash mapping (Info), the private suite on South Bannock and the neon sign inside it (the studio photos).
-export const ABOUT_DETAIL = [
-  {
-    h: 'Me',
-    p: 'I’m Tati, a licensed esthetician. I’ve been doing lashes and permanent makeup for more than seven years, and some of my clients have been coming to me for years. I work anywhere from soft and natural to bold and dramatic, as long as it suits you.',
-  },
-  {
-    h: 'What goes into it',
-    p: 'Permanent makeup starts with a free consultation to look at your skin, tone and any older work. On the day, I map your brows to your features before any pigment goes in, with numbing cream to keep you comfortable. A first session takes 2 to 3 hours, and a touch-up 6 weeks later perfects the color. Lash sets are mapped to your eye shape.',
-  },
-  {
-    h: 'The studio',
-    p: 'I work from a private studio suite on South Bannock Street in Denver, by appointment only and one client at a time, so it’s just the two of us, and a pink neon sign that reads “This is where the magic happens.”',
-  },
-] as const;
-export const ABOUT_BIO_OPTIONS = ['current', 'tati', 'detail'] as const;
+  ] },
+  // two short paragraphs, no titles: how it starts, then where and who you'll see
+  short: { kind: 'paras', text: [
+    'Permanent makeup starts with a free consultation, in person or by phone, so I can check it’s right for your skin and see any older work. On the day, I map the shape to your features before any pigment goes in.',
+    'I work from a private suite on South Bannock Street in Denver, one client at a time. Between touch-ups and lash fills, some of my clients have been coming back for years, so you’ll get to know me.',
+  ] },
+  // three titled parts, one or two sentences each (detail, cut to a third)
+  titled: { kind: 'parts', parts: [
+    { h: 'Me', p: 'I’m Tati. I’ve done lashes and permanent makeup for more than seven years, and some clients have been with me for years.' },
+    { h: 'How I work', p: 'Permanent makeup starts with a free consultation, and I map every brow to your features before any pigment goes in.' },
+    { h: 'The studio', p: 'A private suite on South Bannock Street in Denver. One client at a time, by appointment.' },
+  ] },
+  // a first permanent makeup visit in three steps
+  steps: { kind: 'parts', parts: [
+    { h: 'First, a consultation', p: 'Free, in person or by phone, so I can check permanent makeup is right for your skin and see any older work.' },
+    { h: 'On the day', p: 'I map the shape to your features before any pigment goes in. Numbing cream keeps you comfortable.' },
+    { h: 'Six weeks later', p: 'A touch-up perfects the color and density. After that, a yearly touch-up keeps it looking its best.' },
+  ] },
+  // one paragraph, set larger, spoken to someone new to it
+  letter: { kind: 'letter', text: [
+    'New to permanent makeup? We start with a free consultation, in person or by phone, and most clients say it feels no worse than tweezing. I work from a private suite on South Bannock Street in Denver, one client at a time, so you have my full attention from start to finish.',
+  ] },
+  // the first try, three long titled parts (owner: a little too much), kept to compare
+  detail: { kind: 'parts', wide: true, parts: [
+    { h: 'Me', p: 'I’m Tati, a licensed esthetician. I’ve been doing lashes and permanent makeup for more than seven years, and some of my clients have been coming to me for years. I work anywhere from soft and natural to bold and dramatic, as long as it suits you.' },
+    { h: 'What goes into it', p: 'Permanent makeup starts with a free consultation to look at your skin, tone and any older work. On the day, I map your brows to your features before any pigment goes in, with numbing cream to keep you comfortable. A first session takes 2 to 3 hours, and a touch-up 6 weeks later perfects the color. Lash sets are mapped to your eye shape.' },
+    { h: 'The studio', p: 'I work from a private studio suite on South Bannock Street in Denver, by appointment only and one client at a time, so it’s just the two of us, and a pink neon sign that reads “This is where the magic happens.”' },
+  ] },
+} as const satisfies Record<string, { kind: 'paras' | 'letter'; text: readonly string[] } | { kind: 'parts'; wide?: boolean; parts: readonly Part[] }>;
+export const ABOUT_BIO_OPTIONS = ['current', 'short', 'titled', 'steps', 'letter', 'detail'] as const;
+const ABOUT_BIO_LABELS: Record<(typeof ABOUT_BIO_OPTIONS)[number], string> = { current: 'Curr', short: 'Short', titled: 'Titled', steps: 'Steps', letter: 'Letter', detail: 'Detail' };
 export type AboutBio = (typeof ABOUT_BIO_OPTIONS)[number];
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
@@ -340,22 +348,27 @@ export default function AboutExperience() {
         <>
           <section className="ab-ed-say-band" aria-label="My story">
             <p className="ab-ed-say">One artist, private studio, by appointment in Denver, Colorado.</p>
-            {bio === 'detail' ? (
-              <div className="ab-ed-story ab-ed-detail">
-                {ABOUT_DETAIL.map((x) => (
-                  <div key={x.h}>
-                    <h2>{x.h}</h2>
-                    <p>{x.p}</p>
+            {(() => {
+              const v = ABOUT_BIO[bio];
+              if (v.kind === 'parts')
+                return (
+                  <div className={`ab-ed-story ab-ed-detail${'wide' in v && v.wide ? ' is-wide' : ''}`}>
+                    {v.parts.map((x) => (
+                      <div key={x.h}>
+                        <h2>{x.h}</h2>
+                        <p>{x.p}</p>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            ) : (
-              <div className="ab-ed-story">
-                {ABOUT_BIO[bio].map((t) => (
-                  <p key={t}>{t}</p>
-                ))}
-              </div>
-            )}
+                );
+              return (
+                <div className={`ab-ed-story${v.kind === 'letter' ? ' ab-ed-letter' : ''}`}>
+                  {v.text.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
+              );
+            })()}
           </section>
           <section className="ab-ed-studio" data-lb-set aria-label="The studio">
             <figure className="a in-zoom-wrap">
@@ -740,7 +753,7 @@ export default function AboutExperience() {
                           window.history.replaceState(null, '', `${window.location.pathname}?${sp.toString()}${window.location.hash}`);
                         }}
                       >
-                        {v === 'tati' ? 'Tati’s bio' : v === 'detail' ? 'Detail' : 'Curr'}
+                        {ABOUT_BIO_LABELS[v]}
                       </button>
                     ))}
                   </div>
