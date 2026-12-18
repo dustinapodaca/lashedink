@@ -26,7 +26,25 @@ export const ABOUT_BIO = {
     'I can take you anywhere from soft and natural to bold and dramatic. Lash sets are mapped to your eye shape and natural lashes, and permanent makeup starts with a free consultation, where we look at your skin, tone and any older work together.',
   ],
 } as const;
-export const ABOUT_BIO_OPTIONS = ['current', 'tati'] as const;
+// detail (2026-12-17): Home now carries Tati's bio, so About goes further than Home in three titled parts: who she is,
+// what goes into an appointment, and the studio. Facts only, from the site: her seven-plus years (owner), clients who
+// who have come back for years (the reviews; the longest mentioned is about four), the free consultation, brow mapping, numbing cream, 2 to 3 hours, the 6-week touch-up,
+// lash mapping (Info), the private suite on South Bannock and the neon sign inside it (the studio photos).
+export const ABOUT_DETAIL = [
+  {
+    h: 'Me',
+    p: 'I’m Tati, a licensed esthetician. I’ve been doing lashes and permanent makeup for more than seven years, and some of my clients have been coming to me for years. I work anywhere from soft and natural to bold and dramatic, as long as it suits you.',
+  },
+  {
+    h: 'What goes into it',
+    p: 'Permanent makeup starts with a free consultation to look at your skin, tone and any older work. On the day, I map your brows to your features before any pigment goes in, with numbing cream to keep you comfortable. A first session takes 2 to 3 hours, and a touch-up 6 weeks later perfects the color. Lash sets are mapped to your eye shape.',
+  },
+  {
+    h: 'The studio',
+    p: 'I work from a private studio suite on South Bannock Street in Denver, by appointment only and one client at a time, so it’s just the two of us, and a pink neon sign that reads “This is where the magic happens.”',
+  },
+] as const;
+export const ABOUT_BIO_OPTIONS = ['current', 'tati', 'detail'] as const;
 export type AboutBio = (typeof ABOUT_BIO_OPTIONS)[number];
 
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
@@ -322,11 +340,22 @@ export default function AboutExperience() {
         <>
           <section className="ab-ed-say-band" aria-label="My story">
             <p className="ab-ed-say">One artist, private studio, by appointment in Denver, Colorado.</p>
-            <div className="ab-ed-story">
-              {ABOUT_BIO[bio].map((t) => (
-                <p key={t}>{t}</p>
-              ))}
-            </div>
+            {bio === 'detail' ? (
+              <div className="ab-ed-story ab-ed-detail">
+                {ABOUT_DETAIL.map((x) => (
+                  <div key={x.h}>
+                    <h2>{x.h}</h2>
+                    <p>{x.p}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="ab-ed-story">
+                {ABOUT_BIO[bio].map((t) => (
+                  <p key={t}>{t}</p>
+                ))}
+              </div>
+            )}
           </section>
           <section className="ab-ed-studio" data-lb-set aria-label="The studio">
             <figure className="a in-zoom-wrap">
@@ -711,7 +740,7 @@ export default function AboutExperience() {
                           window.history.replaceState(null, '', `${window.location.pathname}?${sp.toString()}${window.location.hash}`);
                         }}
                       >
-                        {v === 'tati' ? 'Tati’s bio' : 'Curr'}
+                        {v === 'tati' ? 'Tati’s bio' : v === 'detail' ? 'Detail' : 'Curr'}
                       </button>
                     ))}
                   </div>

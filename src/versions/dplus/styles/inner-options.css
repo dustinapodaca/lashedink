@@ -33,6 +33,10 @@
 .ab-ed-say{font-family:var(--display);font-size:clamp(30px,3.6vw,52px);line-height:1.18;letter-spacing:-.015em;max-width:24ch;color:var(--cream);text-align:center;margin-inline:auto;text-wrap:balance}
 .ab-ed-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px var(--col);margin-top:32px;padding-top:28px;border-top:1px solid var(--cream-16);color:var(--cream-78)}
 .ab-ed-story p{max-width:52ch}
+/* About ?bio=detail (2026-12-17): three titled parts side by side on desktop (the middle one, the longest, a little wider so the three end close together), stacked below 1025px */
+.ab-ed-detail{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:28px clamp(28px,3vw,48px)}
+.ab-ed-detail h2{font-family:var(--display);font-weight:400;font-size:clamp(22px,1.7vw,26px);line-height:1.2;letter-spacing:-.01em;color:var(--cream);margin:0 0 12px}
+@media (max-width:1024px){.ab-ed-detail{grid-template-columns:minmax(0,1fr);gap:32px}.ab-ed-detail p{max-width:60ch}}
 
 .ab-ed-studio{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:end;padding-top:clamp(88px,13vh,152px)}
 .ab-ed-studio figure{margin:0;min-width:0}

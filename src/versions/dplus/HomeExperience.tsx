@@ -94,7 +94,7 @@ export const QUOTE_MARK_OPTIONS = Object.keys(QUOTE_MARK) as QuoteMark[];
 const QUOTE_MARK_DEFAULT: QuoteMark = 'q3'; // owner picked Small taupe, 2026-12-17 (was current, black)
 
 // The line under the hero headline (2026-12-17), for the owner to compare at /?herocopy=current|warm|welcome|together.
-// The owner found the current line cold. current stays the default until the owner picks. "More than seven years"
+// The owner found the current line cold and picked welcome (2026-12-17). "More than seven years"
 // is from the owner (2026-12-17); Tati's bio text said over 5 when she wrote it.
 export const HERO_COPY = {
   current: 'I’m Tatiana Herran, a licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.',
@@ -104,11 +104,11 @@ export const HERO_COPY = {
 } as const;
 export type HeroCopy = keyof typeof HERO_COPY;
 export const HERO_COPY_OPTIONS = Object.keys(HERO_COPY) as HeroCopy[];
-const HERO_COPY_DEFAULT: HeroCopy = 'current';
+const HERO_COPY_DEFAULT: HeroCopy = 'welcome'; // owner picked Welcome, 2026-12-17 (was current)
 const HERO_COPY_LABELS: Record<HeroCopy, string> = { current: 'Curr', warm: 'Warm', welcome: 'Welcome', together: 'Together' };
 
 // The Tatiana Herran section's two paragraphs (2026-12-17), at /?tati=current|tati. tati is a short version of the bio
-// Tati liked (her own text, rewritten plain; the full version is on About at /about?bio=tati). current stays the default.
+// Tati liked (her own text, rewritten plain; the full version is on About at /about?bio=tati). tati is the default (owner, 2026-12-17).
 const TATI_COPY = {
   current: [
     'I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one in a private studio.',
@@ -121,7 +121,7 @@ const TATI_COPY = {
 } as const;
 export type TatiCopy = keyof typeof TATI_COPY;
 export const TATI_COPY_OPTIONS = Object.keys(TATI_COPY) as TatiCopy[];
-const TATI_COPY_DEFAULT: TatiCopy = 'current';
+const TATI_COPY_DEFAULT: TatiCopy = 'tati'; // owner picked Tati's bio, 2026-12-17 (was current)
 const REVIEW_CARD_DEFAULT: ReviewCard = 'c5'; // owner picked c5, Tan outline, 2026-12-17 (was current)
 // how long a quote is, so the short ones can be set larger (every style but c3 and current)
 const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
