@@ -11,6 +11,24 @@ export type AboutHeroOpt = (typeof ABOUT_HERO_OPTIONS)[number];
 export type AboutStoryOpt = (typeof ABOUT_STORY_OPTIONS)[number];
 export type AboutWorkOpt = (typeof ABOUT_WORK_OPTIONS)[number];
 
+// The story paragraphs under "One artist, private studio..." (2026-12-17), at /about?bio=current|tati. tati is the bio
+// Tati liked (her own text), rewritten plain: kept her five-plus years, her range from natural to bold and why she does
+// the work; left out "recognition as a top beauty specialist" and "proven track record" until there's something to point
+// to. Two paragraphs of about equal length, like current, so the two columns on desktop stay even; tati's second keeps
+// current's facts (lash mapping, free consultations). current stays the default.
+export const ABOUT_BIO = {
+  current: [
+    'I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.',
+    'Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.',
+  ],
+  tati: [
+    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions. I’ve been doing this work for more than five years, and the part I love most is the people: helping someone feel confident in their own face.',
+    'I can take you anywhere from soft and natural to bold and dramatic. Lash sets are mapped to your eye shape and natural lashes, and permanent makeup starts with a free consultation, where we look at your skin, tone and any older work together.',
+  ],
+} as const;
+export const ABOUT_BIO_OPTIONS = ['current', 'tati'] as const;
+export type AboutBio = (typeof ABOUT_BIO_OPTIONS)[number];
+
 const BOOKING_URL = 'https://squareup.com/appointments/book/ZD47SF4KTBRZS';
 
 const pick = <T extends readonly string[]>(
@@ -80,6 +98,7 @@ export default function AboutExperience() {
   const [hero, setHero] = useState<AboutHeroOpt>('atelier');
   const [story, setStory] = useState<AboutStoryOpt>('manifesto');
   const [work, setWork] = useState<AboutWorkOpt>('reel');
+  const [bio, setBio] = useState<AboutBio>('current');
   const [showDock, setShowDock] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
   const [spotIdx, setSpotIdx] = useState(0);
@@ -90,11 +109,12 @@ export default function AboutExperience() {
   useEffect(() => {
     const sp = new URLSearchParams(window.location.search);
     const hasExplicit =
-      sp.has('hero') || sp.has('story') || sp.has('work') || sp.get('compare') === '1';
+      sp.has('hero') || sp.has('story') || sp.has('work') || sp.has('bio') || sp.get('compare') === '1';
 
     setHero(pick(sp.get('hero'), ABOUT_HERO_OPTIONS, 'atelier'));
     setStory(pick(sp.get('story'), ABOUT_STORY_OPTIONS, 'manifesto'));
     setWork(pick(sp.get('work'), ABOUT_WORK_OPTIONS, 'reel'));
+    setBio(pick(sp.get('bio'), ABOUT_BIO_OPTIONS, 'current'));
     if (sp.get('switch') !== 'off' && hasExplicit) {
       setShowDock(true);
     }
@@ -118,7 +138,7 @@ export default function AboutExperience() {
       window.dispatchEvent(new Event('dplus:nav'));
     }, 30);
     return () => window.clearTimeout(t);
-  }, [hero, story, work]);
+  }, [hero, story, work, bio]);
 
   // GSAP portrait drift, cinema pullback, manifesto brighten, lookbook offset parallax
   useEffect(() => {
@@ -303,12 +323,9 @@ export default function AboutExperience() {
           <section className="ab-ed-say-band" aria-label="My story">
             <p className="ab-ed-say">One artist, private studio, by appointment in Denver, Colorado.</p>
             <div className="ab-ed-story">
-              <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one, and I take the time to get the shape, density and healed color right.
-              </p>
-              <p>
-                Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.
-              </p>
+              {ABOUT_BIO[bio].map((t) => (
+                <p key={t}>{t}</p>
+              ))}
             </div>
           </section>
           <section className="ab-ed-studio" data-lb-set aria-label="The studio">
@@ -677,6 +694,29 @@ export default function AboutExperience() {
                   ))}
                 </div>
               </div>
+              {story === 'manifesto' && (
+                <div className="opt-group">
+                  <span>Bio</span>
+                  <div className="opt-pills">
+                    {ABOUT_BIO_OPTIONS.map((v) => (
+                      <button
+                        key={v}
+                        type="button"
+                        className="opt-pill"
+                        aria-pressed={bio === v}
+                        onClick={() => {
+                          setBio(v);
+                          const sp = new URLSearchParams(window.location.search);
+                          sp.set('bio', v);
+                          window.history.replaceState(null, '', `${window.location.pathname}?${sp.toString()}${window.location.hash}`);
+                        }}
+                      >
+                        {v === 'tati' ? 'Tati’s bio' : 'Curr'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div className="opt-group">
                 <span>At Work</span>
                 <div className="opt-pills">

@@ -92,6 +92,36 @@ export const QUOTE_MARK = {
 export type QuoteMark = keyof typeof QUOTE_MARK;
 export const QUOTE_MARK_OPTIONS = Object.keys(QUOTE_MARK) as QuoteMark[];
 const QUOTE_MARK_DEFAULT: QuoteMark = 'q3'; // owner picked Small taupe, 2026-12-17 (was current, black)
+
+// The line under the hero headline (2026-12-17), for the owner to compare at /?herocopy=current|warm|welcome|together.
+// The owner found the current line cold. current stays the default until the owner picks. "More than five years"
+// comes from Tati's own bio text (2026-12-17).
+export const HERO_COPY = {
+  current: 'I’m Tatiana Herran, a licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.',
+  warm: 'I’m Tatiana Herran, a licensed esthetician in Denver. Soft and natural or bold, I’ll help you find the look that feels like you.',
+  welcome: 'Hi, I’m Tati. For more than five years I’ve helped people feel confident with lashes, brows and lips made for their features.',
+  together: 'I’m Tati, a licensed esthetician in Denver. Tell me what you love and what you’d change, and we’ll plan your look together.',
+} as const;
+export type HeroCopy = keyof typeof HERO_COPY;
+export const HERO_COPY_OPTIONS = Object.keys(HERO_COPY) as HeroCopy[];
+const HERO_COPY_DEFAULT: HeroCopy = 'current';
+const HERO_COPY_LABELS: Record<HeroCopy, string> = { current: 'Curr', warm: 'Warm', welcome: 'Welcome', together: 'Together' };
+
+// The Tatiana Herran section's two paragraphs (2026-12-17), at /?tati=current|tati. tati is a short version of the bio
+// Tati liked (her own text, rewritten plain; the full version is on About at /about?bio=tati). current stays the default.
+const TATI_COPY = {
+  current: [
+    'I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one in a private studio.',
+    'Whether you want a soft classic set or full-density brows and lip blush, I map every service to your natural features and skin type so the healed work holds up cleanly.',
+  ],
+  tati: [
+    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions, with more than five years behind me. What I love most is helping people feel confident in their own features.',
+    'I work anywhere from soft and natural to bold and dramatic. Every appointment is one-on-one in my private studio, and every look is planned around your face, so it still looks like you.',
+  ],
+} as const;
+export type TatiCopy = keyof typeof TATI_COPY;
+export const TATI_COPY_OPTIONS = Object.keys(TATI_COPY) as TatiCopy[];
+const TATI_COPY_DEFAULT: TatiCopy = 'current';
 const REVIEW_CARD_DEFAULT: ReviewCard = 'c5'; // owner picked c5, Tan outline, 2026-12-17 (was current)
 // how long a quote is, so the short ones can be set larger (every style but c3 and current)
 const quoteLen = (q: string) => (q.length <= 45 ? 's' : q.length <= 70 ? 'm' : 'l');
@@ -445,6 +475,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
   const [reviewCard, setReviewCard] = useState<ReviewCard>(REVIEW_CARD_DEFAULT);
   // ?quotemark= (2026-12-17): the big quote mark's look on the default card; the options are QUOTE_MARK above.
   const [quoteMark, setQuoteMark] = useState<QuoteMark>(QUOTE_MARK_DEFAULT);
+  const [heroCopy, setHeroCopy] = useState<HeroCopy>(HERO_COPY_DEFAULT);
+  const [tatiCopy, setTatiCopy] = useState<TatiCopy>(TATI_COPY_DEFAULT);
   // ?rowsedge= (2026-12-17): where each photo meets the tan in ?services=rows; the options are in ServicesRows.tsx.
   const [rowsEdge, setRowsEdge] = useState<RowsEdge>(ROWS_EDGE_DEFAULT);
   // ?footbg= (2026-12-16): the footer's background, on every page; HeadScript sets it before paint, the dock here changes it.
@@ -491,6 +523,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
       setReviewCard(pickOpt(sp.get('reviewcard'), REVIEW_CARD_OPTIONS, REVIEW_CARD_DEFAULT));
       setRowsEdge(pickOpt(sp.get('rowsedge'), ROWS_EDGE_OPTIONS, ROWS_EDGE_DEFAULT));
       setQuoteMark(pickOpt(sp.get('quotemark'), QUOTE_MARK_OPTIONS, QUOTE_MARK_DEFAULT));
+      setHeroCopy(pickOpt(sp.get('herocopy'), HERO_COPY_OPTIONS, HERO_COPY_DEFAULT));
+      setTatiCopy(pickOpt(sp.get('tati'), TATI_COPY_OPTIONS, TATI_COPY_DEFAULT));
       setFootBg(pickOpt(document.documentElement.getAttribute('data-footbg'), FOOT_BG_OPTIONS, FOOT_BG_DEFAULT));
       setCinemaPhoto({
         lashes: pickCinemaKey(sp.get(CINEMA_PARAM.lashes)),
@@ -498,7 +532,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         lips: pickCinemaKey(sp.get(CINEMA_PARAM.lips)),
       });
       const hasPhotoParam = Object.values(CINEMA_PARAM).some((k) => sp.has(k));
-      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('rowsedge') || sp.has('quotemark') || sp.has('footbg') || hasPhotoParam;
+      const hasAnyParam = sp.has('hero') || sp.has('results') || sp.has('services') || sp.has('proof') || sp.has('sides') || sp.has('reelbg') || sp.has('reviewbg') || sp.has('reviewcard') || sp.has('rowsedge') || sp.has('quotemark') || sp.has('herocopy') || sp.has('tati') || sp.has('footbg') || hasPhotoParam;
       const sw = sp.get('switch');
       setShowDock(sw !== 'off' && (sp.get('compare') === '1' || hasAnyParam));
     };
@@ -1205,7 +1239,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     setShowDock(true);
   };
 
-  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'rowsedge' | 'quotemark' | 'footbg', val: string) => {
+  const updateParam = (key: 'hero' | 'results' | 'services' | 'proof' | 'sides' | 'reelbg' | 'reviewbg' | 'reviewcard' | 'rowsedge' | 'quotemark' | 'herocopy' | 'tati' | 'footbg', val: string) => {
     const url = new URL(window.location.href);
     url.searchParams.set(key, val);
     url.searchParams.set('compare', '1');
@@ -1220,6 +1254,8 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     if (key === 'reviewcard') setReviewCard(val as ReviewCard);
     if (key === 'rowsedge') setRowsEdge(val as RowsEdge);
     if (key === 'quotemark') setQuoteMark(val as QuoteMark);
+    if (key === 'herocopy') setHeroCopy(val as HeroCopy);
+    if (key === 'tati') setTatiCopy(val as TatiCopy);
     if (key === 'footbg') {
       setFootBg(val as FootBg);
       try { localStorage.setItem(FOOT_BG_KEY, val); } catch {}
@@ -1328,9 +1364,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                       <span className="say-l">Lips</span>{' '}
                       <span className="say-l hl-stack-end">Shaped to you.</span>
                     </h2>
-                    <p className="say-l">
-                      I’m Tatiana Herran, a licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.
-                    </p>
+                    <p className="say-l">{HERO_COPY[heroCopy]}</p>
                     <div className="acts say-l">
                       <a className="btn btn-light" href={BOOKING_URL} target="_blank" rel="noopener">
                         Book an appointment
@@ -2078,12 +2112,9 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
             </h2>
             <p className="role">Licensed esthetician, permanent makeup and lash artist</p>
             <div className="txt">
-              <p>
-                I’m a licensed esthetician specializing in permanent makeup and eyelash extensions in Denver. Every appointment is one-on-one in a private studio.
-              </p>
-              <p>
-                Whether you want a soft classic set or full-density brows and lip blush, I map every service to your natural features and skin type so the healed work holds up cleanly.
-              </p>
+              {TATI_COPY[tatiCopy].map((t) => (
+                <p key={t}>{t}</p>
+              ))}
             </div>
             <div className="acts">
               <a className="btn btn-ink" href="/about">
@@ -2441,6 +2472,16 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               fields: [
                 { label: 'Hero', value: hero, def: DEFAULTS.hero, options: HERO_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('hero', v) },
                 { label: 'Side arches', value: sides, def: DEFAULTS.sides, options: SIDES_OPTIONS.map((v) => ({ value: v, label: OPT_LABELS[v] ?? v })), onPick: (v) => updateParam('sides', v) },
+                ...(hero === 'logo-arch' || isArchPhone(hero)
+                  ? [{ label: 'Line', value: heroCopy, def: HERO_COPY_DEFAULT, options: HERO_COPY_OPTIONS.map((v) => ({ value: v, label: HERO_COPY_LABELS[v], title: HERO_COPY[v] })), onPick: (v: string) => updateParam('herocopy', v) }]
+                  : []),
+              ],
+            },
+            {
+              id: 'tati',
+              label: 'Tatiana',
+              fields: [
+                { label: 'Text', value: tatiCopy, def: TATI_COPY_DEFAULT, options: TATI_COPY_OPTIONS.map((v) => ({ value: v, label: v === 'current' ? 'Curr' : 'Tati’s bio' })), onPick: (v: string) => updateParam('tati', v) },
               ],
             },
             {
