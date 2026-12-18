@@ -114,7 +114,7 @@ export default function ServicesExperience() {
   const [dockDismissed, setDockDismissed] = useState(false);
 
   // Interactive states across variants
-  const [heroPreview, setHeroPreview] = useState<'lashes' | 'brows' | 'lips'>('lashes');
+  const [heroPreview, setHeroPreview] = useState<'lashes' | 'brows' | 'lips' | 'before'>('lashes');
   const [activeChapter, setActiveChapter] = useState<'lashes' | 'brows' | 'lips' | 'before'>('lashes');
 
   // Tabs-spread (new A) active service per group + expandable filmstrip
@@ -887,7 +887,12 @@ export default function ServicesExperience() {
                   </span>
                   <span className="sv-idx-c">2 treatments</span>
                 </a>
-                <a href="#before">
+                <a
+                  href="#before"
+                  className={heroPreview === 'before' ? 'is-on' : undefined}
+                  onMouseEnter={() => setHeroPreview('before')}
+                  onFocus={() => setHeroPreview('before')}
+                >
                   <span className="sv-idx-t">
                     Before you book
                     <BrandDot className="sv-idx-dot" />
@@ -911,6 +916,18 @@ export default function ServicesExperience() {
                     />
                   </picture>
                 ))}
+                {/* Before you book: Tatiana getting ready, pulling on her gloves (owner, 2026-12-17; the arch kept the
+                    last group's photo before) */}
+                <picture>
+                  <source media="(max-width: 900px)" srcSet={NO_PHOTO} />
+                  <img
+                    {...responsive('/images/d/tati-gloves.jpg', SLOT.menuPic)}
+                    alt="Tatiana Herran pulling on her gloves before an appointment"
+                    className={`sv-split-before ${heroPreview === 'before' ? 'on' : ''}`}
+                    loading="eager"
+                    fetchPriority="low"
+                  />
+                </picture>
               </div>
             </div>
             <div className="sv-mobile-trio">
