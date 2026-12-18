@@ -34,6 +34,9 @@ export type ServiceGroupData = {
   factLine: string;
   coverImage: string;
   coverAlt: string;
+  /* the photo in the Services hero's big arch (desktop) when it differs from coverImage */
+  heroImage?: string;
+  heroAlt?: string;
   services: ServiceItemData[];
 };
 
@@ -71,6 +74,9 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     factLine: '',
     coverImage: '/images/d/lash-cover.jpg',
     coverAlt: 'Classic lashes, one eye close up',
+    // Services hero arch: Volume lashes photo 13 of 36, fans on a closed eye (owner, 2026-12-17; was lash-cover)
+    heroImage: '/images/instagram/lashes/lash-19.jpg',
+    heroAlt: 'Close-up of volume fans on a closed eye',
     services: [
       {
         id: 'classic',

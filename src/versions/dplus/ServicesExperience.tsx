@@ -908,8 +908,8 @@ export default function ServicesExperience() {
                   <picture key={grp.id}>
                     <source media="(max-width: 900px)" srcSet={NO_PHOTO} />
                     <img
-                      {...responsive(grp.coverImage, SLOT.menuPic)}
-                      alt={grp.coverAlt}
+                      {...responsive(grp.heroImage ?? grp.coverImage, SLOT.menuPic)}
+                      alt={grp.heroAlt ?? grp.coverAlt}
                       className={heroPreview === grp.id ? 'on' : ''}
                       loading="eager"
                       fetchPriority={grp.id === SERVICE_GROUPS[0].id ? 'high' : 'low'}
