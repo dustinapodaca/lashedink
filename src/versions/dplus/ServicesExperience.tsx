@@ -1190,7 +1190,7 @@ export default function ServicesExperience() {
                           data-cap={svc.name}
                           aria-label={`Enlarge ${svc.name}: ${primary.alt}`}
                         >
-                          <img {...responsive(primary.src, SLOT.strip)} alt={primary.alt} loading="lazy" />
+                          <img {...responsive(primary.src, SLOT.strip)} style={primary.archPos ? { objectPosition: primary.archPos } : undefined} alt={primary.alt} loading="lazy" />
                           <ZoomIcon />
                         </button>
                         {secondary && (
@@ -1396,7 +1396,7 @@ export default function ServicesExperience() {
                         data-cap={activeSvc.name}
                         aria-label={`Enlarge ${activeSvc.name}: ${primary.alt}`}
                       >
-                        <img {...responsive(primary.src, SLOT.strip)} alt={primary.alt} />
+                        <img {...responsive(primary.src, SLOT.strip)} style={primary.archPos ? { objectPosition: primary.archPos } : undefined} alt={primary.alt} />
                         <ZoomIcon />
                       </button>
                       {secondary && (
@@ -1725,7 +1725,7 @@ export default function ServicesExperience() {
                             data-cap={svc.name}
                             aria-label={`Enlarge ${svc.name}: ${primary.alt}`}
                           >
-                            <img {...responsive(primary.src, SLOT.strip)} alt={primary.alt} loading="lazy" />
+                            <img {...responsive(primary.src, SLOT.strip)} style={primary.archPos ? { objectPosition: primary.archPos } : undefined} alt={primary.alt} loading="lazy" />
                             <ZoomIcon />
                           </button>
                           {secondary && (

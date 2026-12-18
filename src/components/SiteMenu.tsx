@@ -45,7 +45,7 @@ export default function SiteMenu({ current }: { current?: SiteRoute }) {
         <img className="on" {...deferred('/images/menu/home-champagne-blush.png', SLOT.menuPic)} alt="Lashed.Ink card with a closed eye, Cosmetic Artistry" />
         <img className="menu-pic-services" {...deferred('/images/d/s-volume.jpg', SLOT.menuPic)} alt="Volume lashes, one green eye close up" />
         <img {...deferred('/images/d/tati-smile.jpg', SLOT.menuPic)} alt="Tatiana Herran in her studio" />
-        <img {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
+        <img className="menu-pic-info" {...deferred('/images/d/s-classic.jpg', SLOT.menuPic)} alt="Classic lash extensions, one eye close up" />
         <img {...deferred('/images/d/tati-work.jpg', SLOT.menuPic)} alt="Tatiana Herran placing lash extensions on a client" />
       </div>
       {/* Desktop (above 1100px): address left, phone centred, Instagram right, each with its icon; the address opens the

@@ -3,6 +3,11 @@ import { GROUPS, SERVICES } from '@/seo/facts';
 export type ServicePhoto = {
   src: string;
   alt: string;
+  /* where the photo sits in an arch frame (CSS object-position); centred when left out. Lash photos are moved so the
+     middle of the lash fan (not the iris) sits in the middle of the arch, as with the menu's Services photo (owner,
+     2026-12-17). Measured lash spans: classic 21-81%, hybrid 23-82%, volume 30-86%; a square photo in the 4:5 arch can
+     only bring 40-60% of its width to the centre. */
+  archPos?: string;
 };
 
 export type ServiceFact = {
@@ -77,7 +82,7 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: true,
         facts: LASH_FACTS,
         photos: [
-          { src: '/images/d/lash-cover.jpg', alt: 'Classic lashes, one eye close up' },
+          { src: '/images/d/lash-cover.jpg', alt: 'Classic lashes, one eye close up', archPos: '55% 50%' },
           { src: '/images/instagram/lashes/lash-27.jpg', alt: 'Classic lashes, side view of the lash line' },
           { src: '/images/d/s-classic.jpg', alt: 'Classic lashes, one eye close up, masked client' },
           { src: '/images/d/l1.jpg', alt: 'Classic lashes on a client lying back' },
@@ -100,7 +105,7 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: true,
         facts: LASH_FACTS,
         photos: [
-          { src: '/images/tati/hybrid-cover.jpg', alt: 'Hybrid lashes, one eye close up' },
+          { src: '/images/tati/hybrid-cover.jpg', alt: 'Hybrid lashes, one eye close up', archPos: '62% 50%' },
           { src: '/images/instagram/lashes/lash-07.jpg', alt: 'Hybrid lashes on a brown eye' },
           { src: '/images/instagram/lashes/lash-20.jpg', alt: 'Wispy hybrid lashes on a brown eye' },
           { src: '/images/instagram/lashes/lash-23.jpg', alt: 'Hybrid lashes on a green eye' },
@@ -135,7 +140,7 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: true,
         facts: LASH_FACTS,
         photos: [
-          { src: '/images/d/s-volume.jpg', alt: 'Volume lashes, one green eye close up' },
+          { src: '/images/d/s-volume.jpg', alt: 'Volume lashes, one green eye close up', archPos: '90% 50%' },
           { src: '/images/instagram/lashes/lash-21.jpg', alt: 'Volume lashes, one eye' },
           { src: '/images/instagram/lashes/lash-30.jpg', alt: 'Volume lashes on a blue eye' },
           { src: '/images/instagram/lashes/lash-24.jpg', alt: 'Volume lashes, one eye' },
