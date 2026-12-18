@@ -32,6 +32,8 @@ PHOTO_WIDTHS = [480, 800, 1200, 1600, 2000, 2400]
 # (full-size originals kept out of git). Add 'fallback': '<path>' to try a second source.
 PHOTOS = [
     # {'key': '/images/hero.jpg', 'source': 'assets/images-src/hero.jpg', 'q': 80},
+    # the menu's picture for Home: the champagne-blush Lashed.Ink card, t6d (owner, 2026-12-17); type in it, so q 84
+    {'key': '/images/menu/home-champagne-blush.png', 'source': 'assets/images-src/menu/home-champagne-blush.png', 'q': 84},
 ]
 
 # Whole folders: every .jpg in each folder below becomes '/images/<folder>/<name>.jpg'. The two

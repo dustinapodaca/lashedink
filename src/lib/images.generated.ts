@@ -2,6 +2,12 @@
 export type ImageEntry = { src: string; srcSet?: string; width: number; height: number };
 
 export const IMAGES: Record<string, ImageEntry> = {
+  "/images/menu/home-champagne-blush.png": {
+    "src": "/images/opt/menu-home-champagne-blush-900.4cd88fa1.webp",
+    "srcSet": "/images/opt/menu-home-champagne-blush-480.22a0c5f2.webp 480w, /images/opt/menu-home-champagne-blush-800.e1a0ee29.webp 800w, /images/opt/menu-home-champagne-blush-900.4cd88fa1.webp 900w",
+    "width": 900,
+    "height": 1200
+  },
   "/images/d/b1.jpg": {
     "src": "/images/opt/d-b1-1100.a41d8042.webp",
     "srcSet": "/images/opt/d-b1-480.383ee515.webp 480w, /images/opt/d-b1-800.7afa7f0f.webp 800w, /images/opt/d-b1-1100.a41d8042.webp 1100w",
