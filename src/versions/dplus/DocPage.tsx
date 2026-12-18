@@ -111,7 +111,7 @@ export default function DocPage({ path, title, lead, toc, updated, children }: {
         </div>
         <div className="w">
           <div className="legal">
-            <span>© 2026 Lashed.Ink</span>
+            <span>© 2027 Lashed.Ink. All rights reserved.</span>
             <nav aria-label="Legal">
               <a href="/info#policies">Policies</a>
               <a href="/privacy">Privacy</a>
