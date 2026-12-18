@@ -369,6 +369,10 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     factLine: '',
     coverImage: '/images/instagram/lips/lip-04.jpg',
     coverAlt: 'Lip blush before and after, warm red',
+    // Services hero arch: the lips photo from Home's services section arch, the after half of tati/lips-1 (owner,
+    // 2026-12-17; was lip-04). 1024 by 2048, so the 3:4 arch shows its middle.
+    heroImage: '/images/picks/reel-lips1-after.jpg',
+    heroAlt: 'Lip blush in a glossy red, close-up',
     services: [
       {
         id: 'lip-blush',
