@@ -43,14 +43,13 @@ const STEPS = [
     name: 'Brows',
     text: 'Microblading, powder and combo brows, corrections, tint and lamination. Permanent makeup starts with a free consultation.',
     link: 'Brow services',
-    // The old site's powderCover (powder brows on a client lying back), turned 30° counter-clockwise, cropped to the
-    // near brow with the far one at the top and her nose out of frame, then mirrored so she faces the small photo
-    // beside the arch (owner, 2026-12-16; was brow-28's bottom photo turned upright, before that the top of brow-32
-    // and d/s-powder). 405 by 810, from a 1000px photo, so a little soft in the desktop arch. Made by hand from
-    // assets/images-unused/old-site/powderCover.jpg: rotate -30°, extract left 321 top 239 width 405 height 810, flop.
-    img: '/images/picks/reel-brow-powder30.jpg',
-    alt: 'Powder brows on a client with her eyes closed',
-    pos: '50% 50%',
+    // The Services hero's Brows photo (a mapped brow, picks/brows-mapping), mirrored so she faces the other way
+    // (owner, 2026-12-17; was picks/reel-brow-powder30, the old site's powderCover turned 30° and mirrored).
+    // picks/brows-mapping-flip is brows-mapping flopped; 1210 by 1613, 3:4. The frame draws it 124% tall, so it shows
+    // 72% of its width: framed right (92%) so the whole mapped brow and the eye fit, the far brow partly at the left.
+    img: '/images/picks/brows-mapping-flip.jpg',
+    alt: 'Brows mapped with white lines, client with her eyes closed',
+    pos: '92% 50%',
   },
   {
     id: 'lips',
