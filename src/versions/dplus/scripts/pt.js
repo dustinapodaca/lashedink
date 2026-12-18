@@ -9,7 +9,15 @@ export default function init() {
   /* the cover is in the server HTML (PageCover) so it covers the first paint; made here only as a fallback */
   var p=document.querySelector('.pt');
   if(!p){p=document.createElement('div');p.className='pt';p.setAttribute('aria-hidden','true');var w=document.createElement('img');w.src='/assets/d/logo-stacked-black.svg';w.alt='Lashed.Ink';p.appendChild(w);document.body.appendChild(p)}
-  function lift(){if(!root.classList.contains('pt-in'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){p.classList.add('go');root.classList.remove('pt-in');p.addEventListener('transitionend',function(){p.classList.remove('go')},{once:true})})})}
+  /* The lift ends only when the cover's own slide has run its course. Chrome sometimes fires a stray transitionend
+     with no time elapsed just as the slide starts (seen when the page is still scrolling as it arrives, 2026-12-17);
+     taking that as the end dropped the slide and the cover vanished in one frame. A timer finishes it if the real
+     event never comes (a hidden tab). */
+  function lift(){if(!root.classList.contains('pt-in'))return;requestAnimationFrame(function(){requestAnimationFrame(function(){
+    p.classList.add('go');root.classList.remove('pt-in');
+    var tid,done=function(e){if(e&&(e.target!==p||e.propertyName!=='transform'||e.elapsedTime<.35))return;p.removeEventListener('transitionend',done);clearTimeout(tid);p.classList.remove('go')};
+    p.addEventListener('transitionend',done);tid=setTimeout(done,700);
+  })})}
   try{sessionStorage.removeItem(K)}catch(e){}
   lift();
   addEventListener('pageshow',function(e){if(e.persisted){p.classList.remove('cover');root.classList.remove('pt-in');if(root.classList.contains('menu-on')){var mb=document.getElementById('menuBtn');if(mb)mb.click()}}});
