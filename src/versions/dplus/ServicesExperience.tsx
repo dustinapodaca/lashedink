@@ -910,6 +910,15 @@ export default function ServicesExperience() {
                     <img
                       {...responsive(grp.heroImage ?? grp.coverImage, SLOT.menuPic)}
                       alt={grp.heroAlt ?? grp.coverAlt}
+                      style={
+                        grp.heroPos || grp.heroZoom
+                          ? {
+                              objectPosition: grp.heroPos,
+                              transform: grp.heroZoom ? `scale(${grp.heroZoom.scale})` : undefined,
+                              transformOrigin: grp.heroZoom?.origin,
+                            }
+                          : undefined
+                      }
                       className={heroPreview === grp.id ? 'on' : ''}
                       loading="eager"
                       fetchPriority={grp.id === SERVICE_GROUPS[0].id ? 'high' : 'low'}

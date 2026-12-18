@@ -37,6 +37,9 @@ export type ServiceGroupData = {
   /* the photo in the Services hero's big arch (desktop) when it differs from coverImage */
   heroImage?: string;
   heroAlt?: string;
+  heroPos?: string;
+  /* zoom into part of the hero photo: scale, and the point it grows from (CSS transform-origin) */
+  heroZoom?: { scale: number; origin: string };
   services: ServiceItemData[];
 };
 
@@ -193,6 +196,13 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     factLine: '',
     coverImage: '/images/tati/microblading-cover.jpg',
     coverAlt: 'Microblading before and after, full face',
+    // Services hero arch: Home's Brows & lashes photo, 2 of 6 in its results row (owner, 2026-12-17; was
+    // microblading-cover). Framed on the front brow (owner): shown from the photo's left edge and zoomed 1.35x from
+    // its left side, low down, so the brow sits in the middle of the arch (the 1440px photo stays sharp at that size).
+    heroImage: '/images/picks/brows-upward.jpg',
+    heroAlt: 'Brows and lash extensions, close-up of a client looking up',
+    heroPos: '0% 50%',
+    heroZoom: { scale: 1.35, origin: '0% 89%' },
     services: [
       {
         id: 'microblading',
