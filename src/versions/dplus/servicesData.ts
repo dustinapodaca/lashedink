@@ -194,6 +194,8 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: false,
         facts: PMU_FACTS,
         photos: [
+          // big arch: photo 15 of 41 (brow-42), small: the full-face before and after that was big (owner, 2026-12-17)
+          { src: '/images/instagram/brows/brow-42.jpg', alt: 'Brows before and after, from the side' },
           { src: '/images/tati/microblading-cover.jpg', alt: 'Microblading before and after, full face' },
           { src: '/images/instagram/brows/brow-18.jpg', alt: 'Brows before and after' },
           { src: '/images/instagram/brows/brow-06.jpg', alt: 'Brows before and after' },
@@ -208,7 +210,6 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
           { src: '/images/instagram/brows/brow-26.jpg', alt: 'Brows before and after' },
           { src: '/images/instagram/brows/brow-21.jpg', alt: 'Brows before and after' },
           { src: '/images/instagram/brows/brow-29.jpg', alt: 'Brows before and after' },
-          { src: '/images/instagram/brows/brow-42.jpg', alt: 'Brows before and after, from the side' },
           { src: '/images/tati/microblading-5.jpg', alt: 'Microblading before and after on a man' },
           { src: '/images/instagram/brows/brow-38.jpg', alt: 'Brows before and after' },
           { src: '/images/instagram/brows/brow-34.jpg', alt: 'One brow before and after' },
