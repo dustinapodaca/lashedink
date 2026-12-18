@@ -147,7 +147,6 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
           { src: '/images/tati/volume-1.jpg', alt: 'Volume lashes before and after on green eyes' },
           { src: '/images/tati/volume-2.jpg', alt: 'Volume lashes before and after, full face' },
           { src: '/images/d/l5.jpg', alt: 'Volume lashes, before and after, full face' },
-          { src: '/images/d/g1.jpg', alt: 'Volume lashes and brows, masked client from above' },
           { src: '/images/instagram/lashes/lash-01.jpg', alt: 'Wispy volume lashes on a green eye' },
           { src: '/images/instagram/lashes/lash-03.jpg', alt: 'Soft volume lashes on a green eye' },
           { src: '/images/instagram/lashes/lash-18.jpg', alt: 'Dramatic dark volume lashes' },
@@ -259,6 +258,8 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
           { src: '/images/instagram/brows/brow-47.jpg', alt: 'Brows before and after, bold shape' },
           { src: '/images/instagram/brows/brow-10.jpg', alt: 'Brows before and after' },
           { src: '/images/instagram/brows/brow-08.jpg', alt: 'Brows before and after' },
+          // was photo 8 of Volume lashes; it shows brows, shaded like powder brows (owner, 2026-12-17)
+          { src: '/images/d/g1.jpg', alt: 'Powder brows before and after, masked client from above' },
           { src: '/images/tati/powder-1.jpg', alt: 'Powder brows before and after, looking up' },
           { src: '/images/tati/powder-2.jpg', alt: 'Powder brows before and after, eyes closed' },
           { src: '/images/tati/powder-3.jpg', alt: 'Powder brows before and after, close up' },
