@@ -386,9 +386,9 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
 ];
 
 export const RECENT_RESULTS: RecentResultItem[] = [
-  { src: '/images/instagram/lashes/lash-33.jpg', alt: 'Lashes before and after: a full, dramatic volume set on brown eyes', cap: 'Lash extensions', category: 'lashes', eager: true },
-  { src: '/images/instagram/brows/brow-04.jpg', alt: 'Brows before and after: fuller, defined brows over dark, open eyes', cap: 'Brows', category: 'brows', eager: true },
-  { src: '/images/instagram/lips/lip-01.jpg', alt: 'Lip blush before and after: muted rose lips to a saturated red', cap: 'Lip blush', category: 'lips', eager: true },
+  { src: '/images/instagram/lashes/lash-33.jpg', alt: 'Lashes before and after: a full, dramatic volume set on brown eyes', cap: 'Lash extensions', category: 'lashes' },
+  { src: '/images/instagram/brows/brow-04.jpg', alt: 'Brows before and after: fuller, defined brows over dark, open eyes', cap: 'Brows', category: 'brows' },
+  { src: '/images/instagram/lips/lip-01.jpg', alt: 'Lip blush before and after: muted rose lips to a saturated red', cap: 'Lip blush', category: 'lips' },
   { src: '/images/instagram/lashes/lash-43.jpg', alt: 'Lashes before and after: a soft, dense set on brown eyes', cap: 'Lash extensions', category: 'lashes' },
   { src: '/images/instagram/brows/brow-47.jpg', alt: 'Brows before and after: bold, sharply shaped brows with a lash set', cap: 'Brows', category: 'brows' },
   { src: '/images/instagram/lashes/lash-48.jpg', alt: 'Lashes before and after on blue eyes, in three steps', cap: 'Lash extensions', category: 'lashes' },

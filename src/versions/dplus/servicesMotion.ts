@@ -236,3 +236,54 @@ export function railIn(rail: HTMLElement | null) {
     { autoAlpha: 1, x: 0, duration: 0.65, ease: EASE, stagger: 0.06, clearProps: 'opacity,visibility,transform' }
   );
 }
+
+/* ---------- photos ready before they move (2026-12-17) ----------
+   A tab, the photo drawer and a filter used to start their photos downloading at the moment they started moving in,
+   so a photo still on its way popped in partway through (owner, 2026-12-17). Now the photos a change will show are
+   fetched ahead (at low priority when their section nears the screen, and at high priority when a pointer or focus
+   reaches the control), and each change waits, briefly, for them to be decoded before it moves. */
+
+/** A tab panel's photos at this width: the arch and the small photo on desktop, the first few of the swipe strip
+ *  on phones and tablets. Read from the panel showing in the same group, since a hidden panel has no layout. */
+export function panelPhotos(panel: HTMLElement | null): HTMLImageElement[] {
+  if (!panel) return [];
+  const live = panel.parentElement?.querySelector<HTMLElement>('.sv-hyb-panel.is-live:not([hidden])');
+  const desk = live ? shown(live.querySelector('.sv-lbk-primary')) : window.matchMedia('(min-width: 901px)').matches;
+  if (desk) return [...panel.querySelectorAll<HTMLImageElement>('.sv-lbk-primary img, .sv-lbk-secondary img')];
+  // as many as the strip shows at once, and the next one, for a swipe
+  const strip = live?.querySelector<HTMLElement>('.sv-lbk-mobile-strip');
+  const seen = strip ? [...strip.querySelectorAll('figure')].filter((f) => (f as HTMLElement).offsetLeft - strip.offsetLeft < strip.clientWidth).length : 2;
+  return [...panel.querySelectorAll<HTMLImageElement>('.sv-lbk-mobile-strip img')].slice(0, Math.min(4, seen + 1));
+}
+
+/** Starts lazy photos already on the page downloading now, at the given priority. */
+export function fetchNow(imgs: HTMLImageElement[], priority: 'high' | 'low') {
+  for (const im of imgs) {
+    if (im.loading !== 'lazy') continue;
+    im.fetchPriority = priority;
+    im.loading = 'eager';
+  }
+}
+
+/** Fetches a photo that isn't on the page yet (the drawer's, another filter's), with the same srcset and sizes
+ *  its <img> will have, so the browser picks the same file and the <img> finds it ready. Each is fetched once. */
+const fetched = new Set<string>();
+export function fetchAhead(pics: { src: string; srcSet?: string; sizes?: string }[], priority: 'high' | 'low') {
+  for (const p of pics) {
+    const key = `${p.srcSet ?? p.src}|${p.sizes ?? ''}`;
+    if (fetched.has(key)) continue;
+    fetched.add(key);
+    const im = new Image();
+    im.fetchPriority = priority;
+    if (p.sizes) im.sizes = p.sizes;
+    if (p.srcSet) im.srcset = p.srcSet;
+    im.src = p.src;
+  }
+}
+
+/** Resolves once the photos are downloaded and decoded, or after `ms`, whichever is first. */
+export function whenReady(imgs: HTMLImageElement[], ms: number): Promise<void> {
+  if (!imgs.length || ms <= 0) return Promise.resolve();
+  const all = Promise.all(imgs.map((im) => im.decode().catch(() => {})));
+  return Promise.race([all.then(() => {}), new Promise<void>((r) => setTimeout(r, ms))]);
+}

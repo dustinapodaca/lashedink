@@ -36,6 +36,11 @@ export const SLOT = {
   svcFrame: '730px',
   portraitV2: '(max-width: 600px) 103vw, (max-width: 900px) 600px, 580px',
   studioV2: '(max-width: 900px) 90vw, 600px',
+  // D+ Services (2026-12-17, measured at 360 to 900): the hero's trio of arches on phones and tablets, a third of
+  // the width each and drawn about 37 to 39vw (cover); and the tab panels' swipe strip, 74vw a photo to 680px
+  // (drawn up to about 97vw), then at most 280px (drawn about 350px).
+  svcTrio: '40vw',
+  svcStripM: '(max-width: 680px) 97vw, 350px',
 } as const;
 
 // Responsive WebP for a photo the code names by its key (`/images/<folder>/<name>.jpg`, a name, not

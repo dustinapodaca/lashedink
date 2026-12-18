@@ -5,19 +5,24 @@ import { responsive, SLOT } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
 import { flushSync } from 'react-dom';
+import gsap from 'gsap';
 import { useSectionLinks } from './useSectionLinks';
 import {
   counterIn,
   drawerGapReset,
   drawerIn,
   drawerOut,
+  fetchAhead,
+  fetchNow,
   panelIn,
   panelOut,
+  panelPhotos,
   panelReset,
   placeInk,
   placePill,
   railIn,
   railOut,
+  whenReady,
 } from './servicesMotion';
 import {
   BEFORE_PREP,
@@ -26,6 +31,14 @@ import {
   type ServiceGroupData,
   type ServiceItemData,
 } from './servicesData';
+
+// A 1x1 transparent GIF, for the <source> of a photo CSS hides at that width, so the browser downloads nothing for it
+// there (2026-12-17: the Services hero's desktop arch was downloaded on phones, and the phone trio on desktop).
+const NO_PHOTO = 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7';
+
+// How long a toggle may wait for its photos to be decoded before it moves, from the click (2026-12-17). Fetched
+// ahead, they are ready well inside it; on a slow line the change goes ahead without them rather than stall.
+const READY_MS = 280;
 
 const RESULT_FILTERS = [
   { id: 'all', label: 'All' },
@@ -179,15 +192,42 @@ export default function ServicesExperience() {
     placeInk(btn.closest<HTMLElement>('.sv-hyb-tabs'), btn, true);
     const leaving = tabOut.current[grp.id] !== undefined;
     tabOut.current[grp.id] = svcId;
+    const t0 = performance.now();
+    fetchNow(panelPhotos(document.getElementById(svcId)), 'high');
     if (leaving) return; // already on its way out: the switch below picks up the latest choice
     panelOut(document.getElementById(shownId), dir, () => {
-      const to = tabOut.current[grp.id];
-      delete tabOut.current[grp.id];
-      tabMove.current = { grp: grp.id, dir: ids.indexOf(to) > ids.indexOf(shownId) ? 1 : -1, from: shownId, to };
-      // drawn at once, so the new panel starts arriving the moment the old one has gone
-      flushSync(() => setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: to })));
+      // the new panel's photos decoded first (fetched ahead, they usually already are), so none pops in
+      const photos = panelPhotos(document.getElementById(tabOut.current[grp.id]));
+      fetchNow(photos, 'high');
+      whenReady(photos, READY_MS - (performance.now() - t0)).then(() => {
+        const to = tabOut.current[grp.id];
+        delete tabOut.current[grp.id];
+        tabMove.current = { grp: grp.id, dir: ids.indexOf(to) > ids.indexOf(shownId) ? 1 : -1, from: shownId, to };
+        // drawn at once, so the new panel starts arriving the moment the old one has gone
+        flushSync(() => setTabsActiveByGroup((prev) => ({ ...prev, [grp.id]: to })));
+      });
     });
   };
+
+  // a pointer or focus reaching a tab: its photos start downloading at once
+  const tabIntent = (svcId: string) => fetchNow(panelPhotos(document.getElementById(svcId)), 'high');
+
+  // the photo drawer's first photos (all a wide screen shows, and one more), fetched as the pointer reaches its button
+  const DRAWER_FIRST = 5;
+  const drawerIntent = (svc: ServiceItemData) =>
+    fetchAhead(svc.photos.slice(0, DRAWER_FIRST).map((p) => responsive(p.src, SLOT.strip) as { src: string }), 'high');
+  const drawerT0 = useRef(0);
+
+  // a filter's first photos, fetched as the pointer reaches its pill
+  const RAIL_FIRST = 6;
+  const railIntent = (id: 'all' | 'lashes' | 'brows' | 'lips', priority: 'high' | 'low' = 'high') =>
+    fetchAhead(
+      (id === 'all' ? RECENT_RESULTS : RECENT_RESULTS.filter((r) => r.category === id))
+        .slice(0, RAIL_FIRST)
+        .map((r) => responsive(r.src, SLOT.baDplus) as { src: string }),
+      priority
+    );
+  const railT0 = useRef(0);
 
   const toggleDrawer = (svcId: string, open: boolean, panel: HTMLElement | null) => {
     if (open) {
@@ -207,6 +247,7 @@ export default function ServicesExperience() {
       return;
     }
     drawerMove.current = svcId;
+    drawerT0.current = performance.now();
     setExpandedLookbookStrip((prev) => ({ ...prev, [svcId]: true }));
   };
 
@@ -216,6 +257,8 @@ export default function ServicesExperience() {
     placePill(filterWrapRef.current, btn, true);
     const leaving = railPending.current !== null;
     railPending.current = id;
+    railT0.current = performance.now();
+    railIntent(id);
     if (leaving) return;
     railOut(railRef.current, () => {
       const to = railPending.current ?? id;
@@ -259,16 +302,74 @@ export default function ServicesExperience() {
     const id = drawerMove.current;
     if (!id) return;
     drawerMove.current = null;
-    drawerIn(document.getElementById(id)?.querySelector<HTMLElement>('.sv-lbk-drawer') ?? null);
+    const drawer = document.getElementById(id)?.querySelector<HTMLElement>('.sv-lbk-drawer') ?? null;
+    if (!drawer) return;
+    // held folded (as drawerIn starts it) until its first photos are decoded, then it opens
+    const photos = [...drawer.querySelectorAll<HTMLImageElement>('.sv-drawer-strip img')].slice(0, DRAWER_FIRST);
+    if (photos.every((im) => im.complete && im.naturalWidth)) return drawerIn(drawer);
+    gsap.set(drawer, { height: 0, marginTop: 0, paddingTop: 0, overflow: 'hidden', autoAlpha: 0 });
+    if (drawer.parentElement) gsap.set(drawer.parentElement, { rowGap: 0 });
+    whenReady(photos, READY_MS - (performance.now() - drawerT0.current)).then(() => {
+      if (drawer.isConnected) drawerIn(drawer);
+    });
   }, [expandedLookbookStrip]);
 
   // a new filter: the rail starts at its first photo and the new set comes in
   useLayoutEffect(() => {
     if (!railMove.current) return;
     railMove.current = false;
-    if (railRef.current) railRef.current.scrollLeft = 0;
-    railIn(railRef.current);
+    const rail = railRef.current;
+    if (!rail) return;
+    rail.scrollLeft = 0;
+    // the photos in view come in once they're decoded (held hidden, as railIn starts them, until then)
+    const right = rail.getBoundingClientRect().right;
+    const vis = [...rail.querySelectorAll<HTMLElement>('.sv-rail-row > figure')].filter((f) => f.getBoundingClientRect().left < right);
+    const photos = vis.flatMap((f) => [...f.querySelectorAll<HTMLImageElement>('img')]);
+    fetchNow(photos, 'high');
+    if (photos.every((im) => im.complete && im.naturalWidth)) return railIn(rail);
+    gsap.set(vis, { autoAlpha: 0 });
+    whenReady(photos, READY_MS - (performance.now() - railT0.current)).then(() => railIn(rail));
   }, [resultFilter]);
+
+  // Photos for the toggles fetched ahead, at low priority, once the page has loaded and a section is within a screen
+  // of view: each group's other tabs, and each filter's first photos. Not on Save-Data.
+  useEffect(() => {
+    if (groups !== 'lookbook-tabs' && groups !== 'lookbook-deck') return;
+    const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (conn?.saveData) return;
+    let io: IntersectionObserver | null = null;
+    let idle = 0;
+    const start = () => {
+      io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            io?.unobserve(e.target);
+            if (e.target.id === 'results') {
+              RESULT_FILTERS.forEach((f) => railIntent(f.id, 'low'));
+              continue;
+            }
+            e.target.querySelectorAll<HTMLElement>('.sv-hyb-panel[hidden]').forEach((panel) => fetchNow(panelPhotos(panel), 'low'));
+          }
+        },
+        { rootMargin: '100% 0px' }
+      );
+      document.querySelectorAll('.sv-lbk-band, #results.sv-results-rail').forEach((el) => io?.observe(el));
+    };
+    const ric = 'requestIdleCallback' in window; // not in older Safari
+    const later = () => {
+      idle = ric ? window.requestIdleCallback(start, { timeout: 2000 }) : window.setTimeout(start, 600);
+    };
+    if (document.readyState === 'complete') later();
+    else window.addEventListener('load', later, { once: true });
+    return () => {
+      window.removeEventListener('load', later);
+      if (ric) window.cancelIdleCallback(idle);
+      else window.clearTimeout(idle);
+      io?.disconnect();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [groups]);
 
   useEffect(() => {
     baPausedRef.current = baPaused;
@@ -797,14 +898,18 @@ export default function ServicesExperience() {
             </div>
             <div className="sv-split-visual" aria-hidden="true">
               <div className="arch sv-split-arch">
+                {/* hidden at 900px and under (CSS), where these sources hand the browser nothing to download */}
                 {SERVICE_GROUPS.map((grp) => (
-                  <img
-                    key={grp.id}
-                    {...responsive(grp.coverImage, SLOT.menuPic)}
-                    alt={grp.coverAlt}
-                    className={heroPreview === grp.id ? 'on' : ''}
-                    loading="eager"
-                  />
+                  <picture key={grp.id}>
+                    <source media="(max-width: 900px)" srcSet={NO_PHOTO} />
+                    <img
+                      {...responsive(grp.coverImage, SLOT.menuPic)}
+                      alt={grp.coverAlt}
+                      className={heroPreview === grp.id ? 'on' : ''}
+                      loading="eager"
+                      fetchPriority={grp.id === SERVICE_GROUPS[0].id ? 'high' : 'low'}
+                    />
+                  </picture>
                 ))}
               </div>
             </div>
@@ -812,7 +917,11 @@ export default function ServicesExperience() {
               {SERVICE_GROUPS.map((grp) => (
                 <a key={grp.id} className="sv-trio-tile" href={`#${grp.id}`}>
                   <div className="arch sv-trio-arch">
-                    <img {...responsive(grp.coverImage, SLOT.strip)} alt={grp.coverAlt} loading="eager" />
+                    {/* phones and tablets only (CSS): on wider screens this source downloads nothing */}
+                    <picture>
+                      <source media="(min-width: 901px)" srcSet={NO_PHOTO} />
+                      <img {...responsive(grp.coverImage, SLOT.svcTrio)} alt={grp.coverAlt} loading="eager" />
+                    </picture>
                   </div>
                   <span>{grp.name}</span>
                 </a>
@@ -982,6 +1091,9 @@ export default function ServicesExperience() {
                             aria-selected={isSelected}
                             className="sv-hyb-tab"
                             onClick={(e) => switchTab(grp, svc.id, e.currentTarget)}
+                            onPointerEnter={() => tabIntent(svc.id)}
+                            onPointerDown={() => tabIntent(svc.id)}
+                            onFocus={() => tabIntent(svc.id)}
                           >
                             <span>{svc.name}</span>
                             <BrandDot className="sv-hyb-dot" />
@@ -1006,6 +1118,9 @@ export default function ServicesExperience() {
                           aria-selected={isSelected}
                           className="sv-deck-card"
                           onClick={(e) => switchTab(grp, svc.id, e.currentTarget)}
+                          onPointerEnter={() => tabIntent(svc.id)}
+                          onPointerDown={() => tabIntent(svc.id)}
+                          onFocus={() => tabIntent(svc.id)}
                         >
                           <span className="sv-deck-thumb" aria-hidden="true">
                             <img {...responsive(thumb.src, SLOT.strip)} alt="" loading="lazy" />
@@ -1057,6 +1172,9 @@ export default function ServicesExperience() {
                               className="btn btn-line sv-gallery-btn"
                               aria-expanded={stripOpen}
                               onClick={(e) => toggleDrawer(svc.id, stripOpen, e.currentTarget.closest('article'))}
+                              onPointerEnter={() => drawerIntent(svc)}
+                              onPointerDown={() => drawerIntent(svc)}
+                              onFocus={() => drawerIntent(svc)}
                             >
                               {stripOpen ? 'Hide photos' : `See all ${photoCountLabel(svc.photos.length)}`}
                             </button>
@@ -1100,7 +1218,7 @@ export default function ServicesExperience() {
                               data-cap={svc.name}
                               aria-label={`Enlarge: ${p.alt}`}
                             >
-                              <img {...responsive(p.src, SLOT.strip)} alt={p.alt} loading="lazy" />
+                              <img {...responsive(p.src, SLOT.svcStripM)} alt={p.alt} loading="lazy" />
                               <ZoomIcon />
                             </button>
                           </figure>
@@ -1149,7 +1267,11 @@ export default function ServicesExperience() {
                                   data-cap={svc.name}
                                   aria-label={`Enlarge: ${p.alt}`}
                                 >
-                                  <img {...responsive(p.src, SLOT.strip)} alt={p.alt} loading="lazy" />
+                                  <img
+                                    {...responsive(p.src, SLOT.strip)}
+                                    alt={p.alt}
+                                    loading={pIdx < DRAWER_FIRST ? 'eager' : 'lazy'}
+                                  />
                                   <ZoomIcon />
                                 </button>
                               </figure>
@@ -2034,6 +2156,9 @@ export default function ServicesExperience() {
                       className="sv-filter-pill"
                       aria-pressed={resultFilter === f.id}
                       onClick={(e) => switchFilter(f.id, e.currentTarget)}
+                      onPointerEnter={() => railIntent(f.id)}
+                      onPointerDown={() => railIntent(f.id)}
+                      onFocus={() => railIntent(f.id)}
                     >
                       {f.label}
                     </button>
@@ -2077,8 +2202,10 @@ export default function ServicesExperience() {
           </div>
           <div className="sv-rail-track" ref={railRef}>
             <div className="sv-rail-row">
-              {filteredResults.map((item, idx) => (
-                <figure key={`rail-${idx}`}>
+              {/* keyed by photo, so a photo in both sets keeps its loaded <img> and a new one gets a fresh one (an
+                  <img> reused for another photo kept showing the old one until the new one arrived) */}
+              {filteredResults.map((item) => (
+                <figure key={item.src}>
                   <button
                     type="button"
                     className="zoom"
