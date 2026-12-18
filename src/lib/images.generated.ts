@@ -224,6 +224,24 @@ export const IMAGES: Record<string, ImageEntry> = {
     "width": 1440,
     "height": 1440
   },
+  "/images/picks/brow-tint-full-face.jpg": {
+    "src": "/images/opt/picks-brow-tint-full-face-1200.56d03cc5.webp",
+    "srcSet": "/images/opt/picks-brow-tint-full-face-480.62f7a72b.webp 480w, /images/opt/picks-brow-tint-full-face-800.0786977c.webp 800w, /images/opt/picks-brow-tint-full-face-1200.56d03cc5.webp 1200w, /images/opt/picks-brow-tint-full-face-1600.33bc63a2.webp 1600w, /images/opt/picks-brow-tint-full-face-1892.9ce5870f.webp 1892w",
+    "width": 1892,
+    "height": 1950
+  },
+  "/images/picks/brows-mapping-flip.jpg": {
+    "src": "/images/opt/picks-brows-mapping-flip-1200.7ddd40e6.webp",
+    "srcSet": "/images/opt/picks-brows-mapping-flip-480.3048ebaa.webp 480w, /images/opt/picks-brows-mapping-flip-800.f76c2d7a.webp 800w, /images/opt/picks-brows-mapping-flip-1200.7ddd40e6.webp 1200w, /images/opt/picks-brows-mapping-flip-1210.473a7eb6.webp 1210w",
+    "width": 1210,
+    "height": 1613
+  },
+  "/images/picks/brows-mapping.jpg": {
+    "src": "/images/opt/picks-brows-mapping-1200.80fff176.webp",
+    "srcSet": "/images/opt/picks-brows-mapping-480.65ddb660.webp 480w, /images/opt/picks-brows-mapping-800.d028e596.webp 800w, /images/opt/picks-brows-mapping-1200.80fff176.webp 1200w, /images/opt/picks-brows-mapping-1210.fb834f59.webp 1210w",
+    "width": 1210,
+    "height": 1613
+  },
   "/images/picks/brows-upward.jpg": {
     "src": "/images/opt/picks-brows-upward-1200.32a7bcf5.webp",
     "srcSet": "/images/opt/picks-brows-upward-480.2efef51e.webp 480w, /images/opt/picks-brows-upward-800.f81f5a16.webp 800w, /images/opt/picks-brows-upward-1200.32a7bcf5.webp 1200w, /images/opt/picks-brows-upward-1440.7c646a0a.webp 1440w",
@@ -925,6 +943,12 @@ export const IMAGES: Record<string, ImageEntry> = {
     "srcSet": "/images/opt/instagram-lashes-lash-03-480.32159663.webp 480w, /images/opt/instagram-lashes-lash-03-800.56f6eae3.webp 800w, /images/opt/instagram-lashes-lash-03-929.b39ded4d.webp 929w",
     "width": 929,
     "height": 928
+  },
+  "/images/instagram/lashes/lash-04.jpg": {
+    "src": "/images/opt/instagram-lashes-lash-04-820.23fe99ac.webp",
+    "srcSet": "/images/opt/instagram-lashes-lash-04-480.9d2ec673.webp 480w, /images/opt/instagram-lashes-lash-04-800.669ced77.webp 800w, /images/opt/instagram-lashes-lash-04-820.23fe99ac.webp 820w",
+    "width": 820,
+    "height": 819
   },
   "/images/instagram/lashes/lash-05.jpg": {
     "src": "/images/opt/instagram-lashes-lash-05-820.6cafc4ed.webp",

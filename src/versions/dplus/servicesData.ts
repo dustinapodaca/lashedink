@@ -196,15 +196,12 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     factLine: '',
     coverImage: '/images/tati/microblading-cover.jpg',
     coverAlt: 'Microblading before and after, full face',
-    // Services hero arch: Home's Brows & lashes photo, 2 of 6 in its results row (owner, 2026-12-17; was
-    // microblading-cover). Framed on the front brow (owner): shown from the photo's left edge, zoomed 1.49x about the
-    // brow's middle, turned 3deg clockwise to flatten it and moved a little left (owner, 2026-12-17: "left a tad and
-    // rotate a tad"), so more of the brow fits: 47 of 50 points along it inside the arch, was 45. A bigger turn fits
-    // less, because the rotated photo has to keep covering the arch's bottom-left corner.
-    heroImage: '/images/picks/brows-upward.jpg',
-    heroAlt: 'Brows and lash extensions, close-up of a client looking up',
-    heroPos: '0% 50%',
-    heroZoom: { transform: 'translate(12.35%, -16.34%) rotate(3deg) scale(1.49)', origin: '36.64% 62.5%' },
+    // Services hero arch: the owner's photo of a mapped brow (2026-12-17), assets/images-src/picks/brows-mapping.jpg,
+    // cropped to 3:4 from 330,0 to 1540,1613 of the 1954x1950 original: both brows and eyes and the nose (owner asked
+    // for more of her face), stopping above the Lashed.Ink watermark at the bottom. Was Home's brows-upward, zoomed
+    // and turned. Home's hero Brows arch shows the same photo mirrored (brows-mapping-flip).
+    heroImage: '/images/picks/brows-mapping.jpg',
+    heroAlt: 'Brows mapped with white lines, client with her eyes closed',
     services: [
       {
         id: 'microblading',
@@ -352,6 +349,10 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: true,
         facts: [],
         photos: [
+          // Big arch = brow lamination (Instagram lash-04, framed from its left edge so the whole brow fits), small =
+          // brow tint, a new photo from the owner (2026-12-17)
+          { src: '/images/instagram/lashes/lash-04.jpg', alt: 'Laminated brows and lash extensions, close-up', archPos: '0% 50%' },
+          { src: '/images/picks/brow-tint-full-face.jpg', alt: 'Brow tint and lash extensions, full face' },
           { src: '/images/tati/tint-header.jpg', alt: 'Brow tint and lashes, before and after' },
           { src: '/images/tati/tint-1.jpg', alt: 'Brow tint before and after, full face' },
           { src: '/images/tati/tint-2.jpg', alt: 'Brow lamination and lashes, before and after' },
