@@ -3,14 +3,14 @@
 ## Warmer words: hero line, Tatiana section, About bio (2026-12-17, branch `v4`)
 
 The owner found the hero line cold, and sent the bio Tati liked (her own text, screenshot 2026-12-17). Her bio is
-rewritten plain in her voice: kept her more than five years, her range from soft and natural to bold and dramatic, and
+rewritten plain in her voice: kept her more than seven years, her range from soft and natural to bold and dramatic, and
 why she does it (helping people feel confident); left out "recognition as a top beauty specialist" and "proven track
 record" until there's something to point to. The full version is on About; Home's Tatiana section has a short one.
 `current` stays the default on all three until the owner picks. Undo tag `safe-2026-12-17-before-warm-copy`.
 
 | Param | Values | Default | What each is |
 |---|---|---|---|
-| `herocopy` (Home) | `current` \| `warm` \| `welcome` \| `together` | `current` | The line under "Shaped to you.": `warm` "I'm Tatiana Herran, a licensed esthetician in Denver. Soft and natural or bold, I'll help you find the look that feels like you." (`http://localhost:3000/?herocopy=warm`), `welcome` "Hi, I'm Tati. For more than five years I've helped people feel confident with lashes, brows and lips made for their features." (`http://localhost:3000/?herocopy=welcome`), `together` "I'm Tati, a licensed esthetician in Denver. Tell me what you love and what you'd change, and we'll plan your look together." (`http://localhost:3000/?herocopy=together`). Same line count as current at 390 (3) and 1440 (2). In the option bar under Hero, "Line". |
+| `herocopy` (Home) | `current` \| `warm` \| `welcome` \| `together` | `current` | The line under "Shaped to you.": `warm` "I'm Tatiana Herran, a licensed esthetician in Denver. Soft and natural or bold, I'll help you find the look that feels like you." (`http://localhost:3000/?herocopy=warm`), `welcome` "Hi, I'm Tati. For more than seven years I've helped people feel confident with lashes, brows and lips made for their features." (`http://localhost:3000/?herocopy=welcome`), `together` "I'm Tati, a licensed esthetician in Denver. Tell me what you love and what you'd change, and we'll plan your look together." (`http://localhost:3000/?herocopy=together`). Same line count as current at 390 (3) and 1440 (2). In the option bar under Hero, "Line". |
 | `tati` (Home) | `current` \| `tati` | `current` | Tatiana Herran section's two paragraphs: `tati` is the short version of Tati's bio (`http://localhost:3000/?tati=tati`). Option bar: Tatiana, "Text". |
 | `bio` (About) | `current` \| `tati` | `current` | The two paragraphs under "One artist, private studio...": `tati` is Tati's bio, two even paragraphs so the desktop columns match (`http://localhost:3000/about?bio=tati`). Dock: "Bio" (shows with the Manifesto story). |
 

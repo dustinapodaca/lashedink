@@ -94,12 +94,12 @@ export const QUOTE_MARK_OPTIONS = Object.keys(QUOTE_MARK) as QuoteMark[];
 const QUOTE_MARK_DEFAULT: QuoteMark = 'q3'; // owner picked Small taupe, 2026-12-17 (was current, black)
 
 // The line under the hero headline (2026-12-17), for the owner to compare at /?herocopy=current|warm|welcome|together.
-// The owner found the current line cold. current stays the default until the owner picks. "More than five years"
-// comes from Tati's own bio text (2026-12-17).
+// The owner found the current line cold. current stays the default until the owner picks. "More than seven years"
+// is from the owner (2026-12-17); Tati's bio text said over 5 when she wrote it.
 export const HERO_COPY = {
   current: 'I’m Tatiana Herran, a licensed esthetician. Lash extensions book online; permanent makeup begins with a free consultation.',
   warm: 'I’m Tatiana Herran, a licensed esthetician in Denver. Soft and natural or bold, I’ll help you find the look that feels like you.',
-  welcome: 'Hi, I’m Tati. For more than five years I’ve helped people feel confident with lashes, brows and lips made for their features.',
+  welcome: 'Hi, I’m Tati. For more than seven years I’ve helped people feel confident with lashes, brows and lips made for their features.',
   together: 'I’m Tati, a licensed esthetician in Denver. Tell me what you love and what you’d change, and we’ll plan your look together.',
 } as const;
 export type HeroCopy = keyof typeof HERO_COPY;
@@ -115,7 +115,7 @@ const TATI_COPY = {
     'Whether you want a soft classic set or full-density brows and lip blush, I map every service to your natural features and skin type so the healed work holds up cleanly.',
   ],
   tati: [
-    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions, with more than five years behind me. What I love most is helping people feel confident in their own features.',
+    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions, with more than seven years behind me. What I love most is helping people feel confident in their own features.',
     'I work anywhere from soft and natural to bold and dramatic. Every appointment is one-on-one in my private studio, and every look is planned around your face, so it still looks like you.',
   ],
 } as const;

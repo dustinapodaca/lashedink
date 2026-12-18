@@ -22,7 +22,7 @@ export const ABOUT_BIO = {
     'Every lash set is mapped to your eye shape and natural lash health, and every permanent makeup service starts with a free consultation so we can look at your skin, tone and any older work before booking.',
   ],
   tati: [
-    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions. I’ve been doing this work for more than five years, and the part I love most is the people: helping someone feel confident in their own face.',
+    'I’m a licensed esthetician in Denver, specializing in permanent makeup and eyelash extensions. I’ve been doing this work for more than seven years, and the part I love most is the people: helping someone feel confident in their own face.',
     'I can take you anywhere from soft and natural to bold and dramatic. Lash sets are mapped to your eye shape and natural lashes, and permanent makeup starts with a free consultation, where we look at your skin, tone and any older work together.',
   ],
 } as const;
