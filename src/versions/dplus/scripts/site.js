@@ -124,7 +124,9 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
     first made, and the photo on the page stays where it is throughout (owner, 2026-12-16). Reduced motion: fades. */
  const G=window.gsap,E='power4.out';let busy=null;
  const thumbOf=b=>b&&b.querySelector('img');
- const onScreen=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth};
+ const onScreen=el=>{if(!el)return false;const r=el.getBoundingClientRect();if(!(r.width>0&&r.bottom>0&&r.top<innerHeight&&r.right>0&&r.left<innerWidth))return false;
+  /* scrolled out of its row entirely (or all but a sliver): no shape to land on, so the photo sinks and fades instead */
+  for(let e=el.parentElement;e&&e!==d.body;e=e.parentElement){if(getComputedStyle(e).overflowX==='visible')continue;const R=e.getBoundingClientRect();if(Math.min(r.right,R.right)-Math.max(r.left,R.left)<24)return false}return true};
  /* the transform and clip that put the lightbox photo exactly over the thumbnail, cropped as the thumbnail crops it.
     The picture may sit inside a larger box (phones letterbox a tall photo), so the sums use the picture itself. */
  function over(t){const B=img.getBoundingClientRect(),nw=img.naturalWidth,nh=img.naturalHeight;if(!B.width||!B.height||!nw)return null;
@@ -135,9 +137,16 @@ if(lb){const img=lb.querySelector('#lbImg'),cap=lb.querySelector('#lbCap');let s
   /* a thumbnail drawn larger than its frame (Info's Finding the studio photo is scaled up inside it) is cropped to the
      frame too, and takes its corners from the first box around it that is rounded (owner, 2026-12-16) */
   const fr=t.closest('.zoom,.arch')||t,F=fr.getBoundingClientRect();
-  const fl=Math.max(0,F.left-T.left)/s,ft=Math.max(0,F.top-T.top)/s,fri=Math.max(0,T.right-F.right)/s,fb=Math.max(0,T.bottom-F.bottom)/s;
-  let rad=0;for(let e=fr,n=0;e&&n<3&&!rad;e=e.parentElement,n++)rad=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;rad=rad||12;
-  return{x:T.left-(B.left+l*s),y:T.top-(B.top+tp*s),scale:s,clipPath:`inset(${tp+ft}px ${r+fri}px ${bt+fb}px ${l+fl}px round ${rad/s}px)`}}
+  /* a photo half hidden past the edge of a sideways row (the last one showing in a services strip) is cropped to the part
+     that shows, so closing lands on exactly what the page shows and nothing snaps off at the end; the cut edge is
+     square, as the row draws it (owner's recording, 2026-12-17) */
+  let cL=F.left,cT=F.top,cR=F.right,cB=F.bottom;const cut={l:0,t:0,r:0,b:0};
+  for(let e=fr.parentElement;e&&e!==d.body;e=e.parentElement){const cs=getComputedStyle(e),ox=cs.overflowX!=='visible',oy=cs.overflowY!=='visible';if(!ox&&!oy)continue;const R=e.getBoundingClientRect();
+   if(ox){if(R.left>cL){cL=R.left;cut.l=1}if(R.right<cR){cR=R.right;cut.r=1}}if(oy){if(R.top>cT){cT=R.top;cut.t=1}if(R.bottom<cB){cB=R.bottom;cut.b=1}}}
+  const fl=Math.max(0,cL-T.left)/s,ft=Math.max(0,cT-T.top)/s,fri=Math.max(0,T.right-cR)/s,fb=Math.max(0,T.bottom-cB)/s;
+  let rad=0;for(let e=fr,n=0;e&&n<3&&!rad;e=e.parentElement,n++)rad=parseFloat(getComputedStyle(e).borderTopLeftRadius)||0;rad=(rad||12)/s;
+  const cr=(a,b)=>a||b?0:rad;
+  return{x:T.left-(B.left+l*s),y:T.top-(B.top+tp*s),scale:s,clipPath:`inset(${tp+ft}px ${r+fri}px ${bt+fb}px ${l+fl}px round ${cr(cut.t,cut.l)}px ${cr(cut.t,cut.r)}px ${cr(cut.b,cut.r)}px ${cr(cut.b,cut.l)}px)`}}
  const rest=()=>`inset(0px 0px 0px 0px round ${parseFloat(getComputedStyle(img).borderTopLeftRadius)||0}px)`;
  const chrome=()=>[lb.querySelector('.lb-top'),lb.querySelector('.lb-nav')];
  function openLb(){
