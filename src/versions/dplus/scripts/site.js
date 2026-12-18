@@ -70,6 +70,28 @@ const els=[...d.querySelectorAll('.rule.draw,.rise,.bigword,.stars')];
 if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'))}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}
 
+/* Sideways rows (owner's phone recording, 2026-12-17): browsers start a lazy photo only when it nears the screen top to
+   bottom, never sideways inside a scrolling row, so the photos past a row's right edge (the results marquee, the
+   Instagram row, the services strips) waited until they were sliding in and showed as blank sand first. Once the page
+   is idle, every sideways-scrolling row holding lazy photos is found (rows hidden for now included, like the other
+   services' strips); when one comes within a screen of view, all its photos load and decode (at the browser's own priority, which puts the
+   ones on screen first). */
+{const idle=window.requestIdleCallback||(f=>setTimeout(f,200));
+ const start=()=>{if(!('IntersectionObserver' in window))return;
+  const rails=new Set();
+  d.querySelectorAll('img[loading="lazy"]').forEach(im=>{for(let p=im.parentElement;p&&p!==d.body;p=p.parentElement){const o=getComputedStyle(p).overflowX;if(o==='auto'||o==='scroll'){rails.add(p);break}}});
+  if(!rails.size)return;
+  /* a short row (the Instagram row, the results marquee: 16 photos or fewer) loads whole; a long one (a service's strip
+     can hold 40) loads two and a half widths ahead of where it's scrolled, and further as it's swiped */
+  const go=im=>{im.loading='eager';im.decode().catch(()=>{})};
+  const ahead=r=>{const x=r.getBoundingClientRect().left,lim=r.clientWidth*2.5;
+    r.querySelectorAll('img[loading="lazy"]').forEach(im=>{if(im.getBoundingClientRect().left-x<lim)go(im)})};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const r=e.target;io.unobserve(r);
+    if(r.querySelectorAll('img').length<=16){r.querySelectorAll('img[loading="lazy"]').forEach(go);return}
+    ahead(r);let q=0;r.addEventListener('scroll',()=>{if(q)return;q=requestAnimationFrame(()=>{q=0;ahead(r)})},{passive:true})}),{rootMargin:'100% 0px'});
+  rails.forEach(r=>io.observe(r))};
+ if(d.readyState==='complete')idle(start);else addEventListener('load',()=>idle(start),{once:true})}
+
 /* the nav and the pull-back all read the same scroll frame (the side thread was removed 2026-12-07) */
 const pulls=[...d.querySelectorAll('[data-pull]')];
 let ticking=false;
