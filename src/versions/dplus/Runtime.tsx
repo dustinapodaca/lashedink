@@ -22,14 +22,21 @@ export default function Runtime({ page, gsap, site }: { page: string | null; gsa
   useEffect(() => {
     if (window.__lashedRuntime) return; // React dev mode runs effects twice
     window.__lashedRuntime = true;
+    // All the files download at once (2026-12-17; they used to load one after another, three or four round trips
+    // after the page appeared, each one holding up the lift of the page-transition cover). They still run in the
+    // same order: GSAP, the shared script, the page transition, the page's own.
+    const gsapP = gsap ? Promise.all([import('gsap'), import('gsap/ScrollTrigger')]) : null;
+    const siteP = site ? import('./scripts/site.js') : null;
+    const ptP = import('./scripts/pt.js');
+    const pageP = page && PAGES[page] ? PAGES[page]() : null;
     (async () => {
-      if (gsap) {
-        const [{ gsap: g }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+      if (gsapP) {
+        const [{ gsap: g }, { ScrollTrigger }] = await gsapP;
         Object.assign(window, { gsap: g, ScrollTrigger });
       }
-      if (site) (await import('./scripts/site.js')).default();
-      (await import('./scripts/pt.js')).default();
-      if (page && PAGES[page]) (await PAGES[page]()).default();
+      if (siteP) (await siteP).default();
+      (await ptP).default();
+      if (pageP) (await pageP).default();
     })();
   }, [page, gsap, site]);
   return null;

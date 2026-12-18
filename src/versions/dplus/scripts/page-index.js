@@ -42,7 +42,10 @@ if(reduce||!window.gsap)return;
 const igRow=document.getElementById('igRow');
 if(!igRow)return;
 const track=igRow.parentElement;
-igRow.innerHTML+=igRow.innerHTML;
+/* the second copy for the loop is added after the first (2026-12-17): innerHTML+= rebuilt every tile, so photos already
+   shown were thrown away and decoded again. It is parsed in a <template>, not cloned: a cloned <img> gets its src before
+   its loading="lazy", so all the copies downloaded at once, 7,600px above the row */
+{const t=document.createElement('template');t.innerHTML=igRow.innerHTML;igRow.appendChild(t.content)}
 const n=igRow.children.length/2;
 igRow.querySelectorAll('a').forEach((a,i)=>{if(i>=n){a.setAttribute('aria-hidden','true');a.tabIndex=-1}});
 track.classList.add('ig-on');

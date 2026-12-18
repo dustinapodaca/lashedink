@@ -19,3 +19,11 @@
   for = "/images/opt/*"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# The logos and marks in /assets (wordmarks, the page-cover logo, the menu marks) are on every page but their names
+# carry no content hash, so they can't be cached forever like /images/opt (2026-12-17). For an hour the browser uses
+# its copy without asking; after that it still shows its copy at once and checks for a newer one in the background.
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, stale-while-revalidate=604800"

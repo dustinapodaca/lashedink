@@ -7,7 +7,7 @@ import { responsive, SLOT, srcSetUpTo } from '@/lib/responsive';
 import BrandDot from '@/components/BrandDot';
 import InstagramIcon from '@/components/InstagramIcon';
 import ServicesReel, { REEL_BG, REEL_BG_DEFAULT, REEL_BG_OPTIONS, type ReelBg } from './ServicesReel';
-import OptionBar from './OptionBar';
+import dynamic from 'next/dynamic';
 import ServicesRows, { ROWS_EDGE, ROWS_EDGE_DEFAULT, ROWS_EDGE_OPTIONS, type RowsEdge } from './ServicesRows';
 import { FOOT_BG, FOOT_BG_DEFAULT, FOOT_BG_KEY, FOOT_BG_OPTIONS, type FootBg } from '@/lib/footBg';
 import { CINEMA_PARAM, CINEMA_PHOTOS, CINEMA_PHOTO_KEYS, pickCinemaKey, type CinemaPhotoKey, type CinemaService } from './cinemaPhotos';
@@ -417,6 +417,19 @@ declare global {
     __heroEnd?: number;
   }
 }
+
+// The hero's side arches as drawn (measured 2026-12-17): about 29vw on phones (the badges), 21vw from there to 1380px,
+// then 290px. SLOT.arch (80vw on phones) had 3x phones download the 1200px files for 109px arches.
+const HERO_SIDE_SIZES = '(max-width: 600px) 29vw, (max-width: 1380px) 21vw, 290px';
+
+// The options bar only shows for a link with an option in it (the owner's and the client's comparisons), so it and its
+// CSS download then, not for every visitor (2026-12-17).
+const OptionBar = dynamic(() => import('./OptionBar'), { ssr: false });
+
+// The results marquee's tiles are all one size (measured 2026-12-17): 312px at 390, 353px at 768, 380px at 1024, 420px
+// from about 1140px. The wide/half/third slots asked for 90vw, 72vw or 44vw on phones, so some tiles came too big and
+// the 44vw ones too small (soft).
+const RESULTS_TILE_SIZES = '(max-width: 600px) 80vw, (max-width: 900px) 46vw, (max-width: 1140px) 37vw, 420px';
 
 export default function HomeExperience({ instagramSlot }: { instagramSlot: React.ReactNode }) {
   const [hero, setHero] = useState<HeroOpt>(DEFAULTS.hero);
@@ -1269,7 +1282,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 <figure className="hl-side" data-side="l">
                   <div className="arch">
                     <img
-                      {...responsive('/images/picks/hero-brows.jpg', SLOT.arch)}
+                      {...responsive('/images/picks/hero-brows.jpg', HERO_SIDE_SIZES)}
                       alt="Laminated brow and lash extensions close-up"
                       style={{ objectPosition: '42% 48%' }}
                     />
@@ -1280,7 +1293,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                 <figure className="hl-side" data-side="r">
                   <div className="arch">
                     <img
-                      {...responsive('/images/d/lash-cover.jpg', SLOT.arch)}
+                      {...responsive('/images/d/lash-cover.jpg', HERO_SIDE_SIZES)}
                       alt="Classic lash extensions close-up on a brown eye"
                       style={{ objectPosition: '50% 45%' }}
                     />
@@ -1290,11 +1303,17 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               </div>
               <div className="hl-media" aria-hidden="true">
                 <div className="hl-rise">
+                  {/* Tati's photo is the hero's largest image and the intro waits for it on phones, so it downloads first
+                      (2026-12-17). React preloads plain <img>s itself but not one inside <picture>, so the two preloads
+                      are written here (React moves them into <head> because they have an href; browsers use the srcset), each for the widths its <source> or <img> serves. */}
+                  <link rel="preload" as="image" href={responsive('/images/d/band-mirror.jpg').src} media="(max-width: 860px)" imageSizes={SLOT.heroDplus} imageSrcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} fetchPriority="high" />
+                  <link rel="preload" as="image" href={responsive('/images/d/band-mirror.jpg').src} media="(min-width: 861px)" imageSizes={SLOT.heroDplus} imageSrcSet={responsive('/images/d/band-mirror.jpg', SLOT.heroDplus).srcSet} fetchPriority="high" />
                   <picture>
                     <source media="(max-width: 860px)" sizes={SLOT.heroDplus} srcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} />
                     <img
                       {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)}
                       alt="Tatiana Herran placing lash extensions in her studio"
+                      fetchPriority="high"
                     />
                   </picture>
                 </div>
@@ -1346,11 +1365,17 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               </div>
               <div className="hl-media" aria-hidden="true">
                 <div className="hl-rise">
+                  {/* Tati's photo is the hero's largest image and the intro waits for it on phones, so it downloads first
+                      (2026-12-17). React preloads plain <img>s itself but not one inside <picture>, so the two preloads
+                      are written here (React moves them into <head> because they have an href; browsers use the srcset), each for the widths its <source> or <img> serves. */}
+                  <link rel="preload" as="image" href={responsive('/images/d/band-mirror.jpg').src} media="(max-width: 860px)" imageSizes={SLOT.heroDplus} imageSrcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} fetchPriority="high" />
+                  <link rel="preload" as="image" href={responsive('/images/d/band-mirror.jpg').src} media="(min-width: 861px)" imageSizes={SLOT.heroDplus} imageSrcSet={responsive('/images/d/band-mirror.jpg', SLOT.heroDplus).srcSet} fetchPriority="high" />
                   <picture>
                     <source media="(max-width: 860px)" sizes={SLOT.heroDplus} srcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} />
                     <img
                       {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)}
                       alt="Tatiana Herran placing lash extensions in her studio"
+                      fetchPriority="high"
                     />
                   </picture>
                 </div>
@@ -1412,11 +1437,17 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
               </div>
               <div className="hl-media" aria-hidden="true">
                 <div className="hl-rise">
+                  {/* Tati's photo is the hero's largest image and the intro waits for it on phones, so it downloads first
+                      (2026-12-17). React preloads plain <img>s itself but not one inside <picture>, so the two preloads
+                      are written here (React moves them into <head> because they have an href; browsers use the srcset), each for the widths its <source> or <img> serves. */}
+                  <link rel="preload" as="image" href={responsive('/images/d/band-mirror.jpg').src} media="(max-width: 860px)" imageSizes={SLOT.heroDplus} imageSrcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} fetchPriority="high" />
+                  <link rel="preload" as="image" href={responsive('/images/d/band-mirror.jpg').src} media="(min-width: 861px)" imageSizes={SLOT.heroDplus} imageSrcSet={responsive('/images/d/band-mirror.jpg', SLOT.heroDplus).srcSet} fetchPriority="high" />
                   <picture>
                     <source media="(max-width: 860px)" sizes={SLOT.heroDplus} srcSet={srcSetUpTo('/images/d/band-mirror.jpg', 2400)} />
                     <img
                       {...responsive('/images/d/band-mirror.jpg', SLOT.heroDplus)}
                       alt="Tatiana Herran placing lash extensions in her studio"
+                      fetchPriority="high"
                     />
                   </picture>
                 </div>
@@ -1543,7 +1574,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
                   {RESULTS_SHOWCASE.map((item) => (
                     <figure className="res-reel-item" key={item.img}>
                       <button type="button" className="zoom ph" data-lb data-cap={item.title} aria-label={`Enlarge: ${item.title}`}>
-                        <img {...responsive(item.img, item.slot)} alt={item.alt} loading="lazy" />
+                        <img {...responsive(item.img, RESULTS_TILE_SIZES)} alt={item.alt} loading="lazy" />
                       </button>
                       <figcaption className="res-reel-meta">
                         <strong>{item.title}</strong>

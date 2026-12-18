@@ -511,4 +511,4 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 .motion .hero-current:not(.gsap-live) .hero-media,
 .motion .hero-current:not(.gsap-live) .hero-say{display:none}
 .motion .hero-current:not(.gsap-live)+.hero-current-static{display:flex}
-.words-rail-card p,.words-scale-item p,.q-stage p{font-weight:300;font-style:italic}
+.words-rail-card p,.words-scale-item p,.q-stage p{font-family:var(--f-display-i),var(--display);font-weight:300;font-style:italic}

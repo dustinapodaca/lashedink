@@ -305,6 +305,28 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
     };
   }, [variant]);
 
+  // Decode ahead (2026-12-17): the reel's photos sit stacked and clipped, so the browser would only decode each one
+  // the moment it wipes in, and a big photo can stutter that first frame. About a screen and a half before the reel
+  // arrives, the lazy ones start loading and every photo shown at this width is decoded, off the main thread.
+  useEffect(() => {
+    const sec = ref.current;
+    if (!sec || !('IntersectionObserver' in window)) return;
+    const io = new IntersectionObserver(
+      (es) => {
+        if (!es.some((e) => e.isIntersecting)) return;
+        io.disconnect();
+        sec.querySelectorAll('img').forEach((im) => {
+          if (!im.getClientRects().length) return; // not shown at this width (the side frames on phones)
+          im.loading = 'eager';
+          im.decode().catch(() => {});
+        });
+      },
+      { rootMargin: '150% 0px' }
+    );
+    io.observe(sec);
+    return () => io.disconnect();
+  }, [variant]);
+
   return (
     <section ref={ref} className={`rl rl--${variant} on-cocoa`} data-bg={REEL_BG[bg].top} data-reelbg={bg} aria-labelledby="rl-h">
       <h2 className="sr" id="rl-h">
@@ -316,7 +338,7 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
             <div className={`rl-photos${arch ? ' rl-arch' : ''}`}>
               {STEPS.map((s, i) => (
                 <div className="rl-photo" data-i={i} key={s.id}>
-                  <img {...responsive(s.img, FRAME_SIZES)} alt={s.alt} style={{ objectPosition: s.pos, top: 'top' in s ? s.top : undefined }} loading={i ? 'lazy' : undefined} />
+                  <img {...responsive(s.img, FRAME_SIZES)} alt={s.alt} style={{ objectPosition: s.pos, top: 'top' in s ? s.top : undefined }} loading={i ? 'lazy' : undefined} fetchPriority={i ? undefined : 'low'} />
                 </div>
               ))}
             </div>

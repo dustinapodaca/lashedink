@@ -20,11 +20,11 @@ export default function SiteMenu({ current }: { current?: SiteRoute }) {
           Hidden above 1100px. */}
       <div className="menu-mark" aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="menu-mark-word" src="/assets/d/menu-word.svg" alt="Lashed.Ink" width={315} height={70} />
+        <img className="menu-mark-word" src="/assets/d/menu-word.svg" alt="Lashed.Ink" width={315} height={70} fetchPriority="low" />
         <span className="menu-mark-line" />
         <span className="menu-mark-eye">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/assets/d/menu-eye.svg" alt="A closed eye with lashes and a brow, the Lashed.Ink mark" width={132} height={89} />
+          <img src="/assets/d/menu-eye.svg" alt="A closed eye with lashes and a brow, the Lashed.Ink mark" width={132} height={89} fetchPriority="low" />
         </span>
       </div>
       <ul>

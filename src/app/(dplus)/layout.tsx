@@ -7,13 +7,20 @@ import { ICONS } from '@/lib/icons';
 import localFont from 'next/font/local';
 
 // Self-hosted fonts inside src/app/fonts/ so dev and production builds never depend on Google Fonts or internet access.
+// WOFF2 (2026-12-17, converted from the .otf files with fontTools, same glyphs): about 53KB each instead of about
+// 63KB each over the wire. The Light Italic is its own face that doesn't preload: only Home's review quotes use it
+// (options.css), so the other pages never download it and Home fetches it without holding up the first paint.
 const fragmentSerif = localFont({
-  src: [
-    { path: '../fonts/PPFragment-SerifRegular.otf', weight: '400', style: 'normal' },
-    { path: '../fonts/PPFragment-SerifLightItalic.otf', weight: '300', style: 'italic' },
-  ],
+  src: [{ path: '../fonts/PPFragment-SerifRegular.woff2', weight: '400', style: 'normal' }],
   display: 'swap',
   variable: '--f-display',
+  fallback: ['Iowan Old Style', 'Georgia', 'serif'],
+});
+const fragmentItalic = localFont({
+  src: [{ path: '../fonts/PPFragment-SerifLightItalic.woff2', weight: '300', style: 'italic' }],
+  display: 'swap',
+  preload: false,
+  variable: '--f-display-i',
   fallback: ['Iowan Old Style', 'Georgia', 'serif'],
 });
 // Text face: Jost (default again, owner 2026-12-16) or Satoshi, switched by ?font= and FontToggle (owner, 2026-12-16; General Sans and Switzer
@@ -75,7 +82,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fragmentSerif.variable} ${jost.variable} ${jostMobile.variable} ${satoshi.variable} ${satoshiMobile.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${fragmentSerif.variable} ${fragmentItalic.variable} ${jost.variable} ${jostMobile.variable} ${satoshi.variable} ${satoshiMobile.variable}`} suppressHydrationWarning>
       <head>
         <HeadScript />
       </head>
