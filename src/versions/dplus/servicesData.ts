@@ -247,8 +247,9 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: false,
         facts: PMU_FACTS,
         photos: [
-          { src: '/images/tati/powder-cover.jpg', alt: 'Powder brows before and after, full face' },
+          // the client photo is the big one and the before-and-after the small one (owner, 2026-12-17; was the other way)
           { src: '/images/d/s-powder.jpg', alt: 'Powder brows on a client with eyes closed' },
+          { src: '/images/tati/powder-cover.jpg', alt: 'Powder brows before and after, full face' },
           { src: '/images/instagram/brows/brow-47.jpg', alt: 'Brows before and after, bold shape' },
           { src: '/images/instagram/brows/brow-10.jpg', alt: 'Brows before and after' },
           { src: '/images/instagram/brows/brow-08.jpg', alt: 'Brows before and after' },
@@ -270,8 +271,9 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
         isExternal: false,
         facts: PMU_FACTS,
         photos: [
-          { src: '/images/instagram/brows/brow-51.jpg', alt: 'Brows before and after, with lash extensions' },
+          // big and small photos swapped, as with powder brows (owner, 2026-12-17; brow-51 was the big one)
           { src: '/images/instagram/brows/brow-28.jpg', alt: 'Brows before and after, with lash extensions' },
+          { src: '/images/instagram/brows/brow-51.jpg', alt: 'Brows before and after, with lash extensions' },
           { src: '/images/instagram/brows/brow-60.jpg', alt: 'Brows before and after, with lash extensions' },
           { src: '/images/instagram/brows/brow-27.jpg', alt: 'Brows before and after' },
           { src: '/images/tati/combo-1.jpg', alt: 'Combo brows before and after, sparse to full' },
