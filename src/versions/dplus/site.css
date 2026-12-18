@@ -142,7 +142,17 @@ html.menu-open .nav{background:var(--sand);box-shadow:none;color:var(--ink)}
 .menu-foot{grid-column:1/-1;align-self:end;display:flex;flex-wrap:wrap;gap:12px 40px;font-size:15px;color:var(--ink-2);border-top:1px solid var(--line-strong);padding-top:20px}
 .menu-foot-links{display:contents}
 .menu-foot a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;margin:-12px 0}
-.menu-foot-ig{gap:7px}
+.menu-foot-ig,.menu-foot .menu-addr,.menu-foot-tel{gap:7px}
+.menu-foot .menu-foot-ic{flex:none}
+/* phones and tablets: the address keeps its place, size and plain text weight and colour; as a link it gets a 44px tap
+   area from padding that a negative margin cancels, so nothing moves. Icons on every size (owner, 2026-12-17). */
+@media (max-width:1100px){.menu[data-mnav] .menu-foot a.menu-addr{display:flex;align-items:center;min-height:0;margin:-12px 0;padding:12px 0;font-weight:inherit;color:inherit}}
+@media (max-width:680px){.menu[data-mnav] .menu-foot a.menu-addr{color:var(--muted)}}
+/* desktop: three across the bottom, address left, phone in the exact middle, Instagram right (owner, 2026-12-17) */
+@media (min-width:1101px){
+  .menu-foot{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:24px}
+  .menu-foot .menu-addr{justify-self:start}.menu-foot-tel{justify-self:center}.menu-foot-ig{justify-self:end}
+}
 @media (prefers-reduced-motion:reduce){.menu,.menu-on .menu{transition:none}.menu li a,.menu-on .menu li a{transform:none;transition:none}.menu li a .menu-dot{transition:none}
   .nav,.menu-open .nav{transition:opacity .2s ease,background-color .26s ease-out}
   .js .home .nav .nav-logo{transform:none;transition:opacity .3s ease}
