@@ -38,8 +38,8 @@ export type ServiceGroupData = {
   heroImage?: string;
   heroAlt?: string;
   heroPos?: string;
-  /* zoom into part of the hero photo: scale, and the point it grows from (CSS transform-origin) */
-  heroZoom?: { scale: number; origin: string };
+  /* reframe the hero photo: a CSS transform (shift, turn, zoom) and the point it works from (transform-origin) */
+  heroZoom?: { transform: string; origin: string };
   services: ServiceItemData[];
 };
 
@@ -197,13 +197,14 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     coverImage: '/images/tati/microblading-cover.jpg',
     coverAlt: 'Microblading before and after, full face',
     // Services hero arch: Home's Brows & lashes photo, 2 of 6 in its results row (owner, 2026-12-17; was
-    // microblading-cover). Framed on the front brow (owner): shown from the photo's left edge and zoomed 1.5x from
-    // its bottom-left corner, so the brow sits about 40% down the arch with little bare skin above (owner: "even
-    // further down"; was 1.35x, brow in the middle).
+    // microblading-cover). Framed on the front brow (owner): shown from the photo's left edge, zoomed 1.49x about the
+    // brow's middle, turned 3deg clockwise to flatten it and moved a little left (owner, 2026-12-17: "left a tad and
+    // rotate a tad"), so more of the brow fits: 47 of 50 points along it inside the arch, was 45. A bigger turn fits
+    // less, because the rotated photo has to keep covering the arch's bottom-left corner.
     heroImage: '/images/picks/brows-upward.jpg',
     heroAlt: 'Brows and lash extensions, close-up of a client looking up',
     heroPos: '0% 50%',
-    heroZoom: { scale: 1.5, origin: '0% 100%' },
+    heroZoom: { transform: 'translate(12.35%, -16.34%) rotate(3deg) scale(1.49)', origin: '36.64% 62.5%' },
     services: [
       {
         id: 'microblading',

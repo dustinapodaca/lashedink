@@ -914,7 +914,7 @@ export default function ServicesExperience() {
                         grp.heroPos || grp.heroZoom
                           ? {
                               objectPosition: grp.heroPos,
-                              transform: grp.heroZoom ? `scale(${grp.heroZoom.scale})` : undefined,
+                              transform: grp.heroZoom?.transform,
                               transformOrigin: grp.heroZoom?.origin,
                             }
                           : undefined
