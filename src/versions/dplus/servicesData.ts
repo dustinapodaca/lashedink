@@ -197,12 +197,13 @@ export const SERVICE_GROUPS: ServiceGroupData[] = [
     coverImage: '/images/tati/microblading-cover.jpg',
     coverAlt: 'Microblading before and after, full face',
     // Services hero arch: Home's Brows & lashes photo, 2 of 6 in its results row (owner, 2026-12-17; was
-    // microblading-cover). Framed on the front brow (owner): shown from the photo's left edge and zoomed 1.35x from
-    // its left side, low down, so the brow sits in the middle of the arch (the 1440px photo stays sharp at that size).
+    // microblading-cover). Framed on the front brow (owner): shown from the photo's left edge and zoomed 1.5x from
+    // its bottom-left corner, so the brow sits about 40% down the arch with little bare skin above (owner: "even
+    // further down"; was 1.35x, brow in the middle).
     heroImage: '/images/picks/brows-upward.jpg',
     heroAlt: 'Brows and lash extensions, close-up of a client looking up',
     heroPos: '0% 50%',
-    heroZoom: { scale: 1.35, origin: '0% 89%' },
+    heroZoom: { scale: 1.5, origin: '0% 100%' },
     services: [
       {
         id: 'microblading',
