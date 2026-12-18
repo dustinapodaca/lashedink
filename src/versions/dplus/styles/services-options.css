@@ -78,7 +78,9 @@
 .sv-split-arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .22s ease-out}
 .sv-split-arch img.on{opacity:1;z-index:1}
 /* the gloves photo is wider than the arch: framed between her head and her gloves: her face near the middle with one glove still in view (owner, 2026-12-17, the middle option after "center her" at 0% hid the gloves; was 70%, 58%, 45%, 0%) */
-.sv-split-arch img.sv-split-before{object-position:20% 50%}
+.sv-split-arch img.sv-split-before{object-position:20% 50%;transform:scale(1.04);transform-origin:50% 100%}
+/* raised a touch (owner, 2026-12-17): the photo already fills the arch's height, so a 4% zoom anchored at the bottom
+   lifts her about 14px at 1440 */
 /* each photo sits in a <picture> that hands it nothing to download at the widths CSS hides it (2026-12-17); the
    wrapper takes no box, so the photo lays out as before */
 .sv-split-arch picture,.sv-trio-arch picture{display:contents}
