@@ -16,7 +16,8 @@ export type AboutWorkOpt = (typeof ABOUT_WORK_OPTIONS)[number];
 // long parts) too much and asked for a happy medium, a few versions to pick from (2026-12-17). Facts only, from the site
 // (Info FAQ and policies), her Square booking page (free consultation "so that I can make sure you are a good
 // candidate", by phone if no previous permanent makeup) and the owner (seven-plus years). Nothing about her training or
-// background is public, so none of these invent it. current stays the default until the owner picks.
+// background is public, so none of these invent it. short is the default (owner picked it, 2026-12-17; was current).
+const ABOUT_BIO_DEFAULT = 'short';
 type Part = { h: string; p: string };
 export const ABOUT_BIO = {
   current: { kind: 'paras', text: [
@@ -124,7 +125,7 @@ export default function AboutExperience() {
   const [hero, setHero] = useState<AboutHeroOpt>('atelier');
   const [story, setStory] = useState<AboutStoryOpt>('manifesto');
   const [work, setWork] = useState<AboutWorkOpt>('reel');
-  const [bio, setBio] = useState<AboutBio>('current');
+  const [bio, setBio] = useState<AboutBio>(ABOUT_BIO_DEFAULT);
   const [showDock, setShowDock] = useState(false);
   const [dockDismissed, setDockDismissed] = useState(false);
   const [spotIdx, setSpotIdx] = useState(0);
@@ -140,7 +141,7 @@ export default function AboutExperience() {
     setHero(pick(sp.get('hero'), ABOUT_HERO_OPTIONS, 'atelier'));
     setStory(pick(sp.get('story'), ABOUT_STORY_OPTIONS, 'manifesto'));
     setWork(pick(sp.get('work'), ABOUT_WORK_OPTIONS, 'reel'));
-    setBio(pick(sp.get('bio'), ABOUT_BIO_OPTIONS, 'current'));
+    setBio(pick(sp.get('bio'), ABOUT_BIO_OPTIONS, ABOUT_BIO_DEFAULT));
     if (sp.get('switch') !== 'off' && hasExplicit) {
       setShowDock(true);
     }
