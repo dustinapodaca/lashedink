@@ -16,7 +16,7 @@ export default function AccessibilityPage() {
       <DocPage
         path="/accessibility"
         title="Accessibility"
-        lead="Everyone should be able to read about the services, see the work and get in touch. If anything here gets in your way, Tati wants to know."
+        lead="Everyone should be able to read about the services, see the work and get in touch. If anything here gets in your way, I want to know."
         toc={[
           ['aim', 'The aim'],
           ['done', 'What the site does'],
@@ -56,7 +56,7 @@ export default function AccessibilityPage() {
           <p>
             If something on the site doesn’t work for you, or you’d like information in another way, call or text{' '}
             <a className="tl" href={`tel:${SITE.phoneE164}`}>{SITE.phone}</a> or email{' '}
-            <a className="tl" href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can book by phone or text too, and Tati will help
+            <a className="tl" href={`mailto:${SITE.email}`}>{SITE.email}</a>. You can book by phone or text too, and I’ll help
             with anything the site makes hard.
           </p>
           <p>The studio is at {SITE.street}, {SITE.city}. If you have access needs for your visit, mention them when you book.</p>

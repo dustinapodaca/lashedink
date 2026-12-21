@@ -1,6 +1,7 @@
 body{background:var(--sand)}
 .nav{background:var(--navbg,var(--sand))}
-.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1180px;margin:0 auto clamp(96px,14vh,160px);border-radius:var(--r-lg);overflow:hidden;background:var(--paper);box-shadow:0 40px 80px -48px var(--shadow)}
+.panel{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);max-width:1180px;margin:0 auto clamp(96px,14vh,160px);border-radius:var(--r-lg);overflow:hidden;background:var(--paper)}
+/* no drop shadow under the form: the dark and white halves already set it off the tan (owner, 2026-12-13) */
 .side{display:flex;flex-direction:column;gap:28px;padding:clamp(28px,4vw,56px);background:var(--cocoa);color:var(--cream)}
 .side .arch{width:min(100%,220px);aspect-ratio:4/5;background:var(--photo-bg)}
 .side .arch img{object-position:50% 15%}
@@ -13,21 +14,23 @@ body{background:var(--sand)}
 .ways svg{flex:none;color:var(--rose)}
 .ways .t{display:block;min-width:0;overflow-wrap:anywhere}
 .ways small{display:block;font-size:14px;color:var(--cream-60);margin-bottom:4px}
-.ways .v{font:400 18px/1.35 var(--text);color:var(--cream)}
+.ways .v{font:var(--w-text) 18px/1.35 var(--text);color:var(--cream)}
+/* the arrow at the end of the Studio row: it opens directions (owner, 2026-12-13) */
+.ways .ways-go{margin-left:auto;align-self:center}
 .ways a:hover .v{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;text-decoration-color:var(--rose)}
 .side .note{margin-top:auto;font-size:14px;color:var(--cream-2)}
 .main{padding:clamp(28px,4vw,56px)}
 .form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 28px}
 .form h2{grid-column:1/-1}
 .f{display:grid;gap:8px;min-width:0}.full{grid-column:1/-1}
-.f label,.f legend{font-size:14px;font-weight:500}
-.f input:not([type=radio]):not([type=file]),.f textarea{width:100%;font:400 17px/1.4 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-ink);border-radius:0;padding:12px 0;transition:border-color .2s ease}
+.f label,.f legend{font-size:14px;font-weight:var(--w-ui)}
+.f input:not([type=radio]):not([type=file]),.f textarea{width:100%;font:var(--w-text) 17px/1.4 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-ink);border-radius:0;padding:12px 0;transition:border-color .2s ease}
 .f textarea{min-height:140px;resize:vertical}
 .f input:focus,.f textarea:focus{outline:none;border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .f [aria-invalid=true]{border-bottom-color:var(--error)}
 /* What's it about: a dropdown drawn like the other fields (owner, 2026-12-11), the phone's own picker opens on tap */
 .pick{position:relative}
-.pick select{width:100%;min-height:48px;appearance:none;-webkit-appearance:none;font:400 17px/1.4 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-ink);border-radius:0;padding:12px 32px 12px 0;cursor:pointer;transition:border-color .2s ease}
+.pick select{width:100%;min-height:48px;appearance:none;-webkit-appearance:none;font:var(--w-text) 17px/1.4 var(--text);color:var(--ink);background:none;border:0;border-bottom:1px solid var(--line-ink);border-radius:0;padding:12px 32px 12px 0;cursor:pointer;transition:border-color .2s ease}
 .pick select:hover{border-bottom-color:var(--ink)}
 /* the "Choose a service" placeholder reads as a hint until a service is picked; the list itself stays ink */
 .pick select:has(option[value='']:checked){color:var(--muted)}
@@ -48,10 +51,11 @@ fieldset.f legend{margin-bottom:12px;padding:0}
 .pmu{grid-column:1/-1;display:grid;gap:24px;padding:24px;border-radius:var(--r-md);background:var(--sand)}
 .pmu[hidden]{display:none}
 .pmu-note{color:var(--ink-2);font-size:15px}
-.drop{display:grid;gap:4px;padding:20px;border:1px dashed var(--line-ink);border-radius:var(--r-md);background:var(--paper);cursor:pointer;position:relative}
+.drop{display:grid;gap:4px;padding:20px;border:1px dashed var(--line-ink);border-radius:var(--r-md);background:var(--paper);cursor:pointer;position:relative;transition:border-color .18s ease,background-color .18s ease}
 .drop input{position:absolute;inset:0;opacity:0;cursor:pointer}
-.drop .t{font-weight:500}.drop .h{font-size:14px;color:var(--muted)}
+.drop .t{font-weight:var(--w-ui)}.drop .h{font-size:14px;color:var(--muted)}
 .drop:focus-within{outline:2px solid var(--ink);outline-offset:4px}
+@media (hover:hover) and (pointer:fine){.drop:hover{border-color:var(--ink);background:var(--sand)}}
 .send{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px;padding-top:8px}
 .send small{font-size:14px;color:var(--muted)}
 .sent{padding:24px 0}.sent h2{margin-bottom:16px}

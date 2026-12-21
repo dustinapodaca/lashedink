@@ -1,0 +1,87 @@
+/* Home services as expanding rows (2026-12-17, ServicesRows.tsx, ?services=rows), after vooban.com's "IA générative"
+   section (measured on their live page, 2026-12-17): each row is a tan bar with the site's arch on its side (the
+   round end on the left), which slides out to the left the whole time the row crosses the screen (--in, set by GSAP:
+   how far in the bar's left end is, in % of the row's width). A row starts a third in on desktop, as on Vooban
+   (owner, 2026-12-17; 22% for a while, which made the staircase too flat), and the rows sit close together so the three read as one stepped shape.
+   The arch end is a photo of the service, 30% of the row wide like Vooban's number panels, blending into the tan, with the tan running on behind the text (owner, 2026-12-17:
+   photos inside the arches, rows thicker, closer to Vooban's 320px at 1440). Desktop: the name, text and link in the
+   bar's right third. Up to 860px: the photo end in the bar, the words under it. */
+.svr{padding:clamp(88px,11vh,136px) 0 clamp(40px,5vh,64px);background:var(--paper)}
+.svr-head{max-width:640px}
+.svr-head .lead{margin-top:20px}
+.svr-list{list-style:none;margin:clamp(40px,6vh,64px) 0 0;padding:0;display:grid;gap:8px}
+.svr-row{--in:0;--ph:30%;--blend:64px;--edge-end:calc(33.4% + 16px);position:relative}
+.svr-band{position:relative}
+/* the arch on its side: the same corners as .arch, turned a quarter (round end left, small corners right) */
+.svr-bar{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1%);right:0;background:var(--sand);border-radius:999px var(--r-md) var(--r-md) 999px}
+/* the arch end: a photo the bar's height and 30% of the row wide, moving with the bar's left end. Its last 64px (--blend)
+   fade out over the edge blend below, so no line shows where the photo ends (owner, 2026-12-17) */
+.svr-photo{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1%);width:var(--ph);overflow:hidden;background:var(--sand-deep);border-radius:999px 0 0 999px;-webkit-mask-image:linear-gradient(to right,#000 calc(100% - var(--blend)),transparent);mask-image:linear-gradient(to right,#000 calc(100% - var(--blend)),transparent)}
+/* the edge blend (ServicesRows.tsx, edgeGradient): the colours down the photo's right edge, as a top-to-bottom gradient
+   (--edge), from under the photo's fading edge to just short of the text, fading out to the right with an ease, so it
+   is longer the further out the bar is. Without the measured colours (before the photo loads) it is nothing. */
+.svr-edge{position:absolute;top:0;bottom:0;left:calc(var(--in) * 1% + var(--ph) - var(--blend));right:var(--edge-end);background:var(--edge,none);-webkit-mask-image:linear-gradient(to right,#000 var(--blend),rgba(0,0,0,.74) calc(var(--blend) + 18%),rgba(0,0,0,.42) calc(var(--blend) + 38%),rgba(0,0,0,.16) calc(var(--blend) + 60%),transparent);mask-image:linear-gradient(to right,#000 var(--blend),rgba(0,0,0,.74) calc(var(--blend) + 18%),rgba(0,0,0,.42) calc(var(--blend) + 38%),rgba(0,0,0,.16) calc(var(--blend) + 60%),transparent)}
+.svr-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.svr-name{margin:0 0 12px;font:400 clamp(32px,2.9vw,44px)/1.05 var(--display);letter-spacing:-.01em;color:var(--ink)}
+.svr-txt p{margin:0;font-size:clamp(16px,1.2vw,17px);line-height:1.6;color:var(--ink-2)}
+.svr-txt .tl{display:inline-block;margin-top:14px}
+.svr-all{margin-top:clamp(32px,5vh,48px)}
+
+@media (min-width:861px){
+  .svr-row{display:flex;justify-content:flex-end;min-height:clamp(220px,22.2vw,320px)}
+  .svr-band{position:absolute;inset:0}
+  .svr-txt{position:relative;width:33.4%;padding:clamp(24px,2.4vw,34px) clamp(28px,3vw,44px) clamp(24px,2.4vw,34px) 0;display:flex;flex-direction:column;justify-content:center}
+}
+@media (max-width:860px){
+  .svr-row{--ph:58%;--blend:36px;--edge-end:10%}
+  .svr-band{height:clamp(150px,40vw,240px)}
+  .svr-txt{padding:18px 0 28px}
+  .svr-list{gap:4px}
+}
+
+/* ?rowsedge= (2026-12-17, ROWS_EDGE in ServicesRows.tsx): other ways to lose the hard line where the photo ends, for
+   the owner to compare with the edge-colour gradient above (current, the default until he picks). */
+.svr-edge i{display:none}
+.svr:not([data-edge="current"]):not([data-edge="glow"]) .svr-edge{display:none}
+
+/* feather: no blend layer, the photo itself fades into the tan over its last 48% with an ease (owner, 2026-12-17:
+   slightly less feather; was 40% wide fading over its last 60%). 34% of the row, so from a third in (where desktop
+   bars start, as on Vooban) it is solid to 51% of the row and all but gone by the text at 66.6%. */
+.svr[data-edge="feather"] .svr-row{--ph:34%}
+.svr[data-edge="feather"] .svr-photo{-webkit-mask-image:linear-gradient(to right,#000 52%,rgba(0,0,0,.8) 64%,rgba(0,0,0,.5) 76%,rgba(0,0,0,.2) 88%,transparent);mask-image:linear-gradient(to right,#000 52%,rgba(0,0,0,.8) 64%,rgba(0,0,0,.5) 76%,rgba(0,0,0,.2) 88%,transparent)}
+
+/* glow: the same photo (--glow, its loaded file) mirrored so its right edge meets the photo's, blurred hard, under the
+   photo's softened end and fading out toward the text. The blur runs past the layer's box (inset -64px) so its own
+   edges don't fade at the bar's top and bottom. */
+.svr[data-edge="glow"] .svr-edge{left:calc(var(--in) * 1% + var(--ph) * .5);background:none;overflow:hidden;-webkit-mask-image:linear-gradient(to right,#000 30%,rgba(0,0,0,.66) 52%,rgba(0,0,0,.3) 74%,transparent);mask-image:linear-gradient(to right,#000 30%,rgba(0,0,0,.66) 52%,rgba(0,0,0,.3) 74%,transparent)}
+.svr[data-edge="glow"] .svr-edge i{display:block;position:absolute;inset:-64px;background:var(--glow,none) 50% 50%/cover no-repeat;transform:scaleX(-1);filter:blur(64px) saturate(1.15) brightness(1.06);opacity:.9}
+.svr[data-edge="glow"] .svr-photo{-webkit-mask-image:linear-gradient(to right,#000 62%,transparent);mask-image:linear-gradient(to right,#000 62%,transparent)}
+
+/* capsule: the photo a pill, both ends round, set inside the bar with a little tan around it */
+.svr[data-edge="capsule"] .svr-photo{top:10px;bottom:10px;left:calc(var(--in) * 1% + 10px);border-radius:999px;-webkit-mask-image:none;mask-image:none}
+
+/* gap: the photo is the arch's head, a thin paper gap, then the tan; the photo's end and the bar's start get the
+   arch's small corners */
+.svr[data-edge="gap"] .svr-bar{left:calc(var(--in) * 1% + var(--ph) + 6px);border-radius:var(--r-md)}
+.svr[data-edge="gap"] .svr-photo{border-radius:999px var(--r-md) var(--r-md) 999px;-webkit-mask-image:none;mask-image:none}
+
+/* under: the photo runs under the bar's length with a tan wash rising over it, solid before the text (the text column
+   starts at 66.6% of the row; the wash is solid by 60% of the bar, at most 69%, and covers the picture's end at 64%).
+   The picture is 64% of the bar, not all of it, so it isn't cropped to a thin slice (ROWS upos picks the slice). */
+.svr[data-edge="under"] .svr-photo{right:0;width:auto;background:var(--sand);border-radius:999px var(--r-md) var(--r-md) 999px;-webkit-mask-image:none;mask-image:none}
+.svr[data-edge="under"] .svr-photo img{width:64%}
+/* lips-cinema's before and after meet at 51% of its height; zoomed from the bottom so the slice stays below the seam */
+.svr[data-edge="under"] [data-row="lips"] .svr-photo img{transform:scale(1.2);transform-origin:50% 100%}
+.svr[data-edge="under"] .svr-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent 28%,color-mix(in srgb,var(--sand) 40%,transparent) 40%,color-mix(in srgb,var(--sand) 84%,transparent) 51%,var(--sand) 60%)}
+
+/* tint: a hard edge, but the bar is the tan mixed with the photo's own average colour (--tone), so they belong together */
+.svr[data-edge="tint"] .svr-bar{background:color-mix(in oklab,var(--tone,var(--sand)) 24%,var(--sand))}
+.svr[data-edge="tint"] .svr-photo{-webkit-mask-image:none;mask-image:none}
+
+@media (max-width:860px){
+  .svr[data-edge="feather"] .svr-row{--ph:72%}
+  .svr[data-edge="capsule"] .svr-photo{top:8px;bottom:8px;left:calc(var(--in) * 1% + 8px)}
+  .svr[data-edge="under"] .svr-photo img{width:80%}
+  .svr[data-edge="under"] [data-row="lips"] .svr-photo img{transform:scale(1.6)}
+  .svr[data-edge="under"] .svr-photo::after{background:linear-gradient(to right,transparent 40%,color-mix(in srgb,var(--sand) 55%,transparent) 62%,var(--sand) 80%)}
+}

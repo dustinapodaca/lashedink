@@ -1,0 +1,514 @@
+/* Lashed.Ink Scrollytelling Round 2 (2026-12-12)
+   Native scroll + GSAP ScrollTrigger (no Lenis). GPU-only transform, opacity, clip-path.
+   Hero:     logo-arch (Elevated Current 3-Arch) | logo-mono (Single Monumental Arch) | logo-triptych (Editorial Triptych) | current
+   Results:  marquee (Pinned Horizontal Reel, Default) | depth (Parallax Contact Sheet) | current
+   Services: cinema (Face Formula Full-Bleed Stage) | sheets (YLLW Sticky Stacking Sheets) | gallery (Sticky Intro + 2-Up Lookbook) | current
+   Proof:    rail (Scroll-Gliding Proof Rail, Default) | scale (Scroll-Reveal Pair + Rulebook) | current */
+
+/* =========================================================
+   COCOA NAV INSIDE EXPANDED INNER HERO (driven by data-bg="cocoa" / on-dark)
+   ========================================================= */
+html.on-dark:not(.menu-open) .home .nav,
+html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo-bg));color:var(--cream);box-shadow:0 1px 0 rgba(243,235,228,.16)}
+
+/* =========================================================
+   HERO: LOGO-ARCH — Elevated Evolution of Current 3-Arch Hero (Default)
+   Keeps exact logo-first simplicity + no nav logo on load, while fixing:
+   - zero 1.9s blank curtain, zero tablet/mobile middle gulf
+   - clean unmasked lash photo + whisper captions instead of dark pills
+   - Tatiana's face centered in closed arch, clean dark scrim below face on mobile
+   ========================================================= */
+.hl-arch{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
+.hl-top{position:absolute;left:0;right:0;top:2.5vh;text-align:center;padding:0 16px;z-index:4;will-change:transform,opacity}
+.hl-mono .hl-top,.hl-trip .hl-top{position:relative;top:auto;padding:clamp(12px,2.4vh,30px) var(--gut) 0}
+.hl-word{width:min(1040px,86vw);height:auto;margin:0 auto;display:block}
+.hl-tag{font:400 clamp(24px,2.8vw,40px)/1.2 var(--display);color:var(--ink);margin-top:clamp(16px,2.5vh,26px);letter-spacing:-.01em}
+/* 6px more under Cosmetic Artistry (owner, 2026-12-16; was about 5px) */
+.hl-sub{font-size:clamp(17px,1.35vw,20px);line-height:1.65;color:var(--muted);margin-top:calc(.6vh + 6px)}
+/* on phones the place ("in Denver, Colorado", owner, 2026-12-16) always starts the second line, whole (owner, 2026-12-16) */
+@media (max-width:680px){.hl-sub .sub-place,.hero-sub .sub-place{display:block;white-space:nowrap}}
+/* and the first part fits one line on the narrowest phones (5px over at 320 at 17px) */
+@media (max-width:359px){.hl-sub,.hero-sub{font-size:16px}}
+
+.hl-trio{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,2vw,28px)}
+.hl-side{margin:0;width:clamp(96px,21vw,290px);display:flex;flex-direction:column;align-items:center;will-change:transform,opacity}
+.hl-side .arch{width:100%;height:min(36vh,360px);border-radius:999px 999px 0 0;background:var(--sand)}
+.hl-side img{width:100%;height:100%;object-fit:cover}
+.hl-side-cap{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);padding:5px 14px;border-radius:999px;background:rgba(253,252,250,.86);backdrop-filter:blur(6px);color:var(--ink);font:var(--w-ui) 12px/1.2 var(--text);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;border:1px solid rgba(36,27,23,.12)}
+.hl-center-slot{width:clamp(130px,26vw,370px);height:min(46vh,470px);flex:none}
+
+.hl-media{position:absolute;inset:0;z-index:2;overflow:hidden}
+.hl-rise{position:absolute;inset:0;overflow:hidden;background:var(--photo-bg)}
+.hl-media img{position:absolute;left:0;bottom:0;width:100%;height:calc(100% + var(--nav));max-width:none;object-fit:cover;object-position:0% 40%;will-change:transform}
+.hl-shade{position:absolute;inset:0;background:linear-gradient(95deg,rgba(20,14,11,.84) 0%,rgba(20,14,11,.50) 44%,rgba(20,14,11,.10) 76%,rgba(20,14,11,.04) 100%),linear-gradient(180deg,rgba(20,14,11,.10) 0%,rgba(20,14,11,0) 42%,rgba(20,14,11,.76) 100%);opacity:0}
+
+.js.motion .hl-arch:not(.hl-in) .hl-word,
+.js.motion .hl-mono:not(.hl-in) .hl-word{clip-path:inset(0% 100% 0% 0%)}
+.js.motion .hl-arch:not(.hl-in) .hl-tag,
+.js.motion .hl-arch:not(.hl-in) .hl-sub,
+.js.motion .hl-mono:not(.hl-in) .hl-tag,
+.js.motion .hl-mono:not(.hl-in) .hl-sub{opacity:0;transform:translateY(14px)}
+.js.motion .hl-arch:not(.hl-in) .hl-side .arch{clip-path:inset(100% 0% 0% 0% round 999px 999px 0px 0px)}
+.js.motion .hl-arch:not(.hl-in) .hl-side-cap,
+.js.motion .hl-mono:not(.hl-in) .hl-mono-note{opacity:0;transform:translateY(8px)}
+.js.motion .hl-arch:not(.hl-in) .hl-rise,
+.js.motion .hl-mono:not(.hl-in) .hl-rise{clip-path:inset(100% 0px 0px 0px)}
+.js.motion .hl-say .say-l{opacity:0;transform:translateY(16px)}
+.js.motion .hl-stack>.say-l{clip-path:inset(0% 0% 100% 0%)}
+
+.hl-say{position:absolute;inset:auto 0 clamp(96px,17vh,170px) 0;z-index:5;color:var(--cream);pointer-events:none}
+.hl-say.live{pointer-events:auto}
+.hl-say-in{max-width:none;padding-left:clamp(32px,5vw,76px)}
+.hl-say h2{font-size:clamp(34px,4.6vw,66px);line-height:1.04;letter-spacing:-.015em;max-width:17ch;color:var(--cream)}
+.hl-say h2.hl-stack{display:flex;flex-direction:column;align-items:flex-start;max-width:none;font-size:clamp(34px,min(4.6vw,6.8vh),64px);line-height:1.06}
+.hl-stack>span{display:block;padding-bottom:.1em;margin-bottom:-.1em}
+.hl-stack-end{margin-top:.12em}
+.hl-say p{margin-top:24px;font-size:17px;line-height:1.6;color:rgba(255,252,250,.88);max-width:46ch}
+.hl-say h2,.hl-say p{text-shadow:0 1px 2px rgba(28,20,16,.6)}
+.hl-say .acts{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:32px}
+.hl-say .tl{color:var(--paper);text-decoration-color:rgba(255,252,250,.5)}
+
+@media (max-width:900px){
+  .hl-media img{object-position:46% 32%}
+  .hl-shade{background:linear-gradient(45deg,rgba(20,14,11,.68) 0%,rgba(20,14,11,.34) 38%,rgba(20,14,11,0) 68%),linear-gradient(180deg,rgba(20,14,11,0) 0%,rgba(20,14,11,0) 50%,rgba(20,14,11,.36) 72%,rgba(20,14,11,.76) 100%)}
+  .hl-say{bottom:13vh}
+  .hl-say-in{padding-left:clamp(16px,3vw,28px)}
+}
+@media (max-width:680px){
+  .hl-arch{min-height:560px}
+  .hl-arch .hl-side{display:none}
+  /* the arch fills the screen below the words, about 40px under them on every phone (owner, 2026-12-13; was a fixed
+     49svh, 156px gap at 390x844). The words grow with the width up to ~450px, so the arch's top follows 47vw, capped */
+  .hl-arch .hl-center-slot{width:min(76vw,330px);height:clamp(320px,calc(100svh - 132px - min(47vw,212px)),640px)}
+  .hl-side-cap{padding:4px 10px;font-size:11px;bottom:10px}
+  .hl-media img{object-position:56% 18%}
+  .hl-say{bottom:6vh}
+  .hl-say-in{padding-left:0}
+  .hl-say h2.hl-stack{font-size:clamp(34px,9.4vw,42px);line-height:1.06}
+}
+
+/* Phone hero options (owner, 2026-12-13), /?hero=arch-fan|arch-badges|arch-pair|arch-cycle: the arch hero with the
+   brows and lashes work back on phones, so the first screen is not only Tati's face. Phones only (680px and down);
+   from 681px up each is the three-arch hero unchanged. --hA is the single phone arch's height (above). */
+@media (max-width:680px){
+  .hl-ph{--hA:clamp(320px,calc(100svh - 132px - min(47vw,212px)),640px)}
+  .hl-ph .hl-side{display:flex}
+  /* hidden by opacity as well as the clip until the intro runs, so no browser shows them before Tati (owner saw them
+     flash in first on a phone, 2026-12-13) */
+  .js.motion .hl-arch.hl-ph:not(.hl-in) .hl-side .arch{opacity:0}
+
+  /* fan: three arches overlapping, Tati in front and tallest, brows and lashes lower and tucked behind her
+     shoulders with their round tops in view; each side arch is 37vw wide and shows about 22vw, 2vw in from the screen edge */
+  .hl-ph-fan .hl-trio{z-index:1;gap:0}
+  .hl-ph-fan .hl-center-slot{width:52vw;height:var(--hA)}
+  .hl-ph-fan .hl-side{width:37vw;flex:none}
+  .hl-ph-fan .hl-side .arch{height:calc(var(--hA) * .56)}
+  .hl-ph-fan .hl-side[data-side="l"]{margin-right:-15vw}
+  .hl-ph-fan .hl-side[data-side="r"]{margin-left:-15vw}
+  .hl-ph-fan .hl-side[data-side="l"] .hl-side-cap{left:34%}
+  .hl-ph-fan .hl-side[data-side="r"] .hl-side-cap{left:66%}
+
+  /* badges: Tati's arch a little narrower and shorter, with two small arches, rimmed in paper, overlapping its
+     bottom corners */
+  .hl-ph-badges .hl-center-slot{width:66vw;height:calc(var(--hA) * .95)}
+  .hl-ph-badges .hl-side{position:absolute;bottom:0;width:30vw}
+  .hl-ph-badges .hl-side[data-side="l"]{left:4vw}
+  .hl-ph-badges .hl-side[data-side="r"]{right:4vw}
+  .hl-ph-badges .hl-side .arch{height:42vw;border:4px solid var(--paper);border-bottom:0}
+  .hl-ph-badges .hl-side-cap{bottom:8px;padding:3px 8px;font-size:10px}
+
+  /* pair: Tati and the lashes side by side at about the same width; brows come later on the page */
+  .hl-ph-pair .hl-trio{gap:3vw}
+  .hl-ph-pair .hl-side[data-side="l"]{display:none}
+  .hl-ph-pair .hl-center-slot{width:47vw;height:var(--hA)}
+  .hl-ph-pair .hl-side[data-side="r"]{width:44vw}
+  .hl-ph-pair .hl-side .arch{height:calc(var(--hA) * .8)}
+
+  /* cycle: one arch, the size of today's, that fades from Tati to brows to lashes and back every 12s */
+  .hl-ph-cycle .hl-side{position:absolute;bottom:0;left:calc(50% - min(38vw,165px));width:min(76vw,330px);pointer-events:none}
+  .hl-ph-cycle .hl-side .arch{height:var(--hA);opacity:0}
+  .hl-ph-cycle .hl-side[data-side="l"] .arch{animation:hl-cycle-b 12s 1.4s infinite}
+  .hl-ph-cycle .hl-side[data-side="r"] .arch{animation:hl-cycle-l 12s 1.4s infinite}
+}
+@keyframes hl-cycle-b{0%,28%{opacity:0}36%,72%{opacity:1}74%,100%{opacity:0}}
+@keyframes hl-cycle-l{0%,62%{opacity:0}70%,92%{opacity:1}100%{opacity:0}}
+@media (max-width:680px) and (prefers-reduced-motion:reduce){.hl-ph-cycle .hl-side{display:none}}
+
+/* =========================================================
+   HERO: LOGO-MONO — Current Logo Opening -> Monumental Single Arch
+   Same pure logo-first simplicity + no nav logo on load, with ONE wide
+   architectural arch that never squeezes into slivers on phones.
+   ========================================================= */
+.hl-mono{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:600px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.hl-mono-stage{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;padding:0 var(--gut);flex:1;min-height:0}
+.hl-mono-note{padding-bottom:clamp(22px,4vh,44px);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);will-change:transform,opacity}
+.hl-mono-note.r{text-align:right}
+.hl-mono-slot{width:clamp(260px,38vw,520px);height:clamp(320px,54svh,540px)}
+
+@media (max-width:860px){
+  .hl-mono-stage{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .hl-mono-note{display:none}
+  .hl-mono-slot{width:min(82vw,440px);height:clamp(340px,56svh,540px)}
+}
+
+/* =========================================================
+   HERO: LOGO-TRIPTYCH — Architectural Full-Bleed Edge Triptych
+   Logo-first simplicity + no nav logo on load; wide editorial frames
+   with quiet bottom caption rail and dramatic outward counter-glide.
+   ========================================================= */
+.hl-trip{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:600px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column;justify-content:space-between}
+.hl-trip-trio{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(10px,1.6vw,22px);align-items:end;padding:0 clamp(12px,2.5vw,32px);flex:1;min-height:0}
+.hl-trip-side{margin:0;height:clamp(220px,40svh,410px);position:relative;overflow:hidden;border-radius:var(--r-md) var(--r-md) 0 0;background:var(--sand);will-change:transform,opacity}
+.hl-trip-side img{width:100%;height:100%;object-fit:cover}
+.hl-trip-center{height:clamp(290px,52svh,520px)}
+@media (max-width:680px){
+  .hl-trip-trio{grid-template-columns:minmax(0,.78fr) minmax(0,1.44fr) minmax(0,.78fr);gap:8px;padding:0 10px}
+  .hl-trip-side{height:38svh;border-radius:12px 12px 0 0}
+  .hl-trip-center{height:51svh}
+}
+
+/* =========================================================
+   RESULTS: MARQUEE — Pinned Horizontal Editorial Reel (Default)
+   ========================================================= */
+.res-reel{padding:clamp(56px,8vh,96px) 0;background:var(--paper);overflow:hidden}
+.res-reel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 24px;margin-bottom:28px}
+.res-reel-head .h2{font-size:clamp(34px,4.2vw,58px)}
+.res-reel-viewport{overflow:hidden}
+.res-reel-track{display:flex;gap:20px;padding:0 max(var(--gut),88px);width:max-content;will-change:transform}
+.res-reel-item{flex:0 0 clamp(280px,31vw,420px);margin:0}
+.res-reel-item .zoom{aspect-ratio:4/4.3;border-radius:var(--r-md);background:var(--sand)}
+.res-reel-item .zoom img{width:100%;height:100%;object-fit:cover}
+.res-reel-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.res-reel-meta strong{font:400 20px/1.2 var(--display);color:var(--ink)}
+.res-reel-meta span{font-size:13px;color:var(--muted)}
+.res-reel-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:24px}
+.rail-bar{flex:1 1 220px;height:1px;background:var(--line);position:relative;overflow:hidden}
+.rail-bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);transition:width .12s linear}
+
+@media (max-width:1100px){.res-reel-track{padding-inline:var(--gut)}}
+@media (max-width:1024px){
+  .res-reel-viewport{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+  .res-reel-viewport::-webkit-scrollbar{display:none}
+  .res-reel-track{padding:0 var(--gut)}
+  .res-reel-item{flex-basis:min(46vw,380px);scroll-snap-align:start}
+}
+@media (max-width:680px){
+  .res-reel-item{flex-basis:80vw}
+}
+
+/* =========================================================
+   RESULTS: DEPTH — Parallax Editorial Contact Sheet
+   ========================================================= */
+.res-depth{padding:clamp(72px,10vh,128px) 0 clamp(72px,10vh,120px);overflow:hidden}
+.res-depth-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px var(--col);align-items:end;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.res-depth-head .h2{font-size:clamp(34px,4.2vw,60px);max-width:14ch}
+.res-depth-head p{color:var(--ink-2);max-width:38ch}
+.res-depth-head .tl{margin-top:6px}
+.res-depth-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px var(--col);margin-top:clamp(36px,5vh,56px);align-items:start}
+.res-depth-col{display:grid;gap:28px;will-change:transform}
+.res-depth-card{margin:0}
+.res-depth-card .zoom{border-radius:var(--r-md);background:var(--sand);overflow:hidden}
+.res-depth-card.lead-shot .zoom{aspect-ratio:4/3.4}
+.res-depth-card.sub-shot{width:76%;margin-left:auto}
+.res-depth-card.sub-shot .zoom{aspect-ratio:4/3}
+.res-depth-card.tall-shot .zoom{aspect-ratio:4/4.3}
+.res-depth-card.wide-shot .zoom{aspect-ratio:4/3.2}
+.res-depth-card .zoom img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.res-depth-cap{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+.res-depth-cap span:last-child{font-size:13px;color:var(--muted)}
+@media (max-width:860px){
+  .res-depth{padding:56px 0}
+  .res-depth-head,.res-depth-grid{grid-template-columns:minmax(0,1fr)}
+  .res-depth-card.sub-shot{width:100%;margin-left:0}
+}
+
+/* =========================================================
+   SERVICES 1: CINEMA — Full-Bleed Atmospheric Collection Stage (Face Formula pattern, Default)
+   Giant editorial serif categories on left over full-bleed macro photography;
+   scroll or click smoothly shifts Lashes -> Brows -> Lips with crisp service drawer on right.
+   ========================================================= */
+.svc-cinema{position:relative;z-index:45;min-height:calc(100svh - var(--nav));background:var(--photo-bg);color:var(--cream);overflow:hidden;display:grid;align-items:stretch}
+.svc-cinema-bgs{position:absolute;inset:0;z-index:1;overflow:hidden}
+.svc-cinema-bg{position:absolute;inset:0;opacity:0;transform:scale(1.06);transition:opacity .45s ease,transform .7s var(--ease-out)}
+.svc-cinema-bg.on{opacity:1;transform:scale(1)}
+.svc-cinema-bg img{width:100%;height:100%;object-fit:cover}
+.svc-cinema-scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(95deg,rgba(20,14,11,.84) 0%,rgba(20,14,11,.56) 48%,rgba(20,14,11,.76) 100%),linear-gradient(180deg,rgba(20,14,11,.42) 0%,rgba(20,14,11,.15) 45%,rgba(20,14,11,.74) 100%)}
+
+/* full width with the page margin from .w (148px at 1440, 51px at 1024), not 0, which left the words 6px from the edge at 1024 (2026-12-13) */
+.svc-cinema-inner{position:relative;z-index:3;width:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px clamp(32px,5vw,80px);align-items:center;padding-block:clamp(44px,7vh,88px);min-height:calc(100svh - var(--nav))}
+.svc-cinema-nav{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.svc-cinema-btn{appearance:none;background:none;border:0;padding:4px 0;text-align:left;cursor:pointer;font:400 clamp(48px,6.4vw,96px)/1.04 var(--display);letter-spacing:-.025em;color:rgba(243,235,228,.38);transition:color .22s ease,transform .22s var(--ease-out);display:inline-flex;align-items:baseline;gap:0}
+.svc-cinema-btn:active{transform:scale(.98)}
+.svc-cinema-btn[aria-pressed="true"]{color:var(--cream)}
+.svc-cinema-btn .dot{color:var(--rose);opacity:0;transform:scale(.5);transform-origin:left bottom;transition:opacity .22s ease,transform .22s var(--ease-out);display:inline-block}
+.svc-cinema-btn[aria-pressed="true"] .dot{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){.svc-cinema-btn:hover{color:rgba(243,235,228,.78)}}
+
+.svc-cinema-detail{align-self:center;max-width:480px;justify-self:end;width:100%;padding:clamp(24px,3vw,36px);background:rgba(20,14,11,.66);backdrop-filter:blur(12px);border:1px solid rgba(243,235,228,.16);border-radius:var(--r-md)}
+.svc-cinema-note{font-size:15px;line-height:1.55;color:rgba(243,235,228,.86);padding-bottom:16px;border-bottom:1px solid rgba(243,235,228,.16)}
+.svc-cinema-list{margin-top:8px}
+.svc-cinema-list li{border-bottom:1px solid rgba(243,235,228,.12)}
+.svc-cinema-link{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:13px 0;text-decoration:none;color:var(--cream);min-height:48px;transition:padding-left .18s var(--ease-out)}
+.svc-cinema-link strong{font:400 21px/1.15 var(--display);display:block;color:var(--cream)}
+.svc-cinema-link span{font-size:13px;color:rgba(243,235,228,.74);display:block;margin-top:2px}
+.svc-cinema-link svg{flex:none;color:var(--rose);transition:transform .18s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.svc-cinema-link:hover{padding-left:6px}.svc-cinema-link:hover svg{transform:translateX(3px)}}
+.svc-cinema-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px;margin-top:20px}
+.svc-cinema-foot .tl{color:var(--cream);text-decoration-color:rgba(243,235,228,.55)}
+.svc-cinema-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(243,235,228,.14);z-index:4}
+.svc-cinema-prog i{display:block;height:100%;background:var(--rose);transition:width .42s var(--ease-out)}
+.svc-cinema-mobile{display:none}
+
+@media (max-width:900px){
+  .svc-cinema-desktop{display:none}
+  .svc-cinema-mobile{display:block}
+  .svc-cinema-mobile .svc-head{grid-template-columns:minmax(0,1fr)}
+  .svc-cinema-mobile .svc-cards{display:flex;gap:16px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);margin:0 calc(-1*var(--gut));padding:0 var(--gut) 8px;scrollbar-width:none;overscroll-behavior-x:contain}
+  .svc-cinema-mobile .svc-cards::-webkit-scrollbar{display:none}
+  .svc-cinema-mobile .svc-card{flex:0 0 min(78vw,360px);scroll-snap-align:start}
+  .svc-cinema-mobile .svc-card .card-grp{font-size:14px;color:var(--muted);margin-bottom:8px}
+  .svc-cinema-mobile .svc-card .arch{aspect-ratio:4/5}
+  .svc-cinema-mobile .svc-card h3{font:400 30px/1.15 var(--display);margin-top:20px}
+  .svc-cinema-mobile .svc-card p:not(.card-grp){color:var(--ink-2);margin-top:8px}
+  .svc-cinema-mobile .svc-card a{display:inline-flex;align-items:center;min-height:44px;margin-top:4px;font-size:15px;font-weight:var(--w-ui);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px;text-decoration-color:var(--line-ink)}
+}
+
+/* =========================================================
+   SERVICES 2: SHEETS — Sticky Stacking Editorial Category Sheets (YLLW + Framer deck)
+   Three tactile full-width spreads (Lashes, Brows, Lips) that physically glide
+   and stack over each other on scroll with zero scroll-jacking.
+   ========================================================= */
+.svc-sheets{background:var(--paper);padding:clamp(72px,10vh,120px) 0 clamp(80px,10vh,128px)}
+.svc-sheets-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 32px;margin-bottom:clamp(36px,5vh,56px)}
+.svc-sheets-head .h2{font-size:clamp(36px,4.6vw,64px)}
+.svc-sheets-head .lead{margin-top:12px;max-width:44ch}
+
+.svc-sheets-stack{display:grid;gap:28px}
+.svc-sheet{position:sticky;top:calc(var(--nav) + 18px);border-radius:24px;overflow:hidden;border:1px solid rgba(36,27,23,.10);will-change:transform;transform-origin:50% 0%}
+.svc-sheet[data-tone="sand"]{background:var(--sand);color:var(--ink)}
+.svc-sheet[data-tone="linen"]{background:#EAE0D5;color:var(--ink)}
+.svc-sheet[data-tone="cocoa"]{background:var(--cocoa);color:var(--cream);border-color:rgba(243,235,228,.12)}
+
+.svc-sheet-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:0;min-height:min(74svh,640px)}
+.svc-sheet-media{position:relative;min-height:360px;overflow:hidden;background:var(--photo-bg)}
+.svc-sheet-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .24s ease,transform .45s var(--ease-out)}
+.svc-sheet-body{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.svc-sheet-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;padding-bottom:16px;border-bottom:1px solid currentColor;opacity:.92}
+.svc-sheet-top h3{font-size:clamp(34px,3.8vw,54px);line-height:1.02}
+.svc-sheet-top p{font-size:14px;opacity:.78;max-width:34ch}
+
+.svc-sheet-acc{display:grid}
+.svc-sheet-item{border-bottom:1px solid rgba(140,126,117,.28)}
+.svc-sheet[data-tone="cocoa"] .svc-sheet-item{border-bottom-color:rgba(243,235,228,.16)}
+.svc-sheet-trigger{appearance:none;background:none;border:0;width:100%;padding:15px 0;min-height:52px;display:flex;justify-content:space-between;align-items:center;gap:16px;text-align:left;color:inherit;cursor:pointer}
+.svc-sheet-trigger strong{font:400 clamp(21px,2vw,26px)/1.15 var(--display)}
+.svc-sheet-plus{width:24px;height:24px;display:grid;place-items:center;position:relative;flex:none}
+.svc-sheet-plus::before,.svc-sheet-plus::after{content:"";position:absolute;width:14px;height:1.5px;background:currentColor;transition:transform .2s var(--ease-out)}
+.svc-sheet-plus::after{transform:rotate(90deg)}
+.svc-sheet-trigger[aria-expanded="true"] .svc-sheet-plus::after{transform:rotate(0deg)}
+.svc-sheet-panel{padding:0 0 18px;display:grid;gap:10px;animation:opt-reveal .2s var(--ease-out)}
+@keyframes opt-reveal{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.svc-sheet-panel p{font-size:15px;line-height:1.55;opacity:.84;max-width:48ch}
+.svc-sheet-panel a{justify-self:start}
+.svc-sheet[data-tone="cocoa"] .tl{color:var(--cream);text-decoration-color:rgba(243,235,228,.55)}
+.svc-sheet-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-top:8px}
+
+@media (max-width:860px){
+  .svc-sheet{position:static;border-radius:18px}
+  .svc-sheet-grid{grid-template-columns:minmax(0,1fr);min-height:auto}
+  .svc-sheet-media{min-height:260px;aspect-ratio:4/3}
+}
+
+/* =========================================================
+   SERVICES 3: GALLERY — Sticky Editorial Intro + 2-Up Photographic Lookbook
+   (Face Formula Bestsellers + KOBU Villas pattern)
+   Every service shines with real photography; zero cramped tables or carousels.
+   ========================================================= */
+.svc-gal{background:var(--sand);padding:clamp(72px,10vh,136px) 0}
+.svc-gal-layout{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:40px clamp(32px,5vw,72px);align-items:start}
+.svc-gal-aside{position:sticky;top:calc(var(--nav) + 40px);display:grid;gap:20px}
+.svc-gal-aside .h2{font-size:clamp(36px,4vw,56px);max-width:11ch}
+.svc-gal-aside .lead{font-size:16px;max-width:34ch}
+.svc-gal-jumps{display:grid;border-top:1px solid var(--line-ink);margin-top:8px}
+.svc-gal-jump{display:flex;justify-content:space-between;align-items:center;min-height:48px;padding:10px 0;border-bottom:1px solid var(--sand-deep);text-decoration:none;color:var(--muted);font:400 22px/1.1 var(--display);transition:color .18s ease}
+.svc-gal-jump span{font:var(--w-ui) 13px/1 var(--text);font-variant-numeric:tabular-nums}
+.svc-gal-jump.on,.svc-gal-jump:hover{color:var(--ink)}
+.svc-gal-jump.on{border-bottom-color:var(--ink)}
+
+.svc-gal-groups{display:grid;gap:clamp(48px,7vh,80px)}
+.svc-gal-ghead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px 20px;padding-bottom:16px;border-bottom:1px solid var(--line-ink);margin-bottom:24px;scroll-margin-top:calc(var(--nav) + 32px)}
+.svc-gal-ghead h3{font-size:clamp(26px,2.4vw,34px)}
+.svc-gal-ghead p{font-size:14px;color:var(--ink-2)}
+.svc-gal-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px}
+.svc-gal-card{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}
+.svc-gal-card .ph{aspect-ratio:4/4.6;border-radius:var(--r-md);overflow:hidden;background:var(--sand-deep)}
+.svc-gal-card img{width:100%;height:100%;object-fit:cover;transition:transform .42s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.svc-gal-card:hover img{transform:scale(1.03)}}
+.svc-gal-card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:14px}
+.svc-gal-card-top strong{font:400 22px/1.15 var(--display);color:var(--ink)}
+.svc-gal-card-top svg{flex:none;color:var(--ink-2);transition:transform .18s var(--ease-out)}
+@media (hover:hover) and (pointer:fine){.svc-gal-card:hover .svc-gal-card-top svg{transform:translate(2px,-2px);color:var(--ink)}}
+.svc-gal-card p{margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+
+@media (max-width:960px){
+  .svc-gal-layout{grid-template-columns:minmax(0,1fr)}
+  .svc-gal-aside{position:static}
+}
+@media (max-width:600px){
+  .svc-gal-cards{grid-template-columns:minmax(0,1fr);gap:28px}
+  .svc-gal-card .ph{aspect-ratio:4/3.6}
+}
+
+/* =========================================================
+   PROOF: RAIL — Scroll-Gliding Proof Rail + Instant 5.0 (Default)
+   ========================================================= */
+.words-rail{padding-top:clamp(80px,11vh,136px);overflow:hidden}
+.words-rail-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px 28px;padding-bottom:24px;border-bottom:1px solid var(--line)}
+.words-rail-trust{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:15px;color:var(--ink-2)}
+.words-rail-trust strong{color:var(--ink);font-weight:var(--w-ui)}
+/* the five stars above the reviews are the dark buttons' hover colour (--ink-hover, #3A2E28) (owner, 2026-12-17; were rose, then cocoa, tan, then #45332A) */
+.words-rail-trust .stars .f{fill:var(--ink-hover);stroke:var(--ink-hover)}
+.words-rail-ctl{display:flex;align-items:center;gap:10px}
+.words-rail-ctl .ib{border-color:var(--line-ink);color:var(--ink)}
+.words-rail-scroll{overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:28px 2px 12px}
+.words-rail-scroll::-webkit-scrollbar{display:none}
+.words-rail-track{display:flex;gap:20px;width:max-content;will-change:transform}
+.words-rail-card{flex:0 0 clamp(290px,35vw,420px);scroll-snap-align:start;border:1px solid var(--line);border-radius:var(--r-md);padding:clamp(24px,3vw,34px);background:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:28px;margin:0}
+.words-rail-card p{font:400 clamp(22px,2vw,28px)/1.28 var(--display);color:var(--ink);letter-spacing:-.01em}
+.words-rail-card footer{padding-top:16px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:2px;font-size:14px;color:var(--muted)}
+.words-rail-card footer strong{color:var(--ink);font-weight:var(--w-ui)}
+.words-rail-foot{margin-top:16px;display:flex;align-items:center;gap:20px}
+/* The review cards' background (2026-12-16), ?reviewbg= on Home: a very slight gradient from paper into the nude tan
+   (--sand, #F1E8E0), six ways. Flat paper (`current`) is the default until the owner picks. Each one only reaches
+   about two thirds of the way to the tan, so the card still reads as a light card on the paper section. */
+.words-rail{--rv-tan:color-mix(in srgb,var(--sand) 70%,var(--paper))}
+/* 1 Rise: paper at the top, tan along the bottom */
+.words-rail[data-reviewbg="g1"] .words-rail-card{background:linear-gradient(180deg,var(--paper) 0%,var(--rv-tan) 100%)}
+/* 2 Foot: paper through the quote, the tan only under the name */
+.words-rail[data-reviewbg="g2"] .words-rail-card{background:linear-gradient(180deg,var(--paper) 55%,var(--rv-tan) 100%)}
+/* 3 Corner: tan gathered in the bottom right corner */
+.words-rail[data-reviewbg="g3"] .words-rail-card{background:radial-gradient(120% 90% at 100% 100%,var(--rv-tan) 0%,var(--paper) 70%)}
+/* 4 Diagonal: paper top left to tan bottom right */
+.words-rail[data-reviewbg="g4"] .words-rail-card{background:linear-gradient(135deg,var(--paper) 20%,var(--rv-tan) 100%)}
+/* 5 Glow: a tan light from the top left, fading out */
+.words-rail[data-reviewbg="g5"] .words-rail-card{background:radial-gradient(110% 80% at 0% 0%,var(--rv-tan) 0%,var(--paper) 75%)}
+/* 6 Crown: tan along the top behind the opening of the quote, paper below */
+.words-rail[data-reviewbg="g6"] .words-rail-card{background:linear-gradient(180deg,var(--rv-tan) 0%,var(--paper) 70%)}
+/* The review cards themselves (2026-12-17), ?reviewcard= on Home: c1 to c4, with the outlined paper card (`current`)
+   the default until the owner picks. Each one takes over from ?reviewbg's gradient while it is set.
+   c1, c2 and c4 set the opening quote mark large in tan (--sand-deep; rose until the owner asked, 2026-12-17) above the quote, and set the short quotes larger (data-len,
+   by length) so they fill the card instead of leaving a gap above the name. c3 adds an initial, stars and "Google"
+   along the top. */
+.words-rail[data-reviewcard="c1"] .words-rail-card,.words-rail[data-reviewcard="c2"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card{justify-content:flex-start}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .words-rail-card footer{margin-top:auto}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .rv-oq{display:block;height:.4em;margin:0 0 .1em -.05em;font:400 clamp(104px,9.6vw,150px)/1 var(--display);font-style:normal;color:var(--sand-deep);letter-spacing:0}
+/* c5, the default: the big quote mark in the site's black instead of tan (owner, 2026-12-17) */
+.words-rail[data-reviewcard="c5"] .rv-oq{color:var(--ink)}
+/* ?quotemark= (2026-12-17, QUOTE_MARK in HomeExperience): quieter marks on c5, for the owner to compare with black */
+.words-rail[data-reviewcard="c5"]:is([data-quotemark="q1"],[data-quotemark="q3"]) .rv-oq{color:var(--line-strong)}
+.words-rail[data-reviewcard="c5"]:is([data-quotemark="q2"],[data-quotemark="q3"],[data-quotemark="q4"]) .rv-oq{font-size:clamp(60px,5.2vw,80px);margin-bottom:.22em}
+.words-rail[data-reviewcard="c5"][data-quotemark="q4"] .rv-oq{color:transparent;-webkit-text-stroke:1px var(--line-strong)}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .words-rail-card[data-len="s"] p{font-size:clamp(33px,3.1vw,42px);line-height:1.16}
+.words-rail:is([data-reviewcard="c1"],[data-reviewcard="c2"],[data-reviewcard="c4"],[data-reviewcard="c5"],[data-reviewcard^="h"]) .words-rail-card[data-len="m"] p{font-size:clamp(26px,2.4vw,33px);line-height:1.2}
+/* tan: filled with the site's nude tan, no outline */
+.words-rail[data-reviewcard="c1"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+2){background:var(--sand);border-color:var(--sand)}
+.words-rail[data-reviewcard="c1"] .words-rail-card footer,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+2) footer{border-top-color:var(--sand-deep)}
+/* cocoa: the footer's brown, cream words */
+.words-rail[data-reviewcard="c2"] .words-rail-card,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n){background:var(--cocoa);border-color:var(--cocoa)}
+.words-rail[data-reviewcard="c2"] .words-rail-card p,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n) p{color:var(--cream)}
+.words-rail[data-reviewcard="c2"] .words-rail-card footer,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n) footer{border-top-color:rgba(243,235,228,.16);color:rgba(243,235,228,.72)}
+.words-rail[data-reviewcard="c2"] .words-rail-card footer strong,.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n) footer strong{color:var(--cream)}
+/* c4 mixed: paper (outlined), tan, cocoa in turn */
+.words-rail[data-reviewcard="c4"] .words-rail-card:nth-child(3n+1){background:var(--paper)}
+/* c3 header: initial in a tan circle, the name, five stars and Google; the quote under it, what they had done at the foot */
+.words-rail[data-reviewcard="c3"] .words-rail-card{justify-content:flex-start;gap:22px;background:var(--paper)}
+.words-rail[data-reviewcard="c3"] .words-rail-card footer{margin-top:auto}
+.rv-head{display:flex;align-items:center;gap:14px}
+.rv-init{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--sand);color:var(--ink);font:400 22px/1 var(--display)}
+.rv-who{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--muted)}
+.rv-who strong{color:var(--ink);font-weight:var(--w-ui);font-size:15px}
+.rv-src{display:flex;align-items:center;gap:8px}
+.rv-src .stars{margin-top:0}
+.rv-src .stars svg{width:13px;height:13px}
+.words-rail[data-reviewcard="c3"] .words-rail-card footer{padding-top:14px}
+/* c5 Tan outline (2026-12-17): c1 as an outline, clean, with no pink in the card (the stars above the rail carry it):
+   the paper card with a tan hairline, the big tan quote mark, short quotes larger, and at the foot the reviewer's initial
+   in a tan circle beside the name and service (no stars) */
+.words-rail[data-reviewcard="c5"] .words-rail-card{background:var(--paper);border-color:var(--sand-deep)}
+.words-rail[data-reviewcard="c5"] .words-rail-card footer{border-top-color:var(--sand-deep)}
+/* Hybrids h1 to h4 (2026-12-17): the big tan quote mark and the reviewer row (ReviewerMark) on the paper card, no
+   solid tan or cocoa (owner found those abrupt). Ideas from Mobbin: Superpower (lifted), Craft and Fresha (signed at
+   the foot), Sprout Social (speech bubble). */
+.words-rail[data-reviewcard^="h"] .words-rail-card{background:var(--paper);gap:22px;position:relative}
+.words-rail[data-reviewcard^="h"] .words-rail-card footer{margin-top:auto}
+/* h1 Outline and h2 Lifted: the reviewer row on top, the quote mark hanging in the top right corner beside it */
+.words-rail:is([data-reviewcard="h1"],[data-reviewcard="h2"]) .rv-head{padding-right:64px}
+.words-rail:is([data-reviewcard="h1"],[data-reviewcard="h2"]) .rv-oq{position:absolute;top:clamp(18px,2.2vw,26px);right:clamp(22px,2.8vw,32px);height:auto;margin:0;line-height:1;font-size:clamp(96px,8.4vw,128px);pointer-events:none}
+.words-rail:is([data-reviewcard="h1"],[data-reviewcard="h2"]) .words-rail-card footer{padding-top:14px}
+/* h2 Lifted: no outline, a soft shadow; the rail gets room round the cards so the shadow isn't cut off */
+.words-rail[data-reviewcard="h2"] .words-rail-card{border-color:transparent;box-shadow:0 1px 2px rgba(36,27,23,.05),0 16px 36px -16px rgba(36,27,23,.2)}
+.words-rail[data-reviewcard="h2"] .words-rail-scroll{padding:28px 2px 44px 24px;margin:0 0 -32px -24px;scroll-padding-left:24px}
+/* h3 Signed and h4 Bubble: the quote mark above the quote, the reviewer signed at the foot */
+.words-rail-card footer.rv-sig{flex-direction:row;align-items:center;gap:14px}
+.rv-ctx{font-size:13px;color:var(--muted)}
+/* h4 Bubble: the outline goes round the quote only, with a tail pointing down to the reviewer under it */
+.words-rail[data-reviewcard="h4"] .words-rail-card{border:0;padding:0;background:none;gap:20px}
+.rv-bubble{position:relative;flex:1;border:1px solid var(--line);border-radius:var(--r-md);background:var(--paper);padding:clamp(24px,3vw,34px)}
+.rv-bubble::after{content:"";position:absolute;left:34px;bottom:-8px;width:14px;height:14px;background:var(--paper);border:solid var(--line);border-width:0 1px 1px 0;transform:rotate(45deg)}
+.words-rail[data-reviewcard="h4"] .words-rail-card footer{border-top:0;padding:0 0 0 18px}
+/* phones swipe the reviews, so the arrow buttons go and the stars and the Google link are the whole header (owner, 2026-12-13) */
+@media (max-width:680px){.words-rail-card{flex-basis:84vw}.words-rail-ctl{display:none}.words-rail-head{padding-bottom:16px}}
+/* the reviews rail runs into Instagram with about half the usual section gap, so the page doesn't look like it ends (owner, 2026-12-13) */
+#ig.ig{padding-top:clamp(56px,8vh,96px)}
+
+/* =========================================================
+   PROOF: SCALE — Scroll-Reveal Pair + Architectural Rulebook
+   ========================================================= */
+.words-scale{padding-top:clamp(80px,11vh,136px)}
+.words-scale-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line-ink);border-bottom:1px solid var(--line);margin-top:24px}
+.words-scale-item{margin:0;padding:clamp(28px,4vh,44px) clamp(20px,3vw,40px) clamp(28px,4vh,44px) 0;display:flex;flex-direction:column;justify-content:space-between;gap:24px;will-change:transform,opacity}
+.words-scale-item+.words-scale-item{border-left:1px solid var(--line);padding:clamp(28px,4vh,44px) 0 clamp(28px,4vh,44px) clamp(20px,3vw,40px)}
+.words-scale-item p{font:400 clamp(24px,2.4vw,34px)/1.22 var(--display);color:var(--ink);letter-spacing:-.015em}
+.words-scale-item footer{font-size:14px;color:var(--ink-2)}
+.words-scale-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}
+.words-scale-nav .count{font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media (max-width:768px){
+  .words-scale-grid{grid-template-columns:minmax(0,1fr)}
+  .words-scale-item,.words-scale-item+.words-scale-item{padding:24px 0;border-left:0}
+  .words-scale-item+.words-scale-item{border-top:1px solid var(--line)}
+}
+
+.byb-arch{background:var(--sand);padding:clamp(72px,10vh,120px) 0}
+#before.byb-arch{padding-top:calc(clamp(72px,10vh,120px) + var(--tile))}
+.byb-arch-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px;padding-bottom:28px;border-bottom:1px solid var(--line-ink)}
+.byb-arch-head .h2{font-size:clamp(34px,4.2vw,56px)}
+.byb-arch-acts{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px}
+.byb-arch-acts .tl{min-height:46px}
+.byb-arch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,48px);margin-top:32px}
+.byb-arch-col{padding-top:16px;border-top:1px solid var(--line-strong)}
+.byb-arch-col h3{font:400 24px/1.2 var(--display);color:var(--ink);margin-bottom:10px}
+.byb-arch-col p{font-size:15px;line-height:1.65;color:var(--ink-2)}
+@media (max-width:860px){.byb-arch-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+
+/* Reduced motion & current fallback */
+@media (prefers-reduced-motion:reduce){
+  .hl-arch,.hl-mono,.hl-trip{height:auto}
+  .hl-media{position:relative;height:420px}
+  .hl-shade{opacity:1}
+  .hl-say{position:relative;bottom:auto;background:var(--cocoa);padding:32px var(--gut);pointer-events:auto}
+  .svc-sheet{position:static}
+  .js.motion .hl-arch .hl-word,.js.motion .hl-mono .hl-word,.js.motion .hl-arch .hl-side .arch,.js.motion .hl-arch .hl-rise,.js.motion .hl-mono .hl-rise{clip-path:none!important}
+  .js.motion .hl-arch .hl-tag,.js.motion .hl-arch .hl-sub,.js.motion .hl-mono .hl-tag,.js.motion .hl-mono .hl-sub,.js.motion .hl-arch .hl-side-cap,.js.motion .hl-mono .hl-mono-note,.js.motion .hl-say .say-l{opacity:1!important;transform:none!important}
+}
+.motion .hero-current:not(.gsap-live) .hero-word,
+.motion .hero-current:not(.gsap-live) .arches .arch.l,
+.motion .hero-current:not(.gsap-live) .arches .arch.r,
+.motion .hero-current:not(.gsap-live) .hero-rise{clip-path:none}
+.motion .hero-current:not(.gsap-live) .hero-tag,
+.motion .hero-current:not(.gsap-live) .hero-sub,
+.motion .hero-current:not(.gsap-live) .arches figcaption{opacity:1;transform:none}
+.motion .hero-current:not(.gsap-live) .arches .arch.c img{visibility:visible}
+.motion .hero-current:not(.gsap-live) .hero-media,
+.motion .hero-current:not(.gsap-live) .hero-say{display:none}
+.motion .hero-current:not(.gsap-live)+.hero-current-static{display:flex}
+.words-rail-card p,.words-scale-item p,.q-stage p{font-family:var(--f-display-i),var(--display);font-weight:300;font-style:italic}

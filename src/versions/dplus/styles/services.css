@@ -15,7 +15,7 @@ details.item{scroll-margin-top:calc(var(--nav) + 16px)}
 .results-head .h2{font-size:clamp(32px,3.6vw,52px)}
 .results-acts{display:flex;align-items:center;gap:16px}
 .ba-pause{width:48px;height:48px;border-color:var(--ink);color:var(--ink)}
-.ba-track{--ba-edge:var(--gut);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:var(--ba-edge)}
+.ba-track{--ba-edge:var(--gut);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x mandatory;scroll-padding-left:var(--ba-edge);overscroll-behavior-x:contain}
 .ba-track::-webkit-scrollbar{display:none}
 .ba-row{display:flex;gap:20px;width:max-content;padding:0 var(--gut) 8px var(--ba-edge)}
 .ba-row figure{margin:0;flex:0 0 clamp(280px,38vw,520px);scroll-snap-align:start}
@@ -37,7 +37,10 @@ details.item{scroll-margin-top:calc(var(--nav) + 16px)}
 .sgrp-head .fact{display:block;margin-top:12px;font-size:14px;color:var(--muted)}
 /* desktop: heading and description start on one line in every group (owner, 2026-12-11), so the jump links stop at the
    same place; the description rises 3px so its capitals meet the heading's (the body text has more room above its first line) */
-@media (min-width:861px){.sgrp-head>div{margin-top:-3px}}
+@media (min-width:861px){
+  .sgrp-head{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:end;padding-bottom:24px}
+  .sgrp-head>div{margin-top:0}
+}
 .item{border-bottom:1px solid var(--line)}
 /* name and description share the group heading's 5:7 columns; the plus sits in the right margin of the description */
 .item summary{list-style:none;position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px var(--col);align-items:baseline;padding:24px 0;cursor:pointer}
@@ -55,7 +58,7 @@ details.item{scroll-margin-top:calc(var(--nav) + 16px)}
 /* a row with no dropdown (brow tint and lamination, under Brows): the same name and description columns as the rows
    above it, with its buttons under the description, always showing (owner, 2026-12-11) */
 .flat-b .acts{margin-top:20px}
-.strip{grid-column:1;display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.strip{grid-column:1;display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .strip figure{flex:0 0 clamp(200px,22vw,300px);scroll-snap-align:start}
 .strip .ph{aspect-ratio:4/5}.strip img{width:100%;height:100%;object-fit:cover}
 /* brow photos under the Brows heading, before the technique rows */

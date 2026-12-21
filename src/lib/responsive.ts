@@ -28,12 +28,19 @@ export const SLOT = {
   third: '(max-width: 860px) 44vw, (max-width: 1100px) 265px, 325px',
   portrait: '(max-width: 860px) 79vw, (max-width: 1100px) 435px, 540px',
   small: '(max-width: 600px) 78vw, 260px',
+  // Info, Finding the studio (2026-12-13): the photo fills the right column on desktop, up to 480px when stacked
+  findStudio: '(max-width: 520px) 92vw, (max-width: 900px) 480px, (max-width: 1100px) 370px, 450px',
   work: '(max-width: 860px) 300px, 220px',
   // v2
   carousel: '(max-width: 600px) 141vw, 660px',
   svcFrame: '730px',
   portraitV2: '(max-width: 600px) 103vw, (max-width: 900px) 600px, 580px',
   studioV2: '(max-width: 900px) 90vw, 600px',
+  // D+ Services (2026-12-17, measured at 360 to 900): the hero's trio of arches on phones and tablets, a third of
+  // the width each and drawn about 37 to 39vw (cover); and the tab panels' swipe strip, 74vw a photo to 680px
+  // (drawn up to about 97vw), then at most 280px (drawn about 350px).
+  svcTrio: '40vw',
+  svcStripM: '(max-width: 680px) 97vw, 350px',
 } as const;
 
 // Responsive WebP for a photo the code names by its key (`/images/<folder>/<name>.jpg`, a name, not

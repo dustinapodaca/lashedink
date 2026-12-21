@@ -29,7 +29,8 @@ const studio = {
     addressCountry: SITE.country,
   },
   hasMap: MAP,
-  areaServed: { '@type': 'City', name: 'Englewood, Colorado' },
+  // Englewood only in the real address; the studio is presented as Denver everywhere else (owner, 2026-12-16)
+  areaServed: { '@type': 'City', name: 'Denver, Colorado' },
   sameAs: [SITE.instagram],
   founder: { '@id': ID.tati },
   hasOfferCatalog: {

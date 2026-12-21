@@ -1,7 +1,9 @@
 // Facts the site states, in one place for structured data (JSON-LD) and /llms.txt, so search engines and AI
 // answer engines read the same words visitors do (2026-12-11).
 // SERVICES repeats each row's summary on /services word for word; check:seo fails if one stops matching.
-// FAQ and POLICIES are rendered on /info from these lists, so they can't drift.
+// FAQ and POLICIES are rendered on /info from these lists, so they can't drift. On the site Tati speaks as "I"
+// (owner, 2026-12-13); structured data and /llms.txt have no speaker, so they name her. The few answers that
+// differ only by that are in FIRST_PERSON, and /info renders FAQ_ON_PAGE and POLICIES_ON_PAGE.
 
 export const GROUPS = [
   { id: 'lashes', name: 'Lash extensions', about: 'Synthetic lashes attached to your natural lashes so they look longer and fuller, shaped to your eyes and the health of your natural lashes.' },
@@ -40,3 +42,11 @@ export const POLICIES = [
   { name: 'Lash fills', text: 'Must be within 4 weeks. After 4 weeks it’s a full set.' },
   { name: 'No refunds', text: 'Tati invests her time in every appointment and will always work with you on a resolution if you’re not satisfied.' },
 ] as const;
+
+// The same answers as Tati says them on /info (keyed by question or policy name); everything else is identical
+const FIRST_PERSON: Record<string, string> = {
+  'How often will I need a touch-up?': 'It depends on skin type, pigment, sun exposure, smoking, skin care, iron levels and peels. At each touch-up, I check how your skin held the pigment and adjust.',
+  'No refunds': 'I invest my time in every appointment and will always work with you on a resolution if you’re not satisfied.',
+};
+export const FAQ_ON_PAGE = FAQ.map(({ q, a }) => ({ q, a: FIRST_PERSON[q] ?? a }));
+export const POLICIES_ON_PAGE = POLICIES.map(({ name, text }) => ({ name, text: FIRST_PERSON[name] ?? text }));
