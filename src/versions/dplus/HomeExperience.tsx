@@ -541,66 +541,6 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     return () => window.removeEventListener('popstate', syncFromUrl);
   }, []);
 
-  // Phones: the address bar hides as the visitor scrolls and the screen gets 50 to 90px taller (and shorter again
-  // when it comes back). Only the services reel follows that, through --vhr (styles/services-reel.css); the hero
-  // stays at 100svh, since measuring there snapped the page mid-scroll (owner, 2026-12-16). The reel is measured
-  // again when scrolling stops in Recent work with the reel still below the screen, so nothing moves in view, and
-  // while the reel is on screen only when the screen gets shorter (the bar came back on the way up), so its words
-  // and links stay in view; a taller screen there just shows more of the reel's dark spacer below it.
-  useEffect(() => {
-    if (!window.matchMedia('(pointer: coarse)').matches) return;
-    const root = document.documentElement;
-    let w = window.innerWidth;
-    // What the reel is sized to: 100svh (the screen with the bar showing) until --vhr is set.
-    const probe = document.createElement('div');
-    probe.style.cssText = 'position:absolute;top:0;left:0;width:0;height:100svh;visibility:hidden;pointer-events:none';
-    document.body.appendChild(probe);
-    const svh = () => probe.offsetHeight || window.innerHeight;
-    let applied = 0; // 0: not set
-    let t = 0;
-    const apply = (h: number) => {
-      applied = h;
-      root.style.setProperty('--vhr', `${h}px`);
-      ScrollTrigger.refresh();
-    };
-    const check = () => {
-      const reel = document.querySelector<HTMLElement>('.rl');
-      const results = document.getElementById('results');
-      if (!reel || !results) return;
-      const h = window.innerHeight;
-      const now = applied || svh();
-      const spacer = (reel.closest('.pin-spacer') as HTMLElement | null) ?? reel;
-      const sp = spacer.getBoundingClientRect();
-      const reelBelow = sp.top >= h;
-      const reelInView = sp.top < h && sp.bottom > 0;
-      if (reelBelow && results.getBoundingClientRect().top < h) {
-        if (Math.abs(h - now) >= 24) apply(h);
-      } else if (reelInView && h < now - 8) {
-        apply(h);
-      }
-    };
-    const settle = () => {
-      if (window.innerWidth !== w) {
-        // Turned sideways: back to svh, and ScrollTrigger measures again by itself.
-        w = window.innerWidth;
-        applied = 0;
-        root.style.removeProperty('--vhr');
-        return;
-      }
-      window.clearTimeout(t);
-      t = window.setTimeout(check, 220);
-    };
-    window.addEventListener('resize', settle);
-    window.addEventListener('scroll', settle, { passive: true });
-    return () => {
-      window.clearTimeout(t);
-      window.removeEventListener('resize', settle);
-      window.removeEventListener('scroll', settle);
-      root.style.removeProperty('--vhr');
-      probe.remove();
-    };
-  }, []);
-
   // GSAP ScrollTrigger timelines cleanly managed inside gsap.context()
   useEffect(() => {
     document.body.dataset.hero = hero;
@@ -630,6 +570,10 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
         const stackLines = el?.querySelectorAll<HTMLElement>('.hl-stack > .say-l');
         const tailLines = el?.querySelectorAll<HTMLElement>('.hl-say-in > .say-l');
         const allSayLines = el?.querySelectorAll<HTMLElement>('.hl-say .say-l');
+
+        // The arch heroes stay put with position:sticky inside a tall track (.pin-track, styles/options.css); the
+        // other two are still pinned by ScrollTrigger.
+        const track = el?.closest<HTMLElement>('.pin-track');
 
         if (el && media && img && slot && stage) {
           const isTriptych = hero === 'logo-triptych';
@@ -737,10 +681,10 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
 
               const tl = gsap.timeline({
                 scrollTrigger: {
-                  trigger: el,
+                  trigger: track ?? el,
                   start: () => `top top+=${navH()}`,
-                  end: '+=95%',
-                  pin: true,
+                  end: track ? () => `+=${track.offsetHeight - el.offsetHeight}` : '+=95%',
+                  pin: !track,
                   scrub: true,
                   refreshPriority: 3,
                   invalidateOnRefresh: true,
@@ -1304,7 +1248,7 @@ export default function HomeExperience({ instagramSlot }: { instagramSlot: React
     <>
       <main id="main" ref={mainRef}>
         {/* ================= HERO WRAPPER ================= */}
-        <div key={`hero-wrap-${hero}`}>
+        <div key={`hero-wrap-${hero}`} className={hero === 'logo-arch' || isArchPhone(hero) ? 'pin-track pin-track--hero' : undefined}>
           {(hero === 'logo-arch' || isArchPhone(hero)) && (
             <section className={`hl-arch${isArchPhone(hero) ? ` hl-ph hl-ph-${hero.slice(5)}` : ''}`} id="hero" data-bg="paper" aria-labelledby="h1">
               <div className="hl-top">
