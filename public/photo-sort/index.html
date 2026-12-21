@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Photo sorting form for Tati (2026-12-21). Not linked from the site and kept out of search.
+     Photos and starting answers: photos.json. Answers go to the Netlify form "photo-sort" (public/__forms.html). -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sort your photos | Lashed.Ink</title>
+<link rel="stylesheet" href="/photo-sort/style.css">
+</head>
+<body>
+<header class="top">
+  <img class="logo" src="/assets/d/wordmark-black.svg" alt="Lashed.Ink" width="492" height="114">
+  <h1>Which service is each photo?</h1>
+  <p>Hi Tati. These are the photos from your Instagram, and each one already has a service picked. If your caption or hashtag named it, we used that. If not, we guessed, and those are the ones to check.</p>
+  <p>If the service is right, tap <b>Looks right</b>. If it isn't, pick the correct one from the list, or choose Other and type it. When you're done, send it from the bottom of the page.</p>
+  <p class="quiet">Your answers save on this device as you go, so you can stop and come back on the same phone or computer.</p>
+</header>
+
+<div class="bar" id="bar">
+  <div class="bar-in">
+    <div class="count">
+      <span id="count" role="status">Loading photos</span>
+      <div class="track" aria-hidden="true"><i id="fill"></i></div>
+    </div>
+    <label class="sr" for="view">Show</label>
+    <select id="view"></select>
+    <a class="btn line" href="#finish">Finish</a>
+  </div>
+</div>
+
+<main>
+  <ol class="grid" id="grid"></ol>
+  <p class="empty" id="empty" hidden></p>
+
+  <section class="finish" id="finish" aria-labelledby="finish-h">
+    <h2 id="finish-h">Send your answers</h2>
+    <p id="left"></p>
+    <button class="link" id="showLeft" type="button" hidden>Show the ones left to check</button>
+    <form id="send" novalidate>
+      <label for="notes">Anything else we should know? (optional)</label>
+      <textarea id="notes" rows="4"></textarea>
+      <p class="trap" aria-hidden="true"><label>Leave this empty <input id="bot" tabindex="-1" autocomplete="off"></label></p>
+      <p class="msg" id="msg" role="alert"></p>
+      <button class="btn" id="submit" type="submit">Send answers</button>
+      <button class="link" id="save" type="button">Save a copy to this device</button>
+    </form>
+    <div id="done" tabindex="-1" hidden>
+      <p class="big">Sent. Thank you, Tati!</p>
+      <p>If you change anything after this, press Send again and the newest answers will be used.</p>
+      <button class="btn line" id="again" type="button">Change something</button>
+    </div>
+  </section>
+</main>
+
+<dialog id="zoom" aria-label="Larger photo"><button class="btn" id="zoomClose" type="button">Close</button><img id="zoomImg" alt=""></dialog>
+<noscript><p class="empty">This page needs JavaScript turned on.</p></noscript>
+<script src="/photo-sort/app.js"></script>
+</body>
+</html>
