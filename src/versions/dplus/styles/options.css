@@ -18,7 +18,14 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
    - clean unmasked lash photo + whisper captions instead of dark pills
    - Tatiana's face centered in closed arch, clean dark scrim below face on mobile
    ========================================================= */
-.hl-arch{position:relative;z-index:45;height:calc(100svh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
+/* Sections that hold still while the page scrolls (2026-12-21): the browser keeps them in place (sticky) for as long as
+   their track is taller than they are. See services-reel.css for why, and for the reel's own track. */
+.motion .pin-track>section{position:sticky;top:var(--nav)}
+/* The hero is as tall as the screen with the phone's address bar hidden (lvh), so no strip of the next section shows
+   under it; --bar is the part the bar covers, and the arches and words sit above it, where they were. */
+.hl-arch{--bar:calc(100lvh - 100svh);position:relative;z-index:45;height:calc(100lvh - var(--nav));min-height:calc(620px - var(--nav));overflow:hidden;background:var(--paper)}
+.hl-arch .hl-trio,.hl-arch .hl-say{margin-bottom:var(--bar)}
+.motion .pin-track--hero::after{content:"";display:block;height:95svh}
 .hl-top{position:absolute;left:0;right:0;top:2.5vh;text-align:center;padding:0 16px;z-index:4;will-change:transform,opacity}
 .hl-mono .hl-top,.hl-trip .hl-top{position:relative;top:auto;padding:clamp(12px,2.4vh,30px) var(--gut) 0}
 .hl-word{width:min(1040px,86vw);height:auto;margin:0 auto;display:block}
@@ -493,6 +500,7 @@ html.on-dark:not(.menu-open) .home .nav.solid{background:var(--navbg,var(--photo
 /* Reduced motion & current fallback */
 @media (prefers-reduced-motion:reduce){
   .hl-arch,.hl-mono,.hl-trip{height:auto}
+  .hl-arch .hl-trio,.hl-arch .hl-say{margin-bottom:0}
   .hl-media{position:relative;height:420px}
   .hl-shade{opacity:1}
   .hl-say{position:relative;bottom:auto;background:var(--cocoa);padding:32px var(--gut);pointer-events:auto}

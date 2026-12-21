@@ -256,27 +256,14 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         });
         tl.set({}, {}, END);
 
-        // On phones the pin's length is measured once per screen width: the address bar changes the height
-        // as the visitor scrolls, and a length measured from it would jump the reel to another service when the reel
-        // is measured again (HomeExperience, --vhr; owner, 2026-12-16).
-        let lenW = 0;
-        let lenH = 0;
-        const coarse = window.matchMedia('(pointer: coarse)').matches;
-        // 0.8 of a screen per step, as when the timeline was 3 steps over 2.4 screens
-        const PER = (2.4 / 3) * END;
-        const pinLen = () => {
-          if (!coarse) return window.innerHeight * PER;
-          if (window.innerWidth !== lenW || !lenH) {
-            lenW = window.innerWidth;
-            lenH = window.innerHeight;
-          }
-          return lenH * PER;
-        };
+        // The section holds still with position:sticky inside a tall track (.pin-track--reel, services-reel.css), so
+        // the browser keeps it in place even in a fast flick, and the address bar can't change its length. The
+        // track's extra height is the scroll the timeline runs over: 0.8 of a screen per step.
+        const track = sec.parentElement ?? sec;
         const pin = ScrollTrigger.create({
-          trigger: sec,
+          trigger: track,
           start: () => `top top+=${navH()}`,
-          end: () => `+=${Math.round(pinLen())}`,
-          pin: true,
+          end: () => `+=${track.offsetHeight - sec.offsetHeight}`,
           scrub: 0.4,
           animation: tl,
           invalidateOnRefresh: true,
@@ -287,8 +274,8 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
         // from lower down and settles, at full size, and as it scrolls away it glides on up, the way in reversed. On
         // every screen (owner, 2026-12-16; it grew from 60% and shrank to 75% before). The words keep their place.
         if (art) {
-          const enter = { trigger: sec, start: 'top bottom', end: () => `top top+=${navH()}`, scrub: 0.3 };
-          const leave = { trigger: sec, start: () => pin.end, end: () => pin.end + sec.offsetHeight + navH(), scrub: 0.3 };
+          const enter = { trigger: track, start: 'top bottom', end: () => `top top+=${navH()}`, scrub: 0.3 };
+          const leave = { trigger: track, start: () => pin.end, end: () => pin.end + sec.offsetHeight + navH(), scrub: 0.3 };
           gsap.fromTo(art, { yPercent: 28 }, { yPercent: 0, ease: 'none', scrollTrigger: enter });
           gsap.fromTo(art, { yPercent: 0 }, { yPercent: -28, ease: 'none', immediateRender: false, scrollTrigger: leave });
         }
@@ -327,71 +314,73 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
   }, [variant]);
 
   return (
-    <section ref={ref} className={`rl rl--${variant} on-cocoa`} data-bg={REEL_BG[bg].top} data-reelbg={bg} aria-labelledby="rl-h">
-      <h2 className="sr" id="rl-h">
-        Lashes, brows and lips
-      </h2>
-      <div className="rl-stage">
-        <div className="rl-frame">
-          <div className="rl-art">
-            <div className={`rl-photos${arch ? ' rl-arch' : ''}`}>
-              {STEPS.map((s, i) => (
-                <div className="rl-photo" data-i={i} key={s.id}>
-                  <img {...responsive(s.img, FRAME_SIZES)} alt={s.alt} style={{ objectPosition: s.pos, top: 'top' in s ? s.top : undefined }} loading={i ? 'lazy' : undefined} fetchPriority={i ? undefined : 'low'} />
-                </div>
-              ))}
-            </div>
-            {arch && (
-              <svg className="rl-line" viewBox="0 0 200 300" aria-hidden="true">
-                <path className="rl-line-on" d={LINE} />
-                <circle className="rl-dot" r="2.6" cx="-5" cy="300" />
-              </svg>
-            )}
-            {sides &&
-              SIDE_PHOTOS.map((s, i) => (
-                <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.img}>
-                  <div className={'short' in s ? 'rl-side-photo rl-side-photo--short' : 'rl-side-photo'}>
-                    <img {...responsive(s.img, SIDE_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
+    <div className="pin-track pin-track--reel">
+      <section ref={ref} className={`rl rl--${variant} on-cocoa`} data-bg={REEL_BG[bg].top} data-reelbg={bg} aria-labelledby="rl-h">
+        <h2 className="sr" id="rl-h">
+          Lashes, brows and lips
+        </h2>
+        <div className="rl-stage">
+          <div className="rl-frame">
+            <div className="rl-art">
+              <div className={`rl-photos${arch ? ' rl-arch' : ''}`}>
+                {STEPS.map((s, i) => (
+                  <div className="rl-photo" data-i={i} key={s.id}>
+                    <img {...responsive(s.img, FRAME_SIZES)} alt={s.alt} style={{ objectPosition: s.pos, top: 'top' in s ? s.top : undefined }} loading={i ? 'lazy' : undefined} fetchPriority={i ? undefined : 'low'} />
                   </div>
-                  {s.cap && <p className="rl-side-cap">{s.cap}</p>}
-                </div>
-              ))}
-            {thumbs && (
-              <div className="rl-thumb-wrap" aria-hidden="true">
-                <div className="rl-thumb">
-                  {STEPS.slice(1).map((s) => (
-                    <div className="rl-thumb-photo" key={s.id}>
-                      <img {...responsive(s.img, THUMB_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
+                ))}
+              </div>
+              {arch && (
+                <svg className="rl-line" viewBox="0 0 200 300" aria-hidden="true">
+                  <path className="rl-line-on" d={LINE} />
+                  <circle className="rl-dot" r="2.6" cx="-5" cy="300" />
+                </svg>
+              )}
+              {sides &&
+                SIDE_PHOTOS.map((s, i) => (
+                  <div className="rl-side" data-side={textSide(i) === 'l' ? 'r' : 'l'} aria-hidden="true" key={s.img}>
+                    <div className={'short' in s ? 'rl-side-photo rl-side-photo--short' : 'rl-side-photo'}>
+                      <img {...responsive(s.img, SIDE_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
                     </div>
-                  ))}
+                    {s.cap && <p className="rl-side-cap">{s.cap}</p>}
+                  </div>
+                ))}
+              {thumbs && (
+                <div className="rl-thumb-wrap" aria-hidden="true">
+                  <div className="rl-thumb">
+                    {STEPS.slice(1).map((s) => (
+                      <div className="rl-thumb-photo" key={s.id}>
+                        <img {...responsive(s.img, THUMB_SIZES)} alt={s.alt} style={{ objectPosition: s.pos }} loading="lazy" />
+                      </div>
+                    ))}
+                  </div>
+                  <p className="rl-thumb-cap">
+                    {STEPS.slice(1).map((s) => (
+                      <span key={s.id}>Next: {s.name}</span>
+                    ))}
+                  </p>
                 </div>
-                <p className="rl-thumb-cap">
-                  {STEPS.slice(1).map((s) => (
-                    <span key={s.id}>Next: {s.name}</span>
-                  ))}
-                </p>
-              </div>
-            )}
-          </div>
-          {STEPS.map((s, i) => (
-            <div className="rl-text" data-i={i} data-side={textSide(i)} key={s.id}>
-              <div className="rl-text-in">
-                <div className="rl-m">
-                  <h3 className="rl-l">{s.name}</h3>
-                </div>
-                <div className="rl-m">
-                  <p className="rl-l">{s.text}</p>
-                </div>
-                <div className="rl-m">
-                  <a className="tl rl-l" href={`/services#${s.id}`}>
-                    {s.link}
-                  </a>
-                </div>
-              </div>
+              )}
             </div>
-          ))}
+            {STEPS.map((s, i) => (
+              <div className="rl-text" data-i={i} data-side={textSide(i)} key={s.id}>
+                <div className="rl-text-in">
+                  <div className="rl-m">
+                    <h3 className="rl-l">{s.name}</h3>
+                  </div>
+                  <div className="rl-m">
+                    <p className="rl-l">{s.text}</p>
+                  </div>
+                  <div className="rl-m">
+                    <a className="tl rl-l" href={`/services#${s.id}`}>
+                      {s.link}
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   );
 }
