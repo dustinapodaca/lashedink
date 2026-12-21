@@ -206,8 +206,9 @@ export default function ServicesReel({ variant, bg = REEL_BG_DEFAULT }: { varian
           tl.set(texts[i], { autoAlpha: 0 }, at + 0.4);
         };
         // A photo keeps drifting up inside its frame for as long as it shows, not only while the next one wipes in.
+        // The first ones take their starting place right away, so they don't hop into it as the reel locks.
         const drift = (tl: gsap.core.Timeline, el: Element | null, from: number, to: number, start: number, end: number) => {
-          if (el) tl.fromTo(el, { yPercent: from }, { yPercent: to, duration: end - start, ease: 'none', immediateRender: false }, start);
+          if (el) tl.fromTo(el, { yPercent: from }, { yPercent: to, duration: end - start, ease: 'none', immediateRender: start === 0 }, start);
         };
 
         const tl = gsap.timeline({ defaults: { ease: 'none' } });
